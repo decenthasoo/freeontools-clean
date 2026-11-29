@@ -54,15 +54,25 @@
 <style>
   * { box-sizing: border-box; }
   body { font-family: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937; background: #fff; margin: 0; line-height: 1.7; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
+  .wrap { max-width: 756px; margin: 0 auto; padding: 12px 20px 64px; font-size: 18px; line-height: 1.8; }
   .crumb { font-size: 13px; color: #6b7280; margin-bottom: 16px; }
   .crumb a { color: #f28c38; text-decoration: none; }
   .pill { display: inline-block; background: #f28c38; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
-  h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; color: #111827; }
-  .byline { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
-  .byline b { color: #374151; }
+  .post-head { width: 100vw; margin-left: calc(-50vw + 50%); background: #f5f5fa; padding: 28px 20px 24px; margin-bottom: 32px; }
+  .post-head-inner { max-width: 756px; margin: 0 auto; }
+  .post-head .back { display: block; font-size: 14px; line-height: 20px; font-weight: 600; color: #47474f; text-decoration: none; margin-bottom: 16px; }
+  .post-head .back:hover { color: #f28c38; }
+  .post-head h1 { font-size: 40px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; color: #292931; text-align: left; }
+  .post-head .subtitle { font-size: 20px; line-height: 1.5; color: #47474f; margin: 0 0 24px; text-align: left; }
+  .post-head .meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 14px; line-height: 20px; color: #707078; }
+  .share { display: flex; gap: 8px; }
+  .share a { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; text-decoration: none; }
+  .share a.fb { background: #1877f2; }
+  .share a.x { background: #111; }
+  .share a.in { background: #0a66c2; }
+  .wrap h2, .wrap h2 + p { text-align: left; }
   p { margin: 0 0 16px; }
-  h2 { font-size: 24px; line-height: 1.3; margin: 36px 0 12px; color: #111827; }
+  h2 { font-size: 30px; line-height: 1.25; margin: 40px 0 16px; color: #111827; }
   h3 { font-size: 18px; margin: 24px 0 8px; color: #111827; }
   a { color: #f28c38; }
   .takeaways { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 20px 24px; margin: 24px 0; }
@@ -73,19 +83,28 @@
   .toc h2 { margin: 0 0 8px; font-size: 16px; }
   .toc ol { margin: 0; padding-left: 20px; }
   .toc li { margin-bottom: 4px; }
-  .toc a { color: #374151; text-decoration: none; }
-  .toc a:hover { color: #f28c38; }
+  .toc a { color: #f28c38; font-weight: 600; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
   table { width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 15px; }
   th, td { border: 1px solid #e5e7eb; padding: 9px 12px; text-align: left; }
   th { background: #f9fafb; font-weight: 700; }
   tr.total td { font-weight: 700; background: #fff7ed; }
   .formula { background: #f9fafb; border-left: 4px solid #f28c38; border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 17px; font-weight: 700; margin: 16px 0 20px; }
+  ol.steps { background: #f5f5fa; border-radius: 12px; padding: 32px 32px 32px 52px; margin: 20px 0; }
   ol.steps li, ul li { margin-bottom: 8px; }
+  ol.steps li { margin-bottom: 12px; }
   .toolbox { background: #fff7ed; border: 1px solid #f28c38; border-radius: 12px; padding: 20px 24px; margin: 28px 0; }
   .toolbox h2 { margin-top: 0; }
   .btn { display: inline-block; background: #f28c38; color: #fff !important; font-weight: 700; padding: 12px 24px; border-radius: 999px; text-decoration: none; margin-top: 8px; }
-  .faq h3 { margin-top: 20px; }
+  .faq h3 { margin-top: 20px; font-size: 20px; }
   .endnote { border-top: 1px solid #e5e7eb; margin-top: 40px; padding-top: 20px; font-size: 15px; color: #4b5563; }
+  @media (max-width: 640px) {
+    .post-head { padding: 24px 20px 20px; margin-bottom: 28px; }
+    .post-head .subtitle { font-size: 18px; line-height: 1.55; }
+    h2 { font-size: 26px; }
+    .wrap { padding: 12px 20px 48px; }
+    ol.steps { padding: 24px 20px 24px 40px; }
+  }
 </style>
 <link href="/css/clean-template.css" rel="stylesheet"/>
 </head>
@@ -424,10 +443,15 @@
     </nav>
 <div class="sp-page-shell">
 <div class="wrap">
-
+<div class="post-head">
+<div class="post-head-inner">
+<a class="back" href="https://www.freeontools.com/blog">&larr; Blog</a>
 <span class="pill">EDUCATION</span>
 <h1>How to Calculate GPA (4.0 Scale) - Semester &amp; Weighted</h1>
-<p class="byline">By <b>FreeonTools</b> &middot; 27 November 2026 &middot; 6 min read</p>
+<p class="subtitle">Learn how to calculate GPA on the 4.0 scale: semester GPA, cumulative GPA and weighted GPA, with worked examples and a free GPA calculator.</p>
+<div class="meta"><span>27 November 2026 &middot; 6 min read</span><span class="share"><a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.freeontools.com%2Fblog%2Fhow-to-calculate-gpa" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a><a class="x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.freeontools.com%2Fblog%2Fhow-to-calculate-gpa&amp;text=How%20to%20Calculate%20GPA%20%284.0%20Scale%29%20-%20Semester%20%26%20Weighted" target="_blank" rel="noopener" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a><a class="in" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.freeontools.com%2Fblog%2Fhow-to-calculate-gpa" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a></span></div>
+</div>
+</div>
 
 <p>To calculate your GPA, convert each grade to grade points on the 4.0 scale, multiply by the course's credit hours, add up all the grade points, and divide by the total credit hours. For example, 45.7 grade points over 13 credits gives a GPA of 3.52. This guide shows you how to calculate GPA for one semester, across all your semesters, and with weighted courses &mdash; with worked examples you can follow step by step.</p>
 
