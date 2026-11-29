@@ -18,8 +18,8 @@ REPLACEMENTS = [
         r'<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">\n<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>'
     ),
     (
-        r'<link\s+href="https://fonts\.googleapis\.com/css2\?family=Poppins:wght@400;500;700&display=swap"\s+rel="stylesheet"\s*/?>',
-        r'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">'
+        r'<link\s+href="https://fonts\.googleapis\.com/css2\?family=Inter:wght@400;500;600;700&display=swap"\s+rel="stylesheet"\s*/?>',
+        r'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">'
     ),
     (
         r'<link\s+href="\.\./css/style\.css"\s+rel="stylesheet"\s*/>',
@@ -37,7 +37,7 @@ REPLACEMENTS = [
 
 # Font preload tags to add below </title>
 FONT_PRELOAD = '''<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2" as="font" type="font/woff2" crossorigin>'''
+<link rel="preload" href="/fonts/inter-regular-webfont.woff2" as="font" type="font/woff2" crossorigin>'''
 
 def process_html_file(filepath):
     """Process a single HTML file to apply replacements and add font preload tags."""
