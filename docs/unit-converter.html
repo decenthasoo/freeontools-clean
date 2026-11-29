@@ -128,6 +128,42 @@ margin-right: auto;
 
         .converter-box {
             margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .converter-box #category,
+        .converter-box #fromUnit {
+            flex: 1 1 150px;
+            min-width: 0;
+        }
+
+        .converter-box #inputValue {
+            flex: 2 1 220px;
+            min-width: 0;
+        }
+
+        .converter-box .convert-icon {
+            flex: 1 1 100%;
+            margin: 0;
+        }
+
+        .converter-box #toUnit {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+
+        .converter-box button {
+            flex: 0 0 auto;
+            margin: 0 auto;
+            min-width: 220px;
+            padding: 12px 32px;
+        }
+
+        .converter-box #result {
+            flex: 1 1 100%;
         }
 
         select, input, button {
@@ -170,8 +206,9 @@ margin-right: auto;
         }
 
         #result {
-            margin-top: 20px;
+            margin-top: 0;
             padding: 10px;
+            text-align: center;
             background-color: #ecf0f1;
             border-radius: 4px;
             display: none;
@@ -688,7 +725,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <select id="toUnit">
 </select>
-<button onclick="convert()" style="margin-top: 15px;">
+<button onclick="convert()">
      Convert
     </button>
 <div id="result">
