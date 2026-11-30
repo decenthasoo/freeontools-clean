@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sentence Paraphrase Tool — Free Online Tool | FreeonTools</title>
+<title>Sentence Paraphrase Tool — 3 Modes & Versions | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/paraphrase-tool-simple">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online sentence paraphrase tool. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' sentence paraphrase tool swaps words in Light, Standard or Strong mode. Get 3 versions at once, freeze words, copy or download — free, no signup." name="description"/>
 <meta content="sentence paraphrase tool, paraphrase tool seo, ai paraphrase tool, paraphrase tool online, paraphrase tool ai, quote paraphrase tool" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Sentence Paraphrase Tool — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online sentence paraphrase tool. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Sentence Paraphrase Tool — 3 Modes & Versions | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' sentence paraphrase tool swaps words in Light, Standard or Strong mode. Get 3 versions at once, freeze words, copy or download — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/paraphrase-tool-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Sentence Paraphrase Tool — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online sentence paraphrase tool. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Sentence Paraphrase Tool — 3 Modes & Versions | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' sentence paraphrase tool swaps words in Light, Standard or Strong mode. Get 3 versions at once, freeze words, copy or download — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -312,6 +312,23 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        /* Paraphrase Tool additions: mode pills, options, versions, highlight */
+        .pp-modes { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; flex-wrap: wrap; }
+        #ppModes button { background: #fff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important; }
+        #ppModes button.pp-active { background: #f28c38 !important; color: #fff !important; border-color: #f28c38 !important; }
+        .pp-mode-note { font-size: 0.85rem; color: #555; text-align: center; margin: 0 0 15px; }
+        .pp-options { margin-bottom: 15px; font-size: 0.9rem; color: #333; }
+        .pp-options label { display: block; margin-bottom: 6px; }
+        .pp-options input[type="text"] { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.9rem; margin-top: 4px; box-sizing: border-box; }
+        .pp-changes { font-size: 0.85rem; color: #555; margin-top: 8px; }
+        .pp-highlight { margin-top: 10px; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; line-height: 1.6; background: #fff; white-space: pre-wrap; }
+        .pp-highlight mark { background: #f28c38; color: #fff; border-radius: 3px; padding: 0 2px; }
+        .pp-versions { margin-bottom: 15px; }
+        .pp-version { margin-bottom: 15px; }
+        .pp-version h4 { font-size: 1rem; color: #222; margin-bottom: 6px; }
+        .pp-version textarea { min-height: 80px; }
+
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -662,36 +679,250 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Paraphrase Tool (Simple)
    </h1>
-<p>Rewrite a sentence in new words with this free sentence paraphrase tool. Paste your sentence, click Paraphrase, and read the reworded version below.</p>
+<p>Rewrite a sentence in new words with this free sentence paraphrase tool. Pick Light, Standard or Strong, paste your sentence, click Paraphrase, and read the reworded version below.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
+<div class="pp-modes" id="ppModes" role="group" aria-label="Paraphrase mode">
+<button type="button" class="pp-mode" data-mode="light" onclick="setMode('light')">Light</button>
+<button type="button" class="pp-mode pp-active" data-mode="standard" onclick="setMode('standard')">Standard</button>
+<button type="button" class="pp-mode" data-mode="strong" onclick="setMode('strong')">Strong</button>
+</div>
+<p class="pp-mode-note" id="ppModeNote">Standard swaps all 50 words in FreeonTools' Paraphrase Tool list, with the first synonym for each.</p>
 <div class="input-section">
 <textarea id="inputText" oninput="updateWordCount()" placeholder="Enter text to paraphrase..."></textarea>
 <div class="word-count" id="inputWordCount">
      0 words
     </div>
 </div>
+<div class="pp-options">
+<label class="pp-keep">Keep these words (never swapped, separated by commas): <input type="text" id="keepWords" placeholder="e.g. London, NASA" oninput="paraphraseIfReady()"></label>
+<label class="pp-check"><input type="checkbox" id="showVersions" onchange="toggleVersions()"> Show 3 versions at once</label>
+<label class="pp-check"><input type="checkbox" id="highlightChanges" onchange="toggleHighlight()"> Highlight changed words</label>
+</div>
 <div class="button-group">
 <button onclick="paraphraseText()">
      Paraphrase
+    </button>
+<button onclick="trySample()">
+     Try Sample
+    </button>
+<button onclick="copyOutput(this)">
+     Copy
+    </button>
+<button onclick="downloadOutput()">
+     Download
     </button>
 <button onclick="clearText()">
      Clear
     </button>
 </div>
-<div class="output-section">
+<div class="output-section" id="ppSingleOutput">
 <textarea id="outputText" placeholder="Paraphrased text will appear here..." readonly=""></textarea>
 <div class="word-count" id="outputWordCount">
      0 words
     </div>
+<p class="pp-changes" id="ppChanges"></p>
+<div class="pp-highlight" id="ppHighlight" style="display:none"></div>
+</div>
+<div class="pp-versions" id="ppVersions" style="display:none">
+<div class="pp-version">
+<h4>Light version</h4>
+<textarea id="outputLight" readonly="" placeholder="Light paraphrase will appear here..."></textarea>
+<p class="pp-changes" id="ppChangesLight"></p>
+<button type="button" onclick="copyVersion('outputLight', this)">Copy Light</button>
+</div>
+<div class="pp-version">
+<h4>Standard version</h4>
+<textarea id="outputStandard" readonly="" placeholder="Standard paraphrase will appear here..."></textarea>
+<p class="pp-changes" id="ppChangesStandard"></p>
+<button type="button" onclick="copyVersion('outputStandard', this)">Copy Standard</button>
+</div>
+<div class="pp-version">
+<h4>Strong version</h4>
+<textarea id="outputStrong" readonly="" placeholder="Strong paraphrase will appear here..."></textarea>
+<p class="pp-changes" id="ppChangesStrong"></p>
+<button type="button" onclick="copyVersion('outputStrong', this)">Copy Strong</button>
+</div>
 </div>
 </div>
 <!-- Informational content container -->
 
 <!-- Page footer section -->
 <script>
-   // Enhanced paraphrase function with broader synonym replacement
+   // Paraphrase Tool: 50-word synonym list, two synonyms per word.
+   // Light mode swaps only the first 14 words (first synonym).
+   // Standard mode swaps all 50 words (first synonym).
+   // Strong mode swaps all 50 words (second, stronger synonym).
+        const PP_SYNONYMS = {
+            'bad': ['poor', 'awful'],
+            'happy': ['joyful', 'delighted'],
+            'sad': ['sorrowful', 'unhappy'],
+            'big': ['large', 'huge'],
+            'small': ['tiny', 'little'],
+            'smart': ['intelligent', 'clever'],
+            'fast': ['quick', 'rapid'],
+            'slow': ['gradual', 'unhurried'],
+            'beautiful': ['lovely', 'gorgeous'],
+            'run': ['dash', 'sprint'],
+            'walk': ['stroll', 'amble'],
+            'say': ['state', 'mention'],
+            'think': ['consider', 'believe'],
+            'make': ['create', 'build'],
+            'good': ['fine', 'excellent'],
+            'important': ['significant', 'crucial'],
+            'help': ['support', 'aid'],
+            'need': ['require', 'demand'],
+            'end': ['finish', 'complete'],
+            'show': ['display', 'reveal'],
+            'want': ['desire', 'wish'],
+            'give': ['provide', 'offer'],
+            'ask': ['inquire', 'request'],
+            'answer': ['reply', 'respond'],
+            'easy': ['simple', 'effortless'],
+            'hard': ['difficult', 'tough'],
+            'new': ['fresh', 'novel'],
+            'old': ['ancient', 'aged'],
+            'rich': ['wealthy', 'affluent'],
+            'strong': ['powerful', 'sturdy'],
+            'brave': ['courageous', 'fearless'],
+            'afraid': ['scared', 'frightened'],
+            'angry': ['furious', 'mad'],
+            'tired': ['exhausted', 'weary'],
+            'learn': ['study', 'discover'],
+            'teach': ['instruct', 'educate'],
+            'get': ['obtain', 'receive'],
+            'put': ['place', 'set'],
+            'keep': ['retain', 'maintain'],
+            'find': ['discover', 'locate'],
+            'try': ['attempt', 'endeavour'],
+            'tell': ['inform', 'notify'],
+            'feel': ['sense', 'experience'],
+            'quick': ['speedy', 'swift'],
+            'quiet': ['silent', 'peaceful'],
+            'loud': ['noisy', 'deafening'],
+            'bright': ['brilliant', 'radiant'],
+            'dark': ['dim', 'gloomy'],
+            'young': ['youthful', 'juvenile'],
+            'safe': ['secure', 'protected']
+        };
+        const PP_LIGHT_WORDS = ['bad', 'happy', 'sad', 'big', 'small', 'smart', 'fast', 'slow', 'beautiful', 'run', 'walk', 'say', 'think', 'make'];
+        const PP_MODE_NOTES = {
+            light: "Light swaps only the 14 most common words in FreeonTools' Paraphrase Tool list, with the first synonym for each.",
+            standard: "Standard swaps all 50 words in FreeonTools' Paraphrase Tool list, with the first synonym for each.",
+            strong: "Strong swaps all 50 words in FreeonTools' Paraphrase Tool list, with the stronger second synonym for each."
+        };
+        let ppMode = 'standard';
+        let ppLastOutput = '';
+        let ppLastHtml = '';
+
+        function ppEscapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Words the user typed in "Keep these words", lowercased.
+        function ppKeepWords() {
+            const raw = document.getElementById('keepWords').value || '';
+            return raw.split(',').map(function (w) { return w.trim().toLowerCase(); }).filter(function (w) { return w.length > 0; });
+        }
+
+        // Swap one word in the given mode. Returns {text, changed} where
+        // changed is "big → large" when a swap happened, else null.
+        function ppSwapWord(word, mode, keep) {
+            const lowerWord = word.toLowerCase();
+            if (keep.indexOf(lowerWord) !== -1) return { text: word, changed: null };
+            if (mode === 'light' && PP_LIGHT_WORDS.indexOf(lowerWord) === -1) return { text: word, changed: null };
+            const pair = PP_SYNONYMS[lowerWord];
+            if (!pair) return { text: word, changed: null };
+            let rep = mode === 'strong' ? pair[1] : pair[0];
+            // Preserve original case for the replacement
+            if (word === word.toUpperCase()) {
+                rep = rep.toUpperCase();
+            } else if (word[0] === word[0].toUpperCase()) {
+                rep = rep.charAt(0).toUpperCase() + rep.slice(1);
+            }
+            return { text: rep, changed: lowerWord + ' → ' + rep.toLowerCase() };
+        }
+
+        // Paraphrase one text in one mode. Returns {text, changes, html}.
+        function ppParaphrase(text, mode) {
+            const keep = ppKeepWords();
+            const changes = [];
+            const parts = text.split(/(\s+|[.,!?;])/);
+            let html = '';
+            const out = parts.map(function (word) {
+                const r = ppSwapWord(word, mode, keep);
+                if (r.changed) {
+                    changes.push(r.changed);
+                    html += '<mark>' + ppEscapeHtml(r.text) + '</mark>';
+                } else {
+                    html += ppEscapeHtml(word);
+                }
+                return r.text;
+            }).join('');
+            return { text: out, changes: changes, html: html };
+        }
+
+        function ppChangesLine(changes) {
+            if (!changes.length) return 'No words changed — none of the listed words were in your text.';
+            const shown = changes.slice(0, 12).join(' · ');
+            return 'Changed ' + changes.length + ' word' + (changes.length === 1 ? '' : 's') + ': ' + shown + (changes.length > 12 ? ' · …' : '');
+        }
+
+        function ppCopyText(text, btn) {
+            function done() {
+                const old = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = old; }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () { ppFallbackCopy(text, done); });
+            } else {
+                ppFallbackCopy(text, done);
+            }
+        }
+
+        function ppFallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+        }
+
+        function setMode(mode) {
+            ppMode = mode;
+            document.querySelectorAll('#ppModes .pp-mode').forEach(function (b) {
+                b.classList.toggle('pp-active', b.dataset.mode === mode);
+            });
+            document.getElementById('ppModeNote').textContent = PP_MODE_NOTES[mode];
+            paraphraseIfReady();
+        }
+
+        function paraphraseIfReady() {
+            if (document.getElementById('inputText').value.trim()) paraphraseText();
+        }
+
+        function toggleVersions() {
+            const on = document.getElementById('showVersions').checked;
+            document.getElementById('ppVersions').style.display = on ? 'block' : 'none';
+            document.getElementById('ppSingleOutput').style.display = on ? 'none' : 'block';
+            document.getElementById('highlightChanges').disabled = on;
+            paraphraseIfReady();
+        }
+
+        function toggleHighlight() {
+            const on = document.getElementById('highlightChanges').checked;
+            document.getElementById('ppHighlight').style.display = on ? 'block' : 'none';
+            if (on && ppLastHtml) {
+                document.getElementById('ppHighlight').innerHTML = ppLastHtml;
+            }
+        }
+
         // Function: paraphraseText
         function paraphraseText() {
         // DOM element manipulation
@@ -706,45 +937,79 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            // Expanded synonym dictionary for better paraphrasing
-            const synonyms = {
-                'bad': 'poor',
-                'happy': 'joyful',
-                'sad': 'sorrowful',
-                'big': 'large',
-                'small': 'tiny',
-                'smart': 'intelligent',
-                'fast': 'quick',
-                'slow': 'gradual',
-                'beautiful': 'lovely',
-                'run': 'dash',
-                'walk': 'stroll',
-                'say': 'state',
-                'think': 'consider',
-                'make': 'create'
-            };
+            if (document.getElementById('showVersions').checked) {
+                const light = ppParaphrase(inputText, 'light');
+                const standard = ppParaphrase(inputText, 'standard');
+                const strong = ppParaphrase(inputText, 'strong');
+                document.getElementById('outputLight').value = light.text;
+                document.getElementById('outputStandard').value = standard.text;
+                document.getElementById('outputStrong').value = strong.text;
+                document.getElementById('ppChangesLight').textContent = ppChangesLine(light.changes);
+                document.getElementById('ppChangesStandard').textContent = ppChangesLine(standard.changes);
+                document.getElementById('ppChangesStrong').textContent = ppChangesLine(strong.changes);
+                ppLastOutput = standard.text;
+                ppLastHtml = standard.html;
+                updateOutputWordCount();
+                return;
+            }
 
-            // Split text into words, preserve spaces and punctuation
-            let words = inputText.split(/(\s+|[.,!?;])/);
-
-            // Replace words with synonyms where applicable
-            let paraphrased = words.map(word => {
-                // Check if the word (case-insensitive) exists in synonyms
-                const lowerWord = word.toLowerCase();
-                if (synonyms[lowerWord]) {
-                    // Preserve original case for the replacement
-                    if (word === word.toUpperCase()) {
-                        return synonyms[lowerWord].toUpperCase();
-                    } else if (word[0] === word[0].toUpperCase()) {
-                        return synonyms[lowerWord].charAt(0).toUpperCase() + synonyms[lowerWord].slice(1);
-                    }
-                    return synonyms[lowerWord];
-                }
-                return word; // Return unchanged if no synonym
-            }).join('');
-
-            outputTextArea.value = paraphrased;
+            const result = ppParaphrase(inputText, ppMode);
+            ppLastOutput = result.text;
+            ppLastHtml = result.html;
+            outputTextArea.value = result.text;
+            document.getElementById('ppChanges').textContent = ppChangesLine(result.changes);
+            if (document.getElementById('highlightChanges').checked) {
+                document.getElementById('ppHighlight').innerHTML = result.html;
+            }
             updateOutputWordCount();
+        }
+
+        // Copy the current paraphrase
+        function copyOutput(btn) {
+            const text = document.getElementById('showVersions').checked
+                ? document.getElementById('outputStandard').value
+                : document.getElementById('outputText').value;
+            if (!text) {
+                alert('Nothing to copy yet — paraphrase some text first.');
+                return;
+            }
+            ppCopyText(text, btn);
+        }
+
+        // Copy one of the three versions
+        function copyVersion(id, btn) {
+            const text = document.getElementById(id).value;
+            if (!text) {
+                alert('Nothing to copy yet — paraphrase some text first.');
+                return;
+            }
+            ppCopyText(text, btn);
+        }
+
+        // Download the current paraphrase as a .txt file
+        function downloadOutput() {
+            const text = document.getElementById('showVersions').checked
+                ? document.getElementById('outputStandard').value
+                : document.getElementById('outputText').value;
+            if (!text) {
+                alert('Nothing to download yet — paraphrase some text first.');
+                return;
+            }
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'paraphrased-text.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+
+        // Fill in the worked example from the page
+        function trySample() {
+            document.getElementById('inputText').value = 'Good and important people need help to make a big change and show it.';
+            updateWordCount();
+            paraphraseText();
         }
 
         // Clear input and output
@@ -754,6 +1019,26 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('inputText').value = '';
         // DOM element manipulation
             document.getElementById('outputText').value = '';
+        // DOM element manipulation
+            document.getElementById('outputLight').value = '';
+        // DOM element manipulation
+            document.getElementById('outputStandard').value = '';
+        // DOM element manipulation
+            document.getElementById('outputStrong').value = '';
+        // DOM element manipulation
+            document.getElementById('ppChanges').textContent = '';
+        // DOM element manipulation
+            document.getElementById('ppChangesLight').textContent = '';
+        // DOM element manipulation
+            document.getElementById('ppChangesStandard').textContent = '';
+        // DOM element manipulation
+            document.getElementById('ppChangesStrong').textContent = '';
+        // DOM element manipulation
+            document.getElementById('ppHighlight').innerHTML = '';
+        // DOM element manipulation
+            document.getElementById('ppHighlight').style.display = 'none';
+            ppLastOutput = '';
+            ppLastHtml = '';
         // DOM element manipulation
             document.getElementById('inputWordCount').textContent = '0 words';
         // DOM element manipulation
@@ -774,7 +1059,10 @@ gtag('config', 'G-0JHCW4E0ET');
         // Function: updateOutputWordCount
         function updateOutputWordCount() {
         // DOM element manipulation
-            const outputText = document.getElementById('outputText').value;
+            let outputText = document.getElementById('outputText').value;
+            if (document.getElementById('showVersions').checked) {
+                outputText = document.getElementById('outputStandard').value;
+            }
             const wordCount = outputText.trim().split(/\s+/).filter(word => word.length > 0).length;
         // DOM element manipulation
             document.getElementById('outputWordCount').textContent = `${wordCount} words`;
@@ -787,7 +1075,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Paraphrase Tool (Simple) Overview">
-        <p class="sp-summary-text">Some sentences come out stiff the first time you write them. You know what you mean, but the words feel flat. This sentence paraphrase tool is a simple rewording tool: it swaps common words for fresh ones — big becomes large, happy becomes joyful — so a plain sentence reads differently.</p>
+        <p class="sp-summary-text">Some sentences come out stiff the first time you write them. You know what you mean, but the words feel flat. This sentence paraphrase tool is a simple rewording tool: it swaps common words for fresh ones in three modes — big becomes large, happy becomes joyful — so a plain sentence reads differently.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -799,15 +1087,23 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Paraphrase Tool (Simple) Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> What it actually changes</h3>
-            <p>The tool holds a short list of 14 everyday words and swaps each one it finds — bad to poor, fast to quick, smart to intelligent, say to state, and ten more. Every other word stays as written.</p>
+            <p>FreeonTools' Paraphrase Tool holds a list of 50 everyday words, each with two synonyms, and swaps every one it finds — bad to poor, fast to quick, smart to intelligent, say to state, and 46 more. Every other word stays as written.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example, before and after</h3>
-            <p>Paste in “The big happy dog runs fast and the smart cat walks slow.” The tool returns “The large joyful dog runs quick and the intelligent cat walks gradual.” Runs and walks do not change — only the listed words swap.</p>
+            <p>Paste in “The big happy dog runs fast and the smart cat walks slow.” The tool returns “The large joyful dog runs quick and the intelligent cat walks gradual.” Runs and walks do not change — only the listed words swap. In Strong mode the same sentence becomes “The huge delighted dog runs rapid and the clever cat walks unhurried.”</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> What it cannot do</h3>
-            <p>It cannot rewrite sentence structure, change tone, or understand meaning. A sentence with none of the 14 words comes back unchanged. It is a simple sentence rewriter, not an AI writer.</p>
+            <p>It cannot rewrite sentence structure, change tone, or understand meaning. A sentence with none of the 50 words comes back unchanged. It is a simple sentence rewriter, not an AI writer.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-copy"></i> Three modes, three versions at once</h3>
+            <p>Light swaps only the 14 most common words. Standard swaps all 50 words with the first synonym. Strong swaps all 50 words with the stronger second synonym. Tick “Show 3 versions at once” and FreeonTools' Paraphrase Tool shows all three, so you can pick the one that reads best. Try “Good and important people need help to make a big change and show it.” — Light keeps good and important, Standard gives “Fine and significant people require support to create a large change and display it.”, Strong gives “Excellent and crucial people demand aid to build a huge change and reveal it.”</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-highlighter"></i> Keep your words, see what changed</h3>
+            <p>Type names and key terms in “Keep these words” and FreeonTools' Paraphrase Tool never swaps them — London stays London, NASA stays NASA. Tick “Highlight changed words” to see every swap in orange, and read the changed-words line under the result to check each one. Find more words to swap with the <a href="https://www.freeontools.com/synonym-finder">synonym finder</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Free, with no signup</h3>
@@ -829,9 +1125,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to rephrase sentence online</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste or type your sentence in the top box. One clear sentence works best.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Paraphrase. The tool swaps every listed word it finds and shows the result below.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the result. If a word looks wrong, change it yourself.</span></li>
-                <li><span class="sp-step-num">4</span><span>Select the output text and copy it yourself. There is no copy button and no download.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a mode — Light, Standard or Strong — then click Paraphrase. The tool swaps every listed word it finds and shows the result below.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the result and the changed-words line. If a word looks wrong, change it yourself or add it to “Keep these words”.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy to take the result, or Download to save it as a .txt file. Tick “Show 3 versions at once” to compare Light, Standard and Strong side by side.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -873,10 +1169,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
                     <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
                     <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
-                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -903,6 +1199,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Modes</td><td>Light, Standard, Strong</td></tr>
+                    <tr><td>Versions</td><td>1 or 3 at once</td></tr>
+                    <tr><td>Keep words</td><td>Yes — comma-separated list</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1038,7 +1337,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Why did my sentence come back unchanged?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The tool only swaps 14 words: bad, happy, sad, big, small, smart, fast, slow, beautiful, run, walk, say, think and make. If your sentence has none of them, nothing changes.</div>
+            <div class="sp-faq-ans">FreeonTools' Paraphrase Tool only swaps the 50 words in its built-in list — bad, happy, big, fast, smart, good, important, help, need, show and 40 more. If your sentence has none of them, nothing changes. Try Standard or Strong mode, which swap more words than Light.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1052,9 +1351,122 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does the paraphrase tool work on my phone?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. It runs in any browser on a phone, tablet or computer. The two boxes stack on a small screen, with Paraphrase and Clear between them.</div>
+            <div class="sp-faq-ans">Yes. It runs in any browser on a phone, tablet or computer. The two boxes stack on a small screen, with the mode pills and buttons between them.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do Light, Standard and Strong do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Light swaps only the 14 most common words in FreeonTools' Paraphrase Tool list. Standard swaps all 50 words with the first synonym for each. Strong swaps all 50 words with the stronger second synonym — big becomes huge instead of large, happy becomes delighted instead of joyful.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get three versions at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Tick “Show 3 versions at once” and FreeonTools' Paraphrase Tool shows the Light, Standard and Strong versions together, each with its own Copy button, so you can pick the one that reads best.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I keep a word from changing?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type the words in “Keep these words”, separated by commas — names, places, brands, key terms — and FreeonTools' Paraphrase Tool never swaps them. London stays London and NASA stays NASA.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is FreeonTools' Paraphrase Tool an AI paraphrase tool?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. AI paraphrase tools send your text to a language model and rewrite whole sentences. FreeonTools' Paraphrase Tool swaps words from a built-in list of 50 words in your browser, so it cannot rewrite sentence structure or change tone — and nothing you paste ever leaves your device.</div>
         </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I rephrase a sentence online for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This sentence paraphrase tool is free, with no signup and no limit on sentences. The same sentence twice gives the same result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the tool change the meaning of my sentence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It usually keeps the meaning, because each swap is a close synonym — big to large, fast to quick. But check the result: slow becomes gradual, which can sound odd."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my sentence come back unchanged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' Paraphrase Tool only swaps the 50 words in its built-in list — bad, happy, big, fast, smart, good, important, help, need, show and 40 more. If your sentence has none of them, nothing changes. Try Standard or Strong mode, which swap more words than Light."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for academic writing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use it to find a fresher word, not to rewrite a source. Changing a few words does not make someone else's idea yours — still cite the source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the paraphrase tool work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It runs in any browser on a phone, tablet or computer. The two boxes stack on a small screen, with the mode pills and buttons between them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do Light, Standard and Strong do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Light swaps only the 14 most common words in FreeonTools' Paraphrase Tool list. Standard swaps all 50 words with the first synonym for each. Strong swaps all 50 words with the stronger second synonym — big becomes huge instead of large, happy becomes delighted instead of joyful."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get three versions at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick “Show 3 versions at once” and FreeonTools' Paraphrase Tool shows the Light, Standard and Strong versions together, each with its own Copy button, so you can pick the one that reads best."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep a word from changing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type the words in “Keep these words”, separated by commas — names, places, brands, key terms — and FreeonTools' Paraphrase Tool never swaps them. London stays London and NASA stays NASA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' Paraphrase Tool an AI paraphrase tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. AI paraphrase tools send your text to a language model and rewrite whole sentences. FreeonTools' Paraphrase Tool swaps words from a built-in list of 50 words in your browser, so it cannot rewrite sentence structure or change tone — and nothing you paste ever leaves your device."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the 50-word list uses standard dictionary synonyms; each swap keeps the same part of speech as the listed word. FreeonTools' Paraphrase Tool swaps whole words only — inflected forms such as runs or needed do not change.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

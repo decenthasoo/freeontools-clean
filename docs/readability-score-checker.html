@@ -7,25 +7,25 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Readability Score Checker — Free Online Tool | FreeonTools</title>
+<title>Readability Score Checker — 6 Scores, Free | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/readability-score-checker">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online readability score checker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
-<meta content="readability score checker, readability score checker free, free readability score checker, content readability score checker, check readability score, check readability score online" name="keywords"/>
+<meta content="Check readability score free with FreeonTools’ Readability Score Checker — Flesch, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau and ARI in your browser." name="description"/>
+<meta content="readability score checker, readability score checker free, free readability score checker, content readability score checker, check readability score, check readability score online, flesch reading ease, readability checker, reading level checker, flesch kincaid calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
-<meta content="Readability Score Checker — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online readability score checker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Readability Score Checker — 6 Scores, Free | FreeonTools" property="og:title"/>
+<meta content="Check readability score free with FreeonTools’ Readability Score Checker — Flesch, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau and ARI in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/readability-score-checker" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
-<meta content="Readability Score Checker — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online readability score checker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Readability Score Checker — 6 Scores, Free | FreeonTools" name="twitter:title"/>
+<meta content="Check readability score free with FreeonTools’ Readability Score Checker — Flesch, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau and ARI in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -215,6 +215,16 @@
         .score-card:hover { 
             transform: translateY(-5px); 
         }
+        .score-card small { display: block; margin-top: 6px; font-size: 13px; color: #64748b; }
+        #rsBtnRow { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px 0 0; }
+        #rsBtnRow button { background: #fff !important; color: #333 !important; border: 1px solid #e2e8f0 !important; border-radius: 20px; padding: 10px 18px; font-size: 15px; cursor: pointer; font-family: 'Inter', Arial, sans-serif; }
+        #rsBtnRow button:hover { border-color: #f28c38 !important; color: #ea580c !important; }
+        .rs-list { background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 20px; margin-top: 20px; text-align: left; }
+        .rs-list h3 { font-size: 16px; color: #2c3e50; margin-bottom: 10px; }
+        .rs-list ol { padding-left: 20px; }
+        .rs-list li { margin-bottom: 8px; font-size: 15px; color: #34495e; }
+        .rs-list .rs-count { color: #64748b; font-size: 13px; }
+        .rs-note { margin-top: 16px; font-size: 14px; color: #64748b; }
         .interpretation { 
             margin-top: 30px; 
             padding: 20px; 
@@ -742,7 +752,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Readability Score Checker
    </h1>
-<p>Check how easy your text is to read with this free readability score checker. Paste your words in and get a Flesch score and a grade level.</p>
+<p>Check how easy your text is to read with FreeonTools’ Readability Score Checker. Paste your words in and get six scores — Flesch Reading Ease, Flesch-Kincaid grade, Gunning Fog, SMOG, Coleman-Liau and the Automated Readability Index — plus an average grade.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
@@ -763,6 +773,12 @@ gtag('config', 'G-0JHCW4E0ET');
 <button class="analyze-btn" id="analyzeBtn" onclick="analyzeText()">
     Analyze Now
    </button>
+<div id="rsBtnRow">
+<button type="button" id="rsSampleBtn" onclick="rsTrySample()">Try Sample</button>
+<button type="button" id="rsCopyBtn" onclick="rsCopyResults()">Copy Results</button>
+<button type="button" id="rsDownloadBtn" onclick="rsDownloadResults()">Download .txt</button>
+<button type="button" id="rsClearBtn" onclick="rsClearAll()">Clear</button>
+</div>
 <div id="results">
 <h2 class="score-header">
      Readability Test Results
@@ -785,6 +801,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <span id="fleschScore">
        0
       </span>
+<small>Target: 70 or above</small>
 </div>
 <div class="score-card">
 <strong>
@@ -793,6 +810,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <span id="gradeLevel">
        0
       </span>
+<small>Flesch-Kincaid grade. Target: 8 or below</small>
 </div>
 <div class="score-card">
 <strong>
@@ -826,9 +844,63 @@ gtag('config', 'G-0JHCW4E0ET');
        0
       </span>
 </div>
+<div class="score-card">
+<strong>
+       Gunning Fog:
+      </strong>
+<span id="fogScore">
+       0
+      </span>
+<small>US school grade. Target: 10 or below</small>
+</div>
+<div class="score-card">
+<strong>
+       SMOG:
+      </strong>
+<span id="smogScore">
+       0
+      </span>
+<small>US school grade. Target: 10 or below</small>
+</div>
+<div class="score-card">
+<strong>
+       Coleman-Liau:
+      </strong>
+<span id="colemanScore">
+       0
+      </span>
+<small>US school grade. Target: 9 or below</small>
+</div>
+<div class="score-card">
+<strong>
+       Automated Readability Index:
+      </strong>
+<span id="ariScore">
+       0
+      </span>
+<small>US school grade. Target: 8 or below</small>
+</div>
+<div class="score-card">
+<strong>
+       Average Grade:
+      </strong>
+<span id="avgGrade">
+       0
+      </span>
+<small>Mean of the five grade scores</small>
+</div>
 </div>
 <div class="interpretation" id="interpretation">
 </div>
+<div class="rs-list" id="rsLongest">
+<h3>Longest sentences</h3>
+<ol id="rsLongestList"></ol>
+</div>
+<div class="rs-list" id="rsHardest">
+<h3>Hardest words</h3>
+<ol id="rsHardestList"></ol>
+</div>
+<p class="rs-note">SMOG was made for texts of 30 sentences or more. With fewer sentences, the SMOG grade is only an estimate.</p>
 </div>
 </div>
 <!-- Informational content container -->
@@ -909,6 +981,9 @@ gtag('config', 'G-0JHCW4E0ET');
             const sentenceCount = sentences.length;
             const syllables = countSyllables(words);
             const avgWordsPerSentence = (wordCount / sentenceCount).toFixed(1);
+            const letters = (text.match(/[a-zA-Z]/g) || []).length;
+            const chars = (text.match(/[a-zA-Z0-9]/g) || []).length;
+            const complexWords = words.filter(w => syllablesOfWord(w) >= 3).length;
 
             const fleschScore = 206.835 - 
                 1.015 * (wordCount / sentenceCount) - 
@@ -916,6 +991,12 @@ gtag('config', 'G-0JHCW4E0ET');
 
             const gradeLevel = 0.39 * (wordCount / sentenceCount) + 
                 11.8 * (syllables / wordCount) - 15.59;
+
+            const fogScore = 0.4 * ((wordCount / sentenceCount) + 100 * (complexWords / wordCount));
+            const smogScore = 1.0430 * Math.sqrt(complexWords * 30 / sentenceCount) + 3.1291;
+            const colemanScore = 0.0588 * (letters / wordCount * 100) - 0.296 * (sentenceCount / wordCount * 100) - 15.8;
+            const ariScore = 4.71 * (chars / wordCount) + 0.5 * (wordCount / sentenceCount) - 21.43;
+            const avgGrade = (gradeLevel + fogScore + smogScore + colemanScore + ariScore) / 5;
 
         // DOM element manipulation
             document.getElementById('results').style.display = 'block';
@@ -931,6 +1012,18 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('syllableCount').textContent = syllables;
         // DOM element manipulation
             document.getElementById('avgWords').textContent = avgWordsPerSentence;
+        // DOM element manipulation
+            document.getElementById('fogScore').textContent = fogScore.toFixed(1);
+        // DOM element manipulation
+            document.getElementById('smogScore').textContent = smogScore.toFixed(1);
+        // DOM element manipulation
+            document.getElementById('colemanScore').textContent = colemanScore.toFixed(1);
+        // DOM element manipulation
+            document.getElementById('ariScore').textContent = ariScore.toFixed(1);
+        // DOM element manipulation
+            document.getElementById('avgGrade').textContent = avgGrade.toFixed(1);
+            rsBuildLists(sentences, words);
+            rsLastReport = rsBuildReport(text, wordCount, sentenceCount, syllables, avgWordsPerSentence, fleschScore, gradeLevel, fogScore, smogScore, colemanScore, ariScore, avgGrade);
 
         // DOM element manipulation
             const scoreHexagon = document.getElementById('scoreHexagon');
@@ -977,11 +1070,140 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('interpretation').innerHTML = `
                 <p>Your ${source} has an average reading ease of about ${fleschScore.toFixed(1)} out of 100. 
                 It should be easily understood by ${ageRange}.
+                The average grade across the five grade formulas is ${avgGrade.toFixed(1)}.
                 ${fleschScore < 30 ? '<br><em> Note: This text may be challenging for general readers.</em>' : ''}</p>
             `;
 
             hideLoading();
         }
+
+        // Syllables in one word, using the same vowel-group rules as countSyllables.
+        function syllablesOfWord(raw) {
+            let word = raw.toLowerCase().replace(/[^a-z']/g, '');
+            if (!word) return 0;
+            if (word.length <= 3) return 1;
+            let syllables = 0;
+            let prevCharWasVowel = false;
+            for (let char of word) {
+                const isVowel = /[aeiouy]/.test(char);
+                if (isVowel && !prevCharWasVowel) syllables++;
+                prevCharWasVowel = isVowel;
+            }
+            if (word.endsWith('e')) syllables--;
+            return Math.max(1, syllables);
+        }
+
+        // Longest sentences (top 3) and hardest words (top 10, most syllables first).
+        function rsBuildLists(sentences, words) {
+            const longestEl = document.getElementById('rsLongestList');
+            const hardestEl = document.getElementById('rsHardestList');
+            longestEl.innerHTML = '';
+            hardestEl.innerHTML = '';
+            const scored = sentences.map(s => {
+                const w = s.trim().split(/\s+/).filter(x => x.length > 0);
+                return { text: s.trim(), count: w.length };
+            }).sort((a, b) => b.count - a.count).slice(0, 3);
+            scored.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item.text + ' ';
+                const span = document.createElement('span');
+                span.className = 'rs-count';
+                span.textContent = '(' + item.count + ' words)';
+                li.appendChild(span);
+                longestEl.appendChild(li);
+            });
+            const freq = {};
+            const firstSeen = {};
+            words.forEach((raw, i) => {
+                const clean = raw.toLowerCase().replace(/[^a-z']/g, '');
+                if (!clean) return;
+                freq[clean] = (freq[clean] || 0) + 1;
+                if (!(clean in firstSeen)) firstSeen[clean] = i;
+            });
+            const hardest = Object.keys(freq).map(w => ({
+                word: w, syllables: syllablesOfWord(w), count: freq[w], seen: firstSeen[w]
+            })).sort((a, b) => (b.syllables - a.syllables) || (b.count - a.count) || (a.seen - b.seen)).slice(0, 10);
+            hardest.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item.word + ' ';
+                const span = document.createElement('span');
+                span.className = 'rs-count';
+                span.textContent = '(' + item.syllables + (item.syllables === 1 ? ' syllable' : ' syllables') + (item.count > 1 ? ', \u00d7' + item.count : '') + ')';
+                li.appendChild(span);
+                hardestEl.appendChild(li);
+            });
+        }
+
+        let rsLastReport = '';
+
+        function rsBuildReport(text, wordCount, sentenceCount, syllables, avgWordsPerSentence, fleschScore, gradeLevel, fogScore, smogScore, colemanScore, ariScore, avgGrade) {
+            return 'Readability scores — FreeonTools\n' +
+                'Flesch Reading Ease: ' + fleschScore.toFixed(1) + '\n' +
+                'Flesch-Kincaid Grade Level: ' + Math.max(0, gradeLevel.toFixed(1)) + '\n' +
+                'Gunning Fog Index: ' + fogScore.toFixed(1) + '\n' +
+                'SMOG Index: ' + smogScore.toFixed(1) + '\n' +
+                'Coleman-Liau Index: ' + colemanScore.toFixed(1) + '\n' +
+                'Automated Readability Index: ' + ariScore.toFixed(1) + '\n' +
+                'Average Grade: ' + avgGrade.toFixed(1) + '\n' +
+                'Words: ' + wordCount + ' \u00b7 Sentences: ' + sentenceCount + ' \u00b7 Syllables: ' + syllables + ' \u00b7 Avg. words/sentence: ' + avgWordsPerSentence;
+        }
+
+        // Sample text: the worked example from the page.
+        const rsSampleText = 'Good writing is clear. Short sentences help the reader follow the idea, and short words keep the text light. Long sentences with many clauses and complicated words slow the reader down.';
+
+        function rsTrySample() {
+        // DOM element manipulation
+            document.getElementById('directText').value = rsSampleText;
+            processText(rsSampleText, 'direct input');
+        }
+
+        function rsCopyResults() {
+            const btn = document.getElementById('rsCopyBtn');
+            const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy Results'; }, 2000); };
+            if (!rsLastReport) { alert('Check a text first, then copy the results.'); return; }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(rsLastReport).then(done, () => { rsFallbackCopy(rsLastReport); done(); });
+            } else { rsFallbackCopy(rsLastReport); done(); }
+        }
+
+        function rsFallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        function rsDownloadResults() {
+            if (!rsLastReport) { alert('Check a text first, then download the results.'); return; }
+            const blob = new Blob([rsLastReport + '\n'], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'readability-scores.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        }
+
+        function rsClearAll() {
+        // DOM element manipulation
+            document.getElementById('directText').value = '';
+        // DOM element manipulation
+            document.getElementById('results').style.display = 'none';
+            rsLastReport = '';
+        }
+
+        // Live check as you type, once results have been shown or on first paste.
+        let rsLiveTimer = null;
+        document.getElementById('directText').addEventListener('input', function () {
+            clearTimeout(rsLiveTimer);
+            const value = this.value;
+            rsLiveTimer = setTimeout(() => {
+                if (value.trim()) processText(value, 'direct input');
+            }, 600);
+        });
 
         // Function: countSyllables
         function countSyllables(words) {
@@ -1009,7 +1231,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Readability Score Checker Overview">
-        <p class="sp-summary-text">Long sentences and long words make a page hard to finish. This readability score checker counts your words, sentences and syllables, then turns them into a 0–100 score and a US school grade.</p>
+        <p class="sp-summary-text">Long sentences and long words make a page hard to finish. FreeonTools’ Readability Score Checker counts your words, sentences and syllables, then turns them into six scores — Flesch Reading Ease plus five US school grades — and one average grade, with the longest sentences and hardest words listed so you know what to fix first.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1020,12 +1242,12 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Readability Score Checker Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Two scores, one count</h3>
-            <p>Every check gives a Flesch Reading Ease score, where higher means easier, and a Flesch-Kincaid grade level. Both come from words per sentence and syllables per word.</p>
+            <h3><i class="fas fa-bolt"></i> Six scores, one count</h3>
+            <p>Every check gives a Flesch Reading Ease score, where higher means easier, and five US school grades: Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau and the Automated Readability Index. FreeonTools’ Readability Score Checker averages the five grades into one average grade, so a single odd formula cannot mislead you.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i> A real example: easy and hard</h3>
-            <p>“The cat sat on the mat. It was a warm day. The cat slept all afternoon.” scores 106.2 — above 100 — at grade 0.0, labelled Easy. One long sentence packed with long words scores −102.8 at grade 32.1, labelled Difficult.</p>
+            <h3><i class="fas fa-check-double"></i> A real example, worked out</h3>
+            <p>“Good writing is clear. Short sentences help the reader follow the idea, and short words keep the text light. Long sentences with many clauses and complicated words slow the reader down.” — 31 words, 3 sentences, 45 syllables — scores Flesch 73.5, Flesch-Kincaid 5.6, Gunning Fog 8.0, SMOG 8.8, Coleman-Liau 10.0 and ARI 6.7, an average grade of 7.8. Press Try Sample to see the same numbers in the tool.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Paste text or a file only</h3>
@@ -1043,6 +1265,14 @@ gtag('config', 'G-0JHCW4E0ET');
             <h3><i class="fas fa-layer-group"></i> Stays in your browser</h3>
             <p>Pasted text is scored in your browser and never uploaded. Close the page and it is gone — copy the numbers down first.</p>
         </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-list-ol"></i> Longest sentences and hardest words</h3>
+            <p>FreeonTools’ Readability Score Checker lists your three longest sentences with their word counts, and your ten hardest words with their syllable counts, so the fix is obvious: split the long sentence, swap the long word. Rewrite a hard sentence with the <a href="https://www.freeontools.com/paraphrase-tool-simple">paraphrase tool</a> and check it again.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-bullseye"></i> Targets for each score</h3>
+            <p>Aim for Flesch Reading Ease 70 or above and a Flesch-Kincaid grade of 8 or below for a general reader. The other targets are Gunning Fog 10 or below, SMOG 10 or below, Coleman-Liau 9 or below and ARI 8 or below. Every card shows its target next to the score.</p>
+        </div>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -1051,10 +1281,11 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to check readability</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Click the Enter Text tab and paste your text in — or use Upload File for a .txt file.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Analyze Now. The results appear below after about a second and a half.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Analyze Now. The results appear below after about a second and a half — or just keep typing, and the scores update live as you type.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read the big number in the hexagon: your Flesch score, labelled Easy, Medium or Difficult.</span></li>
-                <li><span class="sp-step-num">4</span><span>Read the cards below: grade level, word count, sentence count, syllable count and average words per sentence.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the cards below: Flesch score, grade level, Gunning Fog, SMOG, Coleman-Liau, ARI and the average grade, then the longest sentences and hardest words underneath.</span></li>
                 <li><span class="sp-step-num">5</span><span>Shorten long sentences and swap long words for short ones, then check again.</span></li>
+                <li><span class="sp-step-num">6</span><span>Copy the results or download them as a .txt file to keep the numbers.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1088,7 +1319,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Type or paste your text here.…</text>
                     <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">ACTION</text>
                     <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
-                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter Text / Upload File</text>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Analyze / Sample / Copy</text>
                     <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
                     <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
                     <!-- Right Live Status Panel -->
@@ -1099,7 +1330,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">6</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -1109,7 +1340,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="124" y="231" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">Enter Text</text>
                     <rect x="192" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                     <text x="250" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">OUTPUT</text>
-                    <text x="250" y="231" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">Flesch Score</text>
+                    <text x="250" y="231" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">6 Scores</text>
                     <rect x="318" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
                     <text x="376" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">EXECUTION</text>
                     <text x="376" y="231" text-anchor="middle" fill="#0d9488" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">In Browser</text>
@@ -1126,6 +1357,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Scores</td><td>Flesch, Flesch-Kincaid, Gunning Fog, SMOG, Coleman-Liau, ARI</td></tr>
+                    <tr><td>Average grade</td><td>Mean of the five grade scores</td></tr>
+                    <tr><td>Live check</td><td>Yes, scores update as you type</td></tr>
+                    <tr><td>Copy &amp; download</td><td>Copy Results, Download .txt</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1239,6 +1474,38 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <section id="rs-grades" aria-label="Readability Score Checker Scores Explained">
+        <h2>What the scores mean</h2>
+        <p style="margin-bottom:16px">FreeonTools’ Readability Score Checker gives six numbers from the same text. Flesch Reading Ease runs 0 to 100, where higher is easier; the other five are US school grades, where lower is easier. The bands below are the standard Flesch table, and the targets are the ones readability checkers commonly publish for general readers.</p>
+        <table class="sp-ref-table" aria-label="Flesch Reading Ease bands">
+            <thead><tr><th>Flesch score</th><th>Difficulty</th><th>Typical reader</th></tr></thead>
+            <tbody>
+                <tr><td>90 to 100</td><td>Very easy</td><td>5th grade</td></tr>
+                <tr><td>80 to 90</td><td>Easy</td><td>6th grade</td></tr>
+                <tr><td>70 to 80</td><td>Fairly easy</td><td>7th grade</td></tr>
+                <tr><td>60 to 70</td><td>Standard</td><td>8th to 9th grade</td></tr>
+                <tr><td>50 to 60</td><td>Fairly difficult</td><td>10th to 12th grade</td></tr>
+                <tr><td>30 to 50</td><td>Difficult</td><td>College</td></tr>
+                <tr><td>0 to 30</td><td>Very difficult</td><td>College graduate</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:16px;margin-bottom:16px">Worked example: “The cat sat on the mat. It was a warm day. The cat slept all afternoon.” scores 106.2 on Flesch Reading Ease — above 100 — at Flesch-Kincaid grade 0.0, labelled Easy. One long sentence packed with long words scores −102.8 at grade 32.1, labelled Difficult.</p>
+        <h2>The six formulas</h2>
+        <p style="margin-bottom:16px">Each formula counts the same few things — words, sentences, syllables or letters — in a different mix. No formula reads for meaning, so a score is a quick check of length and nothing more.</p>
+        <table class="sp-ref-table" aria-label="Readability formulas and sources">
+            <thead><tr><th>Score</th><th>Formula</th><th>Source</th></tr></thead>
+            <tbody>
+                <tr><td>Flesch Reading Ease</td><td>206.835 − 1.015 × (words ÷ sentences) − 84.6 × (syllables ÷ words)</td><td>Flesch, 1948</td></tr>
+                <tr><td>Flesch-Kincaid Grade</td><td>0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59</td><td>Kincaid, Fishburne, Rogers and Chissom, 1975</td></tr>
+                <tr><td>Gunning Fog Index</td><td>0.4 × ((words ÷ sentences) + 100 × (complex words ÷ words))</td><td>Gunning, 1952</td></tr>
+                <tr><td>SMOG Index</td><td>1.0430 × √(polysyllables × 30 ÷ sentences) + 3.1291</td><td>McLaughlin, 1969</td></tr>
+                <tr><td>Coleman-Liau Index</td><td>0.0588 × (letters per 100 words) − 0.296 × (sentences per 100 words) − 15.8</td><td>Coleman and Liau, 1975</td></tr>
+                <tr><td>Automated Readability Index</td><td>4.71 × (characters ÷ words) + 0.5 × (words ÷ sentences) − 21.43</td><td>Smith and Senter, 1967</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:16px">A complex word, for Gunning Fog and SMOG, is a word with three or more syllables. Syllables are counted by spelling rules — groups of vowels, with a silent e at the end dropped — so the count is an approximation, not a hearing test: “idea” counts as two syllables here, though it is spoken as three.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Readability Score Checker FAQs">
         <h2>Readability Score Checker FAQs</h2>
@@ -1261,7 +1528,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does it use Gunning Fog or SMOG?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. This readability checker calculates only Flesch Reading Ease and the Flesch-Kincaid grade level — no Gunning Fog, no SMOG, no other scores.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Readability Score Checker gives six scores: Flesch Reading Ease, Flesch-Kincaid grade, Gunning Fog, SMOG, Coleman-Liau and the Automated Readability Index, plus an average of the five grade scores.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1277,7 +1544,120 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — free, no signup, nothing to download.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which score should I trust?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No single formula is definitive, so look at the average grade first — it is the mean of the five grade scores, so one odd formula cannot mislead you. Then check the Flesch score: 70 or above is plain English for a general reader.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a good Gunning Fog or SMOG score?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Aim for Gunning Fog 10 or below and SMOG 10 or below for a general reader. Coleman-Liau should be 9 or below and the Automated Readability Index 8 or below. Every card shows its target next to the score.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is the SMOG score only an estimate on short texts?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">SMOG was made for texts of 30 sentences or more. With fewer sentences the formula still runs, but the grade is only an estimate — FreeonTools’ Readability Score Checker says so under the results. For short texts, trust the Flesch score and the average grade more.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does FreeonTools’ Readability Score Checker count syllables?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">By spelling rules: it counts groups of vowels, drops a silent e at the end, and counts any word of three letters or fewer as one syllable. That is an approximation, not a hearing test — “idea” counts as two syllables here, though it is spoken as three — so a score can shift by a point or two against a human count.</div>
+        </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good readability score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the Flesch scale, 60\u201370 is plain English for a general reader. This readability score checker labels above 60 Easy, 30\u201360 Medium, and below 30 Difficult."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the readability score work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool counts words, sentences and syllables, then applies the Flesch Reading Ease formula: 206.835 minus 1.015 times words per sentence, minus 84.6 times syllables per word. In short, it is a Flesch Kincaid calculator for pasted text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it use Gunning Fog or SMOG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools\u2019 Readability Score Checker gives six scores: Flesch Reading Ease, Flesch-Kincaid grade, Gunning Fog, SMOG, Coleman-Liau and the Automated Readability Index, plus an average of the five grade scores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check a web page by URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no URL option on this page. Paste the page's actual text into the Enter Text tab, or upload it as a .txt file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this readability score checker free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes \u2014 free, no signup, nothing to download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which score should I trust?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No single formula is definitive, so look at the average grade first \u2014 it is the mean of the five grade scores, so one odd formula cannot mislead you. Then check the Flesch score: 70 or above is plain English for a general reader."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good Gunning Fog or SMOG score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aim for Gunning Fog 10 or below and SMOG 10 or below for a general reader. Coleman-Liau should be 9 or below and the Automated Readability Index 8 or below. Every card shows its target next to the score."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the SMOG score only an estimate on short texts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SMOG was made for texts of 30 sentences or more. With fewer sentences the formula still runs, but the grade is only an estimate \u2014 FreeonTools\u2019 Readability Score Checker says so under the results. For short texts, trust the Flesch score and the average grade more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does FreeonTools\u2019 Readability Score Checker count syllables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By spelling rules: it counts groups of vowels, drops a silent e at the end, and counts any word of three letters or fewer as one syllable. That is an approximation, not a hearing test \u2014 \u201cidea\u201d counts as two syllables here, though it is spoken as three \u2014 so a score can shift by a point or two against a human count."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the six formulas are the published definitions — Flesch (1948), Kincaid, Fishburne, Rogers and Chissom (1975), Gunning (1952), McLaughlin (1969), Coleman and Liau (1975), Smith and Senter (1967) — and the Flesch bands and score targets are the standard ranges readability checkers commonly publish. The worked-example scores were worked out by hand from the sample texts and checked in the browser. Syllables are counted by spelling rules, so the count is an approximation. FreeonTools’ Readability Score Checker counts length, not meaning — it does not check grammar and does not understand what the text says.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

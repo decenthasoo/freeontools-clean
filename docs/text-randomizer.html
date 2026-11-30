@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Text Randomizer — Free Online Tool | FreeonTools</title>
+<title>Text Randomizer — Lines, Words & Sentences | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-randomizer">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text randomizer. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Text Randomizer shuffles lines, words, sentences or letters in one click. Draw a winner, lock a seed, copy or download — free, no signup." name="description"/>
 <meta content="text randomizer" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Text Randomizer — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online text randomizer. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Text Randomizer — Lines, Words & Sentences | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Text Randomizer shuffles lines, words, sentences or letters in one click. Draw a winner, lock a seed, copy or download — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/text-randomizer" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Text Randomizer — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online text randomizer. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Text Randomizer — Lines, Words & Sentences | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Text Randomizer shuffles lines, words, sentences or letters in one click. Draw a winner, lock a seed, copy or download — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +47,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it keep a history of what I randomize?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs in your browser and stores nothing. Once you leave the page, your text is gone — there is no history to look back at."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I randomize whole paragraphs or just single words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All of them. Lines mode shuffles one item per line — the mode for name lists. Words mode shuffles every word, Letters mode shuffles every character, Sentences mode shuffles whole sentences, and Paragraphs mode shuffles whole paragraphs. Sentences mode keeps each sentence’s own ending mark — a question stays a question and an exclamation stays an exclamation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How truly random is it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Text Randomizer uses your browser’s built-in random number generator and the Fisher-Yates shuffle, so every order has the same chance of appearing. It is random enough for draws and quizzes, but not for security or gambling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how much text I can paste in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no set limit. Short lists shuffle instantly; a list of thousands of lines still works, but it can take a moment longer on a slow device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I undo a shuffle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, there is no undo button. Copy your original list before you shuffle, or keep it in a notes app, so you can paste it back in and start again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I shuffle a list of names?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Put one name per line, choose Lines, and click Randomize. Blank lines are ignored, and Strip list numbers removes 1. 2. 3. from a numbered list before the shuffle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I pick one winner from a list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste one name per line, set Winners to 1, and click Draw Winners. FreeonTools' Text Randomizer picks one name at random, with no repeats when you draw more than one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get the same shuffle again?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type any word or number in the Seed box — the same text and the same seed always give the same order. Clear the seed, or change it, for a new order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the shuffled text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Download .txt to save the result as randomized-text.txt, or Copy Output to put it on the clipboard."
+      }
+    }
+  ]
 }
 </script>
 
@@ -197,6 +277,43 @@ margin-top: 20px !important;
             margin-top: 10px;
             display: none;
         }
+
+        .option-group input[type="text"], .option-group input[type="number"],
+        .winner-row input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .option-group input[type="text"] { width: 110px; }
+        .option-group input[type="number"], .winner-row input[type="number"] { width: 64px; }
+
+        .tr-counts {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 6px 0 0;
+        }
+
+        .winner-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .winner-result {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+            text-align: center;
+            margin: 12px 0 0;
+            display: none;
+        }
+
+        .wc-note{font-size:13px;color:#64748b;line-height:1.6;text-align:left;max-width:820px;margin:0 auto 8px;}
 
         /* New Content Container Styles */
         /* Container styling */
@@ -739,12 +856,13 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Text Randomizer Tool
    </h1>
-<p>A text randomizer that shuffles your words, letters or sentences into a new order in one click — free, with no signup.</p>
+<p>A text randomizer that shuffles your lines, words, sentences or letters into a new order in one click — free, with no signup.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
 <div class="input-section">
 <textarea aria-label="Input text for randomization" id="inputText" placeholder="Enter your text here..."></textarea>
+<p class="tr-counts" id="inputCounts">0 lines · 0 words · 0 characters</p>
 </div>
 <div class="options-section">
 <div class="option-group">
@@ -752,14 +870,20 @@ gtag('config', 'G-0JHCW4E0ET');
       Randomize By:
      </label>
 <select aria-label="Select randomization type" id="randomizeType">
-<option value="letters">
-       Letters
+<option value="lines">
+       Lines
       </option>
 <option value="words">
        Words
       </option>
 <option value="sentences">
        Sentences
+      </option>
+<option value="letters">
+       Letters
+      </option>
+<option value="paragraphs">
+       Paragraphs
       </option>
 </select>
 </div>
@@ -775,10 +899,25 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <input aria-label="Remove duplicate entries" id="removeDuplicates" type="checkbox"/>
 </div>
+<div class="option-group">
+<label for="stripNumbers">
+      Strip list numbers:
+     </label>
+<input aria-label="Strip leading list numbers" id="stripNumbers" type="checkbox"/>
+</div>
+<div class="option-group">
+<label for="seedInput">
+      Seed (optional):
+     </label>
+<input aria-label="Seed for repeatable shuffle" id="seedInput" placeholder="e.g. 42" type="text"/>
+</div>
 </div>
 <div class="button-group">
 <button onclick="randomizeText()">
      Randomize
+    </button>
+<button onclick="trySample()" type="button">
+     Try Sample
     </button>
 <button onclick="clearText()">
      Clear
@@ -786,9 +925,24 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="copyToClipboard()">
      Copy Output
     </button>
+<button onclick="downloadTxt()" type="button">
+     Download .txt
+    </button>
+<button onclick="useAsInput()" type="button">
+     Use as Input
+    </button>
+</div>
+<div class="winner-row">
+<label for="winnerCount">Winners:</label>
+<input aria-label="How many winners to draw" id="winnerCount" max="50" min="1" type="number" value="1"/>
+<button onclick="drawWinners()" type="button">
+     Draw Winners
+    </button>
 </div>
 <div class="output-section">
 <textarea aria-label="Randomized output text" id="outputText" placeholder="Randomized text will appear here..." readonly=""></textarea>
+<p class="tr-counts" id="outputCounts">0 lines · 0 words · 0 characters</p>
+<p class="winner-result" id="winnerResult"></p>
 <div class="copy-message" id="copyMessage">
      Copied to clipboard!
     </div>
@@ -798,13 +952,54 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
-        // Function: shuffleArray
-   function shuffleArray(array) {
+        // Seeded random (mulberry32 over an FNV-1a hash of the seed string),
+        // so the same text and the same seed always give the same shuffle.
+        function hashSeed(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return h >>> 0;
+        }
+        function mulberry32(a) {
+            return function () {
+                a |= 0; a = a + 0x6D2B79F5 | 0;
+                let t = Math.imul(a ^ a >>> 15, 1 | a);
+                t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+        function getRng() {
+            const s = document.getElementById('seedInput').value.trim();
+            return s ? mulberry32(hashSeed(s)) : Math.random;
+        }
+
+        // Function: shuffleArray (Fisher-Yates)
+   function shuffleArray(array, rng) {
+            const r = rng || Math.random;
             for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
+                const j = Math.floor(r() * (i + 1));
                 [array[i], array[j]] = [array[j], array[i]];
             }
             return array;
+        }
+
+        // One item per line, blank lines ignored, optional leading numbers stripped.
+        function splitLines(text, strip) {
+            return text.split('\n').map(function (s) { return s.trim(); })
+                .map(function (s) { return strip ? s.replace(/^(\d+)[\.\)\-]\s+/, '') : s; })
+                .filter(function (s) { return s; });
+        }
+
+        function countsText(text) {
+            const lines = text ? text.split('\n').filter(function (s) { return s.trim(); }).length : 0;
+            const words = text && text.trim() ? text.trim().split(/\s+/).filter(Boolean).length : 0;
+            return lines + ' line' + (lines === 1 ? '' : 's') + ' · ' + words + ' word' + (words === 1 ? '' : 's') + ' · ' + text.length + ' characters';
+        }
+        function updateCounts() {
+            document.getElementById('inputCounts').textContent = countsText(document.getElementById('inputText').value);
+            document.getElementById('outputCounts').textContent = countsText(document.getElementById('outputText').value);
         }
 
         // Function: randomizeText
@@ -825,12 +1020,31 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            if (randomizeType === 'letters') {
-                let chars = inputText.split('');
+            const rng = getRng();
+            const strip = document.getElementById('stripNumbers').checked;
+
+            if (randomizeType === 'lines') {
+                let lines = splitLines(inputText, strip);
+                if (removeDuplicates) {
+                    lines = [...new Set(lines)];
+                }
+                lines = shuffleArray(lines, rng);
+                output = lines.join('\n');
+                if (!preserveCase) {
+                    output = output.toLowerCase();
+                }
+            } else if (randomizeType === 'letters') {
+                // Grapheme-safe: an emoji or accented letter stays whole.
+                let chars;
+                if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+                    chars = [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(inputText)].map(function (s) { return s.segment; });
+                } else {
+                    chars = Array.from(inputText);
+                }
                 if (removeDuplicates) {
                     chars = [...new Set(chars)];
                 }
-                chars = shuffleArray(chars);
+                chars = shuffleArray(chars, rng);
                 output = chars.join('');
                 if (!preserveCase) {
                     output = output.toLowerCase();
@@ -840,7 +1054,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 if (removeDuplicates) {
                     words = [...new Set(words)];
                 }
-                words = shuffleArray(words);
+                words = shuffleArray(words, rng);
                 output = words.join(' ');
                 if (!preserveCase) {
                     output = output.toLowerCase();
@@ -853,8 +1067,18 @@ gtag('config', 'G-0JHCW4E0ET');
                 if (removeDuplicates) {
                     sentences = [...new Set(sentences)];
                 }
-                sentences = shuffleArray(sentences);
+                sentences = shuffleArray(sentences, rng);
                 output = sentences.join(' ');
+                if (!preserveCase) {
+                    output = output.toLowerCase();
+                }
+            } else if (randomizeType === 'paragraphs') {
+                let paras = inputText.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+                if (removeDuplicates) {
+                    paras = [...new Set(paras)];
+                }
+                paras = shuffleArray(paras, rng);
+                output = paras.join('\n\n');
                 if (!preserveCase) {
                     output = output.toLowerCase();
                 }
@@ -862,6 +1086,59 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // DOM element manipulation
             document.getElementById('outputText').value = output;
+            document.getElementById('winnerResult').style.display = 'none';
+            updateCounts();
+        }
+
+        // Pick distinct winners from a list, one name per line.
+        function drawWinners() {
+            const inputText = document.getElementById('inputText').value;
+            const strip = document.getElementById('stripNumbers').checked;
+            const lines = splitLines(inputText, strip);
+            const el = document.getElementById('winnerResult');
+            const n = Math.max(1, Math.min(50, parseInt(document.getElementById('winnerCount').value, 10) || 1));
+            if (!lines.length) {
+                el.textContent = 'Paste a list first — one name per line.';
+                el.style.display = 'block';
+                return;
+            }
+            const picked = shuffleArray([...lines], getRng()).slice(0, Math.min(n, lines.length));
+            el.textContent = (picked.length === 1 ? 'Winner: ' : 'Winners: ') + picked.join(', ');
+            if (n > lines.length) {
+                el.textContent += ' (only ' + lines.length + ' name' + (lines.length === 1 ? '' : 's') + ' in the list)';
+            }
+            el.style.display = 'block';
+        }
+
+        // Save the shuffled result as randomized-text.txt.
+        function downloadTxt() {
+            const outputText = document.getElementById('outputText').value;
+            if (!outputText) { return; }
+            const blob = new Blob([outputText], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'randomized-text.txt';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+
+        // Put the shuffled result back in the input box.
+        function useAsInput() {
+            const outputText = document.getElementById('outputText').value;
+            if (!outputText) { return; }
+            document.getElementById('inputText').value = outputText;
+            document.getElementById('winnerResult').style.display = 'none';
+            updateCounts();
+        }
+
+        // Fill a sample name list and shuffle it in Lines mode.
+        function trySample() {
+            document.getElementById('randomizeType').value = 'lines';
+            document.getElementById('inputText').value = 'Ana\nBen\nCara\nDan\nEli\nFay';
+            updateCounts();
+            randomizeText();
         }
 
         // Function: clearText
@@ -872,6 +1149,8 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('outputText').value = '';
         // DOM element manipulation
             document.getElementById('copyMessage').style.display = 'none';
+            document.getElementById('winnerResult').style.display = 'none';
+            updateCounts();
         }
 
         // Function: copyToClipboard
@@ -879,16 +1158,47 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const outputText = document.getElementById('outputText').value;
             if (outputText) {
-                navigator.clipboard.writeText(outputText).then(() => {
+                const showMsg = () => {
         // DOM element manipulation
                     const copyMessage = document.getElementById('copyMessage');
                     copyMessage.style.display = 'block';
                     setTimeout(() => {
                         copyMessage.style.display = 'none';
                     }, 2000);
-                });
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(outputText).then(showMsg).catch(function () {
+                        const ta = document.createElement('textarea');
+                        ta.value = outputText;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); showMsg(); } catch (e) {}
+                        ta.remove();
+                    });
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = outputText;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); showMsg(); } catch (e) {}
+                    ta.remove();
+                }
             }
         }
+
+        // Re-shuffle when the mode or an option changes; update the counters as you type.
+        document.getElementById('randomizeType').addEventListener('change', function () {
+            if (document.getElementById('inputText').value.trim()) { randomizeText(); }
+        });
+        ['preserveCase', 'removeDuplicates', 'stripNumbers'].forEach(function (id) {
+            document.getElementById(id).addEventListener('change', function () {
+                if (document.getElementById('inputText').value.trim()) { randomizeText(); }
+            });
+        });
+        document.getElementById('seedInput').addEventListener('input', function () {
+            if (document.getElementById('inputText').value.trim()) { randomizeText(); }
+        });
+        document.getElementById('inputText').addEventListener('input', updateCounts);
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -897,7 +1207,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Text Randomizer Tool Overview">
-        <p class="sp-summary-text">A teacher with 30 names to call on, a quiz that reads the same way every time, a giveaway list that needs one fair winner — all three need a fresh order nobody chose. This text randomizer shuffles whatever you paste with the Fisher-Yates shuffle. Paste your text, pick letters, words or sentences, and click Randomize.</p>
+        <p class="sp-summary-text">A teacher with 30 names to call on, a quiz that reads the same way every time, a giveaway list that needs one fair winner — all three need a fresh order nobody chose. This text randomizer shuffles whatever you paste with the Fisher-Yates shuffle. Paste your text, pick lines, words, sentences, letters or paragraphs, draw a winner if you need one, and click Randomize.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -924,12 +1234,20 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>We pasted apple banana cherry date into the Text Randomizer and clicked Randomize once. It came back as date apple cherry banana — the same four words, nothing added or lost.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> Two options that change the result</h3>
-            <p>Preserve Case is ticked by default, so capitals stay where they are; untick it and the output comes back in lower case. Tick Remove Duplicates and a repeated word appears only once.</p>
+            <h3><i class="fas fa-mobile-alt"></i> Options that change the result</h3>
+            <p>Preserve Case is ticked by default, so capitals stay where they are; untick it and the output comes back in lower case. Tick Remove Duplicates and a repeated word appears only once. Strip list numbers removes 1. 2. 3. from a numbered list, and a seed repeats the same shuffle.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-random"></i> How FreeonTools' Text Randomizer shuffles</h3>
+            <p>FreeonTools' Text Randomizer uses the Fisher-Yates shuffle: it walks the list from the end and swaps each item with a random earlier one, so every order has the same chance. We checked it with a seed — Ana, Ben, Cara, Dan, Eli with seed 42 always comes back Dan, Cara, Ana, Eli, Ben.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-trophy"></i> Draw a winner, or shuffle the whole list</h3>
+            <p>Paste one name per line, set how many winners, and click Draw Winners — FreeonTools' Text Randomizer picks them at random from the list, with no repeats. Need names first? Make a list with the <a href="https://www.freeontools.com/random-name-generator">random name generator</a>, then paste it here.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> What shuffling cannot do</h3>
-            <p>A shuffle only re-orders what you paste — it never adds, deletes or changes a word, and it is not encryption. To pick one winner from a numbered list, use the <a href="https://www.freeontools.com/random-number-generator">random number generator</a>.</p>
+            <p>A shuffle only re-orders what you paste — it never adds, deletes or changes a word, and it is not encryption, so never use FreeonTools' Text Randomizer to hide anything sensitive.</p>
         </div>
     </section>
 
@@ -939,11 +1257,11 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Text Randomizer Tool</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste or type your text into the input box.</span></li>
-                <li><span class="sp-step-num">2</span><span>Choose Letters, Words or Sentences.</span></li>
-                <li><span class="sp-step-num">3</span><span>Leave Preserve Case ticked to keep capitals.</span></li>
-                <li><span class="sp-step-num">4</span><span>Tick Remove Duplicates if a repeated word or line should appear only once.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Randomize and read the new order in the output box.</span></li>
-                <li><span class="sp-step-num">6</span><span>Click Randomize again, or Copy Output to use the result.</span></li>
+                <li><span class="sp-step-num">2</span><span>Choose Lines, Words, Sentences, Letters or Paragraphs.</span></li>
+                <li><span class="sp-step-num">3</span><span>Leave Preserve Case ticked to keep capitals; tick Remove Duplicates or Strip list numbers if you need them.</span></li>
+                <li><span class="sp-step-num">4</span><span>Type a seed if you want the same shuffle again later.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Randomize and read the new order in the output box — or click Draw Winners to pick names from a list.</span></li>
+                <li><span class="sp-step-num">6</span><span>Click Randomize again, or Copy Output or Download .txt to use the result.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -974,7 +1292,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <rect x="66" y="60" width="242" height="126" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
                     <text x="78" y="77" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">RANDOMIZE BY</text>
                     <rect x="78" y="83" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
-                    <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Letters · Words · Sentences</text>
+                    <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Lines · Words · Sentences</text>
                     <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">PRESERVE CASE</text>
                     <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
                     <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Randomized text will appear h…</text>
@@ -985,10 +1303,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
                     <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
                     <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">OPTIONS</text>
-                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">7</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -1014,7 +1332,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>3 selectable options</td></tr>
+                    <tr><td>Modes</td><td>Lines, Words, Sentences, Letters, Paragraphs</td></tr>
+                    <tr><td>Built-In Options</td><td>Preserve Case, Remove Duplicates, Strip list numbers, Seed</td></tr>
+                    <tr><td>Winner draw</td><td>Yes — pick 1 to 50 winners</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1143,7 +1463,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I randomize whole paragraphs or just single words?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Both. Words mode shuffles every word, Letters mode shuffles every character, and Sentences mode shuffles whole sentences. Sentences mode keeps each sentence’s own ending mark — a question stays a question and an exclamation stays an exclamation.</div>
+            <div class="sp-faq-ans">All of them. Lines mode shuffles one item per line — the mode for name lists. Words mode shuffles every word, Letters mode shuffles every character, Sentences mode shuffles whole sentences, and Paragraphs mode shuffles whole paragraphs. Sentences mode keeps each sentence’s own ending mark — a question stays a question and an exclamation stays an exclamation.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1166,7 +1486,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No, there is no undo button. Copy your original list before you shuffle, or keep it in a notes app, so you can paste it back in and start again.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I shuffle a list of names?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Put one name per line, choose Lines, and click Randomize. Blank lines are ignored, and Strip list numbers removes 1. 2. 3. from a numbered list before the shuffle.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I pick one winner from a list?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste one name per line, set Winners to 1, and click Draw Winners. FreeonTools' Text Randomizer picks one name at random, with no repeats when you draw more than one.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get the same shuffle again?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type any word or number in the Seed box — the same text and the same seed always give the same order. Clear the seed, or change it, for a new order.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the shuffled text?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Download .txt to save the result as randomized-text.txt, or Copy Output to put it on the clipboard.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the Fisher-Yates shuffle is the standard unbiased shuffle used by randomizer tools; the seed uses the mulberry32 generator from a hashed seed string.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

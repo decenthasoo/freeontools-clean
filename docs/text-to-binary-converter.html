@@ -8,23 +8,23 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Document head with metadata and resources -->
 <head>
-<title>Text to Binary Converter — Free Online Tool | FreeonTools</title>
+<title>Text to Binary Converter — Both Ways and Table | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-to-binary-converter">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text to binary converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Text to Binary Converter turns text into 8-bit binary and decodes binary back to text. Separator, character table and download — free, no signup." name="description"/>
 <meta content="text to binary converter, binary to text converter online, online binary to text converter, binary number converter to text, text to binary, binary convert to text" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Text to Binary Converter — Free Online Tool | FreeonTools" property="og:title"/>
+<meta content="Text to Binary Converter — Both Ways and Table | FreeonTools" property="og:title"/>
 <meta content="Free online text to binary converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
 <meta content="https://www.freeontools.com/text-to-binary-converter" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Text to Binary Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
+<meta content="Text to Binary Converter — Both Ways and Table | FreeonTools" name="twitter:title"/>
 <meta content="Free online text to binary converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
@@ -677,31 +677,76 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="hero" style="text-align: center; margin: 2rem 0;">
 <h1>
      Text to Binary Converter
-    </h1><p>A text to binary converter that turns every English letter into 8-bit binary — 01000001 for A — free, with no signup.</p>
+    </h1><p>FreeonTools' Text to Binary Converter turns text into 8-bit binary — 01000001 for A — and decodes binary back to text, free, with no signup.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
 <!-- Page header section -->
 <main>
+<style>
+#bin-dir-pills{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+#bin-dir-pills button{background:#fff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;box-shadow:none!important}
+#bin-dir-pills button.active{background:#f28c38!important;color:#fff!important;border-color:#f28c38!important}
+.bin-options{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.bin-options label{font-weight:600;color:#334155;font-size:.95rem}
+.bin-options select{margin-left:6px;padding:6px 8px;border:1px solid #dbe2ea;border-radius:6px;font-size:.95rem}
+.bin-check{display:flex;align-items:center;gap:6px}
+.bin-counts{color:#64748b;font-size:.9rem;margin:8px 0 0}
+.bin-error{color:#b91c1c;font-size:.95rem;margin:8px 0 0}
+#bin-table-wrap{margin-top:16px}
+#bin-table-wrap h3{margin-bottom:8px}
+</style>
 <section class="converter">
+<div class="bin-dir-pills" id="bin-dir-pills" role="group" aria-label="Conversion direction">
+<button type="button" class="active" onclick="setBinDirection('encode')">Text &rarr; Binary</button>
+<button type="button" onclick="setBinDirection('decode')">Binary &rarr; Text</button>
+</div>
 <div class="input-group">
-<label for="text-input">
+<label for="text-input" id="bin-input-label">
         Enter Text
        </label>
 <textarea aria-label="Text input for binary conversion" id="text-input" placeholder="Type or paste your text here..."></textarea>
 </div>
 <div class="output-group">
-<label for="binary-output">
+<label for="binary-output" id="bin-output-label">
         Binary Output
        </label>
 <textarea aria-label="Binary output" id="binary-output" placeholder="Binary code will appear here..." readonly=""></textarea>
+</div>
+<p class="bin-counts" id="bin-counts"></p>
+<p class="bin-error" id="bin-error" style="display:none"></p>
+<div class="bin-options">
+<label for="bin-sep">Separator
+<select id="bin-sep" aria-label="Separator between bytes">
+<option value="space">Space</option>
+<option value="none">None</option>
+<option value="newline">New line</option>
+</select>
+</label>
+<label class="bin-check"><input type="checkbox" id="bin-prefix"> Add 0b before each byte</label>
+</div>
+<div id="bin-table-wrap" style="display:none">
+<h3>Character Table</h3>
+<table class="sp-ref-table" aria-label="Character table">
+<thead><tr><th>Character</th><th>Decimal</th><th>Hex</th><th>Binary</th></tr></thead>
+<tbody id="bin-table-body"></tbody>
+</table>
 </div>
 <div class="button-group">
 <button onclick="convertToBinary()">
         Convert to Binary
        </button>
-<button onclick="copyToClipboard()">
+<button onclick="copyToClipboard()" id="bin-copy-btn">
         Copy Binary
+       </button>
+<button onclick="downloadResult()" id="bin-download-btn">
+        Download .txt
+       </button>
+<button onclick="useAsInput()">
+        Use as Input
+       </button>
+<button onclick="trySample()">
+        Try Sample
        </button>
 <button onclick="clearFields()">
         Clear
@@ -713,41 +758,199 @@ gtag('config', 'G-0JHCW4E0ET');
 
 
 <script>
-        // Function: convertToBinary
-    function convertToBinary() {
-        // DOM element manipulation
-            const textInput = document.getElementById('text-input').value;
-            let binaryOutput = '';
+        let binDirection = 'encode';
 
-            const bytes = new TextEncoder().encode(textInput);
+        function binBytes(text) {
+            return new TextEncoder().encode(text);
+        }
+
+        function binByteToBits(byte) {
+            return byte.toString(2).padStart(8, '0');
+        }
+
+        function binSeparator() {
+            const v = document.getElementById('bin-sep').value;
+            if (v === 'none') return '';
+            if (v === 'newline') return '\n';
+            return ' ';
+        }
+
+        function binEncode(text) {
+            const bytes = binBytes(text);
+            const prefix = document.getElementById('bin-prefix').checked;
+            const sep = binSeparator();
+            const parts = [];
             for (let i = 0; i < bytes.length; i++) {
-                binaryOutput += bytes[i].toString(2).padStart(8, '0') + ' ';
+                parts.push((prefix ? '0b' : '') + binByteToBits(bytes[i]));
             }
+            return parts.join(sep);
+        }
 
-        // DOM element manipulation
-            document.getElementById('binary-output').value = binaryOutput.trim();
+        function binDecode(text) {
+            const cleaned = text.replace(/0b/gi, '').replace(/[^01]/g, '');
+            if (cleaned.length === 0) {
+                return { error: 'Type binary code first — only 0s and 1s, in groups of 8.' };
+            }
+            if (cleaned.length % 8 !== 0) {
+                return { error: 'The binary code is not a whole number of bytes. Each byte needs exactly 8 digits — ' + cleaned.length + ' digits were found.' };
+            }
+            const bytes = new Uint8Array(cleaned.length / 8);
+            for (let i = 0; i < bytes.length; i++) {
+                bytes[i] = parseInt(cleaned.slice(i * 8, i * 8 + 8), 2);
+            }
+            try {
+                return { text: new TextDecoder('utf-8', { fatal: true }).decode(bytes), bytes: bytes.length };
+            } catch (e) {
+                return { error: 'Those bytes are not valid UTF-8 text. Check the code and try again.' };
+            }
+        }
+
+        function escapeBinHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderBinTable(text) {
+            const wrap = document.getElementById('bin-table-wrap');
+            const body = document.getElementById('bin-table-body');
+            if (binDirection !== 'encode' || !text) {
+                wrap.style.display = 'none';
+                body.innerHTML = '';
+                return;
+            }
+            const rows = [];
+            for (const ch of text) {
+                const cp = ch.codePointAt(0);
+                const bytes = binBytes(ch);
+                const hex = [];
+                const bits = [];
+                for (let i = 0; i < bytes.length; i++) {
+                    hex.push(bytes[i].toString(16).padStart(2, '0').toUpperCase());
+                    bits.push(binByteToBits(bytes[i]));
+                }
+                let shown = ch;
+                if (ch === ' ') shown = 'space';
+                if (ch === '\n') shown = 'new line';
+                if (ch === '\t') shown = 'tab';
+                rows.push('<tr><td>' + escapeBinHtml(shown) + '</td><td>' + cp + '</td><td>' + hex.join(' ') + '</td><td>' + bits.join(' ') + '</td></tr>');
+            }
+            body.innerHTML = rows.join('');
+            wrap.style.display = 'block';
+        }
+
+        // Function: convertToBinary
+        function convertToBinary() {
+            const input = document.getElementById('text-input').value;
+            const outputEl = document.getElementById('binary-output');
+            const errorEl = document.getElementById('bin-error');
+            const countsEl = document.getElementById('bin-counts');
+            errorEl.style.display = 'none';
+            errorEl.textContent = '';
+            if (!input) {
+                outputEl.value = '';
+                countsEl.textContent = '';
+                renderBinTable('');
+                return;
+            }
+            if (binDirection === 'encode') {
+                outputEl.value = binEncode(input);
+                const byteCount = binBytes(input).length;
+                const charCount = Array.from(input).length;
+                countsEl.textContent = charCount + ' character' + (charCount === 1 ? '' : 's') + ' · ' + byteCount + ' byte' + (byteCount === 1 ? '' : 's') + ' in UTF-8';
+                renderBinTable(input);
+            } else {
+                const result = binDecode(input);
+                if (result.error) {
+                    outputEl.value = '';
+                    countsEl.textContent = '';
+                    errorEl.textContent = result.error;
+                    errorEl.style.display = 'block';
+                    renderBinTable('');
+                } else {
+                    outputEl.value = result.text;
+                    const charCount = Array.from(result.text).length;
+                    countsEl.textContent = result.bytes + ' byte' + (result.bytes === 1 ? '' : 's') + ' · ' + charCount + ' character' + (charCount === 1 ? '' : 's');
+                    renderBinTable('');
+                }
+            }
+        }
+
+        function setBinDirection(dir) {
+            binDirection = dir;
+            const pills = document.querySelectorAll('#bin-dir-pills button');
+            pills[0].classList.toggle('active', dir === 'encode');
+            pills[1].classList.toggle('active', dir === 'decode');
+            document.getElementById('bin-input-label').textContent = dir === 'encode' ? 'Enter Text' : 'Enter Binary';
+            document.getElementById('bin-output-label').textContent = dir === 'encode' ? 'Binary Output' : 'Decoded Text';
+            document.getElementById('text-input').placeholder = dir === 'encode' ? 'Type or paste your text here...' : 'Paste binary code here, for example 01001000 01101001...';
+            document.getElementById('binary-output').placeholder = dir === 'encode' ? 'Binary code will appear here...' : 'Decoded text will appear here...';
+            document.getElementById('bin-copy-btn').textContent = dir === 'encode' ? 'Copy Binary' : 'Copy Text';
+            convertToBinary();
         }
 
         // Function: copyToClipboard
         function copyToClipboard() {
-        // DOM element manipulation
-            const binaryOutput = document.getElementById('binary-output');
-            binaryOutput.select();
-            try {
-                document.execCommand('copy');
-                alert('Binary code copied to clipboard!');
-            } catch (err) {
-                alert('Failed to copy binary code.');
+            const outputEl = document.getElementById('binary-output');
+            const btn = document.getElementById('bin-copy-btn');
+            const done = function () {
+                const old = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = old; }, 1500);
+            };
+            const fallbackBinCopy = function () {
+                outputEl.select();
+                try {
+                    document.execCommand('copy');
+                    done();
+                } catch (err) {
+                    alert('Failed to copy.');
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(outputEl.value).then(done, fallbackBinCopy);
+            } else {
+                fallbackBinCopy();
             }
+        }
+
+        function downloadResult() {
+            const outputEl = document.getElementById('binary-output');
+            if (!outputEl.value) return;
+            const blob = new Blob([outputEl.value], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = binDirection === 'encode' ? 'binary-output.txt' : 'decoded-text.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+
+        function useAsInput() {
+            const outputEl = document.getElementById('binary-output');
+            if (!outputEl.value) return;
+            document.getElementById('text-input').value = outputEl.value;
+            convertToBinary();
+        }
+
+        function trySample() {
+            document.getElementById('text-input').value = 'Hello, World!';
+            convertToBinary();
         }
 
         // Function: clearFields
         function clearFields() {
-        // DOM element manipulation
             document.getElementById('text-input').value = '';
-        // DOM element manipulation
             document.getElementById('binary-output').value = '';
+            document.getElementById('bin-counts').textContent = '';
+            const errorEl = document.getElementById('bin-error');
+            errorEl.style.display = 'none';
+            errorEl.textContent = '';
+            renderBinTable('');
         }
+
+        document.getElementById('text-input').addEventListener('input', convertToBinary);
+        document.getElementById('bin-sep').addEventListener('change', convertToBinary);
+        document.getElementById('bin-prefix').addEventListener('change', convertToBinary);
    </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -755,7 +958,7 @@ gtag('config', 'G-0JHCW4E0ET');
     </div>
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Text to Binary Converter Overview">
-        <p class="sp-summary-text">Every computer stores text as numbers, and binary is how those numbers are written: only 0s and 1s. This text to binary converter takes each character you type, encodes it as UTF-8, and writes each byte as eight bits — A is 65, which is 01000001.</p>
+        <p class="sp-summary-text">Every computer stores text as numbers, and binary is how those numbers are written: only 0s and 1s. FreeonTools' Text to Binary Converter takes each character you type, encodes it as UTF-8, and writes each byte as eight bits — A is 65, which is 01000001. Switch the direction and FreeonTools' Text to Binary Converter reads binary back into text.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -786,8 +989,16 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>The converter is free with no signup, and it runs entirely in your browser. Nothing you type is uploaded or stored, so a private note stays on your own device.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-layer-group"></i> One direction only</h3>
-            <p>This page converts text to binary, not binary back to text. Paste 01001000 in and the tool converts those eight characters into binary themselves, instead of decoding them to H. For dots and dashes, try <a href="https://www.freeontools.com/text-to-morse-code">text to Morse code</a>.</p>
+            <h3><i class="fas fa-exchange-alt"></i> Both directions in one place</h3>
+            <p>Switch to Binary &rarr; Text and FreeonTools' Text to Binary Converter reads binary back into words. Paste spaced bytes like 01001000 01101001 or one unbroken stream, and the decoded text appears as you type. For dots and dashes, try <a href="https://www.freeontools.com/text-to-morse-code">text to Morse code</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-bolt"></i> A full example: Hello, World!</h3>
+            <p>Type Hello, World! and FreeonTools' Text to Binary Converter returns 13 groups of eight bits: 01001000 01100101 01101100 01101100 01101111 00101100 00100000 01010111 01101111 01110010 01101100 01100100 00100001. The comma is 44, the space is 32 and the ! is 33.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-table"></i> The character table shows every byte</h3>
+            <p>Under the output, FreeonTools' Text to Binary Converter lists every character with its decimal code, its hex and its binary. H is 72, 48 in hex and 01001000 in binary — and &eacute; shows two bytes, 11000011 10101001, because UTF-8 gives accented letters two. The line above the table counts your characters and bytes.</p>
         </div>
     </section>
 
@@ -797,10 +1008,10 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Text to Binary Converter</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type or paste your text into the input box.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Convert to Binary.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the output: one 8-bit group per byte, separated by spaces.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy Binary to copy the whole result.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Clear to empty both boxes and convert something else.</span></li>
+                <li><span class="sp-step-num">2</span><span>The binary appears as you type — one 8-bit group per byte, separated by spaces. The Convert to Binary button still works if you prefer it.</span></li>
+                <li><span class="sp-step-num">3</span><span>Change the separator to None for one unbroken stream, tick Add 0b before each byte, or switch to Binary &rarr; Text to decode.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the character table under the output: each row shows the character, its decimal code, hex and binary.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Copy Binary to copy the result, or Download .txt to save it. Clear empties both boxes.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -842,10 +1053,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
                     <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
                     <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
-                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">6</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -872,6 +1083,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Direction</td><td>Text &rarr; Binary / Binary &rarr; Text</td></tr>
+                    <tr><td>Separator</td><td>Space / None / New line</td></tr>
+                    <tr><td>Live preview</td><td>Yes &mdash; as you type</td></tr>
                 </tbody>
             </table>
         </div>
@@ -939,7 +1153,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Text to Binary Converter</h2>
-            <p>Fill in straightforward fields including Enter Text, Binary Output and trigger Convert to Binary to get immediate, structured output.</p>
+            <p>Choose a direction and a separator, type your text, and trigger Convert to Binary to get immediate, structured output.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -993,7 +1207,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How do I convert text to binary?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Type or paste your text and click Convert to Binary. Each English letter becomes one 8-bit group — Hi becomes 01001000 01101001 — and Copy Binary copies the result. The same letters as hex are in the <a href="https://www.freeontools.com/text-to-hex-converter">text to hex converter</a>.</div>
+            <div class="sp-faq-ans">Type or paste your text and the binary appears as you type. Each English letter becomes one 8-bit group — Hi becomes 01001000 01101001 — and Copy Binary copies the result. The same letters as hex are in the <a href="https://www.freeontools.com/text-to-hex-converter">text to hex converter</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1004,10 +1218,10 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Can I convert binary back to text with this tool?</span>
+                <span>Can FreeonTools' Text to Binary Converter turn binary back into text?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. The Text to Binary Converter only goes one way, from text to binary. Pasting binary into the input box converts the 0s and 1s themselves into binary, so use a dedicated binary-to-text tool or binary translator for decoding.</div>
+            <div class="sp-faq-ans">Yes. Switch the direction to Binary &rarr; Text and paste your binary code. FreeonTools' Text to Binary Converter accepts bytes with spaces, like 01001000 01101001, or one unbroken stream, and shows the decoded text as you type. If the code is not a whole number of bytes, the page says so instead of guessing.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1016,8 +1230,128 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. It is free with no signup, and it runs entirely in your browser, so nothing you type is uploaded or stored. You can use it as many times as you like, on a phone, tablet or computer.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get the binary without spaces between the bytes?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Change the separator to None and Hi becomes one stream, 0100100001101001. Space is the usual layout, and New line puts each byte on its own line.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I read the character table?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Each row of the character table shows one character, its decimal code, its hex and its binary. H is 72, 48 in hex and 01001000 in binary. &Eacute; shows two bytes, 11000011 10101001, because UTF-8 gives accented letters two bytes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the binary as a file?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Download .txt and FreeonTools' Text to Binary Converter saves the result as binary-output.txt. Decoding saves the decoded text as decoded-text.txt instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does 0b mean at the start of each byte?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">0b marks a number as binary, so 0b01000001 means the same as 01000001. Tick Add 0b before each byte if your code needs it, and leave it off for plain bytes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many bytes is my text?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The line under the output counts characters and bytes. English letters, digits and punctuation are one byte each, &eacute; is two bytes and an emoji is four bytes — so Caf&eacute; is 4 characters and 5 bytes.</div>
+        </div>
     </section>
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert text to binary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type or paste your text and the binary appears as you type. Each English letter becomes one 8-bit group — Hi becomes 01001000 01101001 — and Copy Binary copies the result. The same letters as hex are in the text to hex converter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens with emoji or accented letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They convert as UTF-8. É becomes two 8-bit groups, 11000011 10101001, and an emoji becomes four 8-bit groups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' Text to Binary Converter turn binary back into text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch the direction to Binary → Text and paste your binary code. FreeonTools' Text to Binary Converter accepts bytes with spaces, like 01001000 01101001, or one unbroken stream, and shows the decoded text as you type. If the code is not a whole number of bytes, the page says so instead of guessing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free and private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free with no signup, and it runs entirely in your browser, so nothing you type is uploaded or stored. You can use it as many times as you like, on a phone, tablet or computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get the binary without spaces between the bytes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Change the separator to None and Hi becomes one stream, 0100100001101001. Space is the usual layout, and New line puts each byte on its own line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read the character table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each row of the character table shows one character, its decimal code, its hex and its binary. H is 72, 48 in hex and 01001000 in binary. É shows two bytes, 11000011 10101001, because UTF-8 gives accented letters two bytes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the binary as a file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Download .txt and FreeonTools' Text to Binary Converter saves the result as binary-output.txt. Decoding saves the decoded text as decoded-text.txt instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 0b mean at the start of each byte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0b marks a number as binary, so 0b01000001 means the same as 01000001. Tick Add 0b before each byte if your code needs it, and leave it off for plain bytes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bytes is my text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The line under the output counts characters and bytes. English letters, digits and punctuation are one byte each, é is two bytes and an emoji is four bytes — so Café is 4 characters and 5 bytes."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: ASCII values follow the ASCII standard — A is 65, H is 72, space is 32. UTF-8 byte rules follow RFC 3629: &eacute; is two bytes and an emoji is four. FreeonTools' Text to Binary Converter writes UTF-8 by default.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -8,24 +8,24 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Document head with metadata and resources -->
-<title>Text to HEX Converter — Free Online Tool | FreeonTools</title>
+<title>Text to Hex Converter — Decode &amp; Encode | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-to-hex-converter">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text to hex converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
-<meta content="text to hex converter" name="keywords"/>
+<meta content="FreeonTools' Text to Hex Converter turns text into hex and hex back into text — spaces, 0x prefix, upper or lower case. Free, no signup." name="description"/>
+<meta content="text to hex converter, convert text to hex, text to hexadecimal" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Text to HEX Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online text to hex converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Text to Hex Converter — Decode &amp; Encode | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Text to Hex Converter turns text into hex and hex back into text — spaces, 0x prefix, upper or lower case. Free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/text-to-hex-converter" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Text to HEX Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online text to hex converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Text to Hex Converter — Decode &amp; Encode | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Text to Hex Converter turns text into hex and hex back into text — spaces, 0x prefix, upper or lower case. Free, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -651,90 +651,310 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
      Text to Hex Converter
     </h1>
-<p class="header-text">Convert any text to hexadecimal with our free text to hex converter — Hi becomes 4869, in uppercase, with no spaces.</p>
+<p class="header-text">FreeonTools' Text to Hex Converter turns text into hex — Hi becomes 48 69 — and decodes hex back into text, free, with no signup.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
-<div class="input-group">
-<textarea aria-label="Text input for hex conversion" id="inputText" placeholder="Enter text to convert to hex..."></textarea>
+<!-- Page header section -->
+<main>
+<style>
+#hex-dir-pills{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+#hex-dir-pills button{background:#fff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;box-shadow:none!important}
+#hex-dir-pills button.active{background:#f28c38!important;color:#fff!important;border-color:#f28c38!important}
+.hex-options{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.hex-options label{font-weight:600;color:#334155;font-size:.95rem}
+.hex-options select{margin-left:6px;padding:6px 8px;border:1px solid #dbe2ea;border-radius:6px;font-size:.95rem}
+.hex-counts{color:#64748b;font-size:.9rem;margin:8px 0 0}
+.hex-error{color:#b91c1c;font-size:.95rem;margin:8px 0 0}
+#hex-table-wrap{margin-top:16px}
+#hex-table-wrap h3{margin-bottom:8px}
+</style>
+<section class="converter">
+<div class="hex-dir-pills" id="hex-dir-pills" role="group" aria-label="Conversion direction">
+<button type="button" class="active" onclick="setHexDirection('encode')">Text &rarr; Hex</button>
+<button type="button" onclick="setHexDirection('decode')">Hex &rarr; Text</button>
 </div>
-<div class="actions">
-<button onclick="convertToHex()">
-      Convert to Hex
-     </button>
-<button onclick="copyToClipboard()">
-      Copy Result
-     </button>
-<button onclick="clearFields()">
-      Clear
-     </button>
+<div class="input-group">
+<label for="text-input" id="hex-input-label">
+        Enter Text
+       </label>
+<textarea aria-label="Text input for hex conversion" id="text-input" placeholder="Type or paste your text here..."></textarea>
 </div>
 <div class="output-group">
-<div aria-live="polite" id="output">
-      Hex output will appear here...
-     </div>
-<div class="error" id="error">
-      Please enter some text to convert.
-     </div>
+<label for="hex-output" id="hex-output-label">
+        Hex Output
+       </label>
+<textarea aria-label="Hex output" id="hex-output" placeholder="Hex code will appear here..." readonly=""></textarea>
 </div>
+<p class="hex-counts" id="hex-counts"></p>
+<p class="hex-error" id="hex-error" style="display:none"></p>
+<div class="hex-options">
+<label for="hex-sep">Separator
+<select id="hex-sep" aria-label="Separator between bytes">
+<option value="space">Space</option>
+<option value="none">None</option>
+<option value="newline">New line</option>
+<option value="colon">Colon</option>
+<option value="comma">Comma</option>
+</select>
+</label>
+<label for="hex-case">Case
+<select id="hex-case" aria-label="Hex letter case">
+<option value="upper">Uppercase</option>
+<option value="lower">Lowercase</option>
+</select>
+</label>
+<label for="hex-prefix">Prefix
+<select id="hex-prefix" aria-label="Prefix before each byte">
+<option value="none">None</option>
+<option value="0x">0x</option>
+<option value="backslash-x">\x</option>
+</select>
+</label>
 </div>
+<div id="hex-table-wrap" style="display:none">
+<h3>Character Table</h3>
+<table class="sp-ref-table" aria-label="Character table">
+<thead><tr><th>Character</th><th>Decimal</th><th>Hex</th></tr></thead>
+<tbody id="hex-table-body"></tbody>
+</table>
+</div>
+<div class="button-group">
+<button onclick="convertToHex()">
+        Convert to Hex
+       </button>
+<button onclick="copyToClipboard()" id="hex-copy-btn">
+        Copy Hex
+       </button>
+<button onclick="downloadResult()" id="hex-download-btn">
+        Download .txt
+       </button>
+<button onclick="useAsInput()">
+        Use as Input
+       </button>
+<button onclick="trySample()">
+        Try Sample
+       </button>
+<button onclick="clearFields()">
+        Clear
+       </button>
+</div>
+</section>
 <!-- Informational content container -->
+</main></div>
+
 
 <script>
-        // Function: convertToHex
-    function convertToHex() {
-        // DOM element manipulation
-            const inputText = document.getElementById('inputText').value;
-        // DOM element manipulation
-            const outputDiv = document.getElementById('output');
-        // DOM element manipulation
-            const errorDiv = document.getElementById('error');
+        let hexDirection = 'encode';
 
-            if (!inputText.trim()) {
-                errorDiv.style.display = 'block';
-                outputDiv.textContent = 'Hex output will appear here...';
+        function hexBytes(text) {
+            return new TextEncoder().encode(text);
+        }
+
+        function hexByteToHex(byte) {
+            const h = byte.toString(16).padStart(2, '0');
+            return document.getElementById('hex-case').value === 'lower' ? h : h.toUpperCase();
+        }
+
+        function hexSeparator() {
+            const v = document.getElementById('hex-sep').value;
+            if (v === 'none') return '';
+            if (v === 'newline') return '\n';
+            if (v === 'colon') return ':';
+            if (v === 'comma') return ', ';
+            return ' ';
+        }
+
+        function hexPrefix() {
+            const v = document.getElementById('hex-prefix').value;
+            if (v === '0x') return '0x';
+            if (v === 'backslash-x') return '\\x';
+            return '';
+        }
+
+        function hexEncode(text) {
+            const bytes = hexBytes(text);
+            const prefix = hexPrefix();
+            const sep = hexSeparator();
+            const parts = [];
+            for (let i = 0; i < bytes.length; i++) {
+                parts.push(prefix + hexByteToHex(bytes[i]));
+            }
+            return parts.join(sep);
+        }
+
+        function hexDecode(text) {
+            let cleaned = text.replace(/[\s,;:\-]/g, '');
+            cleaned = cleaned.replace(/0x/gi, '').replace(/\\x/gi, '');
+            if (cleaned.length === 0) {
+                return { error: 'Type hex code first — only the digits 0–9 and the letters A–F.' };
+            }
+            const bad = cleaned.match(/[^0-9a-fA-F]/);
+            if (bad) {
+                return { error: '“' + bad[0] + '” is not a hex digit. Hex uses only 0–9 and A–F.' };
+            }
+            if (cleaned.length % 2 !== 0) {
+                return { error: 'The hex code has an odd number of digits — ' + cleaned.length + ' digits were found. Each byte needs exactly two digits.' };
+            }
+            const bytes = new Uint8Array(cleaned.length / 2);
+            for (let i = 0; i < bytes.length; i++) {
+                bytes[i] = parseInt(cleaned.slice(i * 2, i * 2 + 2), 16);
+            }
+            try {
+                return { text: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes), bytes: bytes.length };
+            } catch (e) {
+                return { error: 'Those bytes are not valid UTF-8 text. Check the code and try again.' };
+            }
+        }
+
+        function escapeHexHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderHexTable(text) {
+            const wrap = document.getElementById('hex-table-wrap');
+            const body = document.getElementById('hex-table-body');
+            if (hexDirection !== 'encode' || !text) {
+                wrap.style.display = 'none';
+                body.innerHTML = '';
                 return;
             }
-
-            errorDiv.style.display = 'none';
-            try {
-                const hex = Array.from(new TextEncoder().encode(inputText))
-                    .map(byte => byte.toString(16).padStart(2, '0'))
-                    .join('');
-                outputDiv.textContent = hex.toUpperCase();
-            } catch (e) {
-                errorDiv.textContent = 'An error occurred during conversion.';
-                errorDiv.style.display = 'block';
+            const rows = [];
+            for (const ch of text) {
+                const cp = ch.codePointAt(0);
+                const bytes = hexBytes(ch);
+                const hex = [];
+                for (let i = 0; i < bytes.length; i++) {
+                    hex.push(bytes[i].toString(16).padStart(2, '0').toUpperCase());
+                }
+                let shown = ch;
+                if (ch === ' ') shown = 'space';
+                if (ch === '\n') shown = 'new line';
+                if (ch === '\t') shown = 'tab';
+                rows.push('<tr><td>' + escapeHexHtml(shown) + '</td><td>' + cp + '</td><td>' + hex.join(' ') + '</td></tr>');
             }
+            body.innerHTML = rows.join('');
+            wrap.style.display = 'block';
+        }
+
+        // Function: convertToHex
+        function convertToHex() {
+            const input = document.getElementById('text-input').value;
+            const outputEl = document.getElementById('hex-output');
+            const errorEl = document.getElementById('hex-error');
+            const countsEl = document.getElementById('hex-counts');
+            errorEl.style.display = 'none';
+            errorEl.textContent = '';
+            if (!input) {
+                outputEl.value = '';
+                countsEl.textContent = '';
+                renderHexTable('');
+                return;
+            }
+            if (hexDirection === 'encode') {
+                outputEl.value = hexEncode(input);
+                const byteCount = hexBytes(input).length;
+                const charCount = Array.from(input).length;
+                countsEl.textContent = charCount + ' character' + (charCount === 1 ? '' : 's') + ' · ' + byteCount + ' byte' + (byteCount === 1 ? '' : 's') + ' in UTF-8';
+                renderHexTable(input);
+            } else {
+                const result = hexDecode(input);
+                if (result.error) {
+                    outputEl.value = '';
+                    countsEl.textContent = '';
+                    errorEl.textContent = result.error;
+                    errorEl.style.display = 'block';
+                    renderHexTable('');
+                } else {
+                    outputEl.value = result.text;
+                    const charCount = Array.from(result.text).length;
+                    countsEl.textContent = result.bytes + ' byte' + (result.bytes === 1 ? '' : 's') + ' · ' + charCount + ' character' + (charCount === 1 ? '' : 's');
+                    renderHexTable('');
+                }
+            }
+        }
+
+        function setHexDirection(dir) {
+            hexDirection = dir;
+            const pills = document.querySelectorAll('#hex-dir-pills button');
+            pills[0].classList.toggle('active', dir === 'encode');
+            pills[1].classList.toggle('active', dir === 'decode');
+            document.getElementById('hex-input-label').textContent = dir === 'encode' ? 'Enter Text' : 'Enter Hex';
+            document.getElementById('hex-output-label').textContent = dir === 'encode' ? 'Hex Output' : 'Decoded Text';
+            document.getElementById('text-input').placeholder = dir === 'encode' ? 'Type or paste your text here...' : 'Paste hex code here, for example 48 65 6C 6C 6F...';
+            document.getElementById('hex-output').placeholder = dir === 'encode' ? 'Hex code will appear here...' : 'Decoded text will appear here...';
+            document.getElementById('hex-copy-btn').textContent = dir === 'encode' ? 'Copy Hex' : 'Copy Text';
+            convertToHex();
         }
 
         // Function: copyToClipboard
         function copyToClipboard() {
-        // DOM element manipulation
-            const outputText = document.getElementById('output').textContent;
-            if (outputText && outputText !== 'Hex output will appear here...') {
-                navigator.clipboard.writeText(outputText)
-                    .then(() => {
-                        alert('Hex copied to clipboard!');
-                    })
-                    .catch(() => {
-                        alert('Failed to copy to clipboard.');
-                    });
+            const outputEl = document.getElementById('hex-output');
+            const btn = document.getElementById('hex-copy-btn');
+            const done = function () {
+                const old = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = old; }, 1500);
+            };
+            const fallbackHexCopy = function () {
+                outputEl.select();
+                try {
+                    document.execCommand('copy');
+                    done();
+                } catch (err) {
+                    alert('Failed to copy.');
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(outputEl.value).then(done, fallbackHexCopy);
             } else {
-                alert('Nothing to copy!');
+                fallbackHexCopy();
             }
+        }
+
+        function downloadResult() {
+            const outputEl = document.getElementById('hex-output');
+            if (!outputEl.value) return;
+            const blob = new Blob([outputEl.value], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = hexDirection === 'encode' ? 'hex-output.txt' : 'decoded-text.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+
+        function useAsInput() {
+            const outputEl = document.getElementById('hex-output');
+            if (!outputEl.value) return;
+            document.getElementById('text-input').value = outputEl.value;
+            convertToHex();
+        }
+
+        function trySample() {
+            setHexDirection('encode');
+            document.getElementById('text-input').value = 'Hello, World!';
+            convertToHex();
         }
 
         // Function: clearFields
         function clearFields() {
-        // DOM element manipulation
-            document.getElementById('inputText').value = '';
-        // DOM element manipulation
-            document.getElementById('output').textContent = 'Hex output will appear here...';
-        // DOM element manipulation
-            document.getElementById('error').style.display = 'none';
+            document.getElementById('text-input').value = '';
+            document.getElementById('hex-output').value = '';
+            document.getElementById('hex-counts').textContent = '';
+            const errorEl = document.getElementById('hex-error');
+            errorEl.style.display = 'none';
+            errorEl.textContent = '';
+            renderHexTable('');
         }
+
+        document.getElementById('text-input').addEventListener('input', convertToHex);
+        document.getElementById('hex-sep').addEventListener('change', convertToHex);
+        document.getElementById('hex-case').addEventListener('change', convertToHex);
+        document.getElementById('hex-prefix').addEventListener('change', convertToHex);
    </script>
+
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
     
@@ -742,7 +962,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Text to Hex Converter Overview">
-        <p class="sp-summary-text">Hexadecimal, or hex, is base 16: the digits 0 to 9, then A to F for the values 10 to 15. Two hex digits hold exactly one byte. To convert text to hex, this converter writes each UTF-8 byte as two hex digits — A is 65, which is 41 in hex.</p>
+        <p class="sp-summary-text">Hexadecimal, or hex, is base 16: the digits 0 to 9, then A to F for the values 10 to 15. Two hex digits hold exactly one byte. FreeonTools' Text to Hex Converter writes each UTF-8 byte as two hex digits — A is 65, which is 41 in hex — and reads hex back into text.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -754,27 +974,35 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Text to Hex Converter Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> A real example: Hello</h3>
-            <p>Type Hello into the Text to Hex Converter and you get 48656C6C6F. H is 48, e is 65, l is 6C, l is 6C again, and o is 6F — five letters, ten hex digits, no spaces.</p>
+            <p>Type Hello into FreeonTools' Text to Hex Converter and you get 48 65 6C 6C 6F. H is 48, e is 65, l is 6C, l is 6C again, and o is 6F — five letters, ten hex digits, with a space between bytes.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> How a letter becomes hex</h3>
-            <p>Take the letter’s code and divide it by 16. The whole-number answer is the first hex digit and the remainder is the second: A is 65, and 65 divided by 16 is 4 remainder 1.</p>
+            <p>FreeonTools' Text to Hex Converter takes the letter’s code and divides it by 16. The whole-number answer is the first hex digit and the remainder is the second: A is 65, and 65 divided by 16 is 4 remainder 1.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Uppercase, with no spaces</h3>
-            <p>This converter prints uppercase hex with no spaces or 0x prefixes: Hi comes out as 4869, not 48 69. For the same letters as 0s and 1s, try the <a href="https://www.freeontools.com/text-to-binary-converter">text to binary converter</a>.</p>
+            <p>FreeonTools' Text to Hex Converter prints uppercase hex with a space between bytes by default: Hi comes out as 48 69. Change the separator to None for 4869, pick the 0x prefix for 0x48, 0x69, or switch to lower case for 48 69. For the same letters as 0s and 1s, try the <a href="https://www.freeontools.com/text-to-binary-converter">text to binary converter</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Emoji convert as UTF-8</h3>
-            <p>Emoji convert correctly here. A 😊 comes out as F09F988A, its four UTF-8 bytes — the tool encodes text as UTF-8.</p>
+            <p>Emoji convert correctly in FreeonTools' Text to Hex Converter. A 😊 comes out as F0 9F 98 8A, its four UTF-8 bytes — the tool encodes text as UTF-8.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Accented letters take two bytes</h3>
-            <p>É comes out as C389, its two UTF-8 bytes — lowercase é is C3A9.</p>
+            <p>É comes out as C3 89, its two UTF-8 bytes — lowercase é is C3 A9 — in FreeonTools' Text to Hex Converter.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, private and instant</h3>
-            <p>It is free with no signup, and it runs entirely in your browser. Nothing you type is uploaded or stored. Base64 packs the same bytes shorter — see the <a href="https://www.freeontools.com/base64-encoder-decoder">Base64 encoder</a>.</p>
+            <p>FreeonTools' Text to Hex Converter is free with no signup, and it runs entirely in your browser. Nothing you type is uploaded or stored. Base64 packs the same bytes shorter — see the <a href="https://www.freeontools.com/base64-encoder-decoder">Base64 encoder</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exchange-alt"></i> Hex back to text, in the same box</h3>
+            <p>Switch to Hex &rarr; Text and FreeonTools' Text to Hex Converter reads hex back into words. Paste spaced bytes like 48 65 6C 6C 6F, one unbroken stream like 48656C6C6F, or 0x48, 0x69 — the decoder reads them all, and it says so plainly when a digit is not hex or the bytes are not valid UTF-8.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-table"></i> A full example: Hello, World!</h3>
+            <p>Type Hello, World! and FreeonTools' Text to Hex Converter returns 13 bytes: 48 65 6C 6C 6F 2C 20 57 6F 72 6C 64 21. The comma is 44, the space is 32 and the ! is 33. Under the output, the character table lists every character with its decimal code and its hex — H is 72, 48 in hex — and the line above the table counts your characters and bytes.</p>
         </div>
     </section>
 
@@ -784,10 +1012,10 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Text to Hex Converter</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type or paste your text into the input box.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Convert to Hex.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the output: two uppercase hex digits per byte, with no spaces.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy Result to copy the whole string.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Clear to empty the boxes and convert something else.</span></li>
+                <li><span class="sp-step-num">2</span><span>The hex appears as you type — two digits per byte, separated by spaces. The Convert to Hex button still works if you prefer it.</span></li>
+                <li><span class="sp-step-num">3</span><span>Change the separator to None for one unbroken stream, pick the 0x or \x prefix, switch to lower case, or switch to Hex &rarr; Text to decode.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the character table under the output: each row shows the character, its decimal code and its hex.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Copy Hex to copy the result, or Download .txt to save it. Clear empties both boxes.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -821,7 +1049,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter text to convert to hex.…</text>
                     <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">ACTION</text>
                     <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
-                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Convert to Hex / Copy Result</text>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Convert to Hex / Copy Hex</text>
                     <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
                     <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
                     <!-- Right Live Status Panel -->
@@ -829,10 +1057,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
                     <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
                     <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
-                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">6</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -859,6 +1087,11 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Direction</td><td>Text &rarr; Hex / Hex &rarr; Text</td></tr>
+                    <tr><td>Separator</td><td>Space / None / New line / Colon / Comma</td></tr>
+                    <tr><td>Case</td><td>Uppercase / Lowercase</td></tr>
+                    <tr><td>Prefix</td><td>None / 0x / \x</td></tr>
+                    <tr><td>Live preview</td><td>Yes &mdash; as you type</td></tr>
                 </tbody>
             </table>
         </div>
@@ -876,7 +1109,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <rect x="54" y="62" width="94" height="22" rx="5" fill="#fff7ed"/>
                 <text x="101" y="76" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Convert to Hex</text>
                 <rect x="54" y="92" width="94" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
-                <text x="101" y="106" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Copy Result</text>
+                <text x="101" y="106" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Copy Hex</text>
                 <rect x="54" y="124" width="66" height="14" rx="4" fill="#ffedd5"/>
                 <text x="87" y="134" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">1. Configure</text>
 
@@ -925,8 +1158,8 @@ gtag('config', 'G-0JHCW4E0ET');
             </svg>
         </div>
         <div class="sp-showcase-copy">
-            <h2>Built for Fast Results with Text to Hex Converter</h2>
-            <p>Use Text to Hex Converter with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
+            <h2>Built for Fast Results with FreeonTools' Text to Hex Converter</h2>
+            <p>Choose a direction, a separator and a case, type your text, and FreeonTools' Text to Hex Converter turns it into hex as you type.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -935,7 +1168,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-showcase sp-mobile-flip" aria-label="Text to Hex Converter Browser Privacy">
         <div class="sp-showcase-copy">
             <h2>Private, Instant &amp; 100% Browser-Based</h2>
-            <p>All calculations and processing in Text to Hex Converter run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
+            <p>All calculations and processing in FreeonTools' Text to Hex Converter run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
             <p>Use it confidently for personal, academic, or work projects with zero waiting, no registration, and full control over your data.</p>
         </div>
         <div class="sp-showcase-plain sp-showcase-visual">
@@ -972,6 +1205,22 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <section id="hex-formats" aria-label="Text to Hex Converter Output Formats">
+        <h2>One word, five ways to write it</h2>
+        <p style="margin-bottom:16px">FreeonTools' Text to Hex Converter keeps the same bytes whatever you pick — only the writing changes. Here is the word Hello in every format FreeonTools' Text to Hex Converter offers.</p>
+        <table class="sp-ref-table" aria-label="Hex output formats for Hello">
+            <thead><tr><th>Format</th><th>Output</th></tr></thead>
+            <tbody>
+                <tr><td>Space, upper case (default)</td><td>48 65 6C 6C 6F</td></tr>
+                <tr><td>Nothing between</td><td>48656C6C6F</td></tr>
+                <tr><td>Colon</td><td>48:65:6C:6C:6F</td></tr>
+                <tr><td>Comma, with 0x prefix</td><td>0x48, 0x65, 0x6C, 0x6C, 0x6F</td></tr>
+                <tr><td>\x prefix, nothing between, lower case</td><td>\x48\x65\x6c\x6c\x6f</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:16px">Worked example: “Hello, World!” is 13 characters and 13 bytes, so FreeonTools' Text to Hex Converter returns 48 65 6C 6C 6F 2C 20 57 6F 72 6C 64 21. Switch the separator to None and the same bytes read 48656C6C6F2C20576F726C6421. Paste either form back in Hex &rarr; Text mode and the words come back exactly.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Text to Hex Converter FAQs">
         <h2>Text to Hex Converter FAQs</h2>
@@ -980,14 +1229,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I convert emojis or non-English characters?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. An emoji comes out as its UTF-8 bytes — 😊 becomes F09F988A — and é becomes C3A9.</div>
+            <div class="sp-faq-ans">Yes. An emoji comes out as its UTF-8 bytes — 😊 becomes F0 9F 98 8A — and é becomes C3 A9.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Is the hex output case-sensitive?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. Hex values are the same in upper and lower case. This converter always prints uppercase, so Hi comes out as 4869.</div>
+            <div class="sp-faq-ans">No. Hex values are the same in upper and lower case. FreeonTools' Text to Hex Converter prints uppercase by default — Hello comes out as 48 65 6C 6C 6F — and the Case menu switches it to lower case, 48 65 6c 6c 6f.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1001,7 +1250,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I decode hex back to text?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not on this page — the Text to Hex Converter only goes from text to hex. Split your hex into pairs, turn each pair into its character, and read the text back.</div>
+            <div class="sp-faq-ans">Yes. Switch to Hex → Text and FreeonTools' Text to Hex Converter reads the hex back into words. It accepts spaces, commas, colons, new lines or no separator at all, and 0x or \x prefixes. If a digit is not hex, or the bytes are not valid UTF-8, it says so instead of guessing.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1010,7 +1259,93 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. You can paste a word, a paragraph or a whole page, and it turns it into one long hex string.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What separator and prefix should I use?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It depends on where the hex is going. Spaces are easiest to read by eye. No separator is the compact form most tools expect. The 0x prefix with commas pastes straight into a C, Java or JavaScript array, and \x with no separator is how string escapes are written. FreeonTools' Text to Hex Converter keeps the same bytes whatever you pick — only the writing changes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does one letter sometimes take two hex digits and sometimes four?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Because FreeonTools' Text to Hex Converter writes UTF-8 bytes, not letters. An English letter is one byte, so two hex digits. An accented letter like é is two bytes, so four digits — C3 A9. An emoji is four bytes, so eight digits — 😀 is F0 9F 98 80.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the character table show?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Under the output, FreeonTools' Text to Hex Converter lists every character you typed with its decimal code and its hex bytes. H is 72, 48 in hex. The line above the table counts your characters and bytes, so Café reads 4 characters · 5 bytes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is hex the same as encryption?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. Hex only writes the same bytes in a different form — anyone can read them back, and FreeonTools' Text to Hex Converter does exactly that in Hex → Text mode. It is not encryption, and it does not hide your text. Never paste a password or a secret key into any converter.</div>
+        </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I convert emojis or non-English characters?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. An emoji comes out as its UTF-8 bytes — 😊 becomes F0 9F 98 8A — and é becomes C3 A9."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is the hex output case-sensitive?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Hex values are the same in upper and lower case. FreeonTools' Text to Hex Converter prints uppercase by default — Hello comes out as 48 65 6C 6C 6F — and the Case menu switches it to lower case, 48 65 6c 6c 6f."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between hex and Base64?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Both write the same bytes in different ways. Hex uses two characters per byte, so it is easy to read and check by eye. Base64 packs three bytes into four characters, so it is shorter."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I decode hex back to text?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Switch to Hex → Text and FreeonTools' Text to Hex Converter reads the hex back into words. It accepts spaces, commas, colons, new lines or no separator at all, and 0x or \\x prefixes. If a digit is not hex, or the bytes are not valid UTF-8, it says so instead of guessing."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a length limit?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. You can paste a word, a paragraph or a whole page, and it turns it into one long hex string."}
+    },
+    {
+      "@type": "Question",
+      "name": "What separator and prefix should I use?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It depends on where the hex is going. Spaces are easiest to read by eye. No separator is the compact form most tools expect. The 0x prefix with commas pastes straight into a C, Java or JavaScript array, and \\x with no separator is how string escapes are written. FreeonTools' Text to Hex Converter keeps the same bytes whatever you pick — only the writing changes."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why does one letter sometimes take two hex digits and sometimes four?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Because FreeonTools' Text to Hex Converter writes UTF-8 bytes, not letters. An English letter is one byte, so two hex digits. An accented letter like é is two bytes, so four digits — C3 A9. An emoji is four bytes, so eight digits — 😀 is F0 9F 98 80."}
+    },
+    {
+      "@type": "Question",
+      "name": "What does the character table show?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Under the output, FreeonTools' Text to Hex Converter lists every character you typed with its decimal code and its hex bytes. H is 72, 48 in hex. The line above the table counts your characters and bytes, so Café reads 4 characters · 5 bytes."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is hex the same as encryption?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Hex only writes the same bytes in a different form — anyone can read them back, and FreeonTools' Text to Hex Converter does exactly that in Hex → Text mode. It is not encryption, and it does not hide your text. Never paste a password or a secret key into any converter."}
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: ASCII values follow the ASCII standard — A is 65, H is 72, space is 32. UTF-8 byte rules follow RFC 3629: é is two bytes and an emoji is four. A byte order mark (EF BB BF) decodes back to the invisible character U+FEFF. FreeonTools' Text to Hex Converter writes UTF-8 by default.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

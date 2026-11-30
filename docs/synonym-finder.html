@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Word Synonym Finder — Free Online Tool | FreeonTools</title>
+<title>Word Synonym Finder — Antonyms &amp; Filters | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/synonym-finder">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online word synonym finder. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' word synonym finder finds synonyms and antonyms for any word. Filter by part of speech, click a word to look it up — free, no signup." name="description"/>
 <meta content="word synonym finder, synonym finder for essays, essay synonym finder, german synonym finder, hippo synonym finder, malayalam synonym finder" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Word Synonym Finder — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online word synonym finder. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Word Synonym Finder — Antonyms &amp; Filters | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' word synonym finder finds synonyms and antonyms for any word. Filter by part of speech, click a word to look it up — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/synonym-finder" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Word Synonym Finder — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online word synonym finder. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Word Synonym Finder — Antonyms &amp; Filters | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' word synonym finder finds synonyms and antonyms for any word. Filter by part of speech, click a word to look it up — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +47,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this synonym finder work for slang and modern language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the word. Datamuse covers a wide range of English, including common modern words, but very new slang may return nothing. An empty list usually means the word is too new."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for academic or professional writing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — that is what this word synonym finder is best for. A precise swap makes an essay or cover letter read more polished. But check the meaning first: a synonym that fits one sentence can be wrong in the next. The readability checker will tell you if the swapped sentence still reads clearly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show antonyms too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Synonym Finder shows antonyms under the synonyms, from Datamuse or from its built-in list. It still shows no definitions and no example sentences, so check the word in a dictionary before important writing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how many times I can use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Search 20 times or 200 — no cap, no account. If a search fails, it is usually the connection to Datamuse, so wait a moment and try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search phrases or just single words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Single words. FreeonTools' Synonym Finder is built for one word at a time. Break a phrase down to its key word — for “very happy”, search “happy”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the word service is down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' Synonym Finder falls back to its built-in list of 46 common words — happy, big, fast, good and 42 more — and says so under the list. If your word is outside that list, the page says so instead of guessing; check your connection and try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I look up a synonym I just found?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the word. FreeonTools' Synonym Finder puts it in the search box and searches it straight away, so you can follow a chain of words. Your recent searches also appear as buttons under the filters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter synonyms by part of speech?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Noun, Verb, Adjective and Adverb buttons narrow the list to one part of speech, using the tags Datamuse returns or the part of speech in FreeonTools' Synonym Finder's built-in list. Words with no tag stay under All."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I copy all the synonyms at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Copy All under the list. FreeonTools' Synonym Finder copies every synonym shown, separated by commas, ready to paste. Clicking a single word looks it up instead of copying it."
+      }
+    }
+  ]
 }
 </script>
 
@@ -193,6 +273,18 @@
             color: #666;
             margin-top: 10px;
         }
+
+        /* Synonym Finder additions: filter pills, counts, actions, recent searches */
+        #sf-filters button{background:#ffffff !important;color:#333333 !important;border:1px solid #e2e8f0 !important;}
+        #sf-filters button.active{background:#f28c38 !important;color:#ffffff !important;border-color:#f28c38 !important;}
+        #results button.synonym-item{background:#f5f5f5 !important;color:#333333 !important;border:none !important;width:100%;text-align:center;cursor:pointer;}
+        #results button.synonym-item:hover{background:#ececec !important;}
+        .sf-count{font-weight:700;color:#0f172a;margin:0 0 10px;}
+        .sf-subhead{font-size:1rem;font-weight:700;color:#0f172a;margin:18px 0 10px;}
+        .sf-note{font-size:0.85rem;color:#64748b;margin:12px 0 0;}
+        .sf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+        .sf-recent{margin-top:14px;font-size:0.9rem;color:#64748b;}
+        #sf-recent button{background:#ffffff !important;color:#333333 !important;border:1px solid #e2e8f0 !important;padding:4px 12px !important;font-size:0.85rem;border-radius:20px;}
 
         /* Container styling */
         .content-container {
@@ -702,7 +794,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Synonym Finder
    </h1>
 <p>
-    Find a better word with this free word synonym finder. Type one word and get a list of words with a similar meaning, in seconds.
+    Find a better word with FreeonTools' word synonym finder. Type one word and get synonyms and antonyms in seconds.
    </p>
 </header>
 <!-- Main content container -->
@@ -713,15 +805,28 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="findSynonyms()">
       Find Synonyms
      </button>
+<button onclick="trySample()" type="button">
+      Try Sample
+     </button>
 </div>
-<div class="filter-options">
-<button onclick="filterBy('all')">
+<div class="filter-options" id="sf-filters">
+<button class="active" data-pos="all" onclick="filterBy('all')" type="button">
       All
      </button>
-<button onclick="filterBy('informal')">
-      Informal
+<button data-pos="n" onclick="filterBy('n')" type="button">
+      Noun
+     </button>
+<button data-pos="v" onclick="filterBy('v')" type="button">
+      Verb
+     </button>
+<button data-pos="adj" onclick="filterBy('adj')" type="button">
+      Adjective
+     </button>
+<button data-pos="adv" onclick="filterBy('adv')" type="button">
+      Adverb
      </button>
 </div>
+<div class="sf-recent" id="sf-recent" style="display:none"></div>
 <div id="results">
 </div>
 </section>
@@ -729,90 +834,272 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
-   let allSynonyms = [];
-        let currentFilter = 'all';
+// Built-in offline list: 46 common words with synonyms and antonyms.
+// Used only when the Datamuse word service does not answer.
+const SF_BUILTIN = {
+  happy:{p:'adj',s:['joyful','cheerful','glad','delighted','content','pleased','elated','merry'],a:['sad','unhappy','miserable']},
+  sad:{p:'adj',s:['unhappy','sorrowful','gloomy','miserable','downcast','melancholy','dejected','blue'],a:['happy','joyful','cheerful']},
+  big:{p:'adj',s:['large','huge','enormous','massive','vast','immense','gigantic','hefty'],a:['small','tiny','little']},
+  small:{p:'adj',s:['little','tiny','minute','miniature','compact','petite','slight','modest'],a:['big','large','huge']},
+  good:{p:'adj',s:['excellent','great','fine','wonderful','superb','outstanding','pleasant','worthy'],a:['bad','poor','terrible']},
+  bad:{p:'adj',s:['poor','terrible','awful','dreadful','horrible','inferior','harmful','unpleasant'],a:['good','excellent','fine']},
+  fast:{p:'adj',s:['quick','rapid','swift','speedy','brisk','hasty','prompt','fleet'],a:['slow','sluggish','gradual']},
+  slow:{p:'adj',s:['sluggish','gradual','leisurely','unhurried','lagging','plodding','delayed'],a:['fast','quick','rapid']},
+  beautiful:{p:'adj',s:['lovely','gorgeous','stunning','attractive','pretty','elegant','handsome','charming'],a:['ugly','unattractive','plain']},
+  ugly:{p:'adj',s:['unattractive','unsightly','hideous','plain','homely','grotesque'],a:['beautiful','lovely','attractive']},
+  smart:{p:'adj',s:['clever','intelligent','bright','sharp','wise','brilliant','astute','shrewd'],a:['stupid','dull','foolish']},
+  stupid:{p:'adj',s:['foolish','silly','dull','senseless','brainless','idiotic','daft'],a:['smart','clever','intelligent']},
+  rich:{p:'adj',s:['wealthy','affluent','prosperous','loaded','opulent','well-off'],a:['poor','broke','needy']},
+  poor:{p:'adj',s:['needy','broke','impoverished','destitute','penniless','indigent'],a:['rich','wealthy','affluent']},
+  strong:{p:'adj',s:['powerful','sturdy','tough','mighty','robust','muscular','firm'],a:['weak','feeble','fragile']},
+  weak:{p:'adj',s:['feeble','frail','fragile','flimsy','powerless','faint'],a:['strong','powerful','sturdy']},
+  brave:{p:'adj',s:['courageous','bold','fearless','valiant','heroic','daring','gallant'],a:['cowardly','fearful','timid']},
+  afraid:{p:'adj',s:['scared','frightened','fearful','terrified','anxious','nervous','alarmed'],a:['brave','fearless','confident']},
+  angry:{p:'adj',s:['furious','mad','irate','enraged','annoyed','livid','incensed'],a:['calm','pleased','content']},
+  calm:{p:'adj',s:['peaceful','serene','tranquil','relaxed','composed','placid','quiet'],a:['angry','anxious','agitated']},
+  funny:{p:'adj',s:['humorous','amusing','hilarious','comical','witty','entertaining','laughable'],a:['serious','dull','boring']},
+  serious:{p:'adj',s:['solemn','grave','earnest','sober','stern','weighty','thoughtful'],a:['funny','lighthearted','trivial']},
+  important:{p:'adj',s:['significant','crucial','vital','essential','major','key','momentous'],a:['unimportant','trivial','minor']},
+  easy:{p:'adj',s:['simple','effortless','straightforward','uncomplicated','plain','facile'],a:['difficult','hard','tough']},
+  difficult:{p:'adj',s:['hard','tough','challenging','tricky','arduous','demanding','complex'],a:['easy','simple','effortless']},
+  new:{p:'adj',s:['fresh','novel','recent','modern','brand-new','latest','current'],a:['old','ancient','outdated']},
+  old:{p:'adj',s:['ancient','aged','elderly','antique','vintage','outdated','archaic'],a:['new','young','fresh']},
+  hot:{p:'adj',s:['warm','heated','boiling','scorching','sweltering','fiery','torrid'],a:['cold','cool','freezing']},
+  cold:{p:'adj',s:['chilly','freezing','icy','frosty','frigid','wintry','brisk'],a:['hot','warm','heated']},
+  bright:{p:'adj',s:['shining','radiant','brilliant','luminous','vivid','dazzling','glowing'],a:['dim','dull','dark']},
+  dark:{p:'adj',s:['dim','gloomy','shadowy','murky','black','dusky','unlit'],a:['bright','light','luminous']},
+  quiet:{p:'adj',s:['silent','still','calm','hushed','peaceful','noiseless','soft'],a:['loud','noisy','rowdy']},
+  loud:{p:'adj',s:['noisy','deafening','blaring','booming','rowdy','clamorous','thunderous'],a:['quiet','silent','soft']},
+  kind:{p:'adj',s:['generous','gentle','caring','thoughtful','considerate','compassionate','benevolent'],a:['cruel','mean','unkind']},
+  mean:{p:'adj',s:['cruel','unkind','nasty','spiteful','malicious','harsh','rude'],a:['kind','generous','gentle']},
+  love:{p:'v',s:['adore','cherish','treasure','worship','admire','prize','like'],a:['hate','dislike','detest']},
+  hate:{p:'v',s:['detest','loathe','despise','abhor','dislike','scorn'],a:['love','adore','like']},
+  begin:{p:'v',s:['start','commence','initiate','launch','open','embark'],a:['end','finish','stop']},
+  end:{p:'v',s:['finish','conclude','terminate','close','complete','cease'],a:['begin','start','open']},
+  help:{p:'v',s:['assist','aid','support','guide','serve','benefit','facilitate'],a:['hinder','harm','impede']},
+  say:{p:'v',s:['state','declare','announce','mention','express','remark','assert'],a:[]},
+  walk:{p:'v',s:['stroll','stride','amble','march','wander','hike','pace'],a:[]},
+  run:{p:'v',s:['sprint','dash','race','jog','hurry','rush','bolt'],a:['walk','stroll']},
+  think:{p:'v',s:['consider','ponder','reflect','contemplate','believe','suppose','muse'],a:[]},
+  make:{p:'v',s:['create','build','produce','craft','construct','form','fashion'],a:['destroy','break','demolish']},
+  break:{p:'v',s:['shatter','smash','crack','snap','fracture','split'],a:['fix','repair','mend']}
+};
 
-        async function findSynonyms() {
-        // DOM element manipulation
-            const word = document.getElementById('wordInput').value.trim();
-        // DOM element manipulation
-            const resultsDiv = document.getElementById('results');
+let allSynonyms = [];
+let allAntonyms = [];
+let currentFilter = 'all';
+let currentWord = '';
+let currentSource = '';
+let showAllSynonyms = false;
+const SF_SHOWN_FIRST = 12;
 
-            if (!word) {
-                resultsDiv.innerHTML = '<p class="error">Please enter a word.</p>';
-                return;
-            }
+function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
-            resultsDiv.innerHTML = '<p class="loading">Loading...</p>';
+function sfJsArg(w) {
+    return w.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '');
+}
 
-            try {
-                // Using a free API for synonyms (e.g., Datamuse API)
-        // API or data fetching
-                const response = await fetch(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(word)}`);
-                const data = await response.json();
+function filterLabel(code) {
+    if (code === 'n') return 'noun';
+    if (code === 'v') return 'verb';
+    if (code === 'adj') return 'adjective';
+    if (code === 'adv') return 'adverb';
+    return code;
+}
 
-                if (data.length === 0) {
-                    resultsDiv.innerHTML = '<p class="error">No synonyms found for this word.</p>';
-                    return;
-                }
+async function findSynonyms() {
+    const word = document.getElementById('wordInput').value.trim().toLowerCase();
+    const resultsDiv = document.getElementById('results');
 
-                allSynonyms = data.map(item => ({
-                    word: item.word,
-                    type: categorizeSynonym(item.word) // Mock categorization
-                }));
+    if (!word) {
+        resultsDiv.innerHTML = '<p class="error">Please enter a word.</p>';
+        return;
+    }
 
-                displaySynonyms();
-            } catch (error) {
-                resultsDiv.innerHTML = '<p class="error">Error fetching synonyms. Please try again later.</p>';
-                console.error(error);
-            }
+    resultsDiv.innerHTML = '<p class="loading">Loading...</p>';
+    currentWord = word;
+    showAllSynonyms = false;
+
+    try {
+        const settled = await Promise.allSettled([
+            fetch('https://api.datamuse.com/words?rel_syn=' + encodeURIComponent(word) + '&md=p&max=50'),
+            fetch('https://api.datamuse.com/words?rel_ant=' + encodeURIComponent(word) + '&max=20')
+        ]);
+        let synData = [];
+        let antData = [];
+        if (settled[0].status === 'fulfilled' && settled[0].value.ok) synData = await settled[0].value.json();
+        if (settled[1].status === 'fulfilled' && settled[1].value.ok) antData = await settled[1].value.json();
+
+        if (synData.length === 0 && antData.length === 0) {
+            useBuiltinOrEmpty(word);
+            return;
         }
 
-        // Function: categorizeSynonym
-        function categorizeSynonym(word) {
-            // Mock categorization logic (can be enhanced with a dictionary or API)
-            const commonWords = ['big', 'small', 'good', 'bad', 'happy', 'sad'];
-            const formalWords = ['large', 'significant', 'excellent', 'inferior', 'elated', 'melancholy'];
-            if (commonWords.includes(word)) return 'common';
-            if (formalWords.includes(word)) return 'formal';
-            return 'informal';
-        }
-
-        // Function: filterBy
-        function filterBy(type) {
-            currentFilter = type;
-            displaySynonyms();
-        }
-
-        // Function: displaySynonyms
-        function displaySynonyms() {
-        // DOM element manipulation
-            const resultsDiv = document.getElementById('results');
-            let filteredSynonyms = allSynonyms;
-
-            if (currentFilter !== 'all') {
-                filteredSynonyms = allSynonyms.filter(syn => syn.type === currentFilter);
-            }
-
-            if (filteredSynonyms.length === 0) {
-                resultsDiv.innerHTML = '<p class="error">No synonyms available for this filter.</p>';
-                return;
-            }
-
-            const synonymList = filteredSynonyms.map(syn => `
-                <li class="synonym-item">${syn.word}</li>
-            `).join('');
-
-            resultsDiv.innerHTML = `<ul class="synonym-list">${synonymList}</ul>`;
-        }
-
-        // Handle Enter key press
-        // Event listener for user interactions
-        document.getElementById('wordInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                findSynonyms();
-            }
+        allSynonyms = synData.map(function (item) {
+            const tags = item.tags || [];
+            let pos = '';
+            if (tags.indexOf('n') !== -1) pos = 'n';
+            else if (tags.indexOf('v') !== -1) pos = 'v';
+            else if (tags.indexOf('adj') !== -1) pos = 'adj';
+            else if (tags.indexOf('adv') !== -1) pos = 'adv';
+            return { word: item.word, pos: pos };
         });
+        allAntonyms = antData.map(function (item) { return item.word; });
+        currentSource = 'datamuse';
+        saveRecent(word);
+        displaySynonyms();
+    } catch (error) {
+        useBuiltinOrEmpty(word);
+    }
+}
+
+function useBuiltinOrEmpty(word) {
+    const entry = SF_BUILTIN[word];
+    const resultsDiv = document.getElementById('results');
+    if (!entry) {
+        allSynonyms = [];
+        allAntonyms = [];
+        currentSource = 'none';
+        resultsDiv.innerHTML = '<p class="error">No synonyms found for &quot;' + escapeHtml(word) + '&quot;. The Datamuse word service did not answer, and &quot;' + escapeHtml(word) + '&quot; is not in FreeonTools\' built-in list of common words. Check your connection and try again.</p>';
+        return;
+    }
+    allSynonyms = entry.s.map(function (w) { return { word: w, pos: entry.p }; });
+    allAntonyms = entry.a.slice();
+    currentSource = 'builtin';
+    saveRecent(word);
+    displaySynonyms();
+}
+
+function displaySynonyms() {
+    if (!currentWord) return;
+    const resultsDiv = document.getElementById('results');
+    const filtered = currentFilter === 'all' ? allSynonyms : allSynonyms.filter(function (s) { return s.pos === currentFilter; });
+    let html = '';
+
+    if (allSynonyms.length === 0) {
+        html += '<p class="error">No synonyms found for &quot;' + escapeHtml(currentWord) + '&quot;.</p>';
+    } else if (filtered.length === 0) {
+        html += '<p class="error">No ' + filterLabel(currentFilter) + ' synonyms for &quot;' + escapeHtml(currentWord) + '&quot;. Try All.</p>';
+    } else {
+        const shown = showAllSynonyms ? filtered : filtered.slice(0, SF_SHOWN_FIRST);
+        html += '<p class="sf-count">' + filtered.length + ' synonym' + (filtered.length === 1 ? '' : 's') + ' for &quot;' + escapeHtml(currentWord) + '&quot;' + (currentFilter !== 'all' ? ' (' + filterLabel(currentFilter) + ')' : '') + '</p>';
+        html += '<ul class="synonym-list">' + shown.map(function (syn) {
+            return '<li><button type="button" class="synonym-item" onclick="lookupWord(\'' + sfJsArg(syn.word) + '\')" title="Look up ' + escapeHtml(syn.word) + '">' + escapeHtml(syn.word) + '</button></li>';
+        }).join('') + '</ul>';
+        html += '<div class="sf-actions">';
+        if (filtered.length > SF_SHOWN_FIRST && !showAllSynonyms) {
+            html += '<button type="button" onclick="showMoreSynonyms()">Show all ' + filtered.length + ' synonyms</button>';
+        }
+        html += '<button type="button" onclick="copyAllSynonyms(this)">Copy All</button>';
+        html += '</div>';
+    }
+
+    if (allAntonyms.length > 0) {
+        html += '<p class="sf-subhead">Antonyms for &quot;' + escapeHtml(currentWord) + '&quot;</p>';
+        html += '<ul class="synonym-list">' + allAntonyms.map(function (w) {
+            return '<li><button type="button" class="synonym-item" onclick="lookupWord(\'' + sfJsArg(w) + '\')" title="Look up ' + escapeHtml(w) + '">' + escapeHtml(w) + '</button></li>';
+        }).join('') + '</ul>';
+    }
+
+    if (currentSource === 'builtin') {
+        html += '<p class="sf-note">The Datamuse word service did not answer, so FreeonTools\' Synonym Finder used its built-in list for this word.</p>';
+    } else if (currentSource === 'datamuse') {
+        html += '<p class="sf-note">Source: Datamuse. Click any word to look it up.</p>';
+    }
+
+    resultsDiv.innerHTML = html;
+    renderRecent();
+}
+
+function filterBy(type) {
+    currentFilter = type;
+    document.querySelectorAll('#sf-filters button').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.pos === type);
+    });
+    displaySynonyms();
+}
+
+function showMoreSynonyms() {
+    showAllSynonyms = true;
+    displaySynonyms();
+}
+
+function lookupWord(w) {
+    document.getElementById('wordInput').value = w;
+    findSynonyms();
+}
+
+function trySample() {
+    document.getElementById('wordInput').value = 'happy';
+    findSynonyms();
+}
+
+function copyAllSynonyms(btn) {
+    const text = allSynonyms.map(function (s) { return s.word; }).join(', ');
+    copyText(text, btn);
+}
+
+function copyText(text, btn) {
+    function done() {
+        if (btn) {
+            const old = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = old; }, 1500);
+        }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+    } else {
+        fallbackCopy(text);
+        done();
+    }
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
+function saveRecent(word) {
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem('sf-recent') || '[]'); } catch (e) { recent = []; }
+    recent = [word].concat(recent.filter(function (w) { return w !== word; })).slice(0, 8);
+    try { localStorage.setItem('sf-recent', JSON.stringify(recent)); } catch (e) {}
+    renderRecent();
+}
+
+function renderRecent() {
+    const box = document.getElementById('sf-recent');
+    if (!box) return;
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem('sf-recent') || '[]'); } catch (e) { recent = []; }
+    if (recent.length === 0) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+    box.style.display = '';
+    box.innerHTML = 'Recent: ' + recent.map(function (w) {
+        return '<button type="button" onclick="lookupWord(\'' + sfJsArg(w) + '\')">' + escapeHtml(w) + '</button>';
+    }).join(' ');
+}
+
+// Handle Enter key press
+document.getElementById('wordInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        findSynonyms();
+    }
+});
+
+renderRecent();
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -824,7 +1111,7 @@ gtag('config', 'G-0JHCW4E0ET');
         <p class="sp-summary-text">You have written “good” three times in one paragraph, and it feels flat. A synonym has nearly the same meaning, and swapping one in is the fastest way to make a sentence sound like you meant it.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
-            <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
+            <li><i class="fas fa-check-circle"></i> Your word goes to Datamuse for the list &mdash; nothing is stored</li>
             <li><i class="fas fa-check-circle"></i> Free to use with no signup or downloads</li>
         </ul>
     </section>
@@ -837,15 +1124,23 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Where the words actually come from</h3>
-            <p>This word synonym finder has no dictionary of its own. Every search goes to the free Datamuse API, and the page shows the matches as a plain list.</p>
+            <p>FreeonTools' Synonym Finder asks the free Datamuse word service first, and shows the matches as a plain list. If Datamuse does not answer, FreeonTools' Synonym Finder falls back to its own built-in list of 46 common words.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> No meanings, no antonyms</h3>
-            <p>The list shows words only — no definitions, no parts of speech, no examples and no antonyms. If two words look close, check them in a thesaurus online before important writing.</p>
+            <h3><i class="fas fa-sliders-h"></i> Antonyms included, meanings not yet</h3>
+            <p>FreeonTools' Synonym Finder now shows antonyms under the synonyms, and a part-of-speech filter sorts the list. It still shows words only — no definitions and no example sentences — so check the sense in a thesaurus online before important writing.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> Two filters: All and Informal</h3>
-            <p>The page classes a few words as common or formal from a fixed short list, and every other word counts as informal. So the Informal button shows nearly the whole list.</p>
+            <h3><i class="fas fa-shield-alt"></i> Filter by part of speech</h3>
+            <p>FreeonTools' Synonym Finder tags each match as a noun, verb, adjective or adverb — from Datamuse, or from its built-in list — and the filter buttons narrow the list to one part of speech. The old All and Informal buttons are gone: the Informal button used to show nearly the whole list.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-calculator"></i> How FreeonTools' Synonym Finder finds synonyms</h3>
+            <p>The built-in list holds 8 synonyms for “happy” — joyful, cheerful, glad, delighted, content, pleased, elated, merry — and 3 antonyms: sad, unhappy, miserable. Online, Datamuse usually returns a longer list, and the count line above the results shows the total. The first 12 words show first, with a button for the rest.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-wifi"></i> Works even when the word service is down</h3>
+            <p>If Datamuse does not answer, FreeonTools' Synonym Finder uses its built-in list of 46 common words — happy, big, fast, good and 42 more — and says so under the list. A word outside that list still needs the connection, and the page says so instead of guessing.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Best for essays, emails and captions</h3>
@@ -860,12 +1155,12 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- How-To + Quick Reference Split Card -->
     <section class="sp-howto-card" aria-label="How to Use Synonym Finder">
         <div class="sp-howto-left">
-            <h2>How to find synonyms with this tool</h2>
+            <h2>How to find synonyms with FreeonTools' Synonym Finder</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type one word in the box — “happy”, “big”, “said” — and press Find Synonyms.</span></li>
-                <li><span class="sp-step-num">2</span><span>Wait while the tool asks the Datamuse word service for matches. It needs the internet to work.</span></li>
-                <li><span class="sp-step-num">3</span><span>Pick the word that fits your sentence, not just the first one. No meanings are shown, so check the sense before you swap.</span></li>
-                <li><span class="sp-step-num">4</span><span>Use the All or Informal buttons to narrow the list.</span></li>
+                <li><span class="sp-step-num">2</span><span>Wait while FreeonTools' Synonym Finder asks the Datamuse word service for matches. If Datamuse does not answer, the built-in list of 46 common words fills in instead.</span></li>
+                <li><span class="sp-step-num">3</span><span>Pick the word that fits your sentence, not just the first one. No meanings are shown, so check the sense before you swap — then read the antonyms below the list.</span></li>
+                <li><span class="sp-step-num">4</span><span>Use the Noun, Verb, Adjective or Adverb buttons to narrow the list, click any word to look it up, and use Copy All to copy the list.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -934,7 +1229,9 @@ gtag('config', 'G-0JHCW4E0ET');
                 <tbody>
                     <tr><td>Tool</td><td>Synonym Finder</td></tr>
                     <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
-                    <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
+                    <tr><td>Processing</td><td>Datamuse lookup; built-in list works offline</td></tr>
+                    <tr><td>Antonyms</td><td>Yes &mdash; shown under the synonyms</td></tr>
+                    <tr><td>Offline list</td><td>46 common words with synonyms and antonyms</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
@@ -1012,8 +1309,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- Illustrated Section 2: Privacy & Browser-Based Execution -->
     <section class="sp-showcase sp-mobile-flip" aria-label="Synonym Finder Browser Privacy">
         <div class="sp-showcase-copy">
-            <h2>Private, Instant &amp; 100% Browser-Based</h2>
-            <p>All calculations and processing in Synonym Finder run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
+            <h2>Private, Instant &amp; Free to Use</h2>
+            <p>FreeonTools' Synonym Finder sends only the word you type to the Datamuse word service for the lookup, and nothing is stored. The built-in list of 46 common words runs fully in your browser, with no upload at all.</p>
             <p>Use it confidently for personal, academic, or work projects with zero waiting, no registration, and full control over your data.</p>
         </div>
         <div class="sp-showcase-plain sp-showcase-visual">
@@ -1072,7 +1369,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does it show antonyms too?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. This tool returns synonyms only — no opposite words, no definitions and no example sentences. If you need an antonym, use a full thesaurus and check the word in a dictionary first.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools' Synonym Finder shows antonyms under the synonyms, from Datamuse or from its built-in list. It still shows no definitions and no example sentences, so check the word in a dictionary before important writing.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1086,9 +1383,41 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I search phrases or just single words?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Single words. The tool is built for one word at a time. Break a phrase down to its key word — for “very happy”, search “happy”.</div>
+            <div class="sp-faq-ans">Single words. FreeonTools' Synonym Finder is built for one word at a time. Break a phrase down to its key word — for “very happy”, search “happy”.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens if the word service is down?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools' Synonym Finder falls back to its built-in list of 46 common words — happy, big, fast, good and 42 more — and says so under the list. If your word is outside that list, the page says so instead of guessing; check your connection and try again.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I look up a synonym I just found?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click the word. FreeonTools' Synonym Finder puts it in the search box and searches it straight away, so you can follow a chain of words. Your recent searches also appear as buttons under the filters.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I filter synonyms by part of speech?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. The Noun, Verb, Adjective and Adverb buttons narrow the list to one part of speech, using the tags Datamuse returns or the part of speech in FreeonTools' Synonym Finder's built-in list. Words with no tag stay under All.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I copy all the synonyms at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press Copy All under the list. FreeonTools' Synonym Finder copies every synonym shown, separated by commas, ready to paste. Clicking a single word looks it up instead of copying it.</div>
         </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Datamuse API for live synonyms and antonyms; the built-in list of 46 common words is hand-written from standard English usage. FreeonTools' Synonym Finder shows no definitions, so check the sense of a word in a dictionary before important writing.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -8,24 +8,24 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Document head with metadata and resources -->
-<title>Facebook Hashtag Generator — Free Online Tool | FreeonTools</title>
+<title>Facebook Hashtag Generator — 6 Platforms | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/hashtag-generator">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online facebook hashtag generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Facebook hashtag generator builds hashtags for Facebook, Instagram, TikTok, X, YouTube and LinkedIn. Pick a style and count, then copy free." name="description"/>
 <meta content="facebook hashtag generator, hashtag generator for facebook, sistrix instagram hashtag generator, tagalog hashtag generator, sistrix hashtag generator, instagram hashtag generator free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Facebook Hashtag Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online facebook hashtag generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Facebook Hashtag Generator — 6 Platforms | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Facebook hashtag generator builds hashtags for Facebook, Instagram, TikTok, X, YouTube and LinkedIn. Pick a style and count, then copy free." property="og:description">
 <meta content="https://www.freeontools.com/hashtag-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Facebook Hashtag Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online facebook hashtag generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Facebook Hashtag Generator — 6 Platforms | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Facebook hashtag generator builds hashtags for Facebook, Instagram, TikTok, X, YouTube and LinkedIn. Pick a style and count, then copy free." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -371,6 +371,12 @@ margin-top: -40px !important;
     box-sizing: border-box;
 margin-top: 15px !important;
 }
+.hg-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.hg-row .category-section{flex:1;min-width:180px;margin-bottom:0;}
+.hg-row .category-section input[type="text"]{width:100%;}
+.hg-hint{font-size:0.9rem;color:#666;margin-bottom:0.75rem;}
+.hg-copied{background-color:#f28c38 !important;color:#fff !important;}
+.hg-note{font-size:13px;color:#64748b;line-height:1.6;text-align:left;max-width:820px;margin:0 auto 8px;}
 </style>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -714,7 +720,7 @@ margin-top: 15px !important;
     Hashtag Generator
    </h1>
 <p>
-    FreeonTools’ facebook hashtag generator turns one keyword into hashtags for your Facebook post — free, with no signup.
+    FreeonTools’ facebook hashtag generator turns one keyword into hashtags for Facebook, Instagram, TikTok, X, YouTube or LinkedIn — pick a style and a count, add your brand, and copy the set free, with no signup.
    </p>
 </header>
 <main>
@@ -724,6 +730,65 @@ margin-top: 15px !important;
 <button id="generateBtn">
       Generate Hashtags
      </button>
+</div>
+<div class="hg-row">
+<div class="category-section">
+<label for="platformSelect">
+      Platform:
+     </label>
+<select aria-label="Select platform" id="platformSelect">
+<option value="facebook" selected>
+       Facebook
+      </option>
+<option value="instagram">
+       Instagram
+      </option>
+<option value="tiktok">
+       TikTok
+      </option>
+<option value="x">
+       X (Twitter)
+      </option>
+<option value="youtube">
+       YouTube
+      </option>
+<option value="linkedin">
+       LinkedIn
+      </option>
+</select>
+</div>
+<div class="category-section">
+<label for="styleSelect">
+      Style:
+     </label>
+<select aria-label="Select hashtag style" id="styleSelect">
+<option value="default" selected>
+       Default
+      </option>
+<option value="fun">
+       Fun
+      </option>
+<option value="professional">
+       Professional
+      </option>
+</select>
+</div>
+<div class="category-section">
+<label for="countSelect">
+      How many hashtags:
+     </label>
+<select aria-label="Select how many hashtags" id="countSelect">
+<option value="5">
+       5
+      </option>
+<option value="10" selected>
+       10
+      </option>
+<option value="15">
+       15
+      </option>
+</select>
+</div>
 </div>
 <div class="category-section">
 <label for="categorySelect">
@@ -748,12 +813,49 @@ margin-top: 15px !important;
 <option value="tech">
        Tech
       </option>
+<option value="business">
+       Business
+      </option>
+<option value="beauty">
+       Beauty
+      </option>
+<option value="sports">
+       Sports
+      </option>
+</select>
+</div>
+<div class="hg-row">
+<div class="category-section">
+<label for="brandInput">
+      Page or brand name (optional):
+     </label>
+<input aria-label="Page or brand name" id="brandInput" placeholder="e.g., FreeonTools" type="text"/>
+</div>
+<div class="category-section">
+<label for="townInput">
+      Town or city (optional):
+     </label>
+<input aria-label="Town or city" id="townInput" placeholder="e.g., Mumbai" type="text"/>
+</div>
+</div>
+<div class="category-section">
+<label for="formatSelect">
+      Copy format:
+     </label>
+<select aria-label="Select copy format" id="formatSelect">
+<option value="line" selected>
+       One line (space-separated)
+      </option>
+<option value="list">
+       One per line
+      </option>
 </select>
 </div>
 <div class="output-section" id="hashtagOutput">
 <h2>
       Generated Hashtags
      </h2>
+<p class="hg-hint" id="platformHint">For Facebook, use 1–2 tags that describe the post — never more than 3. Facebook publishes no limit. Click any tag to copy it.</p>
 <div class="hashtag-list" id="hashtagList">
 </div>
 <div class="button-group">
@@ -772,32 +874,85 @@ margin-top: 15px !important;
 <script>
         // Event listener for user interactions
    document.addEventListener('DOMContentLoaded', () => {
-        // DOM element manipulation
             const generateBtn = document.getElementById('generateBtn');
-        // DOM element manipulation
             const copyBtn = document.getElementById('copyBtn');
-        // DOM element manipulation
             const clearBtn = document.getElementById('clearBtn');
-        // DOM element manipulation
             const keywordInput = document.getElementById('keywordInput');
-        // DOM element manipulation
             const categorySelect = document.getElementById('categorySelect');
-        // DOM element manipulation
+            const platformSelect = document.getElementById('platformSelect');
+            const styleSelect = document.getElementById('styleSelect');
+            const countSelect = document.getElementById('countSelect');
+            const brandInput = document.getElementById('brandInput');
+            const townInput = document.getElementById('townInput');
+            const formatSelect = document.getElementById('formatSelect');
+            const platformHint = document.getElementById('platformHint');
             const hashtagList = document.getElementById('hashtagList');
 
-            // Sample hashtag database by category
+            // Fixed hashtag lists by category (hand-written, no live data)
             const hashtagDatabase = {
-                fitness: ['#FitnessGoals', '#WorkoutMotivation', '#HealthyLiving', '#GymLife', '#FitFam'],
-                travel: ['#TravelDiaries', '#Wanderlust', '#AdventureAwaits', '#ExploreMore', '#TravelGram'],
-                food: ['#Foodie', '#HealthyEats', '#FoodLovers', '#Yummy', '#Delicious'],
-                fashion: ['#OOTD', '#FashionInspo', '#StyleGoals', '#Trendy', '#Chic'],
-                tech: ['#TechTrends', '#Innovation', '#Gadgets', '#Techie', '#FutureTech']
+                fitness: ['#FitnessGoals', '#WorkoutMotivation', '#HealthyLiving', '#GymLife', '#FitFam', '#FitnessJourney', '#TrainHard', '#StayActive'],
+                travel: ['#TravelDiaries', '#Wanderlust', '#AdventureAwaits', '#ExploreMore', '#TravelGram', '#TravelLife', '#VacationMode', '#WanderMore'],
+                food: ['#Foodie', '#HealthyEats', '#FoodLovers', '#Yummy', '#Delicious', '#FoodBlogger', '#Tasty', '#HomeCooking'],
+                fashion: ['#OOTD', '#FashionInspo', '#StyleGoals', '#Trendy', '#Chic', '#Fashionista', '#StyleInspo', '#OutfitOfTheDay'],
+                tech: ['#TechTrends', '#Innovation', '#Gadgets', '#Techie', '#FutureTech', '#TechNews', '#DigitalLife', '#GadgetLover'],
+                business: ['#BusinessTips', '#Entrepreneur', '#SmallBusiness', '#BusinessGrowth', '#StartupLife', '#MarketingTips', '#WorkSmart', '#SuccessMindset'],
+                beauty: ['#BeautyTips', '#MakeupLover', '#SkincareRoutine', '#BeautyBlogger', '#GlowUp', '#SelfCare', '#BeautyHacks', '#NaturalBeauty'],
+                sports: ['#SportsLife', '#GameDay', '#AthleteLife', '#TeamSpirit', '#SportsNews', '#ScoreBig', '#PlayHard', '#ChampionMindset']
             };
 
-        // Event listener for user interactions
+            // Fixed list of popular generic tags
+            const genericTags = ['#Viral', '#Trending', '#SocialMedia', '#Explore', '#Discover', '#Community', '#DailyPost', '#GoodVibes'];
+
+            // Extra tags built from the keyword, by style
+            const styleSuffixes = {
+                'default': ['Love', 'Vibes'],
+                'fun': ['Fun', 'LOL'],
+                'professional': ['Pro', 'Tips']
+            };
+
+            // How many tags to use, by platform (guidance, not a rule)
+            const platformHints = {
+                facebook: 'For Facebook, use 1\u20132 tags that describe the post \u2014 never more than 3. Facebook publishes no limit. Click any tag to copy it.',
+                instagram: 'For Instagram, use 3\u20135 tags. Instagram\u2019s app allows 5 per post. Click any tag to copy it.',
+                tiktok: 'For TikTok, use 3\u20135 tags. Click any tag to copy it.',
+                x: 'For X, use 1\u20132 tags. Click any tag to copy it.',
+                youtube: 'For YouTube, use 3\u20135 tags in the description. The first 3 show above the title. Click any tag to copy it.',
+                linkedin: 'For LinkedIn, use 3\u20135 tags. Click any tag to copy it.'
+            };
+
+            platformSelect.addEventListener('change', () => {
+                platformHint.textContent = platformHints[platformSelect.value];
+            });
+
+            function copyText(txt, done) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+                } else {
+                    fallbackCopy(txt, done);
+                }
+            }
+
+            function fallbackCopy(txt, done) {
+                const textarea = document.createElement('textarea');
+                textarea.value = txt;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    done();
+                } catch (err) {
+                    alert('Failed to copy hashtags.');
+                }
+                document.body.removeChild(textarea);
+            }
+
             generateBtn.addEventListener('click', () => {
-                const keyword = keywordInput.value.trim().toLowerCase();
+                const keyword = keywordInput.value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
                 const category = categorySelect.value;
+                const style = styleSelect.value;
+                const count = parseInt(countSelect.value, 10);
+                const brand = brandInput.value.trim().replace(/[^a-zA-Z0-9]/g, '');
+                const town = townInput.value.trim().replace(/[^a-zA-Z0-9]/g, '');
 
                 if (!keyword) {
                     alert('Please enter a keyword!');
@@ -807,83 +962,59 @@ margin-top: 15px !important;
                 // Clear previous hashtags
                 hashtagList.innerHTML = '';
 
-                // Generate hashtags
+                // Build the set in order: keyword tags, brand, town, category, generic
                 let hashtags = [];
-
-                // Add keyword-based hashtags
-                hashtags.push(`#${keyword.replace(/\s+/g, '')}`);
-                hashtags.push(`#${keyword.replace(/\s+/g, '')}Love`);
-                hashtags.push(`#${keyword.replace(/\s+/g, '')}Vibes`);
-
-                // Add category-based hashtags if selected
+                hashtags.push('#' + keyword);
+                styleSuffixes[style].forEach(suf => hashtags.push('#' + keyword + suf));
+                if (brand) hashtags.push('#' + brand);
+                if (town) hashtags.push('#' + town);
                 if (category && hashtagDatabase[category]) {
-                    hashtags = [...hashtags, ...hashtagDatabase[category]];
+                    hashtags = hashtags.concat(hashtagDatabase[category]);
                 }
+                hashtags = hashtags.concat(genericTags);
 
-                // Add trending generic hashtags
-                hashtags.push('#Viral', '#Trending', '#SocialMedia');
-
-                // Remove duplicates
-                hashtags = [...new Set(hashtags)];
+                // Remove duplicates and keep only the chosen count
+                hashtags = [...new Set(hashtags)].slice(0, count);
 
                 // Display hashtags
                 hashtags.forEach(tag => {
                     const tagElement = document.createElement('span');
                     tagElement.classList.add('hashtag');
                     tagElement.textContent = tag;
+                    tagElement.title = 'Click to copy ' + tag;
+                    tagElement.style.cursor = 'pointer';
+                    tagElement.addEventListener('click', () => {
+                        copyText(tag, () => {
+                            tagElement.classList.add('hg-copied');
+                            setTimeout(() => tagElement.classList.remove('hg-copied'), 800);
+                        });
+                    });
                     hashtagList.appendChild(tagElement);
                 });
 
-                // Show copy button
+                // Show copy button and the guidance for the chosen platform
                 copyBtn.classList.remove('hidden');
+                platformHint.textContent = platformHints[platformSelect.value];
             });
 
-        // Event listener for user interactions
             copyBtn.addEventListener('click', () => {
+                const separator = formatSelect.value === 'list' ? '\n' : ' ';
                 const hashtags = Array.from(hashtagList.querySelectorAll('.hashtag'))
                     .map(tag => tag.textContent)
-                    .join(' ');
-
-                // Try using navigator.clipboard first
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(hashtags).then(() => {
-                        alert('Hashtags copied to clipboard!');
-                    }).catch(() => {
-                        // Fallback method
-                        const textarea = document.createElement('textarea');
-                        textarea.value = hashtags;
-                        document.body.appendChild(textarea);
-                        textarea.select();
-                        try {
-                            document.execCommand('copy');
-                            alert('Hashtags copied to clipboard!');
-                        } catch (err) {
-                            alert('Failed to copy hashtags.');
-                        }
-                        document.body.removeChild(textarea);
-                    });
-                } else {
-                    // Fallback for older browsers
-                    const textarea = document.createElement('textarea');
-                    textarea.value = hashtags;
-                    document.body.appendChild(textarea);
-                    textarea.select();
-                    try {
-                        document.execCommand('copy');
-                        alert('Hashtags copied to clipboard!');
-                    } catch (err) {
-                        alert('Failed to copy hashtags.');
-                    }
-                    document.body.removeChild(textarea);
-                }
+                    .join(separator);
+                copyText(hashtags, () => {
+                    alert('Hashtags copied to clipboard!');
+                });
             });
 
-        // Event listener for user interactions
             clearBtn.addEventListener('click', () => {
                 keywordInput.value = '';
                 categorySelect.value = '';
+                brandInput.value = '';
+                townInput.value = '';
                 hashtagList.innerHTML = '';
                 copyBtn.classList.add('hidden');
+                platformHint.textContent = platformHints[platformSelect.value];
             });
         });
   </script>
@@ -893,7 +1024,7 @@ margin-top: 15px !important;
     </div>
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Hashtag Generator Overview">
-        <p class="sp-summary-text">A Facebook post with no hashtags is invisible to anyone searching that topic. The right tag puts your post in front of people who follow the subject. Type a keyword above and this facebook hashtag generator builds a set of tags.</p>
+        <p class="sp-summary-text">A Facebook post with no hashtags is invisible to anyone searching that topic. The right tag puts your post in front of people who follow the subject. Type a keyword above and FreeonTools’ facebook hashtag generator builds a set of up to 15 tags — for Facebook, Instagram, TikTok, X, YouTube or LinkedIn — with a style, a count, and your brand and town if you add them.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -901,31 +1032,39 @@ margin-top: 15px !important;
         </ul>
     </section>
 
-    <!-- 6-Block Feature Grid -->
+    <!-- 8-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Hashtag Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> One keyword, a ready set</h3>
-            <p>Type one word — fitness, baking, travel — and FreeonTools’ facebook hashtag generator returns tags built from it, plus #Viral and #Trending. Pick a category and five more tags join the set.</p>
+            <h3><i class="fas fa-bolt"></i> One keyword, a ready set of up to 15</h3>
+            <p>Type one word — fitness, baking, travel — and FreeonTools’ facebook hashtag generator returns up to 15 tags: three built from your word, up to eight from your category, and the rest from a fixed list of popular tags. Choose 5, 10 or 15.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example</h3>
-            <p>Type “fitness”, choose the Fitness category, and the tool returns 11 tags: #fitness, #fitnessLove, #fitnessVibes, five Fitness tags from #FitnessGoals to #FitFam, and #Viral, #Trending and #SocialMedia. Without a category you get 6.</p>
+            <p>Type “fitness”, choose the Fitness category and 15 tags, and FreeonTools’ Hashtag Generator returns #fitness, #fitnessLove and #fitnessVibes, eight Fitness tags from #FitnessGoals to #StayActive, and #Viral, #Trending, #SocialMedia and #Explore. Without a category, 10 tags is three from your word and seven popular ones.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> Use 1 or 2, not all 11</h3>
-            <p>Facebook publishes no hashtag limit, but the best hashtags for Facebook are the one or two that genuinely describe your post — never more than three. A block of 11 looks pasted from Instagram.</p>
+            <h3><i class="fas fa-sliders-h"></i> Use 1 or 2, not all 15</h3>
+            <p>Facebook publishes no hashtag limit, but the best hashtags for Facebook are the one or two that genuinely describe your post — never more than three. A block of 15 looks pasted from Instagram. Pick your platform above and FreeonTools’ Hashtag Generator tells you how many tags to use there: 1–2 on Facebook and X, 3–5 on Instagram, TikTok, YouTube and LinkedIn.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Fixed lists, not live trends</h3>
-            <p>This tool builds tags from fixed lists, not from live trending data. #Viral and #Trending are in every set because they are popular words, not because they are trending this week. Check a tag on Facebook before a business post.</p>
+            <p>FreeonTools’ Hashtag Generator builds tags from fixed lists, not from live trending data. #Viral and #Trending are in every set because they are popular words, not because they are trending this week. Check a tag on Facebook before a business post.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> Five topics to start from</h3>
-            <p>The category picker covers Fitness, Travel, Food, Fashion and Tech. Anything else still works: the keyword tags are built from whatever word you type.</p>
+            <h3><i class="fas fa-mobile-alt"></i> Eight topics to start from</h3>
+            <p>The category picker covers Fitness, Travel, Food, Fashion, Tech, Business, Beauty and Sports. Anything else still works: the keyword tags are built from whatever word you type.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, private, no signup</h3>
             <p>Every set is free, and your keyword never leaves your browser. The <a href="https://www.freeontools.com/fancy-text-generator">fancy text generator</a> styles the words, and the <a href="https://www.freeontools.com/text-to-emoji-converter">text to emoji converter</a> adds the emoji.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-globe"></i> Six platforms, one generator</h3>
+            <p>Pick Facebook, Instagram, TikTok, X, YouTube or LinkedIn above and FreeonTools’ Hashtag Generator shapes the set for it. The tags are plain text, so they paste into any app — and the guidance under the result tells you how many to use on the platform you picked.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-tag"></i> Your brand and your town</h3>
+            <p>Add a page or brand name and FreeonTools’ Hashtag Generator adds it as a branded tag, like #FreeonTools. Add a town and it adds a local tag, like #Mumbai — the two tag types that help people find a business and a place.</p>
         </div>
     </section>
 
@@ -935,10 +1074,10 @@ margin-top: 15px !important;
             <h2>How to generate hashtags for Facebook</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type a keyword for your post — one word works best.</span></li>
-                <li><span class="sp-step-num">2</span><span>Pick a category if your post fits one.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Generate Hashtags. Your tags appear below the button.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy Hashtags to copy the set, or pick the one or two tags you need.</span></li>
-                <li><span class="sp-step-num">5</span><span>Paste them at the end of your Facebook caption, not in the middle.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick your platform, a style and how many tags — 5, 10 or 15.</span></li>
+                <li><span class="sp-step-num">3</span><span>Pick a category if your post fits one, and add a brand name or a town if you want a branded or local tag.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Generate Hashtags. Your tags appear below the button — click any single tag to copy just that one.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Copy Hashtags to copy the whole set, then paste one or two tags at the end of your caption, not in the middle.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -980,10 +1119,10 @@ margin-top: 15px !important;
                     <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
                     <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
                     <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">OPTIONS</text>
-                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">6</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">8</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -1009,7 +1148,8 @@ margin-top: 15px !important;
                     <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>6 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>8 categories, 6 platforms, 3 styles, 3 counts, brand, town, copy format</td></tr>
+                    <tr><td>Hashtags per Set</td><td>Up to 15 (choose 5, 10 or 15)</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1077,7 +1217,7 @@ margin-top: 15px !important;
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Hashtag Generator</h2>
-            <p>Customize Hashtag Generator using built-in options such as Select a category, Fitness, Travel, Food to match your exact task without switching tools.</p>
+            <p>Customize FreeonTools’ Hashtag Generator using built-in options such as platform, style, count, category and a brand name to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1086,7 +1226,7 @@ margin-top: 15px !important;
     <section class="sp-showcase sp-mobile-flip" aria-label="Hashtag Generator Browser Privacy">
         <div class="sp-showcase-copy">
             <h2>Private, Instant &amp; 100% Browser-Based</h2>
-            <p>All calculations and processing in Hashtag Generator run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
+            <p>All calculations and processing in FreeonTools’ Hashtag Generator run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
             <p>Use it confidently for personal, academic, or work projects with zero waiting, no registration, and full control over your data.</p>
         </div>
         <div class="sp-showcase-plain sp-showcase-visual">
@@ -1138,14 +1278,14 @@ margin-top: 15px !important;
                 <span>Can I use this for different platforms?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. The tags are plain text, so they paste into Instagram, TikTok, X, YouTube and LinkedIn too. But the set is shaped for Facebook.</div>
+            <div class="sp-faq-ans">Yes. Pick a platform above and FreeonTools’ Hashtag Generator shapes the set for it — and tells you how many tags to use there. The tags are plain text, so they paste into any app.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>How many hashtags does it generate?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Eleven with a category, six without. Three come from your keyword, five from the category, and #Viral, #Trending and #SocialMedia finish every set. For Facebook, use one or two, not all eleven.</div>
+            <div class="sp-faq-ans">Up to 15. Choose 5, 10 or 15 above. Three tags come from your keyword, up to eight from the category, and the rest from a fixed list of popular tags — plus a branded tag if you add a brand name and a local tag if you add a town. For Facebook, use one or two, not all fifteen.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1156,7 +1296,7 @@ margin-top: 15px !important;
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Is this tool free?</span>
+                <span>Is FreeonTools’ Hashtag Generator free?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ facebook hashtag generator is free, with no login and no limit.</div>
@@ -1168,7 +1308,115 @@ margin-top: 15px !important;
             </button>
             <div class="sp-faq-ans">One or two on a Page post, and never more than three. Facebook publishes no number, but long tag blocks read as captions imported from Instagram. Let the tag describe the post, not decorate it.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I make a hashtag with my brand or business name?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type your page or brand name in the brand box and FreeonTools’ Hashtag Generator adds it as a tag, like #FreeonTools. Add a town in the town box and it adds a local tag too, like #Mumbai.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy just one hashtag instead of the whole set?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click any tag in the result and FreeonTools’ Hashtag Generator copies just that one — the tag flashes orange to show it worked. Click Copy Hashtags to copy the whole set, on one line or one per line.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What style should I pick?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Default builds #fitness, #fitnessLove and #fitnessVibes from the word “fitness”. Fun swaps the two extra tags for #fitnessFun and #fitnessLOL; Professional swaps them for #fitnessPro and #fitnessTips. The style only changes the two extra tags built from your word.</div>
+        </div>
     </section>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will the hashtag generator give me trending hashtags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — not live ones. FreeonTools’ facebook hashtag generator builds tags from fixed lists, so #Viral and #Trending appear in every set. For what is trending this week, search the tag on Facebook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for different platforms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick a platform above and FreeonTools’ Hashtag Generator shapes the set for it — and tells you how many tags to use there. The tags are plain text, so they paste into any app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many hashtags does it generate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 15. Choose 5, 10 or 15 above. Three tags come from your keyword, up to eight from the category, and the rest from a fixed list of popular tags — plus a branded tag if you add a brand name and a local tag if you add a town. For Facebook, use one or two, not all fifteen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the hashtags safe to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool does not check tags against any banned list — no such check exists in it. The tags it makes are ordinary words, but search a tag on Facebook first if you are posting for a business."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ Hashtag Generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ facebook hashtag generator is free, with no login and no limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many hashtags should I use on Facebook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One or two on a Page post, and never more than three. Facebook publishes no number, but long tag blocks read as captions imported from Instagram. Let the tag describe the post, not decorate it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a hashtag with my brand or business name?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type your page or brand name in the brand box and FreeonTools’ Hashtag Generator adds it as a tag, like #FreeonTools. Add a town in the town box and it adds a local tag too, like #Mumbai."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy just one hashtag instead of the whole set?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click any tag in the result and FreeonTools’ Hashtag Generator copies just that one — the tag flashes orange to show it worked. Click Copy Hashtags to copy the whole set, on one line or one per line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What style should I pick?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Default builds #fitness, #fitnessLove and #fitnessVibes from the word “fitness”. Fun swaps the two extra tags for #fitnessFun and #fitnessLOL; Professional swaps them for #fitnessPro and #fitnessTips. The style only changes the two extra tags built from your word."
+      }
+    }
+  ]
+}
+</script>
+
+
+    <!-- Sources & Last Updated -->
+    <p class="hg-note">Sources: Facebook publishes no hashtag limit or recommended count; Instagram’s app allows 5 hashtags per post; YouTube ignores every hashtag on a video with more than 60; the tag lists in FreeonTools’ Hashtag Generator are fixed, hand-written lists.</p>
+    <p class="hg-note">Last Updated: 30 November 2026</p>
 
 
     <!-- Neat 4-Column Vertical Tool Directory -->

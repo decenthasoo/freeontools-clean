@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Online Text to Speech Tool — Tool | FreeonTools</title>
+<title>Online Text to Speech Tool — Read-Along | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-to-speech-simple">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text to speech tool. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' online text to speech tool reads English text aloud with your browser's voices, word-by-word highlighting and speed controls — free, no signup." name="description"/>
 <meta content="online text to speech tool, english text to speech online, text to speech synthesizer online, free text to speech unlimited, google text to speech online, google text speech online" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Online Text to Speech Tool — Tool | FreeonTools" property="og:title"/>
-<meta content="Free online text to speech tool. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Online Text to Speech Tool — Read-Along | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' online text to speech tool reads English text aloud with your browser's voices, word-by-word highlighting and speed controls — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/text-to-speech-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Online Text to Speech Tool — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online text to speech tool. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Online Text to Speech Tool — Read-Along | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' online text to speech tool reads English text aloud with your browser's voices, word-by-word highlighting and speed controls — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -205,6 +205,15 @@ margin-top: 15px !important;
             margin-top: 5px;
             text-align: center;
         }
+
+        .tts-count{font-size:13px;color:#64748b;margin:12px 0 0;text-align:left;}
+        .tts-status{font-size:13px;color:#0f172a;font-weight:600;margin:14px 0 0;text-align:left;}
+        .tts-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;}
+        .tts-actions button{flex:1;min-width:110px;color:#fff;font-size:15px;font-weight:600;padding:12px 10px;}
+        .tts-readalong{margin-top:16px;border:2px solid #ddd;border-radius:10px;padding:15px;font-size:16px;line-height:1.9;text-align:left;display:none;background:#fff;}
+        .tts-readalong .tts-word{border-radius:4px;padding:1px 2px;}
+        .tts-readalong .tts-word.on{background:#f28c38;color:#fff;}
+        .wc-note{font-size:13px;color:#64748b;line-height:1.6;text-align:left;max-width:820px;margin:0 auto 8px;}
 
         /* Container styling */
         .content-container {
@@ -715,11 +724,12 @@ gtag('config', 'G-0JHCW4E0ET');
    Text to Speech Tool
   </h1>
 <p>
-   This online text to speech tool reads any text aloud in your browser. Paste it in, pick a voice, and listen — free, no signup.
+   This online text to speech tool reads any text aloud in your browser, highlights each word as it speaks, and reads long articles in sections. Paste it in, pick a voice, and listen — free, no signup.
   </p>
 <!-- Main content container -->
 <div class="container">
-<textarea aria-label="Text input for speech" placeholder="Enter text to convert to speech..."></textarea>
+<textarea aria-label="Text input for speech" id="ttsText" placeholder="Enter text to convert to speech..."></textarea>
+<p class="tts-count" id="ttsCount">0 words · 0 characters · about 0 seconds to listen</p>
 <div class="controls">
 <button aria-label="Play speech" onclick="playSpeech()">
 <img alt="Play icon" src="https://img.icons8.com/ios-filled/50/play.png"/>
@@ -734,7 +744,20 @@ gtag('config', 'G-0JHCW4E0ET');
 <img alt="Stop icon" src="https://img.icons8.com/ios-filled/50/stop.png"/>
 </button>
 </div>
+<div class="tts-actions">
+<button type="button" onclick="trySample()">Try Sample</button>
+<button type="button" onclick="previewVoice()">Hear This Voice</button>
+<button type="button" onclick="clearText()">Clear</button>
+</div>
 <div class="options">
+<div class="option-item">
+<select aria-label="Filter voices by language" id="langFilter">
+<option value="all">All languages</option>
+</select>
+<span class="option-label">
+      Language
+     </span>
+</div>
 <div class="option-item">
 <select aria-label="Select voice" id="voiceSelect">
 </select>
@@ -761,34 +784,70 @@ gtag('config', 'G-0JHCW4E0ET');
      </span>
 </div>
 </div>
+<p class="tts-status" id="ttsStatus">Ready — paste text and press play.</p>
+<div class="tts-readalong" id="ttsReadalong" aria-label="Words being read aloud"></div>
 </div>
 <!-- Informational content container -->
 
 <script>
         // DOM element manipulation
-   const textarea = document.querySelector('textarea');
-        // DOM element manipulation
+        const textarea = document.getElementById('ttsText');
         const voiceSelect = document.getElementById('voiceSelect');
-        // DOM element manipulation
+        const langFilter = document.getElementById('langFilter');
         const pitch = document.getElementById('pitch');
-        // DOM element manipulation
         const rate = document.getElementById('rate');
-        // DOM element manipulation
         const volume = document.getElementById('volume');
+        const ttsCount = document.getElementById('ttsCount');
+        const ttsStatus = document.getElementById('ttsStatus');
+        const ttsReadalong = document.getElementById('ttsReadalong');
         let synth = window.speechSynthesis;
         let voices = [];
+        let chunks = [];
+        let chunkIndex = 0;
+        let speakingNow = false;
+        let sessionId = 0;
+        const sampleText = 'The quick brown fox jumps over the lazy dog. Hearing your own words read back catches typos your eyes skip.';
+
+        function friendlyLang(code) {
+            const names = {en: 'English', hi: 'Hindi', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', ja: 'Japanese', zh: 'Chinese', ko: 'Korean', ar: 'Arabic', ru: 'Russian', nl: 'Dutch', sv: 'Swedish', da: 'Danish', fi: 'Finnish', no: 'Norwegian', nb: 'Norwegian', pl: 'Polish', tr: 'Turkish', id: 'Indonesian', ms: 'Malay', th: 'Thai', vi: 'Vietnamese', uk: 'Ukrainian', cs: 'Czech', el: 'Greek', he: 'Hebrew', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', mr: 'Marathi'};
+            const base = (code || '').split('-')[0].toLowerCase();
+            return names[base] || code;
+        }
 
         // Function: populateVoices
         function populateVoices() {
             voices = synth.getVoices();
             if (voices.length === 0) {
-                console.log('No voices available yet, waiting for onvoiceschanged...');
                 return;
             }
-            voiceSelect.innerHTML = voices
-                .map((voice, index) => `<option value="${index}">${voice.name} (${voice.lang})</option>`)
-                .join('');
-            console.log('Voices loaded:', voices);
+            const keepLang = langFilter.value || 'all';
+            const langs = [];
+            voices.forEach(function (v) {
+                const base = (v.lang || '').split('-')[0].toLowerCase();
+                if (base && langs.indexOf(base) === -1) { langs.push(base); }
+            });
+            langFilter.innerHTML = '<option value="all">All languages</option>' + langs.map(function (l) {
+                return '<option value="' + l + '">' + friendlyLang(l) + '</option>';
+            }).join('');
+            if (langs.indexOf(keepLang) !== -1) { langFilter.value = keepLang; }
+            fillVoiceList();
+        }
+
+        function fillVoiceList() {
+            const lang = langFilter.value || 'all';
+            const shown = [];
+            voices.forEach(function (v, i) {
+                if (lang === 'all' || (v.lang || '').split('-')[0].toLowerCase() === lang) {
+                    shown.push({v: v, i: i});
+                }
+            });
+            if (shown.length === 0) {
+                voiceSelect.innerHTML = '<option value="">No voices for this language</option>';
+                return;
+            }
+            voiceSelect.innerHTML = shown.map(function (x) {
+                return '<option value="' + x.i + '">' + x.v.name + ' (' + x.v.lang + ')</option>';
+            }).join('');
         }
 
         // Initial population attempt
@@ -796,26 +855,144 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Handle voice changes (some browsers load voices asynchronously)
         if (synth.onvoiceschanged !== undefined) {
-            synth.onvoiceschanged = () => {
+            synth.onvoiceschanged = function () {
                 populateVoices();
             };
         }
+        langFilter.addEventListener('change', fillVoiceList);
 
-        // Function: speak
-        function speak(text, voiceIndex, pitchValue, rateValue, volumeValue) {
-            if (!voices.length) {
-                console.error('No voices available. Please try again.');
-                alert('Voices are not loaded yet. Please wait a moment and try again.');
+        function wordCount(text) {
+            return text.trim().split(/\s+/).filter(function (w) { return w.length > 0; }).length;
+        }
+
+        function updateCounts() {
+            const text = textarea.value;
+            const words = wordCount(text);
+            const chars = text.length;
+            const wpm = 150 * parseFloat(rate.value || '1');
+            const secs = words > 0 ? Math.round(words / wpm * 60) : 0;
+            const mins = Math.floor(secs / 60);
+            const rem = secs % 60;
+            const when = words === 0 ? 'about 0 seconds to listen' : (mins > 0 ? 'about ' + mins + ' min ' + rem + ' sec to listen' : 'about ' + secs + ' sec to listen');
+            ttsCount.textContent = words + (words === 1 ? ' word' : ' words') + ' · ' + chars + ' characters · ' + when;
+        }
+        textarea.addEventListener('input', updateCounts);
+        rate.addEventListener('input', updateCounts);
+        updateCounts();
+
+        // Split long text into sentence-sized chunks so a whole article plays through
+        function splitIntoChunks(text) {
+            const raw = text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
+            const out = [];
+            let cursor = 0;
+            raw.forEach(function (piece) {
+                const st = piece.trim();
+                if (!st) { return; }
+                const at = text.indexOf(st, cursor);
+                const base = at < 0 ? cursor : at;
+                if (st.length <= 250) {
+                    out.push({text: st, start: base});
+                    cursor = base + st.length;
+                    return;
+                }
+                let buf = '';
+                let bufStart = base;
+                st.split(/,\s*/).forEach(function (part) {
+                    if (part.length > 250) {
+                        if (buf.trim()) { out.push({text: buf.trim(), start: bufStart}); buf = ''; }
+                        let wbuf = '';
+                        let wStart = 0;
+                        let wCursor = cursor;
+                        part.split(/\s+/).forEach(function (w) {
+                            if (!w) { return; }
+                            if (wbuf && (wbuf.length + 1 + w.length) > 250) {
+                                out.push({text: wbuf.trim(), start: wStart});
+                                wbuf = '';
+                            }
+                            const at = text.indexOf(w, wCursor);
+                            const pos = at < 0 ? wCursor : at;
+                            if (!wbuf) { wStart = pos; }
+                            wbuf += (wbuf ? ' ' : '') + w;
+                            wCursor = pos + w.length;
+                        });
+                        if (wbuf.trim()) { out.push({text: wbuf.trim(), start: wStart}); }
+                        return;
+                    }
+                    if (buf && (buf.length + 2 + part.length) > 250) {
+                        out.push({text: buf.trim(), start: bufStart});
+                        buf = '';
+                    }
+                    if (!buf) {
+                        const found = text.indexOf(part, cursor);
+                        bufStart = found < 0 ? cursor : found;
+                    }
+                    buf += (buf ? ', ' : '') + part;
+                });
+                if (buf.trim()) { out.push({text: buf.trim(), start: bufStart}); }
+                cursor = base + st.length;
+            });
+            return out.length ? out : [{text: text, start: 0}];
+        }
+
+        function buildReadalong() {
+            const text = textarea.value;
+            ttsReadalong.innerHTML = '';
+            const re = /\S+/g;
+            let m;
+            while ((m = re.exec(text)) !== null) {
+                const span = document.createElement('span');
+                span.className = 'tts-word';
+                span.textContent = m[0];
+                span.dataset.start = m.index;
+                span.dataset.end = m.index + m[0].length;
+                ttsReadalong.appendChild(span);
+                ttsReadalong.appendChild(document.createTextNode(' '));
+            }
+            ttsReadalong.style.display = text.trim() ? 'block' : 'none';
+        }
+
+        function highlightWord(charIndex) {
+            const pos = chunks[chunkIndex].start + charIndex;
+            const spans = ttsReadalong.querySelectorAll('.tts-word');
+            spans.forEach(function (sp) { sp.classList.remove('on'); });
+            for (let i = 0; i < spans.length; i++) {
+                const s0 = parseInt(spans[i].dataset.start, 10);
+                const e0 = parseInt(spans[i].dataset.end, 10);
+                if (pos >= s0 && pos < e0) { spans[i].classList.add('on'); break; }
+            }
+        }
+
+        function setStatus(msg) { ttsStatus.textContent = msg; }
+
+        function speakChunk() {
+            if (chunkIndex >= chunks.length) {
+                speakingNow = false;
+                setStatus('Finished reading.');
+                ttsReadalong.querySelectorAll('.tts-word').forEach(function (sp) { sp.classList.remove('on'); });
                 return;
             }
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.voice = voices[voiceIndex];
-            utterance.pitch = pitchValue;
-            utterance.rate = rateValue;
-            utterance.volume = volumeValue;
+            const mySession = sessionId;
+            const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex].text);
+            const vi = parseInt(voiceSelect.value, 10);
+            if (!isNaN(vi) && voices[vi]) { utterance.voice = voices[vi]; }
+            utterance.pitch = parseFloat(pitch.value);
+            utterance.rate = parseFloat(rate.value);
+            utterance.volume = parseFloat(volume.value);
+            utterance.onboundary = function (ev) {
+                if (ev.name === 'word' && mySession === sessionId) { highlightWord(ev.charIndex); }
+            };
+            utterance.onend = function () {
+                if (mySession !== sessionId) { return; }
+                chunkIndex++;
+                if (speakingNow) { speakChunk(); }
+            };
+            utterance.onerror = function () {
+                if (mySession !== sessionId) { return; }
+                speakingNow = false;
+                setStatus('Reading stopped — the voice could not read this part.');
+            };
+            setStatus('Reading part ' + (chunkIndex + 1) + ' of ' + chunks.length + '…');
             synth.speak(utterance);
-            console.log('Speaking with voice:', voices[voiceIndex].name);
-            return utterance;
         }
 
         // Function: playSpeech
@@ -824,21 +1001,24 @@ gtag('config', 'G-0JHCW4E0ET');
                 alert('Please enter some text to convert to speech.');
                 return;
             }
+            if (!voices.length) {
+                alert('Voices are not loaded yet. Please wait a moment and try again.');
+                return;
+            }
             stopSpeech();
-            speak(
-                textarea.value,
-                voiceSelect.value,
-                pitch.value,
-                rate.value,
-                volume.value
-            );
+            sessionId++;
+            chunks = splitIntoChunks(textarea.value);
+            chunkIndex = 0;
+            speakingNow = true;
+            buildReadalong();
+            speakChunk();
         }
 
         // Function: pauseSpeech
         function pauseSpeech() {
             if (synth.speaking) {
                 synth.pause();
-                console.log('Speech paused');
+                setStatus('Paused — press resume to continue.');
             }
         }
 
@@ -846,14 +1026,55 @@ gtag('config', 'G-0JHCW4E0ET');
         function resumeSpeech() {
             if (synth.paused) {
                 synth.resume();
-                console.log('Speech resumed');
+                setStatus('Reading part ' + (chunkIndex + 1) + ' of ' + chunks.length + '…');
             }
         }
 
         // Function: stopSpeech
         function stopSpeech() {
+            speakingNow = false;
+            chunkIndex = 0;
+            sessionId++;
             synth.cancel();
-            console.log('Speech stopped');
+            setStatus('Ready — paste text and press play.');
+            ttsReadalong.querySelectorAll('.tts-word').forEach(function (sp) { sp.classList.remove('on'); });
+        }
+
+        // Function: previewVoice — hear a short sample of the selected voice
+        function previewVoice() {
+            if (!voices.length) {
+                alert('Voices are not loaded yet. Please wait a moment and try again.');
+                return;
+            }
+            sessionId++;
+            speakingNow = false;
+            synth.cancel();
+            const utterance = new SpeechSynthesisUtterance('Hello, this is how I sound.');
+            const vi = parseInt(voiceSelect.value, 10);
+            if (!isNaN(vi) && voices[vi]) { utterance.voice = voices[vi]; }
+            utterance.pitch = parseFloat(pitch.value);
+            utterance.rate = parseFloat(rate.value);
+            utterance.volume = parseFloat(volume.value);
+            setStatus('Playing a short sample of this voice…');
+            utterance.onend = function () { setStatus('Ready — paste text and press play.'); };
+            synth.speak(utterance);
+        }
+
+        // Function: trySample
+        function trySample() {
+            stopSpeech();
+            textarea.value = sampleText;
+            updateCounts();
+            setStatus('Sample loaded — press play to hear it.');
+        }
+
+        // Function: clearText
+        function clearText() {
+            stopSpeech();
+            textarea.value = '';
+            ttsReadalong.innerHTML = '';
+            ttsReadalong.style.display = 'none';
+            updateCounts();
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -875,19 +1096,27 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Text to Speech Tool Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Voices from your own browser</h3>
-            <p>The tool speaks with the voices your browser and device already provide — pick one and press play. The exact voices depend on your device, so the list looks different everywhere.</p>
+            <p>FreeonTools' Text to Speech Tool speaks with the voices your browser and device already provide — filter them by language, hear a short sample of any voice with Hear This Voice, then pick one and press play. The exact voices depend on your device, so the list looks different everywhere.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example: hear your own writing</h3>
-            <p>Paste this sentence in and press play: ‘The quick brown fox jumps over the lazy dog.’ If your browser has a voice ready, you will hear it.</p>
+            <p>Press Try Sample and the box fills with this sentence: ‘The quick brown fox jumps over the lazy dog. Hearing your own words read back catches typos your eyes skip.’ Press play and, if your browser has a voice ready, you will hear it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Slow it down or speed it up</h3>
-            <p>Speed runs from half to double, so you can slow tricky text down or skim a long article. Pitch runs from 0.5 to 2 and volume from silent to full.</p>
+            <p>Speed runs from half to double, so you can slow tricky text down or skim a long article. Pitch runs from 0.5 to 2 and volume from silent to full. The counter under the box shows about how long the text takes to listen to at your chosen speed.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Pause, resume and stop</h3>
             <p>Four buttons sit under the text box: play, pause, resume and stop. Pause holds the reading where it is, resume picks it up, and stop ends it.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-highlighter"></i> Follow along word by word</h3>
+            <p>As FreeonTools' Text to Speech Tool reads, the word being spoken lights up in orange in the panel under the controls, so you can follow a long article without losing your place. The highlight follows the voice, sentence by sentence.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-layer-group"></i> Long articles read in sections</h3>
+            <p>FreeonTools' Text to Speech Tool splits long text into sentences and reads them one after another, so a whole article plays through instead of stopping halfway. The status line shows which part is reading — part 2 of 5, for example.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Listen only — no audio file</h3>
@@ -904,10 +1133,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to read text aloud</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Paste or type your text above — a sentence, a paragraph or a whole article.</span></li>
-                <li><span class="sp-step-num">2</span><span>Pick a voice from the dropdown. If the list is empty, wait a moment or try another browser.</span></li>
-                <li><span class="sp-step-num">3</span><span>Set the speed, pitch and volume sliders if you want them different from normal.</span></li>
-                <li><span class="sp-step-num">4</span><span>Press play and listen. Pause holds the reading, resume continues it, and stop ends it.</span></li>
+                <li><span class="sp-step-num">1</span><span>Paste or type your text above — a sentence, a paragraph or a whole article. Press Try Sample to hear it work at once.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a language, then a voice. Press Hear This Voice to hear a short sample of that voice first. If the list is empty, wait a moment or try another browser.</span></li>
+                <li><span class="sp-step-num">3</span><span>Set the speed, pitch and volume sliders if you want them different from normal. The counter shows how long the text takes to listen to.</span></li>
+                <li><span class="sp-step-num">4</span><span>Press play and listen — the word being spoken lights up in orange, and long text reads in sections. Pause holds the reading, resume continues it, and stop ends it.</span></li>
                 <li><span class="sp-step-num">5</span><span>Press play again with a different voice or speed to compare.</span></li>
             </ol>
         </div>
@@ -980,6 +1209,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Voices</td><td>Your browser's voices, filterable by language</td></tr>
+                    <tr><td>Read-along</td><td>Word-by-word highlighting while reading</td></tr>
+                    <tr><td>Long text</td><td>Read in sentence sections, with progress</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1101,7 +1333,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does this online text to speech tool work in other languages?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It depends on the voices on your device. If your browser offers another language, pick that voice — but the tool has no language setting of its own.</div>
+            <div class="sp-faq-ans">Yes, if your device has a voice for that language. Use the Language list above the voice list to show only voices for one language — English, Hindi, Spanish and the rest — then pick a voice and press play. FreeonTools' Text to Speech Tool has no language of its own; it uses the voices your browser provides.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1115,7 +1347,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How long can the text be?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">There is no length limit — the tool reads whatever you paste. Very long text is best split into sections, so you can pause between them.</div>
+            <div class="sp-faq-ans">There is no character limit — FreeonTools' Text to Speech Tool is free text to speech unlimited by length, and it reads long text in sentence sections, so a whole article plays through. The counter under the box shows the word count and about how long the reading takes.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1131,7 +1363,119 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. The speech is made by your own browser from the text in the box, so nothing is uploaded, logged or stored.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I hear a voice before I use it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick a voice, then press Hear This Voice — FreeonTools' Text to Speech Tool reads one short sentence, ‘Hello, this is how I sound,’ so you can judge the voice before you play your own text.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it highlight the words as it reads?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. While FreeonTools' Text to Speech Tool reads, the word being spoken lights up in orange in the panel under the controls, so you can follow along without losing your place.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long will my text take to listen to?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The counter under the box shows an estimate — about 150 words a minute at normal speed, faster or slower when you move the speed slider. A 300-word text takes about 2 minutes at normal speed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use it to proofread my writing?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — that is one of the best uses. Hearing your own words read back catches typos and awkward sentences your eyes skip. Slow the speed down to half and listen to an essay or email before you send it.</div>
+        </div>
     </section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this online text to speech tool work in other languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if your device has a voice for that language. Use the Language list above the voice list to show only voices for one language — English, Hindi, Spanish and the rest — then pick a voice and press play. FreeonTools' Text to Speech Tool has no language of its own; it uses the voices your browser provides."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the audio as an MP3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This simple version only plays speech aloud, because the browser’s speech system does not save audio files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can the text be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no character limit — FreeonTools' Text to Speech Tool is free text to speech unlimited by length, and it reads long text in sentence sections, so a whole article plays through. The counter under the box shows the word count and about how long the reading takes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I see no voices in the list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The voices come from your browser and operating system, not from this website. If the list is empty, your browser has none installed — try the same page in Chrome or Edge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text saved or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The speech is made by your own browser from the text in the box, so nothing is uploaded, logged or stored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I hear a voice before I use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick a voice, then press Hear This Voice — FreeonTools' Text to Speech Tool reads one short sentence, ‘Hello, this is how I sound,’ so you can judge the voice before you play your own text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it highlight the words as it reads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. While FreeonTools' Text to Speech Tool reads, the word being spoken lights up in orange in the panel under the controls, so you can follow along without losing your place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long will my text take to listen to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The counter under the box shows an estimate — about 150 words a minute at normal speed, faster or slower when you move the speed slider. A 300-word text takes about 2 minutes at normal speed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it to proofread my writing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — that is one of the best uses. Hearing your own words read back catches typos and awkward sentences your eyes skip. Slow the speed down to half and listen to an essay or email before you send it."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Reading speed of about 150 words a minute is the usual rate for English speech. Voices, languages and the read-along highlight depend on your browser and device — the list of voices is different on every device.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

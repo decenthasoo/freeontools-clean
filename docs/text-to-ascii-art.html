@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Text to ASCII Art — Free Online Tool | FreeonTools</title>
+<title>Text to ASCII Art — 6 Fonts & Download | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-to-ascii-art">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text to ascii art. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Text to ASCII Art Generator turns words into big block letters in 6 fonts. Live preview, alignment, frame, copy or download — free, no signup." name="description"/>
 <meta content="text to ascii art" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Text to ASCII Art — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online text to ascii art. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Text to ASCII Art — 6 Fonts & Download | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Text to ASCII Art Generator turns words into big block letters in 6 fonts. Live preview, alignment, frame, copy or download — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/text-to-ascii-art" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Text to ASCII Art — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online text to ascii art. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Text to ASCII Art — 6 Fonts & Download | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Text to ASCII Art Generator turns words into big block letters in 6 fonts. Live preview, alignment, frame, copy or download — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +47,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use the ASCII art in emails or documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Copy the art and paste it into a plain-text email, a document or a code file. It keeps its shape best in a monospaced font or a code block."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What fonts are available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Six: Standard (six rows, the classic block look), Mini (three rows, for tight spaces), Banner (seven rows of #), Block (solid █ letters), Slant (leaning letters) and Bubble (each letter in its own box). Standard, Block, Slant and Bubble share the same letter shapes drawn in different ways; Mini and Banner are drawn separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert more than one line at a time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Enter in the box and each line becomes its own banner, one under the other. FreeonTools’ Text to ASCII Art Generator takes up to 150 characters across three lines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it runs in your browser on a phone or tablet. Wide art can run off a small screen, so short words work best on mobile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a character limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — 150 characters in total, across up to three lines. Short words look best: a name or a title stays readable, while a full sentence turns into a very wide block."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I download the art as a .txt file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Download .txt under the art. FreeonTools’ Text to ASCII Art Generator saves a plain-text file called ascii-art.txt with the art exactly as shown, including the frame if you added one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I paste the art into Discord or Slack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Copy as Code Block. FreeonTools’ Text to ASCII Art Generator wraps the art in triple backticks, so Discord and Slack show it in a monospaced code block and the letters stay lined up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which font should I use for a code comment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard or Mini. Standard is the classic six-row block look for README files and file headers; Mini is three rows tall, so it fits in a short comment or a commit message. Both use plain ASCII, so they paste safely anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I draw numbers, like 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Text to ASCII Art Generator draws the digits 0 to 9 and common punctuation (. , ! ? ' - : ; ( ) / & @) in every font. A symbol outside that set comes out blank, so check the art before you paste it."
+      }
+    }
+  ]
 }
 </script>
 
@@ -114,8 +194,15 @@
             margin-bottom: 0.5rem;
         }
 
+        .input-group textarea {
+            resize: vertical;
+            min-height: 90px;
+            font-family: inherit;
+        }
+
         .input-group input,
-        .input-group select {
+        .input-group select,
+        .input-group textarea {
             width: 100%;
             padding: 0.75rem;
             font-size: 1rem;
@@ -126,7 +213,8 @@
         }
 
         .input-group input:focus,
-        .input-group select:focus {
+        .input-group select:focus,
+        .input-group textarea:focus {
             border-color: #f28c38;
         }
 
@@ -167,6 +255,75 @@
             font-size: 0.9rem;
             min-height: 100px;
             overflow-x: auto;
+        }
+
+        .aa-stats {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 0.5rem 0 0;
+        }
+
+        .aa-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .aa-check input {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: #f28c38;
+        }
+
+        .aa-compare {
+            margin-top: 1.5rem;
+        }
+
+        .aa-compare-block {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .aa-compare-block h4 {
+            margin: 0 0 0.5rem;
+            font-size: 1rem;
+        }
+
+        .aa-compare-block pre {
+            white-space: pre;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            background: #f4f4f4;
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin: 0 0 0.75rem;
+        }
+
+        .aa-example {
+            white-space: pre;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            background: #f4f4f4;
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin: 0.5rem 0 0;
+        }
+
+        .wc-note {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            text-align: left;
+            max-width: 820px;
+            margin: 0 auto 8px;
         }
 
         /* Content Container */
@@ -632,7 +789,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Text to ASCII Art Generator
    </h1>
-<p>Turn a short word or name into big block letters made from keyboard characters, with our free text to ascii art generator.</p>
+<p>Turn a short word or name into big block letters in six fonts, with live preview, alignment and a frame — FreeonTools’ free text to ascii art generator.</p>
 </header>
 <main>
 <section class="ascii-tool container">
@@ -640,7 +797,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <label for="text-input">
       Enter Your Text
      </label>
-<input id="text-input" maxlength="50" placeholder="Type your text here..." type="text"/>
+<textarea id="text-input" maxlength="150" rows="3" placeholder="Type your text here... press Enter for a second line"></textarea>
 </div>
 <div class="input-group">
 <label for="font-select">
@@ -650,14 +807,60 @@ gtag('config', 'G-0JHCW4E0ET');
 <option value="standard">
        Standard
       </option>
+<option value="mini">
+       Mini
+      </option>
+<option value="banner">
+       Banner
+      </option>
+<option value="block">
+       Block
+      </option>
+<option value="slant">
+       Slant
+      </option>
+<option value="bubble">
+       Bubble
+      </option>
 </select>
 </div>
+<div class="input-group">
+<label for="align-select">
+      Alignment
+     </label>
+<select id="align-select">
+<option value="left">
+       Left
+      </option>
+<option value="center">
+       Center
+      </option>
+<option value="right">
+       Right
+      </option>
+</select>
+</div>
+<label class="aa-check" for="frame-check">
+<input id="frame-check" type="checkbox"/> Add a frame around the art
+</label>
 <div class="button-group">
 <button onclick="generateAscii()">
       Generate ASCII
      </button>
-<button onclick="copyAscii()">
+<button id="copyBtn" onclick="copyAscii(this)">
       Copy to Clipboard
+     </button>
+<button id="codeBtn" onclick="copyCodeBlock(this)">
+      Copy as Code Block
+     </button>
+<button id="downloadBtn" onclick="downloadAscii(this)">
+      Download .txt
+     </button>
+<button onclick="compareAllFonts()">
+      Compare All Fonts
+     </button>
+<button onclick="trySample()">
+      Try Sample
      </button>
 <button onclick="clearFields()">
       Clear
@@ -665,6 +868,8 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div id="ascii-output">
 </div>
+<p class="aa-stats" id="ascii-stats"></p>
+<div class="aa-compare" id="compare-all"></div>
 </section>
 <!-- New Content Section -->
 <!-- Informational content container -->
@@ -672,118 +877,373 @@ gtag('config', 'G-0JHCW4E0ET');
 </main>
 <!-- JavaScript -->
 <script>
-   // Simplified ASCII Art Generator
-        const asciiArt = (function() {
-            // Standard font data (A-Z, space)
-            const standardFont = {
-                height: 6,
-                hardblank: '$',
-                charData: {
-                    32: ['     ', '     ', '     ', '     ', '     ', '     '], // Space
-                    65: [' **** ', '*   *', '*   *', '*****', '*   *', '*   *'], // A
-                    66: ['**** ', '*   *', '*   *', '**** ', '*   *', '**** '], // B
-                    67: [' **** ', '*    ', '*    ', '*    ', '*    ', ' **** '], // C
-                    68: ['**** ', '*   *', '*   *', '*   *', '*   *', '**** '], // D
-                    69: ['*****', '*    ', '*    ', '*****', '*    ', '*****'], // E
-                    70: ['*****', '*    ', '*    ', '*****', '*    ', '*    '], // F
-                    71: [' **** ', '*    ', '*    ', '*  **', '*   *', ' **** '], // G
-                    72: ['*   *', '*   *', '*   *', '*****', '*   *', '*   *'], // H
-                    73: ['*****', '  *  ', '  *  ', '  *  ', '  *  ', '*****'], // I
-                    74: ['  ***', '   * ', '   * ', '   * ', '*  * ', ' **  '], // J
-                    75: ['*   *', '*  * ', '* *  ', '**   ', '* *  ', '*  * '], // K
-                    76: ['*    ', '*    ', '*    ', '*    ', '*    ', '*****'], // L
-                    77: ['*   *', '** **', '* * *', '*   *', '*   *', '*   *'], // M
-                    78: ['*   *', '**  *', '* * *', '*  **', '*   *', '*   *'], // N
-                    79: [' **** ', '*   *', '*   *', '*   *', '*   *', ' **** '], // O
-                    80: ['**** ', '*   *', '*   *', '**** ', '*    ', '*    '], // P
-                    81: [' **** ', '*   *', '*   *', '*   *', '*  **', ' ** *'], // Q
-                    82: ['**** ', '*   *', '*   *', '**** ', '*  * ', '*   *'], // R
-                    83: [' **** ', '*    ', ' *** ', '    *', '*   *', ' **** '], // S
-                    84: ['*****', '  *  ', '  *  ', '  *  ', '  *  ', '  *  '], // T
-                    85: ['*   *', '*   *', '*   *', '*   *', '*   *', ' **** '], // U
-                    86: ['*   *', '*   *', ' * * ', ' * * ', ' * * ', '*   *'], // V
-                    87: ['*   *', '*   *', '*   *', '* * *', '** **', '*   *'], // W
-                    88: ['*   *', ' * * ', '  *  ', '  *  ', ' * * ', '*   *'], // X
-                    89: ['*   *', ' * * ', '  *  ', '  *  ', '  *  ', '  *  '], // Y
-                    90: ['*****', '   * ', '  *  ', ' *   ', '*    ', '*****']  // Z
-                }
-            };
+   // ASCII Art Generator — six fonts, live preview, alignment, frame, download
+const standardFont = {
+  height: 6, hardblank: '$',
+  charData: {
+    32: ['     ', '     ', '     ', '     ', '     ', '     '],
+    65: [' **** ', '*   *', '*   *', '*****', '*   *', '*   *'],
+    66: ['**** ', '*   *', '*   *', '**** ', '*   *', '**** '],
+    67: [' **** ', '*    ', '*    ', '*    ', '*    ', ' **** '],
+    68: ['**** ', '*   *', '*   *', '*   *', '*   *', '**** '],
+    69: ['*****', '*    ', '*    ', '*****', '*    ', '*****'],
+    70: ['*****', '*    ', '*    ', '*****', '*    ', '*    '],
+    71: [' **** ', '*    ', '*    ', '*  **', '*   *', ' **** '],
+    72: ['*   *', '*   *', '*   *', '*****', '*   *', '*   *'],
+    73: ['*****', '  *  ', '  *  ', '  *  ', '  *  ', '*****'],
+    74: ['  ***', '   * ', '   * ', '   * ', '*  * ', ' **  '],
+    75: ['*   *', '*  * ', '* *  ', '**   ', '* *  ', '*  * '],
+    76: ['*    ', '*    ', '*    ', '*    ', '*    ', '*****'],
+    77: ['*   *', '** **', '* * *', '*   *', '*   *', '*   *'],
+    78: ['*   *', '**  *', '* * *', '*  **', '*   *', '*   *'],
+    79: [' **** ', '*   *', '*   *', '*   *', '*   *', ' **** '],
+    80: ['**** ', '*   *', '*   *', '**** ', '*    ', '*    '],
+    81: [' **** ', '*   *', '*   *', '*   *', '*  **', ' ** *'],
+    82: ['**** ', '*   *', '*   *', '**** ', '*  * ', '*   *'],
+    83: [' **** ', '*    ', ' *** ', '    *', '*   *', ' **** '],
+    84: ['*****', '  *  ', '  *  ', '  *  ', '  *  ', '  *  '],
+    85: ['*   *', '*   *', '*   *', '*   *', '*   *', ' **** '],
+    86: ['*   *', '*   *', ' * * ', ' * * ', ' * * ', '*   *'],
+    87: ['*   *', '*   *', '*   *', '* * *', '** **', '*   *'],
+    88: ['*   *', ' * * ', '  *  ', '  *  ', ' * * ', '*   *'],
+    89: ['*   *', ' * * ', '  *  ', '  *  ', '  *  ', '  *  '],
+    90: ['*****', '   * ', '  *  ', ' *   ', '*    ', '*****'],
+    48: [' **** ', '*   *', '*   *', '*   *', '*   *', ' **** '], // 0
+    49: ['  *  ', ' **  ', '  *  ', '  *  ', '  *  ', '*****'], // 1
+    50: [' **** ', '*   *', '   * ', '  *  ', ' *   ', '*****'], // 2
+    51: ['**** ', '   * ', '   * ', ' *** ', '   * ', '**** '], // 3
+    52: ['*   *', '*   *', '*   *', '*****', '   * ', '   * '], // 4
+    53: ['*****', '*    ', '**** ', '   * ', '*   *', ' **** '], // 5
+    54: [' **** ', '*    ', '**** ', '*   *', '*   *', ' **** '], // 6
+    55: ['*****', '   * ', '  *  ', ' *   ', ' *   ', ' *   '], // 7
+    56: [' **** ', '*   *', '*   *', ' **** ', '*   *', ' **** '], // 8
+    57: [' **** ', '*   *', '*   *', ' **** ', '   * ', ' **** '], // 9
+    46: ['     ', '     ', '     ', '     ', '     ', '  *  '], // .
+    44: ['     ', '     ', '     ', '     ', '  *  ', ' *   '], // ,
+    33: ['  *  ', '  *  ', '  *  ', '  *  ', '     ', '  *  '], // !
+    63: [' **** ', '*   *', '   * ', '  *  ', '     ', '  *  '], // ?
+    39: ['  *  ', '  *  ', '     ', '     ', '     ', '     '], // '
+    45: ['     ', '     ', '*****', '     ', '     ', '     '], // -
+    58: ['     ', '  *  ', '     ', '     ', '  *  ', '     '], // :
+    59: ['     ', '  *  ', '     ', '     ', '  *  ', ' *   '], // ;
+    40: ['   * ', '  *  ', ' *   ', ' *   ', '  *  ', '   * '], // (
+    41: [' *   ', '  *  ', '   * ', '   * ', '  *  ', ' *   '], // )
+    47: ['    *', '   * ', '  *  ', ' *   ', '*    ', '     '], // /
+    38: ['  ** ', ' *  *', '  *  ', ' * * ', '*  * ', '  ** '], // &
+    64: [' *** ', '*   *', '* ***', '* * *', '* ** ', ' *** ']  // @
+  }
+};
 
-        // Function: text
-            function text(str, font, callback) {
-                if (!str) {
-                    callback(null, 'Please enter some text!');
-                    return;
-                }
+const miniFont = {
+  height: 3,
+  charData: {
+    32: ['   ', '   ', '   '],
+    65: [' _ ', '|_|', '| |'],
+    66: ['|_ ', '|_)', '|_ '],
+    67: [' __', '|  ', '|__'],
+    68: ['|_ ', '| |', '|_|'],
+    69: ['|__', '|_ ', '|__'],
+    70: ['|__', '|_ ', '|  '],
+    71: [' __', '| _', '|_|'],
+    72: ['| |', '|_|', '| |'],
+    73: [' _ ', ' | ', ' | '],
+    74: ['  |', '  |', '|_|'],
+    75: ['| /', '|< ', '| /'],
+    76: ['|  ', '|  ', '|__'],
+    77: ['|   |', '|| ||', '| | |'],
+    78: ['|\\ |', '| \\|', '|  |'],
+    79: [' _ ', '| |', '|_|'],
+    80: ['|_ ', '|_|', '|  '],
+    81: [' _ ', '| |', '|_/'],
+    82: ['|_ ', '|_)', '| \\'],
+    83: [' _ ', '|_ ', ' _|'],
+    84: ['___', ' | ', ' | '],
+    85: ['| |', '| |', '|_|'],
+    86: ['\\ /', ' \\/', '   '],
+    87: ['|   |', '| | |', ' |_| '],
+    88: ['\\ /', ' X ', '/ \\'],
+    89: ['\\ /', ' | ', ' | '],
+    90: ['___', ' / ', '/__'],
+    48: [' _ ', '| |', '|_|'],
+    49: ['  |', '  |', '  |'],
+    50: [' _ ', ' _|', '|_ '],
+    51: [' _ ', ' _|', ' _|'],
+    52: ['| |', '|_|', '  |'],
+    53: ['|_ ', ' _|', ' _|'],
+    54: ['|_ ', '|_|', '|_|'],
+    55: ['___', '  |', '  |'],
+    56: [' _ ', '|_|', '|_|'],
+    57: [' _ ', '|_|', ' _|'],
+    46: ['   ', '   ', ' * '],
+    44: ['   ', ' * ', '/  '],
+    33: [' |', ' |', ' _ '],
+    63: [' _ ', ' _|', ' _ '],
+    39: [' |', ' |', '   '],
+    45: ['   ', '___', '   '],
+    58: ['   ', ' _ ', ' _ '],
+    59: ['   ', ' _ ', '/  '],
+    47: ['  /', ' / ', '/  ']
+  }
+};
 
-                const output = Array(font.height).fill('');
-                const input = str.toUpperCase();
+const bannerFont = {
+  height: 7,
+  charData: {
+    32: ['      ', '      ', '      ', '      ', '      ', '      ', '      '],
+    65: ['  ##  ', ' #  # ', ' #  # ', ' ######', ' #  # ', ' #  # ', ' #  # '],
+    66: ['##### ', ' #   #', ' #   #', ' ##### ', ' #   #', ' #   #', '##### '],
+    67: [' #####', ' #    ', ' #    ', ' #    ', ' #    ', ' #    ', ' #####'],
+    68: ['####  ', ' #   #', ' #   #', ' #   #', ' #   #', ' #   #', '####  '],
+    69: ['######', ' #    ', ' #    ', ' ##### ', ' #    ', ' #    ', '######'],
+    70: ['######', ' #    ', ' #    ', ' ##### ', ' #    ', ' #    ', ' #    '],
+    71: [' #####', ' #    ', ' #    ', ' #  ###', ' #   #', ' #   #', ' #####'],
+    72: ['#   # ', '#   # ', '#   # ', '######', ' #   #', ' #   #', ' #   #'],
+    73: ['######', '  #   ', '  #   ', '  #   ', '  #   ', '  #   ', '######'],
+    74: ['  ####', '   #  ', '   #  ', '   #  ', '   #  ', '#  #  ', ' ##   '],
+    75: ['#   # ', '#  #  ', '# #   ', '##    ', '# #   ', '#  #  ', '#   # '],
+    76: ['#     ', '#     ', '#     ', '#     ', '#     ', '#     ', '######'],
+    77: ['#   # ', '## ## ', '# # # ', '#   # ', '#   # ', '#   # ', '#   # '],
+    78: ['#   # ', '##  # ', '# # # ', '#  ## ', '#   # ', '#   # ', '#   # '],
+    79: [' #### ', '#    #', '#    #', '#    #', '#    #', '#    #', ' #### '],
+    80: ['##### ', '#    #', '#    #', '##### ', '#     ', '#     ', '#     '],
+    81: [' #### ', '#    #', '#    #', '#    #', '#  # #', '#   # ', ' ## ##'],
+    82: ['##### ', '#    #', '#    #', '##### ', '# #   ', '#  #  ', '#   # '],
+    83: [' #####', ' #    ', '  ### ', '    # ', '    # ', '#    #', ' #####'],
+    84: ['######', '  #   ', '  #   ', '  #   ', '  #   ', '  #   ', '  #   '],
+    85: ['#    #', '#    #', '#    #', '#    #', '#    #', '#    #', ' #### '],
+    86: ['#    #', '#    #', '#    #', '#    #', ' #  # ', '  ##  ', '      '],
+    87: ['#     #', '#     #', '#     #', '#  #  #', '#  #  #', '##   ##', '#     #'],
+    88: ['#    #', ' #  # ', '  ##  ', '  ##  ', '  ##  ', ' #  # ', '#    #'],
+    89: ['#    #', ' #  # ', '  ##  ', '  #   ', '  #   ', '  #   ', '  #   '],
+    90: ['######', '    # ', '   #  ', '  #   ', ' #    ', '#     ', '######'],
+    48: [' #### ', '#    #', '#   ##', '#  # #', '# #  #', '##   # ', ' #### '],
+    49: ['  #   ', ' ##   ', '  #   ', '  #   ', '  #   ', '  #   ', '######'],
+    50: [' #### ', '#    #', '    # ', '   #  ', '  #   ', ' #    ', '######'],
+    51: ['##### ', '    # ', '    # ', ' #### ', '    # ', '    # ', '##### '],
+    52: ['#   # ', '#   # ', '#   # ', '######', '    # ', '    # ', '    # '],
+    53: ['######', ' #    ', ' #####', '     #', '     #', '#    #', ' #### '],
+    54: [' #### ', '#    #', ' #    ', ' #####', ' #   #', ' #   #', '  ### '],
+    55: ['######', '    # ', '   #  ', '  #   ', '  #   ', '  #   ', '  #   '],
+    56: [' #### ', '#    #', '#    #', ' #### ', '#    #', '#    #', ' #### '],
+    57: [' #### ', '#    #', '#    #', ' #####', '     #', '    # ', ' #### '],
+    46: ['      ', '      ', '      ', '      ', '      ', '      ', '  ##  '],
+    44: ['      ', '      ', '      ', '      ', '  ##  ', '  ##  ', '  #   '],
+    33: ['  #   ', '  #   ', '  #   ', '  #   ', '  #   ', '      ', '  #   '],
+    63: [' #### ', '#    #', '    # ', '   #  ', '  #   ', '      ', '  #   '],
+    39: ['  #   ', '  #   ', '  #   ', '      ', '      ', '      ', '      '],
+    45: ['      ', '      ', '      ', '######', '      ', '      ', '      '],
+    58: ['      ', '  ##  ', '      ', '      ', '      ', '  ##  ', '      '],
+    59: ['      ', '  ##  ', '      ', '      ', '  ##  ', '  ##  ', '  #   '],
+    47: ['     #', '    # ', '   #  ', '  #   ', ' #    ', '#     ', '      '],
+    40: ['   ## ', '  #   ', ' #    ', ' #    ', ' #    ', '  #   ', '   ## '],
+    41: [' ##   ', '   #  ', '    # ', '    # ', '    # ', '   #  ', ' ##   '],
+    38: ['  ### ', ' #   #', '  ##  ', ' # # #', '#   # ', '#   # ', '  ### '],
+    64: ['  ### ', ' #   #', ' # ###', ' # # #', ' # ###', ' #    ', '  ### ']
+  }
+};
 
-                for (let i = 0; i < input.length; i++) {
-                    const charCode = input.charCodeAt(i);
-                    const charLines = font.charData[charCode] || font.charData[32];
-                    for (let j = 0; j < font.height; j++) {
-                        output[j] += charLines[j] + ' ';
-                    }
-                }
+function deriveBlock(base) {
+  const cd = {};
+  for (const k of Object.keys(base.charData)) cd[k] = base.charData[k].map(r => r.replace(/\*/g, '\u2588'));
+  return { height: base.height, charData: cd };
+}
+function deriveSlant(base) {
+  // Slant leans the whole banner: row j of the finished art shifts right by j spaces.
+  return { height: base.height, charData: base.charData, slant: true };
+}
+function deriveBubble(base) {
+  const cd = {};
+  for (const k of Object.keys(base.charData)) {
+    const rows = base.charData[k];
+    const w = Math.max(...rows.map(r => r.length));
+    const top = '+' + '-'.repeat(w) + '+';
+    const mid = rows.map(r => '|' + r.padEnd(w) + '|');
+    const bot = '+' + '-'.repeat(w) + '+';
+    cd[k] = [top, ...mid, bot];
+  }
+  return { height: base.height + 2, charData: cd };
+}
 
-                callback(null, output.join('\n'));
+const fonts = {
+  standard: standardFont, mini: miniFont, banner: bannerFont,
+  block: deriveBlock(standardFont), slant: deriveSlant(standardFont), bubble: deriveBubble(standardFont)
+};
+
+function render(str, font) {
+  const out = Array(font.height).fill('');
+  const input = str.toUpperCase();
+  for (let i = 0; i < input.length; i++) {
+    const lines = font.charData[input.charCodeAt(i)] || font.charData[32];
+    for (let j = 0; j < font.height; j++) out[j] += (lines[j] || '') + ' ';
+  }
+  if (font.slant) for (let j = 0; j < out.length; j++) out[j] = ' '.repeat(j) + out[j];
+  return out;
+}
+
+        const FONT_NAMES = { standard: 'Standard', mini: 'Mini', banner: 'Banner', block: 'Block', slant: 'Slant', bubble: 'Bubble' };
+
+        // Render one text into rows of art; alignment and frame applied to the whole banner.
+        function renderArt(text, fontKey, align, frame) {
+            const font = fonts[fontKey];
+            const lines = text.split('\n').map(function(l) { return l.replace(/\s+$/, ''); }).filter(function(l) { return l.length > 0; });
+            if (!lines.length) return null;
+            let rows = [];
+            lines.forEach(function(line, idx) {
+                if (idx > 0) rows.push('');
+                rows = rows.concat(render(line, font));
+            });
+            const maxW = Math.max.apply(null, rows.map(function(r) { return r.length; }));
+            if (align === 'center') {
+                rows = rows.map(function(r) {
+                    const pad = maxW - r.length, left = Math.floor(pad / 2);
+                    return ' '.repeat(left) + r + ' '.repeat(pad - left);
+                });
+            } else if (align === 'right') {
+                rows = rows.map(function(r) { return ' '.repeat(maxW - r.length) + r; });
+            } else {
+                rows = rows.map(function(r) { return r.padEnd(maxW); });
             }
+            if (frame) {
+                const top = '+' + '-'.repeat(maxW + 2) + '+';
+                rows = [top].concat(rows.map(function(r) { return '| ' + r.padEnd(maxW) + ' |'; }), [top]);
+            }
+            const art = rows.join('\n');
+            return { art: art, rows: rows.length, width: frame ? maxW + 4 : maxW, chars: art.replace(/\n/g, '').length };
+        }
 
-            return { text, standardFont };
-        })();
-
-        // Initialize font
-        const parsedFonts = { standard: asciiArt.standardFont };
+        function currentOptions() {
+            return {
+                text: document.getElementById('text-input').value,
+                font: document.getElementById('font-select').value,
+                align: document.getElementById('align-select').value,
+                frame: document.getElementById('frame-check').checked
+            };
+        }
 
         // Function: generateAscii
         function generateAscii() {
-        // DOM element manipulation
-            const text = document.getElementById('text-input').value;
-        // DOM element manipulation
-            const font = document.getElementById('font-select').value;
-        // DOM element manipulation
+            const opts = currentOptions();
             const outputDiv = document.getElementById('ascii-output');
+            const statsDiv = document.getElementById('ascii-stats');
+            if (!opts.text.trim()) {
+                outputDiv.textContent = 'Please enter some text!';
+                statsDiv.textContent = '';
+                return;
+            }
+            const res = renderArt(opts.text, opts.font, opts.align, opts.frame);
+            outputDiv.textContent = res.art;
+            statsDiv.textContent = res.chars + ' characters \u00b7 ' + res.rows + ' lines \u00b7 ' + res.width + ' columns wide';
+        }
 
-            asciiArt.text(text, parsedFonts[font], function(err, data) {
-                outputDiv.textContent = err ? 'Error generating ASCII art!' : data;
-            });
+        function flashButton(btn, label) {
+            const old = btn.textContent;
+            btn.textContent = label;
+            setTimeout(function() { btn.textContent = old; }, 1500);
+        }
+
+        function copyText(text, btn, emptyLabel) {
+            if (!text || text === 'Please enter some text!') {
+                flashButton(btn, emptyLabel);
+                return;
+            }
+            function done() { flashButton(btn, 'Copied!'); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function() { fallbackCopy(text, done); });
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { console.error('Copy error:', e); }
+            document.body.removeChild(ta);
         }
 
         // Function: copyAscii
-        function copyAscii() {
-        // DOM element manipulation
-            const output = document.getElementById('ascii-output').textContent;
-            if (!output || output === 'Please enter some text!') {
-                alert('Nothing to copy!');
+        function copyAscii(btn) {
+            copyText(document.getElementById('ascii-output').textContent, btn, 'Nothing to copy');
+        }
+
+        // Function: copyCodeBlock (Discord / Slack / GitHub)
+        function copyCodeBlock(btn) {
+            const out = document.getElementById('ascii-output').textContent;
+            copyText(out ? '```\n' + out + '\n```' : '', btn, 'Nothing to copy');
+        }
+
+        // Function: downloadAscii
+        function downloadAscii(btn) {
+            const out = document.getElementById('ascii-output').textContent;
+            if (!out || out === 'Please enter some text!') {
+                flashButton(btn, 'Nothing to download');
                 return;
             }
+            const blob = new Blob([out], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'ascii-art.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+            flashButton(btn, 'Downloaded!');
+        }
 
-            navigator.clipboard.writeText(output).then(() => {
-                alert('ASCII art copied to clipboard!');
-            }).catch(err => {
-                alert('Failed to copy!');
-                console.error('Copy error:', err);
+        // Function: compareAllFonts — draw the current text in all six fonts
+        function compareAllFonts() {
+            const opts = currentOptions();
+            const box = document.getElementById('compare-all');
+            if (!opts.text.trim()) {
+                box.innerHTML = '<p class="aa-stats">Type some text first, then compare the fonts.</p>';
+                return;
+            }
+            let htmlOut = '';
+            Object.keys(FONT_NAMES).forEach(function(key) {
+                const res = renderArt(opts.text, key, opts.align, opts.frame);
+                htmlOut += '<div class="aa-compare-block"><h4>' + FONT_NAMES[key] + '</h4><pre>' + escapeHtml(res.art) + '</pre>'
+                    + '<button type="button" onclick="useFont(\'' + key + '\')">Use ' + FONT_NAMES[key] + '</button></div>';
             });
+            box.innerHTML = htmlOut;
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Function: useFont — pick a font from the compare view
+        function useFont(key) {
+            document.getElementById('font-select').value = key;
+            generateAscii();
+            document.querySelector('.ascii-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Function: trySample
+        function trySample() {
+            document.getElementById('text-input').value = 'Hi';
+            generateAscii();
         }
 
         // Function: clearFields
         function clearFields() {
-        // DOM element manipulation
             document.getElementById('text-input').value = '';
-        // DOM element manipulation
             document.getElementById('font-select').value = 'standard';
-        // DOM element manipulation
+            document.getElementById('align-select').value = 'left';
+            document.getElementById('frame-check').checked = false;
             document.getElementById('ascii-output').textContent = '';
+            document.getElementById('ascii-stats').textContent = '';
+            document.getElementById('compare-all').innerHTML = '';
         }
 
-        // Initialize
-        // Event listener for user interactions
-        document.getElementById('text-input').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                generateAscii();
-            }
-        });
+        // Live preview: update as you type and whenever an option changes
+        document.getElementById('text-input').addEventListener('input', generateAscii);
+        document.getElementById('font-select').addEventListener('change', generateAscii);
+        document.getElementById('align-select').addEventListener('change', generateAscii);
+        document.getElementById('frame-check').addEventListener('change', generateAscii);
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -791,7 +1251,7 @@ gtag('config', 'G-0JHCW4E0ET');
     </div>
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Text to ASCII Art Generator Overview">
-        <p class="sp-summary-text">ASCII art is lettering drawn with ordinary keyboard characters — slashes, asterisks and pipes arranged so a plain word reads as a picture. This text to ascii art generator draws your word in large block letters, six rows tall, using only * and space. Type a name or a short phrase, click Generate ASCII, and copy the result.</p>
+        <p class="sp-summary-text">ASCII art is lettering drawn with ordinary keyboard characters — slashes, asterisks and pipes arranged so a plain word reads as a picture. FreeonTools’ Text to ASCII Art Generator draws your word in six fonts — Standard, Mini, Banner, Block, Slant and Bubble — as you type, with alignment and a frame. Copy the result, copy it as a code block, or download it as a .txt file.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -802,16 +1262,16 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Text to ASCII Art Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> One font, six rows tall</h3>
-            <p>The Text to ASCII Art Generator offers one font, Standard. Type your text, click Generate ASCII, and the same block style comes out every time.</p>
+            <h3><i class="fas fa-bolt"></i> Six fonts, one live preview</h3>
+            <p>FreeonTools’ Text to ASCII Art Generator offers six fonts: Standard, Mini, Banner, Block, Slant and Bubble. Type your text and the art updates as you type — pick the font that fits, or compare all six at once.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example: HI</h3>
             <p>Type HI and the tool draws two block letters, each six rows high and five characters wide. Each letter adds about six characters of width, so short words work best. Each letter is also a code — see the <a href="https://www.freeontools.com/text-to-binary-converter">text to binary converter</a>.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> Letters only — numbers and punctuation vanish</h3>
-            <p>The font covers capital A to Z and spaces. Digits and punctuation have no drawing, so they come out as blank space: HI 123! renders as HI followed by empty columns.</p>
+            <h3><i class="fas fa-sliders-h"></i> Numbers and punctuation draw too</h3>
+            <p>The fonts cover capital A to Z, the digits 0 to 9, spaces and common punctuation (. , ! ? ' - : ; ( ) / &amp; @), so HI 2026! draws the year and the exclamation mark instead of leaving blank columns. A symbol outside that set still comes out blank.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Where ASCII art actually works</h3>
@@ -825,6 +1285,20 @@ gtag('config', 'G-0JHCW4E0ET');
             <h3><i class="fas fa-layer-group"></i> Free, private and instant</h3>
             <p>The Text to ASCII Art Generator is free with no signup, and it runs entirely in your browser. Nothing you type is uploaded or stored.</p>
         </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-th"></i> How FreeonTools’ Text to ASCII Art Generator draws</h3>
+            <p>Each letter is a small grid of characters stacked row by row. Type HI in Standard and FreeonTools’ Text to ASCII Art Generator draws two block letters, six rows tall:</p>
+            <pre class="aa-example">*   * *****
+*   *   *
+*   *   *
+*****   *
+*   *   *
+*   * *****</pre>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-columns"></i> Compare all six fonts at once</h3>
+            <p>Not sure which font fits? Click Compare All Fonts and FreeonTools’ Text to ASCII Art Generator draws your word in all six fonts on one screen, with a Use button under each one. For styled Unicode letters instead of block art, try the <a href="https://www.freeontools.com/fancy-text-generator">fancy text generator</a>.</p>
+        </div>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -833,9 +1307,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Text to ASCII Art Generator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type your text in the input box — a name or short phrase works best.</span></li>
-                <li><span class="sp-step-num">2</span><span>Leave the font set to Standard; it is the only font this tool offers.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Generate ASCII and read the six-row block letters in the output box.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy to Clipboard to copy the art, or Clear to start again.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick one of the six fonts — Standard, Mini, Banner, Block, Slant or Bubble — or click Compare All Fonts to see your word in every font.</span></li>
+                <li><span class="sp-step-num">3</span><span>The art updates as you type. Set the alignment, add a frame, and check the size line under the art.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy to Clipboard, Copy as Code Block for Discord or Slack, or Download .txt to save the art. Clear starts again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -877,10 +1351,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
                     <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
                     <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
-                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">7</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -907,6 +1381,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Fonts</td><td>6 — Standard, Mini, Banner, Block, Slant, Bubble</td></tr>
+                    <tr><td>Live preview</td><td>Yes — art updates as you type</td></tr>
                 </tbody>
             </table>
         </div>
@@ -974,7 +1450,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Text to ASCII Art Generator</h2>
-            <p>Fill in straightforward fields including Enter Your Text, Select ASCII Font and trigger Generate ASCII to get immediate, structured output.</p>
+            <p>Type your text, pick one of six ASCII fonts, set the alignment or add a frame, then copy or download the art to get immediate, structured output.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1035,14 +1511,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What fonts are available?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">One: Standard. The font menu lists Standard only, and every letter is drawn six rows tall from * and spaces.</div>
+            <div class="sp-faq-ans">Six: Standard (six rows, the classic block look), Mini (three rows, for tight spaces), Banner (seven rows of #), Block (solid █ letters), Slant (leaning letters) and Bubble (each letter in its own box). Standard, Block, Slant and Bubble share the same letter shapes drawn in different ways; Mini and Banner are drawn separately.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I convert more than one line at a time?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The tool always draws one banner six rows tall. A line break becomes a blank column, not a new banner, and long text is not wrapped.</div>
+            <div class="sp-faq-ans">Yes. Press Enter in the box and each line becomes its own banner, one under the other. FreeonTools’ Text to ASCII Art Generator takes up to 150 characters across three lines.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1056,10 +1532,42 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is there a character limit?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">There is no set limit, but shorter is better. A name or a title stays readable; a full sentence turns into a very wide block.</div>
+            <div class="sp-faq-ans">Yes — 150 characters in total, across up to three lines. Short words look best: a name or a title stays readable, while a full sentence turns into a very wide block.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I download the art as a .txt file?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click Download .txt under the art. FreeonTools’ Text to ASCII Art Generator saves a plain-text file called ascii-art.txt with the art exactly as shown, including the frame if you added one.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I paste the art into Discord or Slack?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click Copy as Code Block. FreeonTools’ Text to ASCII Art Generator wraps the art in triple backticks, so Discord and Slack show it in a monospaced code block and the letters stay lined up.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which font should I use for a code comment?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Standard or Mini. Standard is the classic six-row block look for README files and file headers; Mini is three rows tall, so it fits in a short comment or a commit message. Both use plain ASCII, so they paste safely anywhere.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I draw numbers, like 2026?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Text to ASCII Art Generator draws the digits 0 to 9 and common punctuation (. , ! ? ' - : ; ( ) / &amp; @) in every font. A symbol outside that set comes out blank, so check the art before you paste it.</div>
         </div>
     </section>
 
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the six fonts are hand-drawn on this page — Standard, Mini and Banner are original letter grids, and Block, Slant and Bubble re-draw the Standard grid with different fills. FIGlet, the banner program first released in 1991, popularised this style of lettering.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

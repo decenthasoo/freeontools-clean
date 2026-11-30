@@ -7,25 +7,25 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Title Capitalization Tool — Free Online Tool | FreeonTools</title>
+<title>Title Capitalization Tool — APA, MLA, AP | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/title-capitalization-tool">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online title capitalization tool. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' title capitalization tool fixes titles in APA, Chicago, AP, MLA or NY Times style. Live preview, compare all five, copy or download — free." name="description"/>
 <meta content="title capitalization tool, apa title capitalization tool, book title capitalization tool, title case capitalization tool, ap style title capitalization, title capitalization checker" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
-<meta content="Title Capitalization Tool — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online title capitalization tool. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Title Capitalization Tool — APA, MLA, AP | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' title capitalization tool fixes titles in APA, Chicago, AP, MLA or NY Times style. Live preview, compare all five, copy or download — free." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/title-capitalization-tool" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
-<meta content="Title Capitalization Tool — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online title capitalization tool. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Title Capitalization Tool — APA, MLA, AP | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' title capitalization tool fixes titles in APA, Chicago, AP, MLA or NY Times style. Live preview, compare all five, copy or download — free." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -56,7 +56,7 @@
   "applicationSubCategory": "Text Formatting Tool",
   "url": "https://www.freeontools.com/title-capitalization-tool",
   "image": "https://www.freeontools.com/images/title-capitalization-tool.png",
-  "description": "Easily capitalize your titles for proper formatting with this free tool. Perfect for blog posts, articles, and more. No login required, no ads.",
+  "description": "Capitalize titles in APA, Chicago, AP, MLA or NY Times style, with a live preview and a side-by-side comparison. Free, no signup, no ads.",
   "browserRequirements": "Requires JavaScript",
   "offers": {
     "@type": "Offer",
@@ -237,6 +237,57 @@ text-align: left !important;
             padding: 20px;
             background: #f0f0f0;
             border-radius: 5px;
+        }
+
+        .tc-options {
+            margin: 12px 0 4px;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .tc-options label {
+            cursor: pointer;
+        }
+
+        .tc-options input {
+            margin-right: 6px;
+        }
+
+        .tc-output {
+            margin: 14px 0 4px;
+        }
+
+        .tc-output h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        #output-text {
+            min-height: 90px;
+            background: #f8fafc;
+        }
+
+        .tc-output-note {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .tc-compare {
+            margin: 20px 0;
+        }
+
+        .tc-compare h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .tc-compare p {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
         }
 
           /* Dark Mode */
@@ -796,7 +847,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Title Capitalization Tool
    </h1>
 <p>
-    Fix a title’s capitals in one click with this title capitalization tool — no signup, nothing to install.
+    FreeonTools' Title Capitalization Tool fixes a title’s capitals in one click — APA, Chicago, AP, MLA or NY Times style — with a live preview and no signup.
    </p>
 </header>
 <!-- Main content container -->
@@ -826,6 +877,15 @@ gtag('config', 'G-0JHCW4E0ET');
 <button id="clear-btn">
          Clear
         </button>
+<button id="try-sample">
+         Try Sample
+        </button>
+<button id="download-btn">
+         Download .txt
+        </button>
+<button id="use-output-btn">
+         Use Output
+        </button>
 </div>
 </div>
 <div class="feature-group">
@@ -850,6 +910,15 @@ gtag('config', 'G-0JHCW4E0ET');
         </button>
 <button id="chicago-style">
          Chicago Style
+        </button>
+<button id="mla-style">
+         MLA Style
+        </button>
+<button id="ap-style">
+         AP Style
+        </button>
+<button id="nyt-style">
+         NY Times Style
         </button>
 <button id="camel-case">
          Camel Case
@@ -888,6 +957,14 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 </div>
 </div>
+<div class="tc-options">
+<label><input type="checkbox" id="keep-acronyms" checked> Keep acronyms and names (NASA, iPhone)</label>
+</div>
+<div class="tc-output">
+<h3>Converted title — live preview</h3>
+<textarea id="output-text" readonly placeholder="Your converted title appears here as you type..."></textarea>
+<p class="tc-output-note">Showing the <span id="tc-style-name">APA</span> style. Click a style button to change it.</p>
+</div>
 </section>
 <section class="stats-section">
 <h2>
@@ -905,6 +982,23 @@ gtag('config', 'G-0JHCW4E0ET');
        0
       </span>
 </p>
+<p>
+      Lines:
+      <span id="line-count">
+       0
+      </span>
+</p>
+</section>
+<section class="tc-compare" aria-label="Compare Title Capitalization Styles">
+<h2>Compare all five styles</h2>
+<p id="tc-compare-note">Showing the example title — type your own title above to compare it.</p>
+<table class="sp-ref-table" aria-label="Title Capitalization Tool style comparison">
+<thead>
+<tr><th>Style</th><th>Result</th></tr>
+</thead>
+<tbody id="tc-compare-body">
+</tbody>
+</table>
 </section>
 </main>
 </div>
@@ -915,95 +1009,109 @@ gtag('config', 'G-0JHCW4E0ET');
    document.addEventListener('DOMContentLoaded', () => {
         // DOM element manipulation
             const inputText = document.getElementById('input-text');
+            const outputText = document.getElementById('output-text');
         // DOM element manipulation
             const wordCount = document.getElementById('word-count');
         // DOM element manipulation
             const charCount = document.getElementById('char-count');
         // DOM element manipulation
+            const lineCount = document.getElementById('line-count');
+        // DOM element manipulation
             const themeToggle = document.getElementById('page-theme-toggle');
+            const keepAcronymsBox = document.getElementById('keep-acronyms');
+            const compareBody = document.getElementById('tc-compare-body');
+            const compareNote = document.getElementById('tc-compare-note');
+            const styleName = document.getElementById('tc-style-name');
+            const EXAMPLE = 'the quick guide to writing with clarity';
+            const STYLE_LABELS = { apa: 'APA', chicago: 'Chicago', ap: 'AP', mla: 'MLA', nyt: 'NY Times', title: 'Title Case', sentence: 'Sentence case' };
+            let currentStyle = 'apa';
 
-            // Real-time stats update
-        // Event listener for user interactions
-            inputText.addEventListener('input', updateStats);
+            // Style word lists (APA 7, Chicago 18, AP, MLA 9, NY Times)
+            const MINOR_SHORT = ['a', 'an', 'the', 'and', 'but', 'or', 'nor', 'for', 'yet', 'so', 'at', 'by', 'in', 'of', 'on', 'to', 'up', 'as', 'via', 'per', 'off', 'out'];
+            const PREP_SHORT = ['at', 'by', 'in', 'of', 'on', 'to', 'up', 'as', 'for', 'from', 'with', 'over', 'into', 'onto', 'upon', 'past', 'down', 'off', 'out', 'via', 'per'];
+            const PREP_ALL = ['at', 'by', 'in', 'of', 'on', 'to', 'up', 'as', 'for', 'from', 'with', 'over', 'into', 'onto', 'upon', 'past', 'down', 'off', 'out', 'via', 'per', 'between', 'through', 'against', 'without', 'during', 'before', 'after', 'under', 'above', 'across', 'behind', 'beyond', 'within', 'toward', 'towards', 'beneath', 'beside', 'besides', 'except', 'among', 'around', 'along', 'until', 'since', 'despite', 'regarding', 'underneath', 'throughout', 'amid'];
 
-            // Feature buttons
-            const buttons = {
-                'upper-case': () => inputText.value.toUpperCase(),
-                'lower-case': () => inputText.value.toLowerCase(),
-                'title-case': toTitleCase,
-                'sentence-case': toSentenceCase,
-                'apa-style': toAPAStyle,
-                'chicago-style': toChicagoStyle,
-                'camel-case': toCamelCase,
-                'snake-case': toSnakeCase,
-                'kebab-case': toKebabCase,
-                'trim': trimText,
-                'remove-spaces': removeExtraSpaces,
-                'reverse-text': reverseText,
-                'random-case': randomCase,
-                'add-prefix': addPrefix,
-                'add-suffix': addSuffix,
-                'copy-btn': copyToClipboard,
-                'clear-btn': clearText
-            };
-
-            Object.keys(buttons).forEach(id => {
-        // Event listener for user interactions
-                document.getElementById(id).addEventListener('click', () => {
-                    const text = inputText.value.trim();
-                    if (!text && id !== 'clear-btn') return;
-
-                    const result = buttons[id](text);
-                    if (result !== undefined) {
-                        inputText.value = result;
-                    }
-                    updateStats();
-                });
-            });
-
-            // Theme toggle
-        // Event listener for user interactions
-            themeToggle.addEventListener('click', () => {
-                document.body.classList.toggle('dark-mode');
-                localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-            });
-
-            // Load theme
-            if (localStorage.getItem('theme') === 'dark') {
-                document.body.classList.add('dark-mode');
+        // Function: isMinorWord
+            function isMinorWord(part, style) {
+                const w = part.toLowerCase();
+                if (style === 'apa' || style === 'ap') return MINOR_SHORT.indexOf(w) !== -1;
+                if (style === 'chicago') return MINOR_SHORT.indexOf(w) !== -1 || PREP_SHORT.indexOf(w) !== -1;
+                if (style === 'mla' || style === 'nyt') return MINOR_SHORT.indexOf(w) !== -1 || PREP_ALL.indexOf(w) !== -1;
+                return false;
             }
 
-            // Feature Functions
-        // Function: toTitleCase
-            function toTitleCase(str) {
-                return str.replace(/\w\S*/g, word => word.charAt(0).toUpperCase() + word.substr(1).toLowerCase());
+        // Function: capPart
+            function capPart(part) {
+                return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+            }
+
+        // Function: keepAsTyped
+            function keepAsTyped(core) {
+                if (!keepAcronymsBox.checked) return false;
+                const letters = core.replace(/[^A-Za-z]/g, '');
+                if (letters.length >= 2 && letters === letters.toUpperCase() && /[A-Z]/.test(letters)) return true;
+                if (/[a-z][A-Z]/.test(core)) return true;
+                return false;
+            }
+
+        // Function: styleWord
+            function styleWord(word, isFirst, isLast, afterColon, style) {
+                const m = word.match(/^([^A-Za-z0-9']*)([A-Za-z0-9][A-Za-z0-9'\u2019-]*)([^A-Za-z0-9']*)$/);
+                if (!m) return word;
+                const lead = m[1], core = m[2], trail = m[3];
+                if (keepAsTyped(core)) return word;
+                const parts = core.split('-');
+                const out = parts.map(function (part, i) {
+                    const firstPart = i === 0, lastPart = i === parts.length - 1;
+                    if (style === 'title') return capPart(part);
+                    const forceCap = (isFirst && firstPart) || (afterColon && firstPart) || (style !== 'apa' && isLast && lastPart);
+                    if (forceCap) return capPart(part);
+                    if (isMinorWord(part, style)) return part.toLowerCase();
+                    return capPart(part);
+                });
+                return lead + out.join('-') + trail;
+            }
+
+        // Function: applyStyleToLine
+            function applyStyleToLine(line, style) {
+                const tokens = line.split(/(\s+)/);
+                const wordIdx = [];
+                tokens.forEach(function (t, i) { if (/\S/.test(t)) wordIdx.push(i); });
+                const lastWordPos = wordIdx.length ? wordIdx[wordIdx.length - 1] : -1;
+                let prevEndsColon = false, firstDone = false;
+                return tokens.map(function (t, i) {
+                    if (!/\S/.test(t)) return t;
+                    const isFirst = !firstDone; firstDone = true;
+                    const isLast = i === lastWordPos;
+                    const afterColon = prevEndsColon;
+                    prevEndsColon = /:$/.test(t);
+                    return styleWord(t, isFirst, isLast, afterColon, style);
+                }).join('');
+            }
+
+        // Function: convertText
+            function convertText(text, style) {
+                if (style === 'sentence') return toSentenceCase(text);
+                return text.split('\n').map(function (l) {
+                    return l.trim() ? applyStyleToLine(l, style) : l;
+                }).join('\n');
             }
 
         // Function: toSentenceCase
-            function toSentenceCase(str) {
-                return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
-            }
-
-        // Function: toAPAStyle
-            function toAPAStyle(str) {
-                const minorWords = ['a', 'an', 'the', 'and', 'but', 'or', 'nor', 'for', 'yet', 'so', 'at', 'by', 'in', 'of', 'on', 'to', 'up', 'as'];
-                return str.split(' ').map((word, index) => {
-                    if (index === 0 || !minorWords.includes(word.toLowerCase())) {
-                        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-                    }
-                    return word.toLowerCase();
-                }).join(' ');
-            }
-
-        // Function: toChicagoStyle
-            function toChicagoStyle(str) {
-                const minorWords = ['a', 'an', 'the', 'and', 'but', 'or', 'nor', 'for', 'yet', 'so'];
-                return str.split(' ').map((word, index, arr) => {
-                    if (index === 0 || index === arr.length - 1 || !minorWords.includes(word.toLowerCase())) {
-                        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-                    }
-                    return word.toLowerCase();
-                }).join(' ');
+            function toSentenceCase(text) {
+                return text.split('\n').map(function (line) {
+                    if (!line.trim()) return line;
+                    return line.replace(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g, function (sent) {
+                        const m = sent.match(/^(\s*)([A-Za-z])(.*)$/s);
+                        if (!m) return sent;
+                        const rest = m[3].replace(/[A-Za-z][A-Za-z'\u2019-]*/g, function (w) {
+                            if (keepAsTyped(w)) return w;
+                            if (w === 'I') return w;
+                            return w.toLowerCase();
+                        });
+                        return m[1] + m[2].toUpperCase() + rest;
+                    });
+                }).join('\n');
             }
 
         // Function: toCamelCase
@@ -1053,14 +1161,140 @@ gtag('config', 'G-0JHCW4E0ET');
                 return str + suffix;
             }
 
-        // Function: copyToClipboard
-            function copyToClipboard(str) {
-                navigator.clipboard.writeText(str).then(() => alert('Copied to clipboard!'));
+        // Function: escapeHtml
+            function escapeHtml(s) {
+                return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             }
 
-        // Function: clearText
-            function clearText() {
+        // Function: updateLive
+            function updateLive() {
+                const text = inputText.value;
+                outputText.value = text.trim() ? convertText(text, currentStyle) : '';
+                styleName.textContent = STYLE_LABELS[currentStyle];
+                const firstLine = text.split('\n').find(function (l) { return l.trim(); }) || '';
+                const src = firstLine || EXAMPLE;
+                const rows = [['APA', 'apa'], ['Chicago', 'chicago'], ['AP', 'ap'], ['MLA', 'mla'], ['NY Times', 'nyt']];
+                compareBody.innerHTML = rows.map(function (r) {
+                    return '<tr><td>' + r[0] + '</td><td>' + escapeHtml(convertText(src, r[1])) + '</td></tr>';
+                }).join('');
+                compareNote.textContent = firstLine ? 'Showing your first line in all five styles.' : 'Showing the example title — type your own title above to compare it.';
+                updateStats();
+            }
+
+        // Function: copyToClipboard
+            function copyToClipboard() {
+                const text = outputText.value || inputText.value;
+                if (!text) return;
+                const done = () => {
+                    const btn = document.getElementById('copy-btn');
+                    const old = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => { btn.textContent = old; }, 1500);
+                };
+                const fallback = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); done(); } catch (e) {}
+                    document.body.removeChild(ta);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done).catch(fallback);
+                } else { fallback(); }
+            }
+
+        // Function: downloadText
+            function downloadText() {
+                const text = outputText.value || inputText.value;
+                if (!text) return;
+                const blob = new Blob([text], { type: 'text/plain' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'capitalized-title.txt';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+            }
+
+            // Real-time stats update
+        // Event listener for user interactions
+            inputText.addEventListener('input', updateLive);
+            keepAcronymsBox.addEventListener('change', updateLive);
+
+            // Feature buttons
+            const styleIds = {
+                'title-case': 'title',
+                'sentence-case': 'sentence',
+                'apa-style': 'apa',
+                'chicago-style': 'chicago',
+                'mla-style': 'mla',
+                'ap-style': 'ap',
+                'nyt-style': 'nyt'
+            };
+            const buttons = {
+                'upper-case': () => inputText.value.toUpperCase(),
+                'lower-case': () => inputText.value.toLowerCase(),
+                'title-case': (text) => convertText(text, 'title'),
+                'sentence-case': (text) => toSentenceCase(text),
+                'apa-style': (text) => convertText(text, 'apa'),
+                'chicago-style': (text) => convertText(text, 'chicago'),
+                'mla-style': (text) => convertText(text, 'mla'),
+                'ap-style': (text) => convertText(text, 'ap'),
+                'nyt-style': (text) => convertText(text, 'nyt'),
+                'camel-case': toCamelCase,
+                'snake-case': toSnakeCase,
+                'kebab-case': toKebabCase,
+                'trim': trimText,
+                'remove-spaces': removeExtraSpaces,
+                'reverse-text': reverseText,
+                'random-case': randomCase,
+                'add-prefix': addPrefix,
+                'add-suffix': addSuffix
+            };
+
+            Object.keys(buttons).forEach(id => {
+        // Event listener for user interactions
+                document.getElementById(id).addEventListener('click', () => {
+                    const text = inputText.value.trim();
+                    if (!text) return;
+                    if (styleIds[id]) currentStyle = styleIds[id];
+                    const result = buttons[id](text);
+                    if (result !== undefined) {
+                        inputText.value = result;
+                    }
+                    updateLive();
+                });
+            });
+
+            document.getElementById('copy-btn').addEventListener('click', copyToClipboard);
+            document.getElementById('clear-btn').addEventListener('click', () => {
                 inputText.value = '';
+                outputText.value = '';
+                updateLive();
+            });
+            document.getElementById('try-sample').addEventListener('click', () => {
+                inputText.value = EXAMPLE;
+                updateLive();
+            });
+            document.getElementById('download-btn').addEventListener('click', downloadText);
+            document.getElementById('use-output-btn').addEventListener('click', () => {
+                if (outputText.value) {
+                    inputText.value = outputText.value;
+                    updateLive();
+                }
+            });
+
+            // Theme toggle
+        // Event listener for user interactions
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            });
+
+            // Load theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
             }
 
             // Statistics Update
@@ -1069,8 +1303,12 @@ gtag('config', 'G-0JHCW4E0ET');
                 const text = inputText.value;
                 wordCount.textContent = text.split(/\s+/).filter(word => word).length;
                 charCount.textContent = text.length;
+                lineCount.textContent = text.split('\n').filter(l => l.trim()).length;
             }
+
+            updateLive();
         });
+
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -1079,7 +1317,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Title Capitalization Tool Overview">
-        <p class="sp-summary-text">A blog headline typed in all lowercase. An essay title with every word capitalized, including ‘and’ and ‘the’. The difference between a sloppy title and a polished one is usually five small words. This title capitalization tool fixes the capitals — paste, pick a style, copy the result.</p>
+        <p class="sp-summary-text">A blog headline typed in all lowercase. An essay title with every word capitalized, including ‘and’ and ‘the’. The difference between a sloppy title and a polished one is usually five small words. FreeonTools' Title Capitalization Tool fixes the capitals — paste, pick one of five styles, compare them side by side, copy the result.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1090,28 +1328,61 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Title Capitalization Tool Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Nine ways to change a title</h3>
-            <p>Uppercase, lowercase, title case, sentence case, APA, Chicago, camel case, snake case and kebab case sit above the box. Click one and the text changes in place — that is what makes this title case converter fast.</p>
+            <h3><i class="fas fa-bolt"></i> Twelve ways to change a title</h3>
+            <p>Uppercase, lowercase, title case, sentence case, APA, Chicago, AP, MLA, NY Times, camel case, snake case and kebab case sit above the box. Click one and the text changes in place — that is what makes FreeonTools’ title case converter fast.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example: one title, three styles</h3>
-            <p>Take ‘the quick guide to writing with clarity’. Title Case gives ‘The Quick Guide To Writing With Clarity’. APA gives ‘The Quick Guide to Writing With Clarity’ — note the small ‘to’. Chicago matches Title Case — ‘to’ is not in its short-word list.</p>
+            <p>Take ‘the quick guide to writing with clarity’. Title Case gives ‘The Quick Guide To Writing With Clarity’. APA and AP give ‘The Quick Guide to Writing With Clarity’ — note the small ‘to’ and the capital ‘With’. Chicago, MLA and NY Times give ‘The Quick Guide to Writing with Clarity’ — ‘with’ stays lowercase there.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Title Case capitalizes every word</h3>
-            <p>The plain Title Case button capitalizes every word, including ‘to’, ‘and’ and ‘the’ — it follows no style guide. For APA or Chicago rules, use the APA or Chicago button instead.</p>
+            <p>The plain Title Case button capitalizes every word, including ‘to’, ‘and’ and ‘the’ — it follows no style guide. For APA or Chicago rules, use the APA or Chicago button instead. Tick ‘Keep acronyms and names’ and NASA stays NASA instead of becoming ‘Nasa’.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Sentence case for the rest of the page</h3>
-            <p>Sentence case capitalizes only the first letter and lowers the rest, which is what headings and subheadings often need. The same box also trims spaces, removes double spaces and reverses text.</p>
+            <p>Sentence case capitalizes the first letter of every sentence and lowers the rest, which is what headings and subheadings often need — ‘Hello world. This is a test.’ comes out with both sentences capitalized. The same box also trims spaces, removes double spaces and reverses text.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Live word and character counts</h3>
-            <p>Word and character counts update as you type. A 7-word title like the example above reads 7 words and 39 characters — spaces included.</p>
+            <p>Word, character and line counts update as you type. A 7-word title like the example above reads 7 words and 39 characters — spaces included.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-layer-group"></i> Free, private, one title at a time</h3>
-            <p>The tool is free with no signup, and your title never leaves your browser. It handles one title per box. Check its length with the <a href="https://www.freeontools.com/title-tag-length-checker">title tag length checker</a>, or flip it to sentence case with the <a href="https://www.freeontools.com/sentence-case-converter">sentence case converter</a>.</p>
+            <h3><i class="fas fa-layer-group"></i> Free, private, one title per line</h3>
+            <p>FreeonTools’ Title Capitalization Tool is free with no signup, and your title never leaves your browser. Paste one title per line and every line converts as its own title, then download the result as a .txt file. Check its length with the <a href="https://www.freeontools.com/title-tag-length-checker">title tag length checker</a>, or flip it to sentence case with the <a href="https://www.freeontools.com/sentence-case-converter">sentence case converter</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-columns"></i> Compare all five styles at once</h3>
+            <p>Type a title and the compare table under the box shows the APA, Chicago, AP, MLA and NY Times versions side by side. The styles agree on most words — the differences show up in small words like ‘with’, ‘between’ and ‘from’.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-graduation-cap"></i> Which style should I use?</h3>
+            <p>APA for essays and social-science papers, MLA for literature essays, Chicago for books, AP for news headlines and NY Times for journalism. If your teacher or editor named a style, use that one — and cite the essay with the <a href="https://www.freeontools.com/citation-generator">citation generator</a> when you are done.</p>
+        </div>
+    </section>
+
+    <!-- Style Comparison: One Title, Five Styles -->
+    <section class="sp-howto-card" aria-label="Title Capitalization Styles Compared">
+        <div class="sp-howto-left">
+            <h2>One title, five styles</h2>
+            <p>The five style guides agree on most words. The differences show up in small words — and one small word can change the result. The table shows the same title in every style, so you can see exactly where they part ways before you pick one.</p>
+            <p>Input: “the quick guide to writing with clarity”</p>
+            <p>Try a second title in the box above and watch the compare table under it: “learning to write with confidence between drafts” splits the styles again, this time on ‘between’ — MLA and NY Times keep it lowercase, while APA, Chicago and AP capitalize it.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Style comparison</h3>
+            <table class="sp-ref-table" aria-label="One title in five title case styles">
+                <thead>
+                    <tr><th>Style</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>APA (7th ed.)</td><td>The Quick Guide to Writing With Clarity</td></tr>
+                    <tr><td>Chicago (18th ed.)</td><td>The Quick Guide to Writing with Clarity</td></tr>
+                    <tr><td>AP</td><td>The Quick Guide to Writing With Clarity</td></tr>
+                    <tr><td>MLA (9th ed.)</td><td>The Quick Guide to Writing with Clarity</td></tr>
+                    <tr><td>NY Times</td><td>The Quick Guide to Writing with Clarity</td></tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
@@ -1121,9 +1392,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to capitalize a title</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your title above — a headline, a book title or an essay title.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click a style button: Title Case, Sentence Case, APA Style or Chicago Style.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the result in the same box.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy to Clipboard to copy it, or Clear to start again.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a style: Title Case, Sentence Case, APA, Chicago, AP, MLA or NY Times — the converted title appears live below the box.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the result in the live preview box, or check the compare table to see all five styles at once.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy to Clipboard to copy it, Download .txt to save it, or Clear to start again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1168,7 +1439,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -1195,6 +1466,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Styles</td><td>5 — APA, Chicago, AP, MLA, NY Times</td></tr>
+                    <tr><td>Live preview</td><td>Yes</td></tr>
+                    <tr><td>Multi-line</td><td>Yes — one title per line</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1308,6 +1582,87 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I capitalize my title for an essay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click APA Style for essays and social-science papers, MLA Style for literature essays, Chicago Style for books and AP Style for news headlines. All five keep short connecting words lowercase — the difference is which words count as short: APA and AP capitalize ‘with’, while Chicago, MLA and NY Times keep it lowercase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Title case vs sentence case — what is the difference?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Title case capitalizes the major words, while sentence case capitalizes only the first word. ‘The Quick Guide to Writing With Clarity’ in APA title case becomes ‘The quick guide to writing with clarity’ in sentence case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which words stay lowercase in a title?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the style. APA and AP keep short words like ‘a’, ‘an’, ‘the’, ‘and’ and ‘to’ lowercase but capitalize ‘with’. Chicago, MLA and NY Times keep ‘with’ lowercase too, and MLA and NY Times keep every preposition lowercase, including ‘between’. Short verbs stay capitalized, though: APA keeps ‘is’, ‘was’ and ‘are’ capitalized because verbs are major words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I capitalize several titles at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — paste one title per line. FreeonTools’ Title Capitalization Tool converts every line as its own title, so a whole list of headings converts in one go. The line count under the box tells you how many titles are in there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the title capitalization tool work in other languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only mechanically. The buttons change letter case in any text, but the APA, Chicago, AP, MLA and NY Times rules are English — check foreign titles by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Title Capitalization Tool keep NASA and other acronyms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when ‘Keep acronyms and names’ is ticked — it is on by default. NASA stays NASA and iPhone stays iPhone. Untick the box and they are lowercased like ordinary words, so ‘NASA’ becomes ‘Nasa’."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to hyphenated words like well-known?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each part is capitalized on its own. ‘The well-known guide to self-help’ becomes ‘The Well-Known Guide to Self-Help’ in APA. A small word after the hyphen stays lowercase: ‘mother-in-law’ becomes ‘Mother-in-Law’ because ‘in’ is a minor word."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see all five styles side by side?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type a title and the compare table under the box shows the APA, Chicago, AP, MLA and NY Times versions at once, so you can pick the one your teacher or editor asked for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between APA and Chicago title case?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both capitalize major words. The difference is prepositions: APA capitalizes prepositions of four letters or more, so ‘with’ becomes ‘With’. Chicago (18th edition) capitalizes prepositions of more than four letters, so ‘with’ stays lowercase. Chicago also always capitalizes the last word; APA does not."
+      }
+    }
+  ]
+}
+</script>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Title Capitalization Tool FAQs">
         <h2>Title Capitalization Tool FAQs</h2>
@@ -1316,7 +1671,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How do I capitalize my title for an essay?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Click APA Style for essays, or Chicago Style for books. Both keep short connecting words lowercase — APA keeps ‘to’ lowercase, Chicago does not.</div>
+            <div class="sp-faq-ans">Click APA Style for essays and social-science papers, MLA Style for literature essays, Chicago Style for books and AP Style for news headlines. All five keep short connecting words lowercase — the difference is which words count as short: APA and AP capitalize ‘with’, while Chicago, MLA and NY Times keep it lowercase.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1330,23 +1685,55 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Which words stay lowercase in a title?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It depends on the style. APA keeps short words like ‘a’, ‘an’, ‘the’, ‘and’ and ‘to’ lowercase. Short verbs stay capitalized, though: APA keeps ‘is’, ‘was’ and ‘are’ capitalized because verbs are major words.</div>
+            <div class="sp-faq-ans">It depends on the style. APA and AP keep short words like ‘a’, ‘an’, ‘the’, ‘and’ and ‘to’ lowercase but capitalize ‘with’. Chicago, MLA and NY Times keep ‘with’ lowercase too, and MLA and NY Times keep every preposition lowercase, including ‘between’. Short verbs stay capitalized, though: APA keeps ‘is’, ‘was’ and ‘are’ capitalized because verbs are major words.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I capitalize several titles at once?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — the tool handles one title per box, with no batch mode. Paste one title, copy the result, clear the box and paste the next.</div>
+            <div class="sp-faq-ans">Yes — paste one title per line. FreeonTools’ Title Capitalization Tool converts every line as its own title, so a whole list of headings converts in one go. The line count under the box tells you how many titles are in there.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does the title capitalization tool work in other languages?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Only mechanically. The buttons change letter case in any text, but the APA and Chicago rules are English — check foreign titles by hand.</div>
+            <div class="sp-faq-ans">Only mechanically. The buttons change letter case in any text, but the APA, Chicago, AP, MLA and NY Times rules are English — check foreign titles by hand.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ Title Capitalization Tool keep NASA and other acronyms?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, when ‘Keep acronyms and names’ is ticked — it is on by default. NASA stays NASA and iPhone stays iPhone. Untick the box and they are lowercased like ordinary words, so ‘NASA’ becomes ‘Nasa’.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens to hyphenated words like well-known?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Each part is capitalized on its own. ‘The well-known guide to self-help’ becomes ‘The Well-Known Guide to Self-Help’ in APA. A small word after the hyphen stays lowercase: ‘mother-in-law’ becomes ‘Mother-in-Law’ because ‘in’ is a minor word.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I see all five styles side by side?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type a title and the compare table under the box shows the APA, Chicago, AP, MLA and NY Times versions at once, so you can pick the one your teacher or editor asked for.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between APA and Chicago title case?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Both capitalize major words. The difference is prepositions: APA capitalizes prepositions of four letters or more, so ‘with’ becomes ‘With’. Chicago (18th edition) capitalizes prepositions of more than four letters, so ‘with’ stays lowercase. Chicago also always capitalizes the last word; APA does not.</div>
         </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Title case rules follow the APA Publication Manual (7th ed.), the Chicago Manual of Style (18th ed.), the AP Stylebook, the MLA Handbook (9th ed.) and the New York Times style for headlines. FreeonTools’ Title Capitalization Tool cannot recognise names it has never seen — tick “Keep acronyms and names” to protect NASA, iPhone and names like McDonald.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

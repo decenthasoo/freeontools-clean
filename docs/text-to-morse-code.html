@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Text to Morse Code — Free Online Tool | FreeonTools</title>
+<title>Text to Morse Code Converter — Decode, Play | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-to-morse-code">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text to morse code. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
-<meta content="text to morse code, text to binary code, text to binary code translator, translate text to binary code, binary code to text translator, binary code translator to text" name="keywords"/>
+<meta content="FreeonTools' Text to Morse Code Converter turns text into Morse code and decodes it back to text. Play at your speed, copy or download — free, no signup." name="description"/>
+<meta content="text to morse code, convert text to morse code, morse code alphabet, sos morse code, morse code audio, text to morse code translator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Text to Morse Code — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online text to morse code. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Text to Morse Code Converter — Decode, Play | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Text to Morse Code Converter turns text into Morse code and decodes it back to text. Play at your speed, copy or download — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/text-to-morse-code" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Text to Morse Code — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online text to morse code. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Text to Morse Code Converter — Decode, Play | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Text to Morse Code Converter turns text into Morse code and decodes it back to text. Play at your speed, copy or download — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -289,6 +289,16 @@ margin-top: 23px !important;
   /* Redesign fix 2026-11-17: hero heading/subtitle were white on a light hero background (invisible). */
   .hero h1 { color: #111827; }
   .hero p { color: #374151; }
+  /* Morse gap fill 2026-11-30: direction pills (ID-scoped !important beats both orange-button rules), speed slider, counts, per-message table */
+  #morse-dir-pills{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  #morse-dir-pills button{background:#fff!important;color:#0f172a!important;border:1px solid #e2e8f0!important;box-shadow:none!important}
+  #morse-dir-pills button.active{background:#f28c38!important;color:#fff!important;border-color:#f28c38!important}
+  .morse-speed{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;font-size:.95rem}
+  .morse-speed input[type=range]{flex:1;min-width:140px;accent-color:#f28c38}
+  .morse-duration{color:#64748b;font-size:.9rem}
+  .morse-counts{color:#64748b;font-size:.9rem;margin:12px 0 0}
+  #morse-table-wrap{margin-top:16px}
+  #morse-table-wrap h3{margin-bottom:8px}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -638,28 +648,47 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="hero" style="text-align: center; margin: 2rem 0;">
 <h1>
     Text to Morse Code Converter
-   </h1><p>Convert text to Morse code free, in one click — no signup, nothing to download.</p>
+   </h1><p>Convert text to Morse code free — and decode Morse code back to text — no signup, nothing to download.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
 <!-- Page header section -->
 <main>
 <section class="input-section">
+<div class="morse-dir-pills" id="morse-dir-pills" role="group" aria-label="Conversion direction">
+<button type="button" class="active" onclick="setMorseDirection('encode')">Text &rarr; Morse</button>
+<button type="button" onclick="setMorseDirection('decode')">Morse &rarr; Text</button>
+</div>
 <textarea aria-label="Text input for Morse code conversion" id="inputText" placeholder="Enter text to convert to Morse code..."></textarea>
+<div class="morse-speed">
+<label for="morseWpm">Playback speed: <strong><span id="morseWpmVal">20</span> WPM</strong></label>
+<input type="range" id="morseWpm" min="5" max="30" step="1" value="20" aria-label="Playback speed in words per minute">
+<span class="morse-duration" id="morseDuration"></span>
+</div>
 <div class="button-group">
-<button onclick="convertToMorse()">
+<button id="convertBtn" onclick="convertToMorse()">
        Convert to Morse
       </button>
-<button onclick="playMorse()">
+<button id="playMorseBtn" onclick="playMorse()">
        Play Morse
       </button>
-<button onclick="copyMorse()">
+<button id="copyMorseBtn" onclick="copyMorse()">
        Copy Morse
+      </button>
+<button onclick="downloadMorse()">
+       Download .txt
+      </button>
+<button onclick="tryMorseSample()">
+       Try Sample
+      </button>
+<button onclick="useMorseAsInput()">
+       Use as Input
       </button>
 <button onclick="clearFields()">
        Clear
       </button>
 </div>
+<p class="morse-counts" id="morseCounts"></p>
 </section>
 <section class="output-section">
 <p id="morseOutput">
@@ -667,6 +696,14 @@ gtag('config', 'G-0JHCW4E0ET');
      </p>
 <p class="error" id="errorMessage">
 </p>
+<div id="morse-table-wrap" style="display:none">
+<h3>Character Table</h3>
+<table class="sp-ref-table" aria-label="Character table">
+<thead><tr><th>Character</th><th>Morse Code</th></tr></thead>
+<tbody id="morse-table-body"></tbody>
+</table>
+<p class="morse-counts" id="morseTableNote"></p>
+</div>
 </section>
 </main>
 </div>
@@ -679,72 +716,203 @@ gtag('config', 'G-0JHCW4E0ET');
             'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..', 'M': '--', 'N': '-.', 'O': '---', 'P': '.--.',
             'Q': '--.-', 'R': '.-.', 'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
             'Y': '-.--', 'Z': '--..', '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
-            '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.', ' ': ' ', '.': '.-.-.-',
-            ',': '--..--', '?': '..--..', '!': '-.-.--.'
+            '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+            '.': '.-.-.-', ',': '--..--', '?': '..--..', "'": '.----.', '!': '-.-.--', '/': '-..-.',
+            '(': '-.--.', ')': '-.--.-', '&': '.-...', ':': '---...', ';': '-.-.-.', '=': '-...-',
+            '+': '.-.-.', '-': '-....-', '_': '..--.-', '"': '.-..-.', '$': '...-..-', '@': '.--.-.'
         };
+        const morseDecodeDict = {};
+        for (const ch in morseCodeDict) { morseDecodeDict[morseCodeDict[ch]] = ch; }
 
-        // Function: convertToMorse
+        let morseDirection = 'encode';
+        let morseAudio = null;
+
+        // One dot unit in ms (PARIS standard: 1200 / WPM).
+        function morseUnitMs() {
+            const wpm = parseInt(document.getElementById('morseWpm').value, 10) || 20;
+            return 1200 / wpm;
+        }
+
+        // Function: setMorseDirection
+        function setMorseDirection(dir) {
+            morseDirection = dir;
+            const pills = document.querySelectorAll('#morse-dir-pills button');
+            pills[0].classList.toggle('active', dir === 'encode');
+            pills[1].classList.toggle('active', dir === 'decode');
+            const input = document.getElementById('inputText');
+            const convertBtn = document.getElementById('convertBtn');
+            const copyBtn = document.getElementById('copyMorseBtn');
+            if (dir === 'encode') {
+                input.placeholder = 'Enter text to convert to Morse code...';
+                convertBtn.textContent = 'Convert to Morse';
+                copyBtn.textContent = 'Copy Morse';
+            } else {
+                input.placeholder = 'Enter Morse code — dots and dashes, space between letters, / between words...';
+                convertBtn.textContent = 'Decode to Text';
+                copyBtn.textContent = 'Copy Text';
+            }
+            convertToMorse();
+        }
+
+        // Function: encodeText — letters separated by a space, words by " / ".
+        function encodeText(text) {
+            const skipped = [];
+            const words = text.split(/\s+/).filter(function (w) { return w.length > 0; });
+            const morseWords = [];
+            for (const word of words) {
+                const codes = [];
+                for (const ch of word) {
+                    if (morseCodeDict[ch]) { codes.push(morseCodeDict[ch]); }
+                    else if (!skipped.includes(ch)) { skipped.push(ch); }
+                }
+                if (codes.length) { morseWords.push(codes.join(' ')); }
+            }
+            return { morse: morseWords.join(' / '), skipped: skipped };
+        }
+
+        // Function: normalizeMorse — accept the dots and dashes people paste.
+        function normalizeMorse(s) {
+            return s.replace(/[\r\n]+/g, ' ').replace(/·/g, '.').replace(/[−—]/g, '-').replace(/_/g, '-').replace(/\|/g, ' / ');
+        }
+
+        // Function: decodeMorse — spaces split letters, slashes split words.
+        function decodeMorse(text) {
+            const clean = normalizeMorse(text);
+            const unknown = [];
+            const words = clean.split('/').map(function (w) { return w.trim(); }).filter(function (w) { return w.length > 0; });
+            const outWords = [];
+            for (const word of words) {
+                const groups = word.split(/\s+/).filter(function (g) { return g.length > 0; });
+                let out = '';
+                for (const g of groups) {
+                    if (morseDecodeDict[g]) { out += morseDecodeDict[g]; }
+                    else {
+                        out += '?';
+                        if (!unknown.includes(g)) { unknown.push(g); }
+                    }
+                }
+                outWords.push(out);
+            }
+            return { text: outWords.join(' '), unknown: unknown };
+        }
+
+        // Function: convertToMorse (live — also called by the Convert button)
         function convertToMorse() {
-        // DOM element manipulation
-            const input = document.getElementById('inputText').value.toUpperCase();
-        // DOM element manipulation
-            const outputElement = document.getElementById('morseOutput');
-        // DOM element manipulation
-            const errorElement = document.getElementById('errorMessage');
-            errorElement.textContent = '';
-
-            if (!input) {
-                errorElement.textContent = 'Please enter text to convert.';
-                outputElement.textContent = 'Morse code will appear here...';
+            const inputEl = document.getElementById('inputText');
+            const outputEl = document.getElementById('morseOutput');
+            const errorEl = document.getElementById('errorMessage');
+            const countsEl = document.getElementById('morseCounts');
+            const raw = inputEl.value;
+            errorEl.textContent = '';
+            if (!raw.trim()) {
+                outputEl.textContent = 'Morse code will appear here...';
+                countsEl.textContent = '';
+                renderMorseTable(null, null);
+                updateMorseDuration('');
                 return;
             }
-
-            let morse = '';
-            const skipped = [];
-            for (let char of input) {
-                if (morseCodeDict[char]) {
-                    morse += morseCodeDict[char] + ' ';
-                } else if (!skipped.includes(char)) {
-                    // Skip unsupported characters instead of aborting the
-                    // whole conversion; note which ones were left out.
-                    skipped.push(char);
+            if (morseDirection === 'encode') {
+                const res = encodeText(raw.toUpperCase());
+                outputEl.textContent = res.morse || 'Morse code will appear here...';
+                const words = raw.trim().split(/\s+/).length;
+                countsEl.textContent = raw.length + ' characters · ' + words + ' word' + (words === 1 ? '' : 's');
+                if (res.skipped.length) {
+                    errorEl.textContent = 'Skipped unsupported character(s): ' + res.skipped.map(function (c) { return '"' + c + '"'; }).join(', ') + '. Only letters, numbers and punctuation are converted.';
                 }
-            }
-
-            outputElement.textContent = morse.trim();
-            if (skipped.length) {
-                errorElement.textContent = 'Skipped unsupported character(s): ' + skipped.map(c => '"' + c + '"').join(', ') + '. Only letters, numbers, and . , ? ! are converted.';
+                renderMorseTable(raw.toUpperCase(), res.morse);
+                updateMorseDuration(res.morse);
+            } else {
+                const res = decodeMorse(raw);
+                outputEl.textContent = res.text || 'Text will appear here...';
+                const words = res.text ? res.text.split(' ').length : 0;
+                countsEl.textContent = res.text.length + ' characters · ' + words + ' word' + (words === 1 ? '' : 's');
+                if (res.unknown.length) {
+                    errorEl.textContent = 'Could not read: ' + res.unknown.map(function (g) { return '"' + g + '"'; }).join(', ') + ' — shown as ?. Use a space between letters and / between words.';
+                }
+                renderMorseTable(null, null);
+                updateMorseDuration(raw);
             }
         }
 
-        // Function: playMorse
+        // Function: renderMorseTable — per-character table for the current message.
+        function renderMorseTable(text, morse) {
+            const wrap = document.getElementById('morse-table-wrap');
+            const body = document.getElementById('morse-table-body');
+            const note = document.getElementById('morseTableNote');
+            if (morseDirection !== 'encode' || !text || !morse) {
+                wrap.style.display = 'none';
+                body.innerHTML = '';
+                note.textContent = '';
+                return;
+            }
+            const chars = text.split('');
+            let html = '';
+            for (const ch of chars.slice(0, 100)) {
+                if (ch === ' ') { html += '<tr><td>space</td><td>/</td></tr>'; }
+                else if (morseCodeDict[ch]) { html += '<tr><td>' + escapeMorseHtml(ch) + '</td><td>' + morseCodeDict[ch] + '</td></tr>'; }
+            }
+            body.innerHTML = html;
+            note.textContent = chars.length > 100 ? 'Showing the first 100 characters of ' + chars.length + '.' : '';
+            wrap.style.display = 'block';
+        }
+        function escapeMorseHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        // Function: morseDurationUnits — dot 2 units, dash 4, letter gap +2, word gap +6 (ITU).
+        function morseDurationUnits(morse) {
+            const clean = morse.replace(/ \/ /g, '/');
+            let units = 0;
+            for (const ch of clean) {
+                if (ch === '.') { units += 2; }
+                else if (ch === '-') { units += 4; }
+                else if (ch === ' ') { units += 2; }
+                else if (ch === '/') { units += 6; }
+            }
+            return units;
+        }
+
+        // Function: updateMorseDuration
+        function updateMorseDuration(morse) {
+            const el = document.getElementById('morseDuration');
+            if (!morse || morse === 'Morse code will appear here...' || morse === 'Text will appear here...') {
+                el.textContent = '';
+                return;
+            }
+            const wpm = parseInt(document.getElementById('morseWpm').value, 10) || 20;
+            const seconds = morseDurationUnits(morse) * 1200 / wpm / 1000;
+            el.textContent = 'About ' + seconds.toFixed(1) + ' seconds at ' + wpm + ' WPM';
+        }
+
+        // Function: playMorse — Web Audio, ITU timing, Play toggles to Stop.
         function playMorse() {
-        // DOM element manipulation
-            const morse = document.getElementById('morseOutput').textContent;
-            if (morse === 'Morse code will appear here...') {
-        // DOM element manipulation
+            const btn = document.getElementById('playMorseBtn');
+            if (morseAudio) { stopMorseAudio(); return; }
+            const morse = morseDirection === 'encode'
+                ? document.getElementById('morseOutput').textContent
+                : normalizeMorse(document.getElementById('inputText').value);
+            const clean = morse.replace(/ \/ /g, '/');
+            if (!clean || clean === 'Morse code will appear here...' || clean === 'Text will appear here...') {
                 document.getElementById('errorMessage').textContent = 'No Morse code to play. Convert text first.';
                 return;
             }
-
             const context = new (window.AudioContext || window.webkitAudioContext)();
-            let time = context.currentTime;
-
-            const dotDuration = 0.1;
-            const dashDuration = dotDuration * 3;
-            const gap = dotDuration;
-
-            for (let char of morse) {
-                if (char === '.') {
-                    playBeep(context, time, dotDuration);
-                    time += dotDuration + gap;
-                } else if (char === '-') {
-                    playBeep(context, time, dashDuration);
-                    time += dashDuration + gap;
-                } else if (char === ' ') {
-                    time += gap * 3;
-                }
+            const unit = morseUnitMs() / 1000;
+            let time = context.currentTime + 0.05;
+            for (const ch of clean) {
+                if (ch === '.') { playBeep(context, time, unit); time += unit * 2; }
+                else if (ch === '-') { playBeep(context, time, unit * 3); time += unit * 4; }
+                else if (ch === ' ') { time += unit * 2; }
+                else if (ch === '/') { time += unit * 6; }
             }
+            morseAudio = { ctx: context, endTime: time };
+            btn.textContent = 'Stop';
+            const totalMs = (time - context.currentTime) * 1000;
+            setTimeout(function () { if (morseAudio && morseAudio.ctx === context) { stopMorseAudio(); } }, totalMs + 100);
+        }
+        function stopMorseAudio() {
+            if (morseAudio) { try { morseAudio.ctx.close(); } catch (e) {} morseAudio = null; }
+            document.getElementById('playMorseBtn').textContent = 'Play Morse';
         }
 
         // Function: playBeep
@@ -757,35 +925,81 @@ gtag('config', 'G-0JHCW4E0ET');
             oscillator.stop(startTime + duration);
         }
 
-        // Function: copyMorse
+        // Function: copyMorse — clipboard API with execCommand fallback.
         function copyMorse() {
-        // DOM element manipulation
-            const morse = document.getElementById('morseOutput').textContent;
-            if (morse === 'Morse code will appear here...') {
-        // DOM element manipulation
-                document.getElementById('errorMessage').textContent = 'No Morse code to copy. Convert text first.';
+            const btn = document.getElementById('copyMorseBtn');
+            const text = document.getElementById('morseOutput').textContent;
+            if (!text || text === 'Morse code will appear here...' || text === 'Text will appear here...') {
+                document.getElementById('errorMessage').textContent = 'Nothing to copy yet. Convert something first.';
                 return;
             }
+            function done() {
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = morseDirection === 'encode' ? 'Copy Morse' : 'Copy Text'; }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () { fallbackCopyMorse(text, done); });
+            } else { fallbackCopyMorse(text, done); }
+        }
+        function fallbackCopyMorse(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+        }
 
-            navigator.clipboard.writeText(morse).then(() => {
-        // DOM element manipulation
-                document.getElementById('errorMessage').textContent = 'Morse code copied to clipboard!';
-                setTimeout(() => {
-        // DOM element manipulation
-                    document.getElementById('errorMessage').textContent = '';
-                }, 2000);
-            });
+        // Function: downloadMorse
+        function downloadMorse() {
+            const text = document.getElementById('morseOutput').textContent;
+            if (!text || text === 'Morse code will appear here...' || text === 'Text will appear here...') {
+                document.getElementById('errorMessage').textContent = 'Nothing to download yet. Convert something first.';
+                return;
+            }
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = morseDirection === 'encode' ? 'morse-code.txt' : 'decoded-text.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+
+        // Function: tryMorseSample
+        function tryMorseSample() {
+            setMorseDirection('encode');
+            document.getElementById('inputText').value = 'HELLO WORLD';
+            convertToMorse();
+        }
+
+        // Function: useMorseAsInput — round-trip: output becomes the new input.
+        function useMorseAsInput() {
+            const out = document.getElementById('morseOutput').textContent;
+            if (!out || out === 'Morse code will appear here...' || out === 'Text will appear here...') { return; }
+            setMorseDirection(morseDirection === 'encode' ? 'decode' : 'encode');
+            document.getElementById('inputText').value = out;
+            convertToMorse();
         }
 
         // Function: clearFields
         function clearFields() {
-        // DOM element manipulation
+            stopMorseAudio();
             document.getElementById('inputText').value = '';
-        // DOM element manipulation
             document.getElementById('morseOutput').textContent = 'Morse code will appear here...';
-        // DOM element manipulation
             document.getElementById('errorMessage').textContent = '';
+            document.getElementById('morseCounts').textContent = '';
+            renderMorseTable(null, null);
+            updateMorseDuration('');
         }
+
+        document.getElementById('inputText').addEventListener('input', convertToMorse);
+        document.getElementById('morseWpm').addEventListener('input', function () {
+            document.getElementById('morseWpmVal').textContent = this.value;
+            const out = document.getElementById('morseOutput').textContent;
+            updateMorseDuration(morseDirection === 'encode' ? out : document.getElementById('inputText').value);
+        });
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -794,7 +1008,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Text to Morse Code Converter Overview">
-        <p class="sp-summary-text">A scout leader needs SOS for a camp game. A puzzle setter hides a birthday message in dots and dashes. The job is the same: turn plain words into Morse code without learning the Morse code alphabet first. This text to Morse code translator does that one job.</p>
+        <p class="sp-summary-text">A scout leader needs SOS for a camp game. A puzzle setter hides a birthday message in dots and dashes. The job is the same: turn plain words into Morse code without learning the Morse code alphabet first. FreeonTools' Text to Morse Code Converter does that one job — and reads Morse code back into text, too.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -805,8 +1019,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Text to Morse Code Converter Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Letters, numbers and four punctuation marks</h3>
-            <p>The converter knows A to Z, 0 to 9, and the marks . , ? and ! — each becomes its own dot-dash pattern. HELLO becomes .... . .-.. .-.. ---, in the same order you typed it.</p>
+            <h3><i class="fas fa-bolt"></i> Letters, numbers and 18 punctuation marks</h3>
+            <p>FreeonTools' Text to Morse Code Converter knows A to Z, 0 to 9, and 18 punctuation marks — . , ? ' ! / ( ) &amp; : ; = + - _ " $ @ — each becomes its own dot-dash pattern. HELLO becomes .... . .-.. .-.. ---, in the same order you typed it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example: SOS</h3>
@@ -814,7 +1028,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Hear the code as sound</h3>
-            <p>Click Play Morse to hear your message as beeps — a 600 Hz tone, dots a tenth of a second, dashes three times as long. Listen along to start recognizing letters by ear.</p>
+            <p>Click Play Morse to hear your message as beeps — a 600 Hz tone, dots a tenth of a second, dashes three times as long. The speed slider runs from 5 to 30 words per minute, so slow it down while you learn, and FreeonTools' Text to Morse Code Converter shows how long the message takes to send.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Unsupported characters are skipped, not converted</h3>
@@ -828,6 +1042,51 @@ gtag('config', 'G-0JHCW4E0ET');
             <h3><i class="fas fa-layer-group"></i> Copy it anywhere</h3>
             <p>Click Copy Morse and the code goes straight to your clipboard, ready to paste anywhere. Turn the same message into binary with the <a href="https://www.freeontools.com/text-to-binary-converter">text to binary converter</a>, or into hex with the <a href="https://www.freeontools.com/text-to-hex-converter">text to hex converter</a>.</p>
         </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-list-ol"></i> How FreeonTools' Text to Morse Code Converter encodes</h3>
+            <p>Each letter becomes its own pattern, letters are separated by a space and words by a slash. HELLO WORLD becomes .... . .-.. .-.. --- / .-- --- .-. .-.. -... — read the full pattern in the <a href="https://www.freeontools.com/text-to-morse-code#morse-alphabet">Morse code alphabet table</a> below. Timing follows the ITU rules: a dash lasts three dots, the gap between letters is three dots and the gap between words is seven.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exchange-alt"></i> Decode Morse code back to text</h3>
+            <p>Switch the direction to Morse &rarr; Text and paste dots and dashes — a space between letters, a slash between words. ... --- ... reads back as SOS. A group FreeonTools' Text to Morse Code Converter cannot read becomes a question mark, and the page lists it instead of guessing.</p>
+        </div>
+    </section>
+
+
+    <!-- Morse Code Alphabet Reference -->
+    <section id="morse-alphabet" aria-label="Morse Code Alphabet Reference">
+        <h2>The Morse code alphabet</h2>
+        <p style="margin-bottom:16px">Samuel Morse and Alfred Vail built the first version of the code in the 1830s and 1840s, and the International Morse code used here was standardised in 1865. A dot is one unit, a dash is three, the gap between letters is three units and the gap between words is seven. FreeonTools' Text to Morse Code Converter uses the full International set: 26 letters, 10 digits and 18 punctuation marks.</p>
+        <table class="sp-ref-table" aria-label="Morse code alphabet — letters">
+            <thead><tr><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th></tr></thead>
+            <tbody>
+                <tr><td>A</td><td>.-</td><td>J</td><td>.---</td><td>S</td><td>...</td></tr>
+                <tr><td>B</td><td>-...</td><td>K</td><td>-.-</td><td>T</td><td>-</td></tr>
+                <tr><td>C</td><td>-.-.</td><td>L</td><td>.-..</td><td>U</td><td>..-</td></tr>
+                <tr><td>D</td><td>-..</td><td>M</td><td>--</td><td>V</td><td>...-</td></tr>
+                <tr><td>E</td><td>.</td><td>N</td><td>-.</td><td>W</td><td>.--</td></tr>
+                <tr><td>F</td><td>..-.</td><td>O</td><td>---</td><td>X</td><td>-..-</td></tr>
+                <tr><td>G</td><td>--.</td><td>P</td><td>.--.</td><td>Y</td><td>-.--</td></tr>
+                <tr><td>H</td><td>....</td><td>Q</td><td>--.-</td><td>Z</td><td>--..</td></tr>
+                <tr><td>I</td><td>..</td><td>R</td><td>.-.</td><td></td><td></td></tr>
+            </tbody>
+        </table>
+        <p style="margin:16px 0">Digits and punctuation use the same patterns:</p>
+        <table class="sp-ref-table" aria-label="Morse code alphabet — digits and punctuation">
+            <thead><tr><th>Character</th><th>Code</th><th>Character</th><th>Code</th><th>Character</th><th>Code</th></tr></thead>
+            <tbody>
+                <tr><td>0</td><td>-----</td><td>1</td><td>.----</td><td>2</td><td>..---</td></tr>
+                <tr><td>3</td><td>...--</td><td>4</td><td>....-</td><td>5</td><td>.....</td></tr>
+                <tr><td>6</td><td>-....</td><td>7</td><td>--...</td><td>8</td><td>---..</td></tr>
+                <tr><td>9</td><td>----.</td><td>.</td><td>.-.-.-</td><td>,</td><td>--..--</td></tr>
+                <tr><td>?</td><td>..--..</td><td>'</td><td>.----.</td><td>!</td><td>-.-.--</td></tr>
+                <tr><td>/</td><td>-..-.</td><td>(</td><td>-.--.</td><td>)</td><td>-.--.-</td></tr>
+                <tr><td>&amp;</td><td>.-...</td><td>:</td><td>---...</td><td>;</td><td>-.-.-.</td></tr>
+                <tr><td>=</td><td>-...-</td><td>+</td><td>.-.-.</td><td>-</td><td>-....-</td></tr>
+                <tr><td>_</td><td>..--.-</td><td>&quot;</td><td>.-..-.</td><td>$</td><td>...-..-</td></tr>
+                <tr><td>@</td><td>.--.-.</td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+        </table>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -835,9 +1094,9 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to convert text to Morse code</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type or paste your message above — letters, numbers and the marks . , ? and !.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Convert to Morse. The code appears below.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Play Morse to hear it as beeps, or Copy Morse to copy it.</span></li>
+                <li><span class="sp-step-num">1</span><span>Type or paste your message above — letters, numbers and punctuation. Or paste Morse code and switch the direction to Morse &rarr; Text.</span></li>
+                <li><span class="sp-step-num">2</span><span>The code appears as you type. Click Convert to Morse to convert it again.</span></li>
+                <li><span class="sp-step-num">3</span><span>Move the speed slider, then click Play Morse to hear it, or Copy Morse or Download .txt to save it.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Clear to start again.</span></li>
             </ol>
         </div>
@@ -880,10 +1139,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
                     <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
                     <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
-                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">7</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -910,6 +1169,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Direction</td><td>Text &rarr; Morse / Morse &rarr; Text</td></tr>
+                    <tr><td>Live preview</td><td>Yes — converts as you type</td></tr>
+                    <tr><td>Playback speed</td><td>5–30 WPM (default 20)</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1031,7 +1293,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can the text to Morse code tool handle numbers and punctuation?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — it converts A to Z, 0 to 9, and the marks . , ? and !. Anything else, including emoji and accented letters, is skipped, and the converter notes which characters it left out.</div>
+            <div class="sp-faq-ans">Yes — FreeonTools' Text to Morse Code Converter converts A to Z, 0 to 9, and 18 punctuation marks: . , ? ' ! / ( ) &amp; : ; = + - _ " $ @. Anything else, including emoji and accented letters, is skipped, and the converter notes which characters it left out.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1045,23 +1307,136 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I hear the Morse code audio?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Play Morse sounds each dot and dash as a beep — dots last a tenth of a second, dashes three times as long. There is no speed control, so every message plays at the same steady pace.</div>
+            <div class="sp-faq-ans">Yes. Play Morse sounds each dot and dash as a beep — a 600 Hz tone, dots a tenth of a second, dashes three times as long. The speed slider runs from 5 to 30 words per minute (20 is the default), and FreeonTools' Text to Morse Code Converter shows how long your message takes to send at that speed.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I convert Morse code back to text?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not with this tool — it only converts text into Morse code, not back. Paste dots and dashes and the dots convert while the dashes are skipped, so the result is not your message back.</div>
+            <div class="sp-faq-ans">Yes. Switch the direction to Morse &rarr; Text and paste dots and dashes, with a space between letters and a slash between words. ... --- ... decodes to SOS, and .... . .-.. .-.. --- / .-- --- .-. .-.. -.. decodes to HELLO WORLD. A group the converter cannot read becomes a question mark.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Is this Morse code converter free?</span>
+                <span>Is FreeonTools' Text to Morse Code Converter free?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes. It is free with no signup, no downloads and no limit on how many messages you convert.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the slash (/) mean in Morse code?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The slash separates words. Letters inside a word are separated by a space, and words by a slash — so HELLO WORLD is .... . .-.. .-.. --- / .-- --- .-. .-.. -... and SOS, one word, has no slash: ... --- ...</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How fast should I play Morse code?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Start at 5 to 10 words per minute while you learn, and work up to 20 — a comfortable speed for most people. Fluent radio operators send at 25 words per minute or more. Move the speed slider on FreeonTools' Text to Morse Code Converter and the page shows how long your message takes at that speed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the Morse code?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Download .txt and FreeonTools' Text to Morse Code Converter saves your result as a text file — morse-code.txt for Morse code, decoded-text.txt for decoded text.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does my decoded text show a question mark?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A question mark means one dot-dash group could not be read. Check that every letter is separated by a space and every word by a slash — ...---... with no spaces is one unreadable group. FreeonTools' Text to Morse Code Converter lists the groups it could not read under the result.</div>
+        </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can the text to Morse code tool handle numbers and punctuation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools' Text to Morse Code Converter converts A to Z, 0 to 9, and 18 punctuation marks: . , ? ' ! / ( ) & : ; = + - _ \" $ @. Anything else, including emoji and accented letters, is skipped, and the converter notes which characters it left out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does SOS look like in Morse code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SOS is ... --- ... — three short dots, three long dashes, then three short dots. Try it above with SOS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I hear the Morse code audio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Play Morse sounds each dot and dash as a beep — a 600 Hz tone, dots a tenth of a second, dashes three times as long. The speed slider runs from 5 to 30 words per minute (20 is the default), and FreeonTools' Text to Morse Code Converter shows how long your message takes to send at that speed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert Morse code back to text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch the direction to Morse → Text and paste dots and dashes, with a space between letters and a slash between words. ... --- ... decodes to SOS, and .... . .-.. .-.. --- / .-- --- .-. .-.. -.. decodes to HELLO WORLD. A group the converter cannot read becomes a question mark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' Text to Morse Code Converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free with no signup, no downloads and no limit on how many messages you convert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the slash (/) mean in Morse code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The slash separates words. Letters inside a word are separated by a space, and words by a slash — so HELLO WORLD is .... . .-.. .-.. --- / .-- --- .-. .-.. -... and SOS, one word, has no slash: ... --- ..."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast should I play Morse code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start at 5 to 10 words per minute while you learn, and work up to 20 — a comfortable speed for most people. Fluent radio operators send at 25 words per minute or more. Move the speed slider on FreeonTools' Text to Morse Code Converter and the page shows how long your message takes at that speed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the Morse code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Download .txt and FreeonTools' Text to Morse Code Converter saves your result as a text file — morse-code.txt for Morse code, decoded-text.txt for decoded text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my decoded text show a question mark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A question mark means one dot-dash group could not be read. Check that every letter is separated by a space and every word by a slash — ...---... with no spaces is one unreadable group. FreeonTools' Text to Morse Code Converter lists the groups it could not read under the result."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: International Morse Code follows ITU-R Recommendation M.1677-1 — 26 letters, 10 digits and 18 punctuation marks. Timing follows the ITU rules: a dot is 1 unit, a dash is 3 units, the gap between letters is 3 units and the gap between words is 7 units. The International code was standardised in 1865.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

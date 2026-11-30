@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sentence Case Converter — Free Online Tool | FreeonTools</title>
+<title>Sentence Case Converter — 7 Cases, Live | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/sentence-case-converter">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online sentence case converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Sentence Case Converter changes text to sentence, lower, UPPER, Title and 3 more cases, live as you type. Keep your words, copy free, no signup." name="description"/>
 <meta content="sentence case converter, case sentence converter, sentence case converter online, change to sentence case, sentence case tool, change text to sentence case" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Sentence Case Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online sentence case converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Sentence Case Converter — 7 Cases, Live | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Sentence Case Converter changes text to sentence, lower, UPPER, Title and 3 more cases, live as you type. Keep your words, copy free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/sentence-case-converter" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Sentence Case Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online sentence case converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Sentence Case Converter — 7 Cases, Live | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Sentence Case Converter changes text to sentence, lower, UPPER, Title and 3 more cases, live as you type. Keep your words, copy free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -184,6 +184,21 @@ margin-top: 15px;
         fill: #fff;
     }
 
+
+    /* Case pills + options + live output (gap fill 30 Nov 2026) */
+    .sc-mode-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+    .sc-mode-label{font-size:.9rem;font-weight:600;color:#333}
+    #sc-mode-pills .sc-case-pill{background:#fff !important;color:#333 !important;border:1px solid #dbe2ea !important;border-radius:999px !important;padding:7px 14px !important;font-size:.85rem !important;font-weight:600 !important;flex:0 0 auto !important;box-shadow:none !important}
+    #sc-mode-pills .sc-case-pill.sc-active{background:#f28c38 !important;color:#fff !important;border-color:#f28c38 !important}
+    .sc-options{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;font-size:.9rem;color:#333;text-align:left}
+    .sc-opt{display:flex;align-items:center;gap:8px;cursor:pointer}
+    .sc-opt input[type="checkbox"]{accent-color:#f28c38;width:16px;height:16px;flex:0 0 auto}
+    .sc-keep-words{flex-wrap:wrap}
+    #sc-keep-words{flex:1;min-width:180px;padding:8px 10px;border:1px solid #ddd;border-radius:8px;font-size:.9rem;font-family:inherit}
+    #sc-keep-words:focus{border-color:#f28c38;outline:none}
+    .sc-output-wrap{margin-top:16px;text-align:left}
+    .sc-output-label{display:block;font-size:.9rem;font-weight:600;color:#333;margin-bottom:6px}
+    #outputText{background:#f8fafc}
     /* Content container styling */
     .content-container {
         background: #fff;
@@ -715,7 +730,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Sentence Case Converter
    </h1>
 <p>
-    Fix ALL CAPS or messy capitals with this free sentence case converter. Paste your text and get clean, normal sentences in one click.
+    Fix ALL CAPS or messy capitals with FreeonTools' Sentence Case Converter. Seven cases, live as you type — paste your text and get clean, normal sentences in one click.
    </p>
 </div>
 <!-- Main content container -->
@@ -749,6 +764,22 @@ gtag('config', 'G-0JHCW4E0ET');
 </span>
 </div>
 </div>
+
+<div class="sc-mode-row" id="sc-mode-pills" role="group" aria-label="Choose a case">
+<span class="sc-mode-label">Case:</span>
+<button type="button" class="sc-case-pill sc-active" data-mode="sentence">Sentence case</button>
+<button type="button" class="sc-case-pill" data-mode="lower">lowercase</button>
+<button type="button" class="sc-case-pill" data-mode="upper">UPPERCASE</button>
+<button type="button" class="sc-case-pill" data-mode="title">Title Case</button>
+<button type="button" class="sc-case-pill" data-mode="capitalized">Capitalized</button>
+<button type="button" class="sc-case-pill" data-mode="alternating">aLtErNaTiNg</button>
+<button type="button" class="sc-case-pill" data-mode="inverse">iNVERSE</button>
+</div>
+<div class="sc-options">
+<label class="sc-opt"><input type="checkbox" id="sc-keep-acronyms" checked> Keep acronyms and brand names (NASA, iPhone)</label>
+<label class="sc-opt"><input type="checkbox" id="sc-new-line"> Start a new sentence on every line</label>
+<label class="sc-opt sc-keep-words"><span>Keep these words as written:</span><input type="text" id="sc-keep-words" placeholder="iPhone, London, eBay — comma separated"></label>
+</div>
 <div class="button-group">
 <button id="convertBtn" title="Convert to Sentence Case">
 <svg class="icon" viewbox="0 0 24 24">
@@ -756,6 +787,12 @@ gtag('config', 'G-0JHCW4E0ET');
 </path>
 </svg>
 <span>Convert</span>
+</button>
+<button id="sampleBtn" title="Try a sample">
+<span>Try Sample</span>
+</button>
+<button id="useInputBtn" title="Use the converted text as the next input">
+<span>Use as Input</span>
 </button>
 <button id="clearBtn" title="Clear Text">
 <svg class="icon" viewbox="0 0 24 24">
@@ -787,6 +824,11 @@ gtag('config', 'G-0JHCW4E0ET');
 </button>
 </div>
 </div>
+<div class="sc-output-wrap">
+<label for="outputText" class="sc-output-label">Converted text — updates as you type</label>
+<textarea id="outputText" readonly placeholder="Your converted text appears here…"></textarea>
+</div>
+
 <!-- Informational content container -->
 
 <script>
@@ -810,11 +852,19 @@ gtag('config', 'G-0JHCW4E0ET');
         const pasteBtn = document.getElementById('pasteBtn');
         // DOM element manipulation
         const downloadBtn = document.getElementById('downloadBtn');
+        const outputText = document.getElementById('outputText');
+        const sampleBtn = document.getElementById('sampleBtn');
+        const useInputBtn = document.getElementById('useInputBtn');
+        const keepAcronymsBox = document.getElementById('sc-keep-acronyms');
+        const newLineBox = document.getElementById('sc-new-line');
+        const keepWordsBox = document.getElementById('sc-keep-words');
+        let currentMode = 'sentence';
 
         // Update all counts
         // Event listener for user interactions
         inputText.addEventListener('input', () => {
             updateCounts();
+            updateOutput();
         });
 
         // Convert to Sentence Case
@@ -822,36 +872,137 @@ gtag('config', 'G-0JHCW4E0ET');
         // Words kept in capitals: common acronyms + the pronoun I.
         // (Ordinary words typed in ALL CAPS still become sentence case.)
         const ACRONYMS = new Set(('NASA USA UK EU UN NATO FBI CIA BBC CNN HTML CSS JS API URL PDF GPS DNA CEO CFO IT HR FAQ ASAP DIY VIP ATM HTTP HTTPS SQL XML JSON AI IBM UNESCO UNICEF WHO IMF WTO NFL NBA MBA PHD USAF US UK').split(' '));
-        function toSentenceCase(text) {
-            // One token per word; abbreviations with internal dots (e.g. / i.e.)
-            // stay a single token so their dots never start a new sentence.
+        // Words that are pronouns unless typed in ALL CAPS (IT/US/WHO collide with acronyms).
+        const COLLIDE = new Set(['it', 'us', 'who']);
+        // Small words stayed lowercase in Title Case (AP style).
+        const SMALL_WORDS = new Set('a an the and but or nor for so yet at by in of on to up via with as per'.split(' '));
+        // A word with an inner capital looks deliberate (iPhone, eBay, McDonald) and is kept as written.
+        function looksDeliberate(tok) { return /[a-z]/.test(tok) && /[A-Z]/.test(tok.slice(1)); }
+        function endsSentence(tok) { return /[.!?\u2026]["'\)\]]*\s*$/.test(tok); }
+        function acronymForm(tok, keepAcronyms) {
+            if (!keepAcronyms) return null;
+            const lower = tok.toLowerCase();
+            if (!ACRONYMS.has(lower.toUpperCase())) return null;
+            if (COLLIDE.has(lower) && tok !== tok.toUpperCase()) return null;
+            return lower.toUpperCase();
+        }
+        function getKeepMap() {
+            const map = new Map();
+            keepWordsBox.value.split(',').forEach((w) => {
+                const t = w.trim();
+                if (t) map.set(t.toLowerCase(), t);
+            });
+            return map;
+        }
+        function convertOptions() {
+            return { keepAcronyms: keepAcronymsBox.checked, newLine: newLineBox.checked, keepMap: getKeepMap() };
+        }
+        function toSentenceCase(text, opts) {
+            opts = opts || {};
+            const keepAcronyms = opts.keepAcronyms !== false;
+            const newLine = !!opts.newLine;
+            const keepMap = opts.keepMap || new Map();
             const tokens = text.match(/[A-Za-z]+(?:\.[A-Za-z]+)+\.?|[A-Za-z]+|[^A-Za-z]+/g) || [];
             let sentenceStart = true;
             return tokens.map((tok) => {
                 if (/^[A-Za-z]/.test(tok)) {
                     const lower = tok.toLowerCase();
-                    if (lower === 'e.g.' || lower === 'i.e.') {
-                        // Abbreviation ends here; the example after it is a new sentence.
-                        sentenceStart = true;
-                        return lower;
-                    }
+                    if (keepMap.has(lower)) { sentenceStart = false; return keepMap.get(lower); }
+                    if (lower === 'e.g.' || lower === 'i.e.') { sentenceStart = true; return lower; }
                     if (lower === 'i') { sentenceStart = false; return 'I'; }
-                    if (ACRONYMS.has(lower.toUpperCase())) { sentenceStart = false; return lower.toUpperCase(); }
-                    if (sentenceStart) {
-                        sentenceStart = false;
-                        return lower.charAt(0).toUpperCase() + lower.slice(1);
-                    }
+                    const acr = acronymForm(tok, keepAcronyms);
+                    if (acr) { sentenceStart = false; return acr; }
+                    if (keepAcronyms && looksDeliberate(tok)) { sentenceStart = false; return tok; }
+                    if (sentenceStart) { sentenceStart = false; return lower.charAt(0).toUpperCase() + lower.slice(1); }
                     return lower;
                 }
-                if (/[.!?]/.test(tok)) sentenceStart = true;
+                if (endsSentence(tok)) sentenceStart = true;
+                if (newLine && tok.indexOf('\n') !== -1) sentenceStart = true;
                 return tok;
             }).join('');
         }
+        function applyKeepWords(text, keepMap) {
+            if (!keepMap || !keepMap.size) return text;
+            return text.replace(/[A-Za-z]+(?:\.[A-Za-z]+)+\.?|[A-Za-z]+/g, (w) => {
+                const hit = keepMap.get(w.toLowerCase());
+                return hit !== undefined ? hit : w;
+            });
+        }
+        function toTitleCase(text, opts) {
+            opts = opts || {};
+            const keepAcronyms = opts.keepAcronyms !== false;
+            const tokens = text.match(/[A-Za-z]+(?:\.[A-Za-z]+)+\.?|[A-Za-z]+|[^A-Za-z]+/g) || [];
+            const wordToks = tokens.filter((t) => /^[A-Za-z]/.test(t));
+            let seen = 0, afterColon = false, sentenceStart = true;
+            return tokens.map((tok) => {
+                if (/^[A-Za-z]/.test(tok)) {
+                    const lower = tok.toLowerCase();
+                    const isFirst = seen === 0, isLast = seen === wordToks.length - 1;
+                    seen++;
+                    const acr = acronymForm(tok, keepAcronyms);
+                    if (acr) { sentenceStart = false; afterColon = false; return acr; }
+                    if (keepAcronyms && looksDeliberate(tok)) { sentenceStart = false; afterColon = false; return tok; }
+                    if (lower === 'i') { sentenceStart = false; afterColon = false; return 'I'; }
+                    if (!isFirst && !isLast && !afterColon && !sentenceStart && SMALL_WORDS.has(lower)) { sentenceStart = false; return lower; }
+                    sentenceStart = false; afterColon = false;
+                    return lower.charAt(0).toUpperCase() + lower.slice(1);
+                }
+                if (tok.indexOf(':') !== -1) afterColon = true;
+                if (endsSentence(tok)) sentenceStart = true;
+                return tok;
+            }).join('');
+        }
+        function toCapitalized(text, opts) {
+            opts = opts || {};
+            const keepAcronyms = opts.keepAcronyms !== false;
+            return text.replace(/[A-Za-z]+(?:\.[A-Za-z]+)+\.?|[A-Za-z]+/g, (tok) => {
+                const lower = tok.toLowerCase();
+                const acr = acronymForm(tok, keepAcronyms);
+                if (acr) return acr;
+                if (keepAcronyms && looksDeliberate(tok)) return tok;
+                if (lower === 'i') return 'I';
+                return lower.charAt(0).toUpperCase() + lower.slice(1);
+            });
+        }
+        function toAlternating(text) {
+            let up = false, out = '';
+            for (const ch of text) {
+                if (/[A-Za-z]/.test(ch)) { out += up ? ch.toUpperCase() : ch.toLowerCase(); up = !up; }
+                else out += ch;
+            }
+            return out;
+        }
+        function toInverse(text) {
+            let out = '';
+            for (const ch of text) {
+                if (ch >= 'a' && ch <= 'z') out += ch.toUpperCase();
+                else if (ch >= 'A' && ch <= 'Z') out += ch.toLowerCase();
+                else out += ch;
+            }
+            return out;
+        }
+        function convertText(text, mode, opts) {
+            opts = opts || convertOptions();
+            switch (mode) {
+                case 'lower': return applyKeepWords(text.toLowerCase(), opts.keepMap);
+                case 'upper': return applyKeepWords(text.toUpperCase(), opts.keepMap);
+                case 'title': return applyKeepWords(toTitleCase(text, opts), opts.keepMap);
+                case 'capitalized': return applyKeepWords(toCapitalized(text, opts), opts.keepMap);
+                case 'alternating': return toAlternating(text);
+                case 'inverse': return toInverse(text);
+                default: return toSentenceCase(text, opts);
+            }
+        }
+        function updateOutput() {
+            outputText.value = inputText.value ? convertText(inputText.value, currentMode) : '';
+        }
+
         convertBtn.addEventListener('click', () => {
             let text = inputText.value.trim();
             if (text) {
-                inputText.value = toSentenceCase(text);
+                inputText.value = convertText(text, currentMode);
                 updateCounts();
+                updateOutput();
             }
         });
 
@@ -859,17 +1010,30 @@ gtag('config', 'G-0JHCW4E0ET');
         // Event listener for user interactions
         clearBtn.addEventListener('click', () => {
             inputText.value = '';
+            outputText.value = '';
             updateCounts();
         });
 
         // Copy to Clipboard
         // Event listener for user interactions
         copyBtn.addEventListener('click', () => {
-            if (inputText.value) {
-                navigator.clipboard.writeText(inputText.value);
-                alert('Text copied to clipboard!');
+            const text = outputText.value || inputText.value;
+            if (text) {
+                const done = () => {
+                    const label = copyBtn.querySelector('span');
+                    if (label) { label.textContent = 'Copied!'; setTimeout(() => { label.textContent = 'Copy'; }, 1500); }
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+                } else { fallbackCopy(text); done(); }
             }
         });
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
 
         // Paste from Clipboard
         // Event listener for user interactions
@@ -878,6 +1042,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 const text = await navigator.clipboard.readText();
                 inputText.value = text;
                 updateCounts();
+                updateOutput();
             } catch (err) {
                 console.error('Failed to paste:', err);
             }
@@ -886,8 +1051,9 @@ gtag('config', 'G-0JHCW4E0ET');
         // Download as Text File
         // Event listener for user interactions
         downloadBtn.addEventListener('click', () => {
-            if (inputText.value) {
-                const blob = new Blob([inputText.value], { type: 'text/plain' });
+            const text = outputText.value || inputText.value;
+            if (text) {
+                const blob = new Blob([text], { type: 'text/plain' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
@@ -917,6 +1083,32 @@ gtag('config', 'G-0JHCW4E0ET');
             // Line count
             const lines = text ? text.split('\n').length : 0;
             lineCount.textContent = lines;
+
+        // Mode pills
+        document.querySelectorAll('#sc-mode-pills .sc-case-pill').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('#sc-mode-pills .sc-case-pill').forEach((p) => p.classList.remove('sc-active'));
+                pill.classList.add('sc-active');
+                currentMode = pill.getAttribute('data-mode');
+                updateOutput();
+            });
+        });
+        keepAcronymsBox.addEventListener('change', updateOutput);
+        newLineBox.addEventListener('change', updateOutput);
+        keepWordsBox.addEventListener('input', updateOutput);
+        sampleBtn.addEventListener('click', () => {
+            inputText.value = 'HELLO WORLD. i met NASA STAFF. my iPhone IS GREAT. the guide to writing well and winning friends';
+            updateCounts();
+            updateOutput();
+        });
+        useInputBtn.addEventListener('click', () => {
+            if (outputText.value) {
+                inputText.value = outputText.value;
+                updateCounts();
+                updateOutput();
+            }
+        });
+        updateOutput();
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -926,7 +1118,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Sentence Case Converter Overview">
-        <p class="sp-summary-text">You copied a heading in ALL CAPS, or typed a message with Caps Lock on, and now it reads like shouting. This tool lowercases the lot and puts a capital at the start of each sentence. One click, no retyping.</p>
+        <p class="sp-summary-text">You copied a heading in ALL CAPS, or typed a message with Caps Lock on, and now it reads like shouting. FreeonTools' Sentence Case Converter lowercases the lot and puts a capital at the start of each sentence — and it writes six more cases too, live as you type.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -945,8 +1137,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>“HELLO WORLD. i met NASA STAFF AT THE MEETING. e.g. THIS IS A TEST” becomes “Hello world. I met NASA staff at the meeting. e.g. This is a test”. NASA keeps its capitals, and “e.g.” stays lowercase.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> Names and acronyms need a second look</h3>
-            <p>The tool keeps common acronyms such as NASA, and the word “I”, but other names still come out lowercase — iPhone and London included. Read the result once and put those capitals back by hand.</p>
+            <h3><i class="fas fa-sliders-h"></i> Names and acronyms stay as they should</h3>
+            <p>FreeonTools' Sentence Case Converter keeps common acronyms such as NASA, the word “I”, and names typed with inner capitals such as iPhone and eBay. For any other name, type it in the “Keep these words” box — London, for example — and FreeonTools' Sentence Case Converter keeps it exactly as you typed it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Turns ALL CAPS into sentence case</h3>
@@ -957,8 +1149,44 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>This sentence case converter is free, needs no signup, and runs in your browser, so your text is never uploaded or stored. The download button saves a plain .txt file.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-layer-group"></i> One case only — and where to get others</h3>
-            <p>This tool does sentence case only. It has no lowercase, UPPERCASE or Title Case button, so for a headline in Title Case use the <a href="https://www.freeontools.com/title-capitalization-tool">title capitalization tool</a> instead.</p>
+            <h3><i class="fas fa-layer-group"></i> Seven cases, not one</h3>
+            <p>Sentence case is the default, but FreeonTools' Sentence Case Converter also writes lowercase, UPPERCASE, Title Case, Capitalized, aLtErNaTiNg and iNVERSE — pick a pill and the result updates live. The Title Case here is the simple kind; for AP, APA, Chicago or MLA headline styles, use the <a href="https://www.freeontools.com/title-capitalization-tool">title capitalization tool</a> instead.</p>
+        </div>
+    
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-cogs"></i> How FreeonTools' Sentence Case Converter converts</h3>
+            <p>FreeonTools' Sentence Case Converter reads word by word: a sentence ends at . ! or ?, “e.g.” and “i.e.” never end one, and a decimal such as 3.5 never starts one — so “IT WAS 3.5 TIMES THE PRICE!” becomes “It was 3.5 times the price!”. The words “it”, “us” and “who” stay lowercase unless you type them in capitals.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-list-alt"></i> Same text, seven cases</h3>
+            <p>“HOW TO WRITE WELL AND WIN FRIENDS” becomes “How to write well and win friends” in sentence case, “How to Write Well and Win Friends” in Title Case and “How To Write Well And Win Friends” in Capitalized — the small words “to” and “and” are what change. See the full table below for the same text in all seven cases.</p>
+        </div>
+    </section>
+
+
+    <!-- Same Text, Seven Cases Comparison Table -->
+    <section class="sp-howto-card" aria-label="Same text in all seven cases">
+        <div class="sp-howto-left">
+            <h2>Same text, seven cases</h2>
+            <p>One paste, seven results. The input below is the same for every row, so you can see exactly what each case does before you pick one.</p>
+            <p>Input: “HELLO WORLD. i met NASA STAFF. my iPhone IS GREAT”</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Case comparison</h3>
+            <table class="sp-ref-table" aria-label="Sentence Case Converter case comparison">
+                <thead>
+                    <tr><th>Case</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Sentence case</td><td>Hello world. I met NASA staff. My iPhone is great</td></tr>
+                    <tr><td>lowercase</td><td>hello world. i met nasa staff. my iphone is great</td></tr>
+                    <tr><td>UPPERCASE</td><td>HELLO WORLD. I MET NASA STAFF. MY IPHONE IS GREAT</td></tr>
+                    <tr><td>Title Case</td><td>Hello World. I Met NASA Staff. My iPhone Is Great</td></tr>
+                    <tr><td>Capitalized</td><td>Hello World. I Met NASA Staff. My iPhone Is Great</td></tr>
+                    <tr><td>aLtErNaTiNg</td><td>hElLo WoRlD. i MeT nAsA sTaFf. My IpHoNe Is GrEaT</td></tr>
+                    <tr><td>iNVERSE</td><td>hello world. I MET nasa staff. MY IpHONE is great</td></tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
@@ -968,8 +1196,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to convert text to sentence case</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste or type your text into the box. The counters show characters, words, sentences and lines as you type.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click the Convert button under the box. Your text changes in the same box; there is no separate output.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the result and fix names by hand — the tool lowercases names it does not recognise.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a case — Sentence case is the default — and the converted text appears live in the box below. Tick “Keep acronyms” or add your own words to keep.</span></li>
+                <li><span class="sp-step-num">3</span><span>Press Convert to write the result back into your own box, or Use as Input to run it through a second case.</span></li>
                 <li><span class="sp-step-num">4</span><span>Use Copy, Paste, Clear or Download to reuse the text or save it as a .txt file.</span></li>
             </ol>
         </div>
@@ -1015,7 +1243,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">7</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -1041,6 +1269,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Cases</td><td>Sentence, lowercase, UPPERCASE, Title Case, Capitalized, aLtErNaTiNg, iNVERSE</td></tr>
+                    <tr><td>Live preview</td><td>Yes — updates as you type</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
             </table>
@@ -1155,6 +1385,86 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does sentence case even mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the first word of each sentence is capitalised, plus common acronyms like NASA and the word “I” — everything else is lowercase. It is the format most style guides use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it keep acronyms like NASA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for common acronyms. NASA stays NASA, and “e.g.” and “i.e.” stay lowercase. Names typed with inner capitals — iPhone, eBay, YouTube — stay exactly as typed, and the “Keep these words” box protects any other name: type London once and FreeonTools' Sentence Case Converter keeps it in every case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert text to other styles too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools' Sentence Case Converter now has seven cases on this page: sentence, lowercase, UPPERCASE, Title Case, Capitalized, aLtErNaTiNg and iNVERSE. Pick a pill and the result updates live. For AP, APA, Chicago or MLA headline styles, the title capitalization tool is the dedicated page, and the paraphrase tool can reword an awkward sentence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how much text I can paste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No set limit. A sentence, a paragraph or a whole essay all convert the same way, and the counters show character, word, sentence and line totals. Very long pastes work, but check names after converting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which case should I use for a heading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sentence case for most headings — “How to write well and win friends” — because Google, Microsoft and Wikipedia write headings that way. Use Title Case — “How to Write Well and Win Friends” — only when a style guide asks for it. Capitalized capitalises every word, including “To” and “And”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep my own names, like iPhone or London?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type them in the “Keep these words” box, separated by commas — iPhone, London — and FreeonTools' Sentence Case Converter keeps them exactly as you typed them in sentence, lower, UPPER, Title and Capitalized cases. Names with inner capitals, such as iPhone and eBay, are kept automatically even without the box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does each line start a new sentence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you tick “Start a new sentence on every line”. With it off, a line break is just a line break, so a list item that runs over two lines stays one sentence. With it on, every line starts with a capital — handy for lists and headings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the result live, or do I press Convert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. The converted text appears live in the box below as you type or switch cases. Press Convert only when you want the result written back into your own box — for example, to run it through a second case with Use as Input."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text saved anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion runs in your browser and nothing is stored, tracked or uploaded. Closing the page clears it, so download the .txt file first if you want to keep the result."
+      }
+    }
+  ]
+}
+</script>
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Sentence Case Converter FAQs">
         <h2>Sentence Case Converter FAQs</h2>
@@ -1170,14 +1480,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does it keep acronyms like NASA?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, for common acronyms. NASA stays NASA, and “e.g.” and “i.e.” stay lowercase. Other names still lose their capitals — iPhone becomes “iphone” — so restore capitals on names by hand.</div>
+            <div class="sp-faq-ans">Yes, for common acronyms. NASA stays NASA, and “e.g.” and “i.e.” stay lowercase. Names typed with inner capitals — iPhone, eBay, YouTube — stay exactly as typed, and the “Keep these words” box protects any other name: type London once and FreeonTools' Sentence Case Converter keeps it in every case.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I convert text to other styles too?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not on this page — the one button does sentence case only, with no lowercase, UPPERCASE or Title Case button. For a headline, the <a href="https://www.freeontools.com/title-capitalization-tool">title capitalization tool</a> writes Title Case, and the <a href="https://www.freeontools.com/paraphrase-tool-simple">paraphrase tool</a> can reword an awkward sentence.</div>
+            <div class="sp-faq-ans">Yes — FreeonTools' Sentence Case Converter now has seven cases on this page: sentence, lowercase, UPPERCASE, Title Case, Capitalized, aLtErNaTiNg and iNVERSE. Pick a pill and the result updates live. For AP, APA, Chicago or MLA headline styles, the <a href="https://www.freeontools.com/title-capitalization-tool">title capitalization tool</a> is the dedicated page, and the <a href="https://www.freeontools.com/paraphrase-tool-simple">paraphrase tool</a> can reword an awkward sentence.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1185,6 +1495,35 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">No set limit. A sentence, a paragraph or a whole essay all convert the same way, and the counters show character, word, sentence and line totals. Very long pastes work, but check names after converting.</div>
+        </div>
+
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which case should I use for a heading?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Sentence case for most headings — “How to write well and win friends” — because Google, Microsoft and Wikipedia write headings that way. Use Title Case — “How to Write Well and Win Friends” — only when a style guide asks for it. Capitalized capitalises every word, including “To” and “And”.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I keep my own names, like iPhone or London?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type them in the “Keep these words” box, separated by commas — iPhone, London — and FreeonTools' Sentence Case Converter keeps them exactly as you typed them in sentence, lower, UPPER, Title and Capitalized cases. Names with inner capitals, such as iPhone and eBay, are kept automatically even without the box.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does each line start a new sentence?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Only if you tick “Start a new sentence on every line”. With it off, a line break is just a line break, so a list item that runs over two lines stays one sentence. With it on, every line starts with a capital — handy for lists and headings.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is the result live, or do I press Convert?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Both. The converted text appears live in the box below as you type or switch cases. Press Convert only when you want the result written back into your own box — for example, to run it through a second case with Use as Input.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1194,6 +1533,11 @@ gtag('config', 'G-0JHCW4E0ET');
             <div class="sp-faq-ans">No. The conversion runs in your browser and nothing is stored, tracked or uploaded. Closing the page clears it, so download the .txt file first if you want to keep the result.</div>
         </div>
     </section>
+
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Sentence case and Title Case rules follow common style guides — sentence case for headings as used by Google, Microsoft and Wikipedia, and Title Case small words per AP style. FreeonTools' Sentence Case Converter cannot recognise names it has never seen — add those to “Keep these words”.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

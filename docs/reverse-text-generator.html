@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Reverse Text Generator — Free Online Tool | FreeonTools</title>
+<title>Reverse Text Generator — 4 Modes, Live | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/reverse-text-generator">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online reverse text generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools’ Reverse Text Generator flips whole text, word order, letters in each word or line order — live, with copy, download and a palindrome check. Free." name="description"/>
 <meta content="reverse text generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Reverse Text Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online reverse text generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Reverse Text Generator — 4 Modes, Live | FreeonTools" property="og:title"/>
+<meta content="FreeonTools’ Reverse Text Generator flips whole text, word order, letters in each word or line order — live, with copy, download and a palindrome check. Free." property="og:description">
 <meta content="https://www.freeontools.com/reverse-text-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Reverse Text Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online reverse text generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Reverse Text Generator — 4 Modes, Live | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools’ Reverse Text Generator flips whole text, word order, letters in each word or line order — live, with copy, download and a palindrome check. Free." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -322,6 +322,12 @@
     text-align: center;
     box-sizing: border-box;
 }
+        /* Reverse mode pills */
+        #rtModeTabs{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap;}
+        #rtModeTabs .tab-btn{background:#fff !important;color:#333 !important;border:1px solid #ddd !important;border-radius:8px !important;padding:10px 12px;font-size:0.95rem;font-weight:600;cursor:pointer;width:auto !important;flex:1;min-height:0 !important;}
+        #rtModeTabs .tab-btn.active{background-color:#f28c38 !important;color:#fff !important;border-color:#f28c38 !important;}
+        .rt-pal{font-size:0.9rem;color:#666;margin-top:8px;text-align:left;}
+        .wc-note{font-size:13px;color:#64748b;line-height:1.6;text-align:left;max-width:820px;margin:0 auto 8px;}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -672,7 +678,7 @@ gtag('config', 'G-0JHCW4E0ET');
    Reverse Text Generator
   </h1>
 <p>
-   Reverse text online with this free reverse text generator. Paste any sentence and get it written backwards, letter by letter, in one click.
+   Reverse text online with FreeonTools’ Reverse Text Generator. Paste any sentence and flip it four ways — whole text, word order, letters in each word or line order — live, in one box.
   </p>
 <!-- Main content container -->
 <div class="container">
@@ -681,7 +687,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <label for="inputText">
      Enter Your Text
     </label>
-<textarea id="inputText" oninput="updateStats()" placeholder="Type or paste your text here..."></textarea>
+<textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
 <div class="stats">
 <span id="charCount">
       Character Count: 0
@@ -700,13 +706,26 @@ gtag('config', 'G-0JHCW4E0ET');
      </span>
 </div>
 </div>
+<!-- Reverse Mode -->
+<div id="rtModeTabs" role="tablist" aria-label="Reverse mode">
+<button type="button" class="tab-btn active" role="tab" aria-selected="true" data-mode="whole" onclick="rtSetMode('whole', this)">Whole text</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="words" onclick="rtSetMode('words', this)">Word order</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="letters" onclick="rtSetMode('letters', this)">Letters in each word</button>
+<button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="lines" onclick="rtSetMode('lines', this)">Line order</button>
+</div>
 <!-- Buttons -->
 <div class="button-group">
 <button onclick="reverseText()">
      Reverse Text
     </button>
-<button onclick="copyText()">
+<button id="rtCopyBtn" onclick="copyText()">
      Copy Output
+    </button>
+<button onclick="downloadText()">
+     Download .txt
+    </button>
+<button onclick="useAsInput()">
+     Use as Input
     </button>
 <button onclick="clearText()">
      Clear
@@ -718,6 +737,7 @@ gtag('config', 'G-0JHCW4E0ET');
      Reversed Text
     </label>
 <textarea id="outputText" readonly=""></textarea>
+<p id="rtPal" class="rt-pal" aria-live="polite"></p>
 </div>
 </div>
 <!-- New Content Section -->
@@ -725,70 +745,127 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <!-- JavaScript -->
 <script>
-   // Reverse Text Function
-        // Function: reverseText
-        function reverseText() {
-        // DOM element manipulation
-            const inputText = document.getElementById('inputText').value;
-            const reversedText = Array.from(inputText).reverse().join('');
-        // DOM element manipulation
-            document.getElementById('outputText').value = reversedText;
-        }
+// Grapheme-safe splitting: keeps ZWJ emoji, flags and accented letters whole.
+// Intl.Segmenter is in Chrome 87+, Safari 14.1+, Firefox 125+; older browsers fall back to code points.
+var rtSegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('en', { granularity: 'grapheme' }) : null;
+function rtGraphemes(str) {
+    if (rtSegmenter) { return Array.from(rtSegmenter.segment(str), function (s) { return s.segment; }); }
+    return Array.from(str);
+}
+function rtReverseChars(str) { return rtGraphemes(str).reverse().join(''); }
+function rtReverseWordOrder(str) {
+    return str.split('\n').map(function (line) {
+        var parts = line.split(/(\s+)/);
+        var words = parts.filter(function (p) { return p !== '' && !/^\s+$/.test(p); }).reverse();
+        var i = 0;
+        return parts.map(function (p) { return (/^\s+$/.test(p) || p === '') ? p : words[i++]; }).join('');
+    }).join('\n');
+}
+function rtReverseLettersInWords(str) {
+    return str.split('\n').map(function (line) {
+        return line.replace(/\S+/g, function (w) { return rtReverseChars(w); });
+    }).join('\n');
+}
+function rtReverseLineOrder(str) { return str.split('\n').reverse().join('\n'); }
+var rtModes = {
+    whole: rtReverseChars,
+    words: rtReverseWordOrder,
+    letters: rtReverseLettersInWords,
+    lines: rtReverseLineOrder
+};
+var rtCurrentMode = 'whole';
+function rtReverse(str) { return rtModes[rtCurrentMode](str); }
+function rtIsPalindrome(str) {
+    var n = str.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    return n.length > 0 && n === rtReverseChars(n);
+}
+function reverseText() {
+    var inputText = document.getElementById('inputText').value;
+    document.getElementById('outputText').value = rtReverse(inputText);
+    rtUpdatePal();
+}
+function rtUpdatePal() {
+    var el = document.getElementById('rtPal');
+    var inputText = document.getElementById('inputText').value;
+    if (!inputText.trim()) { el.textContent = ''; return; }
+    el.textContent = rtIsPalindrome(inputText)
+        ? 'Palindrome \u2014 FreeonTools\u2019 Reverse Text Generator reads it the same backwards.'
+        : 'Not a palindrome \u2014 the reversed text reads differently.';
+}
+function rtSetMode(mode, btn) {
+    rtCurrentMode = mode;
+    var tabs = document.querySelectorAll('#rtModeTabs .tab-btn');
+    tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+    var inputText = document.getElementById('inputText').value;
+    if (inputText) { document.getElementById('outputText').value = rtReverse(inputText); }
+}
+function copyText() {
+    var outputText = document.getElementById('outputText');
+    var btn = document.getElementById('rtCopyBtn');
+    function done() {
+        if (btn) { var old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = old; }, 1500); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(outputText.value).then(done, function () { rtLegacyCopy(outputText, done); });
+    } else { rtLegacyCopy(outputText, done); }
+}
+function rtLegacyCopy(outputText, done) {
+    outputText.select();
+    document.execCommand('copy');
+    done();
+}
+function downloadText() {
+    var outputText = document.getElementById('outputText').value;
+    var blob = new Blob([outputText], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'reversed-text.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+}
+function useAsInput() {
+    var out = document.getElementById('outputText').value;
+    if (!out) { return; }
+    document.getElementById('inputText').value = out;
+    updateStats();
+    document.getElementById('outputText').value = rtReverse(out);
+    rtUpdatePal();
+}
+function clearText() {
+    document.getElementById('inputText').value = '';
+    document.getElementById('outputText').value = '';
+    document.getElementById('rtPal').textContent = '';
+    updateStats();
+}
+function updateStats() {
+    var inputText = document.getElementById('inputText').value;
+    var charCount = rtSegmenter ? Array.from(rtSegmenter.segment(inputText)).length : inputText.length;
+    var words = inputText.trim().split(/\s+/).filter(function (word) { return word.length > 0; });
+    var wordCount = words.length;
+    var sentences = inputText.split(/[.!?]+/).filter(function (sentence) { return sentence.trim().length > 0; });
+    var sentenceCount = sentences.length;
+    var lines = inputText.split('\n').filter(function (line) { return line.trim().length > 0; });
+    var lineCount = lines.length || 1;
+    document.getElementById('charCount').textContent = 'Character Count: ' + charCount;
+    document.getElementById('wordCount').textContent = 'Word Count: ' + wordCount;
+    document.getElementById('sentenceCount').textContent = 'Sentence Count: ' + sentenceCount;
+    document.getElementById('lineCount').textContent = 'Line Count: ' + lineCount;
+}
+// Live update as you type
+document.getElementById('inputText').addEventListener('input', function () {
+    updateStats();
+    var v = this.value;
+    if (v) { document.getElementById('outputText').value = rtReverse(v); }
+    else { document.getElementById('outputText').value = ''; }
+    rtUpdatePal();
+});
+// Initialize stats on page load
+updateStats();
 
-        // Copy Text Function
-        // Function: copyText
-        function copyText() {
-        // DOM element manipulation
-            const outputText = document.getElementById('outputText');
-            outputText.select();
-            document.execCommand('copy');
-            alert('Text copied to clipboard!');
-        }
-
-        // Clear Text Function
-        // Function: clearText
-        function clearText() {
-        // DOM element manipulation
-            document.getElementById('inputText').value = '';
-        // DOM element manipulation
-            document.getElementById('outputText').value = '';
-            updateStats();
-        }
-
-        // Update Stats Function
-        // Function: updateStats
-        function updateStats() {
-        // DOM element manipulation
-            const inputText = document.getElementById('inputText').value;
-
-            // Character Count
-            const charCount = inputText.length;
-
-            // Word Count
-            const words = inputText.trim().split(/\s+/).filter(word => word.length > 0);
-            const wordCount = words.length;
-
-            // Sentence Count
-            const sentences = inputText.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0);
-            const sentenceCount = sentences.length;
-
-            // Line Count
-            const lines = inputText.split('\n').filter(line => line.trim().length > 0);
-            const lineCount = lines.length || 1;
-
-            // Update DOM
-        // DOM element manipulation
-            document.getElementById('charCount').textContent = `Character Count: ${charCount}`;
-        // DOM element manipulation
-            document.getElementById('wordCount').textContent = `Word Count: ${wordCount}`;
-        // DOM element manipulation
-            document.getElementById('sentenceCount').textContent = `Sentence Count: ${sentenceCount}`;
-        // DOM element manipulation
-            document.getElementById('lineCount').textContent = `Line Count: ${lineCount}`;
-        }
-
-        // Initialize stats on page load
-        updateStats();
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -797,7 +874,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Reverse Text Generator Overview">
-        <p class="sp-summary-text">You need a line that reads backwards — a puzzle clue, a secret note, a username, or a social post. This tool flips your whole text from the last character to the first, so “hello world” becomes “dlrow olleh”. Paste it in, press Reverse Text, copy the result.</p>
+        <p class="sp-summary-text">You need a line that reads backwards — a puzzle clue, a secret note, a username, or a social post. FreeonTools’ Reverse Text Generator flips text four ways — whole text, word order, letters in each word or line order — so “hello world” becomes “dlrow olleh”. Type it in, pick a mode, copy the result.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -808,8 +885,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Reverse Text Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> One way to reverse, done properly</h3>
-            <p>This reverse text generator flips every character in your text, and the letters keep their normal shapes. It does not flip word order or line order, so you get plain backwards text.</p>
+            <h3><i class="fas fa-bolt"></i> Four ways to reverse, not one</h3>
+            <p>FreeonTools' Reverse Text Generator flips text four ways: whole text, word order, letters in each word, or line order. The letters keep their normal shapes in every mode, so the result stays plain text you can paste anywhere.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example, from this very page</h3>
@@ -825,11 +902,19 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Emoji reverse cleanly too</h3>
-            <p>Plain letters, numbers, punctuation and emoji reverse cleanly — the tool flips whole characters, so a 😊 stays a 😊. Check the result before you send it.</p>
+            <p>Plain letters, numbers, punctuation and emoji reverse cleanly — FreeonTools' Reverse Text Generator flips whole characters, so a 😊 stays a 😊 and a family emoji stays one emoji instead of splitting into pieces. Check the result before you send it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Not a secret code</h3>
             <p>Anyone can reverse backwards text, so never use it for a password or anything private. It is a game, not encryption. For flipped letter shapes, try the <a href="https://www.freeontools.com/fancy-text-generator">fancy text generator</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-list-ol"></i> How FreeonTools' Reverse Text Generator reverses</h3>
+            <p>Take two lines — “Meet me at noon” and “bring the cake”. Whole text gives “ekac eht gnirb / noon ta em teeM”; word order gives “noon at me Meet / cake the bring”; letters in each word gives “teeM em ta noon / gnirb eht ekac”; line order gives “bring the cake / Meet me at noon”. The slash marks a line break.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-download"></i> Live as you type, then download or reuse</h3>
+            <p>FreeonTools' Reverse Text Generator updates the result as you type — no button press needed. Download the reversed text as a .txt file, copy it, or press Use as Input to reverse it again. A palindrome check under the output tells you when a line reads the same backwards.</p>
         </div>
     </section>
 
@@ -839,9 +924,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to use the reverse text generator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type or paste your text into the top box. The counters show characters, words, sentences and lines as you type.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Reverse Text. The whole text flips, last character first.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the reversed text in the lower box.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy Output to copy it, or Clear to start again with new text.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a mode — Whole text, Word order, Letters in each word or Line order. The result updates as you type.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the reversed text in the lower box, with the palindrome check underneath it.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy Output to copy it, Download .txt to save it, or Use as Input to reverse the result again. Clear starts again with new text.</span></li>
                 <li><span class="sp-step-num">5</span><span>To get the original back, paste the reversed text in and reverse it again.</span></li>
             </ol>
         </div>
@@ -887,7 +972,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -911,6 +996,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <tbody>
                     <tr><td>Tool</td><td>Reverse Text Generator</td></tr>
                     <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
+                    <tr><td>Modes</td><td>Whole text &middot; Word order &middot; Letters in each word &middot; Line order</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
@@ -1035,14 +1121,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does it flip word order or just letters?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Just letters. This tool reverses the whole text character by character, so “hello world” becomes “dlrow olleh”. If you want the words in reverse order with each word still readable, that is a different mode this tool does not have.</div>
+            <div class="sp-faq-ans">Both — pick the mode you need. Whole text reverses every character, so “hello world” becomes “dlrow olleh”. Word order keeps each word readable and swaps their order, so “hello world” becomes “world hello”. Letters in each word gives “olleh dlrow”, and Line order swaps the lines.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can it handle emoji and special characters?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Punctuation, accented letters and emoji all reverse fine — the tool flips whole characters, so emoji stay intact. Paste in any length and it flips the lot.</div>
+            <div class="sp-faq-ans">Punctuation, accented letters and emoji all reverse fine — FreeonTools’ Reverse Text Generator flips whole characters using the browser’s grapheme rules, so a 😊 stays a 😊 and a family emoji stays one emoji instead of splitting. Paste in any length and it flips the lot.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1065,7 +1151,119 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. The reversal runs in your browser, and nothing you paste is sent to a server or stored. Close the page and your text is gone. To count text first, the <a href="https://www.freeontools.com/word-counter">word counter</a> shows characters, words and lines.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which reverse mode should I choose?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Whole text is the mode most people want from a backwards text generator — the entire line reads backwards. Choose Word order when each word must stay readable, Letters in each word for a word puzzle, and Line order to flip a list or a poem without touching the lines themselves.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the reversed text?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Download .txt under the output and FreeonTools' Reverse Text Generator saves the reversed text as a plain text file called reversed-text.txt. Copy Output puts the same text on your clipboard instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the palindrome check do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It checks whether your text reads the same forwards and backwards, ignoring case, spaces and punctuation. “racecar” and “Never odd or even” are palindromes; “hello world” is not. The check appears under the output as soon as you type.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I reverse a list or a poem line by line?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste the list or poem in and choose Line order. FreeonTools' Reverse Text Generator puts the last line first and keeps every line exactly as you wrote it — the first line becomes the last, and no word inside a line moves.</div>
+        </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it flip word order or just letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both — pick the mode you need. Whole text reverses every character, so “hello world” becomes “dlrow olleh”. Word order keeps each word readable and swaps their order, so “hello world” becomes “world hello”. Letters in each word gives “olleh dlrow”, and Line order swaps the lines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it handle emoji and special characters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Punctuation, accented letters and emoji all reverse fine — FreeonTools’ Reverse Text Generator flips whole characters using the browser’s grapheme rules, so a 😊 stays a 😊 and a family emoji stays one emoji instead of splitting. Paste in any length and it flips the lot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a character limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no set limit — a sentence, a paragraph or a longer passage all reverse the same way. Keep it to the text you actually need backwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reverse the reversed text back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste the flipped version back in and press Reverse Text again, and you get the original back exactly. Reversing twice always restores the first text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything I type saved or uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The reversal runs in your browser, and nothing you paste is sent to a server or stored. Close the page and your text is gone. To count text first, the word counter shows characters, words and lines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which reverse mode should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whole text is the mode most people want from a backwards text generator — the entire line reads backwards. Choose Word order when each word must stay readable, Letters in each word for a word puzzle, and Line order to flip a list or a poem without touching the lines themselves."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the reversed text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Download .txt under the output and FreeonTools' Reverse Text Generator saves the reversed text as a plain text file called reversed-text.txt. Copy Output puts the same text on your clipboard instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the palindrome check do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It checks whether your text reads the same forwards and backwards, ignoring case, spaces and punctuation. “racecar” and “Never odd or even” are palindromes; “hello world” is not. The check appears under the output as soon as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reverse a list or a poem line by line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the list or poem in and choose Line order. FreeonTools' Reverse Text Generator puts the last line first and keeps every line exactly as you wrote it — the first line becomes the last, and no word inside a line moves."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: The four reverse modes and the worked examples follow the standard definitions used by the leading reverse-text tools; the palindrome check ignores case, spaces and punctuation, and emoji are reversed as whole grapheme clusters under Unicode UAX #29.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

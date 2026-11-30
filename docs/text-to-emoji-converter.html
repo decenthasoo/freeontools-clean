@@ -4,25 +4,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Text to Emoji Converter — Free Online Tool | FreeonTools</title>
+<title>Text to Emoji Converter — Phrases &amp; 4 Modes | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-to-emoji-converter">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text to emoji converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
-<meta content="text to emoji converter" name="keywords"/>
+<meta content="FreeonTools' Text to Emoji Converter turns words and phrases into emoji, with four modes, reverse and emoji letters. Live results, copy or download — free." name="description"/>
+<meta content="text to emoji converter, convert text to emoji, emoji dictionary" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
-<meta content="Text to Emoji Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online text to emoji converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="Text to Emoji Converter — Phrases &amp; 4 Modes | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Text to Emoji Converter turns words and phrases into emoji, with four modes, reverse and emoji letters. Live results, copy or download — free." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/text-to-emoji-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
-<meta content="Text to Emoji Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online text to emoji converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Text to Emoji Converter — Phrases &amp; 4 Modes | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Text to Emoji Converter turns words and phrases into emoji, with four modes, reverse and emoji letters. Live results, copy or download — free." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -309,6 +309,13 @@
         }
     }
     button { background-color: #f28c38; }
+    .t2e-modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
+    #t2eModes .t2e-mode-btn{background:#fff!important;color:#333!important;border:1px solid #ddd!important;border-radius:999px!important;padding:8px 16px!important;font-size:15px!important;cursor:pointer;font-family:Inter,Arial,sans-serif}
+    #t2eModes .t2e-mode-btn.active{background:#f28c38!important;color:#fff!important;border-color:#f28c38!important}
+    .t2e-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+    .t2e-secondary{background:#fff!important;color:#f28c38!important;border:2px solid #f28c38!important;border-radius:10px!important;padding:10px 20px!important;font-size:16px!important;cursor:pointer}
+    .t2e-counts{text-align:center;color:#64748b;font-size:15px;margin-top:12px}
+    .t2e-note{text-align:center;color:#64748b;font-size:15px;margin-top:4px}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -659,17 +666,30 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <section class="header-section">
 <h1>Text to Emoji Converter</h1>
-<p>Turn words into emoji with our free text to emoji converter — type happy love pizza and get 😊 ❤️ 🍕.</p>
+<p>Turn words and phrases into emoji with our free text to emoji converter — happy birthday becomes 🎂🎉, and love pizza becomes ❤️ 🍕.</p>
 </section>
 <div class="container">
+<div class="t2e-modes" id="t2eModes" role="group" aria-label="Conversion mode">
+<button type="button" class="t2e-mode-btn active" data-mode="replace">Replace words</button>
+<button type="button" class="t2e-mode-btn" data-mode="add">Add emoji after word</button>
+<button type="button" class="t2e-mode-btn" data-mode="letters">Emoji letters</button>
+<button type="button" class="t2e-mode-btn" data-mode="reverse">Emoji to words</button>
+</div>
 <div class="input-area">
-<input id="textInput" placeholder="Enter text to convert (e.g., happy, love, food)" type="text"/>
+<textarea id="textInput" placeholder="Enter text to convert (e.g., happy birthday, I love pizza)" rows="3"></textarea>
 </div>
 <button class="convert-btn" id="convertBtn" onclick="convertText()">Convert to Emoji</button>
+<div class="t2e-actions">
+<button type="button" class="t2e-secondary" id="sampleBtn">Try Sample</button>
+<button type="button" class="t2e-secondary" id="clearBtn">Clear</button>
+</div>
 <div id="results">
 <h2 class="result-header">Your Emoji Output</h2>
 <p class="emoji-output" id="emojiOutput"></p>
+<p class="t2e-counts" id="t2eCounts"></p>
+<p class="t2e-note" id="t2eNote"></p>
 <button class="copy-btn" id="copyBtn" onclick="copyEmojis()">Copy Emojis</button>
+<button class="copy-btn" id="downloadBtn" type="button">Download .txt</button>
 </div>
 </div>
 
@@ -681,14 +701,14 @@ gtag('config', 'G-0JHCW4E0ET');
     joy: "😂",
     wink: "😉",
     smile: "😄",
-    laugh: "🤣",
+    rolling_on_the_floor_laughing: "🤣",
     cool: "😎",
-    love: "😍",
+    in_love: "😍",
     shy: "😊",
     tongue: "😛",
     silly: "😜",
     angry: "😣",
-    cry: "😢",
+    crying_face: "😢",
     scared: "😱",
     shocked: "😲",
     sleepy: "😴",
@@ -739,7 +759,7 @@ gtag('config', 'G-0JHCW4E0ET');
     bacon: "🥓",
     salad: "🥗",
     sandwich: "🥪",
-    soup: "🍜",
+    ramen: "🍜",
     cookie: "🍪",
     donut: "🍩",
     fruit: "🍑",
@@ -765,10 +785,10 @@ gtag('config', 'G-0JHCW4E0ET');
     waffle: "🧇",
     rice: "🍚",
     pasta: "🍝",
-    shrimp: "🍤",
+    fried_shrimp: "🍤",
     fish: "🐟",
     steak: "🥩",
-    chicken: "🍗",
+    poultry_leg: "🍗",
     avocado: "🥑",
     carrot: "🥕",
     cucumber: "🥒",
@@ -797,7 +817,7 @@ gtag('config', 'G-0JHCW4E0ET');
     pig: "🐖",
     sheep: "🐑",
     goat: "🐐",
-    camel: "🐪",
+    dromedary_camel: "🐪",
     llama: "🦙",
     monkey: "🐒",
     gorilla: "🦍",
@@ -880,7 +900,7 @@ gtag('config', 'G-0JHCW4E0ET');
     galaxy: "🌌",
     comet: "☄️",
     // Objects
-    heart: "💖",
+    sparkling_heart: "💖",
     book: "📚",
     gift: "🎁",
     balloon: "🎈",
@@ -890,7 +910,7 @@ gtag('config', 'G-0JHCW4E0ET');
     tablet: "📳",
     television: "📺",
     radio: "📻",
-    clock: "🕰️",
+    mantelpiece_clock: "🕰️",
     watch: "⌚",
     alarm: "⏰",
     calendar: "📅",
@@ -960,7 +980,7 @@ gtag('config', 'G-0JHCW4E0ET');
     watch: "⌚",
     glasses: "👓",
     sunglasses: "🕶️",
-    hat: "🧢",
+    baseball_cap: "🧢",
     scarf: "🧣",
     gloves: "🧤",
     coat: "🧥",
@@ -969,7 +989,7 @@ gtag('config', 'G-0JHCW4E0ET');
     dress: "👗",
     skirt: "👘",
     socks: "🧦",
-    shoes: "👟",
+    running_shoe: "👟",
     boots: "🥾",
     sandals: "🩴",
     umbrella: "☂️",
@@ -980,7 +1000,7 @@ gtag('config', 'G-0JHCW4E0ET');
     music: "🎶",
     dance: "💃",
     party: "🎉",
-    high_five: "🙏",
+    high_five: "✋",
     soccer: "⚽",
     basketball: "🏀",
     guitar: "🎸",
@@ -1004,11 +1024,11 @@ gtag('config', 'G-0JHCW4E0ET');
     tennis: "🎾",
     badminton: "🏸",
     baseball: "⚾",
-    cricket: "🏏",
+    cricket_game: "🏏",
     volleyball: "🏐",
     hockey: "🏒",
     skating: "⛸️",
-    skiing: "🎿",
+    skis: "🎿",
     snowboarding: "🏂",
     surfing: "🏄",
     swimming: "🏊",
@@ -1061,18 +1081,18 @@ gtag('config', 'G-0JHCW4E0ET');
     rocket: "🚀",
     car: "🚗",
     plane: "✈️",
-    train: "🚆",
+    electric_train: "🚆",
     bus: "🚌",
     taxi: "🚕",
     bike: "🚲",
-    scooter: "🛵",
+    motor_scooter: "🛵",
     motorcycle: "🏍️",
     boat: "⛵",
     ship: "🚢",
     submarine: "🛳️",
     helicopter: "🚁",
     hot_air_balloon: "🎈",
-    tram: "🚋",
+    tram_car: "🚋",
     metro: "🚇",
     ambulance: "🚑",
     fire_truck: "🚒",
@@ -1108,7 +1128,7 @@ gtag('config', 'G-0JHCW4E0ET');
     library: "📚",
     museum: "🏛️",
     stadium: "🏟️",
-    park: "🌳",
+    deciduous_tree: "🌳",
     zoo: "🦒",
     aquarium: "🐠",
     amusement_park: "🎡",
@@ -1158,7 +1178,7 @@ gtag('config', 'G-0JHCW4E0ET');
     no_smoking: "🚭",
     litter: "🚮",
     no_litter: "🚯",
-    water: "🚰",
+    tap_water: "🚰",
     no_water: "🚱",
     bicycle: "🚲",
     no_bicycle: "🚳",
@@ -1168,7 +1188,7 @@ gtag('config', 'G-0JHCW4E0ET');
     men: "🚹",
     women: "🚺",
     restroom: "🚻",
-    baby: "🚼",
+    baby_symbol: "🚼",
     wheelchair: "♿",
     baggage: "🛄",
     customs: "🛃",
@@ -1180,15 +1200,15 @@ gtag('config', 'G-0JHCW4E0ET');
     pirate_flag: "🏴‍☠️",
     peace: "☮️",
     yin_yang: "☯️",
-    cross: "✝️",
+    latin_cross: "✝️",
     star_and_crescent: "☪️",
     om: "🕉️",
     wheel: "☸️",
     menorah: "🕎",
     clock: "⏰",
-    hourglass: "⌛",
+    hourglass_done: "⌛",
     thermometer: "🌡️",
-    umbrella: "☔",
+    umbrella_with_rain: "☔",
     snowman: "⛄",
     comet: "☄️",
     sparkles: "✨",
@@ -1222,7 +1242,7 @@ gtag('config', 'G-0JHCW4E0ET');
     petri_dish: "🧫",
     dna: "🧬",
     compass: "🧭",
-    level: "🛠️",
+    hammer_and_wrench: "🛠️",
     axe: "🪓",
     shovel: "🪄",
     pickaxe: "⛏️",
@@ -1249,13 +1269,13 @@ gtag('config', 'G-0JHCW4E0ET');
     bone: "🦴",
     brain: "🧠",
     lung: "🫁",
-    heart: "🫀",
+    anatomical_heart: "🫀",
     tooth: "🦷",
     eye: "👁️",
     ear: "👂",
     nose: "👃",
     mouth: "👄",
-    tongue: "👅",
+    human_tongue: "👅",
     hand: "✋",
     fist: "✊",
     finger: "👆",
@@ -1292,7 +1312,7 @@ gtag('config', 'G-0JHCW4E0ET');
     fire: "🔥",
     droplet: "💧",
     sparkle: "✨",
-    star: "🌟",
+    glowing_star: "🌟",
     moon: "🌙",
     sun: "☀️",
     cloud: "☁️",
@@ -1304,7 +1324,7 @@ gtag('config', 'G-0JHCW4E0ET');
     green: "🟢",
     yellow: "🟡",
     purple: "🟣",
-    orange: "🟠",
+    orange_circle: "🟠",
     black: "⚫",
     white: "⚪",
     brown: "🟤",
@@ -1313,10 +1333,10 @@ gtag('config', 'G-0JHCW4E0ET');
     triangle: "🔺",
     star: "⭐",
     heart: "❤️",
-    diamond: "🔶",
+    orange_diamond: "🔶",
     // Additional Unique Entries
-    mailbox: "📫",
-    ballot: "🗳️",
+    closed_mailbox: "📫",
+    ballot_box: "🗳️",
     fountain: "⛲",
     tent: "⛺",
     foggy: "🌫️",
@@ -1399,8 +1419,8 @@ gtag('config', 'G-0JHCW4E0ET');
     medal: "🏅",
     trophy: "🏆",
     sports_medal: "🥇",
-    first_place: "🥈",
-    second_place: "🥉",
+    first_place: "🥇",
+    second_place: "🥈",
     third_place: "🥉",
     soccer: "⚽",
     baseball: "⚾",
@@ -1412,7 +1432,7 @@ gtag('config', 'G-0JHCW4E0ET');
     tennis: "🎾",
     frisbee: "🥏",
     bowling: "🎳",
-    cricket: "🏏",
+    cricket_bat: "🏏",
     hockey: "🏒",
     ice_hockey: "🏑",
     lacrosse: "🥍",
@@ -1491,7 +1511,7 @@ gtag('config', 'G-0JHCW4E0ET');
     laptop: "💻",
     computer: "🖥️",
     keyboard: "⌨️",
-    mouse: "🖱️",
+    computer_mouse: "🖱️",
     trackball: "🖲️",
     printer: "🖨️",
     calculator: "🧮",
@@ -1512,7 +1532,7 @@ gtag('config', 'G-0JHCW4E0ET');
     magnifying_glass: "🔍",
     microscope: "🔬",
     telescope: "🔭",
-    satellite: "📡",
+    satellite_dish: "📡",
     candle: "🕯️",
     bulb: "💡",
     flashlight: "🔦",
@@ -1547,19 +1567,19 @@ gtag('config', 'G-0JHCW4E0ET');
     cold: "🥶", woozy: "🥴", dizzy: "😵", explosionHead: "🤯", moneyMouth: "🤑",
     
     // Gestures
-    thumbsUp: "👍", thumbsDown: "👎", wave: "👋", clap: "👏", pray: "🙏",
+    thumbsUp: "👍", thumbsDown: "👎", waving_hand: "👋", clap: "👏", pray: "🙏",
     handshake: "🤝", writing: "✍️", nailPolish: "💅", selfie: "🤳", muscle: "💪",
     mechanicalArm: "🦾", leg: "🦵", foot: "🦶", ear: "👂", nose: "👃",
     
     // Animals & Nature
     cat: "😺", dog: "🐶", mouse: "🐭", hamster: "🐹", rabbit: "🐰", fox: "🦊",
     bear: "🐻", panda: "🐼", koala: "🐨", tiger: "🐯", lion: "🦁", cow: "🐮",
-    pig: "🐷", frog: "🐸", monkey: "🐵", chicken: "🐔", penguin: "🐧", bird: "🐦",
+    pig: "🐷", frog: "🐸", monkey: "🐵", hen: "🐔", penguin: "🐧", bird: "🐦",
     owl: "🦉", bat: "🦇", wolf: "🐺", boar: "🐗", horse: "🐴", unicorn: "🦄",
     zebra: "🦓", deer: "🦌", camel: "🐫", giraffe: "🦒", elephant: "🐘", rhino: "🦏",
     hippo: "🦛", crocodile: "🐊", turtle: "🐢", snake: "🐍", dragon: "🐉",
     sauropod: "🦕", tRex: "🦖", whale: "🐳", dolphin: "🐬", fish: "🐟", shark: "🦈",
-    octopus: "🐙", shell: "🐚", crab: "🦀", lobster: "🦞", shrimp: "🦐", squid: "🦑",
+    octopus: "🐙", shell: "🐚", crab: "🦀", lobster: "🦞", prawn: "🦐", squid: "🦑",
     butterfly: "🦋", bug: "🐛", ant: "🐜", bee: "🐝", beetle: "🐞", cricket: "🦗",
     spider: "🕷️", scorpion: "🦂", mosquito: "🦟", microbe: "🦠", bouquet: "💐",
     cherryBlossom: "🌸", rose: "🌹", tulip: "🌷", sunflower: "🌻", blossom: "🌼",
@@ -1583,7 +1603,7 @@ gtag('config', 'G-0JHCW4E0ET');
     kite: "🪁", jackolantern: "🎃", christmas: "🎄", fireworks: "🎆", sparkler: "🎇",
     sparkles: "✨", medal: "🏅", trophy: "🏆", soccer: "⚽", baseball: "⚾", softball: "🥎",
     basketball: "🏀", volleyball: "🏐", football: "🏈", rugby: "🏉", tennis: "🎾", frisbee: "🥏",
-    bowling: "🎳", cricket: "🏏", hockey: "🏒", lacrosse: "🥍", pingpong: "🏓", badminton: "🏸",
+    bowling: "🎳", cricket_match: "🏏", hockey: "🏒", lacrosse: "🥍", pingpong: "🏓", badminton: "🏸",
     boxing: "🥊", martialArts: "🥋", goal: "🥅", diving: "🤿", running: "🏃", surfing: "🏄",
     rowing: "🚣", climbing: "🧗", fencing: "🤺", skating: "⛸️", skiing: "⛷️", snowboard: "🏂",
     curling: "🥌", golf: "⛳", parachute: "🪂", fishing: "🎣", chess: "♟️", dart: "🎯",
@@ -1601,16 +1621,16 @@ gtag('config', 'G-0JHCW4E0ET');
     store: "🏬", factory: "🏭", palace: "🏯", temple: "🛕", mosque: "🕌", synagogue: "🕍",
     shrine: "⛩️", stadium: "🏟️", statue: "🗽", houseAbandoned: "🏚️", classical: "🏛️",
     desert: "🏜️", island: "🏝️", park: "🏞️", bridge: "🌉", carousel: "🎠", ferris: "🎡",
-    train: "🚂", railway: "🚃", bullet: "🚄", metro: "🚇", station: "🚉", tram: "🚊",
+    steam_train: "🚂", railway: "🚃", bullet: "🚄", metro: "🚇", station: "🚉", trolleybus: "🚊",
     monorail: "🚝", mountainRailway: "🚞", trolley: "🚋", minibus: "🚐", aerialTramway: "🚡",
     suspension: "🚠", canoe: "🛶", speedboat: "🚤", passenger: "🛳️", ferry: "⛴️", sailboat: "⛵",
     rocket: "🚀", flyingSaucer: "🛸", seat: "💺", satellite: "🛰️", bellhop: "🛎️", luggage: "🧳",
     
     // Objects
     watch: "⌚", mobile: "📱", laptop: "💻", keyboard: "⌨️", desktop: "🖥️", printer: "🖨️",
-    mouse: "🖱️", trackball: "🖲️", joystick: "🕹️", computerDisk: "💽", floppy: "💾", cd: "💿",
+    pc_mouse: "🖱️", trackball: "🖲️", joystick: "🕹️", computerDisk: "💽", floppy: "💾", cd: "💿",
     dvd: "📀", abacus: "🧮", camera: "📷", video: "📹", film: "🎞️", projector: "📽️",
-    phone: "☎️", pager: "📟", fax: "📠", battery: "🔋", electricPlug: "🔌", bulb: "💡",
+    telephone: "☎️", pager: "📟", fax: "📠", battery: "🔋", electricPlug: "🔌", bulb: "💡",
     flashlight: "🔦", candle: "🕯️", fireExtinguisher: "🧯", toolbox: "🧰", magnet: "🧲", compass: "🧭",
     hammer: "🔨", axe: "🪓", pick: "⛏️", nutBolt: "🔩", gear: "⚙️", chain: "⛓️",
     hook: "🪝", knifeKitchen: "🔪", pistol: "🔫", bowArrow: "🏹", shield: "🛡️", cigarette: "🚬",
@@ -1618,7 +1638,7 @@ gtag('config', 'G-0JHCW4E0ET');
     television: "📺", radio: "📻", microphone2: "🎙️", level: "🎚️", control: "🎛️", studio: "🎙️",
     
     // Symbols
-    heart: "❤️", love: "❤️", star: "⭐", sun: "☀️", moon: "🌙", fire: "🔥",
+    red_heart: "❤️", love: "❤️", star: "⭐", sun: "☀️", moon: "🌙", fire: "🔥",
     comet: "☄️", cyclone: "🌀", rainbow: "🌈", umbrella: "☂️", snowman: "⛄", zap: "⚡",
     droplet: "💧", ocean: "🌊", greenApple: "🍏", redApple: "🍎", pear: "🍐", peach: "🍑",
     cherries: "🍒", strawberry: "🍓", kiwi: "🥝", tomato: "🍅", coconut: "🥥", avocado: "🥑",
@@ -1642,10 +1662,10 @@ gtag('config', 'G-0JHCW4E0ET');
     infinity: "♾️", recycle: "♻️", biohazard: "☣️", radioactive: "☢️", warning: "⚠️", 
     highVoltage: "⚡", medical: "⚕️", caduceus: "⚕️", staff: "⚕️", scales: "⚖️", 
     crossedSwords: "⚔️", gear2: "⚙️", atom: "⚛️", fleurDeLis: "⚜️", anchor2: "⚓", 
-    cross: "✝️", starCrescent: "☪️", peace: "☮️", yinYang: "☯️", wheel: "☸️", 
+    christian_cross: "✝️", starCrescent: "☪️", peace: "☮️", yinYang: "☯️", wheel: "☸️", 
     frowning: "☹️", smiling: "☺️", neutral: "😐", star2: "🌟", cloud: "☁️", 
     umbrella2: "☂️", snowman2: "☃️", phone2: "☎️", ballot: "☑️", pointRight: "☞", 
-    pointLeft: "☚", skull: "☠️", caution: "☡️", sharps: "♯", flats: "♭", 
+    pointLeft: "☚", skull: "☠️", caution: "☡️", sharps: "♯", flat_sign: "♭", 
     natural: "♮", male: "♂️", female: "♀️", chessPawn: "♟️", spade: "♠️", 
     club: "♣️", heart2: "♥️", diamond: "♦️", hotsprings: "♨️", recycle2: "♻️", 
     wheelchair: "♿", hammerPick: "⚒️", crossedSwords2: "⚔️", scales2: "⚖️", caduceus2: "⚕️", 
@@ -1994,40 +2014,208 @@ gtag('config', 'G-0JHCW4E0ET');
     caution49: "☡️", sharps49: "♯", flats49: "♭", natural49: "♮", male49: "♂️", 
     female49: "♀️", chessPawn49: "♟️", spade49: "♠️", club49: "♣️", heart50: "♥️", 
     diamond49: "♦️", hotsprings49: "♨️", recycle50: "♻️", wheelchair49: "♿", hammerPick49: "⚒️", 
-    crossedSwords50: "⚔️", scales50: "⚖️", caduceus50: "⚕️"
+    crossedSwords50: "⚔️", scales50: "⚖️", caduceus50: "⚕️",
+    // Everyday words
+    good: "👍",
+    luck: "🍀",
+    today: "📅",
+    morning: "🌅",
+    evening: "🌆",
+    family: "👨‍👩‍👧‍👦",
+    friends: "👫",
+    friend: "👫",
+    home: "🏠",
+    work: "💼",
+    beautiful: "🌸",
+    amazing: "🤩",
+    awesome: "😎",
+    fun: "🎉",
+    weekend: "🎉",
+    holiday: "🏖️",
+    travel: "✈️",
+    congratulations: "🎉",
+    thank: "🙏",
+    welcome: "🤗",
+    sorry: "😔",
+    please: "🙏",
+    yes: "✅",
+    no: "❌",
+    dream: "💭",
+    song: "🎵",
+    sing: "🎤",
+    run: "🏃",
+    walk: "🚶",
+    eat: "🍽️",
+    drink: "🥤",
+    sleep: "😴",
+    world: "🌍",
+    sea: "🌊",
+    boy: "👦",
+    girl: "👧",
+    king: "🤴",
+    queen: "👸",
+    halloween: "🎃"
 };
+
+        // Phrases the converter knows, checked before single words.
+        const phraseMap = {
+            "happy birthday": "\u{1F382}\u{1F389}",
+            "good morning": "\u{2600}\u{FE0F}",
+            "good night": "\u{1F319}",
+            "good luck": "\u{1F340}",
+            "good evening": "\u{1F306}",
+            "thank you": "\u{1F64F}",
+            "i love you": "\u{2764}\u{FE0F}",
+            "love you": "\u{2764}\u{FE0F}",
+            "merry christmas": "\u{1F384}\u{1F385}",
+            "happy new year": "\u{1F389}\u{1F942}",
+            "well done": "\u{1F44F}",
+            "good job": "\u{1F44F}",
+            "happy holidays": "\u{1F384}\u{1F389}",
+            "see you soon": "\u{1F44B}"
+        };
+        // Every underscore word in the dictionary is also a phrase:
+        // ice_cream means "ice cream" converts to the ice-cream emoji.
+        const phraseFromWords = {};
+        Object.keys(emojiMap).forEach(function (k) {
+            if (k.indexOf('_') !== -1) phraseFromWords[k.replace(/_/g, ' ')] = emojiMap[k];
+        });
+        const allPhrases = Object.assign({}, phraseFromWords, phraseMap);
+        const phraseList = Object.keys(allPhrases).map(function (p) {
+            return { words: p.split(' '), emoji: allPhrases[p] };
+        }).sort(function (a, b) {
+            return b.words.length - a.words.length || b.words.join(' ').length - a.words.join(' ').length;
+        });
+        // Reverse map: emoji back to its word (first word wins).
+        const emojiToWord = {};
+        Object.keys(emojiMap).forEach(function (k) {
+            const v = emojiMap[k];
+            if (!(v in emojiToWord)) emojiToWord[v] = k.replace(/_/g, ' ');
+            const plain = v.replace(/\uFE0F/g, '');
+            if (plain !== v && !(plain in emojiToWord)) emojiToWord[plain] = emojiToWord[v];
+        });
+
+        let t2eMode = 'replace';
+
+        function t2eTokens(text) {
+            // Split into word runs and everything else, keeping order.
+            const parts = text.match(/[A-Za-z'_]+|[^A-Za-z'_]+/g) || [];
+            return parts.map(function (t) {
+                return { text: t, isWord: /^[A-Za-z'_]+$/.test(t) };
+            });
+        }
+
+        function convertWords(text, mode) {
+            const tokens = t2eTokens(text);
+            const wordPos = [];
+            tokens.forEach(function (t, i) { if (t.isWord) wordPos.push(i); });
+            const total = wordPos.length;
+            let matched = 0;
+            let wi = 0;
+            while (wi < wordPos.length) {
+                let done = false;
+                for (let pi = 0; pi < phraseList.length; pi++) {
+                    const ph = phraseList[pi];
+                    if (wi + ph.words.length > wordPos.length) continue;
+                    let ok = true;
+                    for (let j = 0; j < ph.words.length; j++) {
+                        if (tokens[wordPos[wi + j]].text.toLowerCase() !== ph.words[j]) { ok = false; break; }
+                    }
+                    if (!ok) continue;
+                    if (mode === 'replace') {
+                        tokens[wordPos[wi]].text = ph.emoji;
+                        for (let k = wordPos[wi] + 1; k < wordPos[wi + ph.words.length - 1]; k++) tokens[k].text = '';
+                        for (let j = 1; j < ph.words.length; j++) tokens[wordPos[wi + j]].text = '';
+                    } else {
+                        tokens[wordPos[wi + ph.words.length - 1]].text += ' ' + ph.emoji;
+                    }
+                    matched += ph.words.length;
+                    wi += ph.words.length;
+                    done = true;
+                    break;
+                }
+                if (done) continue;
+                const tok = tokens[wordPos[wi]];
+                const key = tok.text.toLowerCase();
+                if (emojiMap[key]) {
+                    if (mode === 'replace') tok.text = emojiMap[key];
+                    else tok.text = tok.text + ' ' + emojiMap[key];
+                    matched++;
+                }
+                wi++;
+            }
+            return { output: tokens.map(function (t) { return t.text; }).join(''), matched: matched, total: total };
+        }
+
+        function convertLetters(text) {
+            let out = '', styled = 0;
+            for (const ch of text) {
+                const code = ch.toLowerCase().charCodeAt(0);
+                if (code >= 97 && code <= 122) {
+                    out += String.fromCodePoint(0x1F1E6 + code - 97);
+                    styled++;
+                } else if (ch >= '0' && ch <= '9') {
+                    out += ch + '\uFE0F\u20E3';
+                    styled++;
+                } else {
+                    out += ch;
+                }
+            }
+            return { output: out, matched: styled, total: styled };
+        }
+
+        function convertReverse(text) {
+            const seg = new Intl.Segmenter('en', { granularity: 'grapheme' });
+            let out = '', translated = 0, total = 0;
+            for (const s of seg.segment(text)) {
+                const g = s.segment;
+                if (emojiToWord[g]) {
+                    out += emojiToWord[g];
+                    translated++;
+                    total++;
+                } else {
+                    out += g;
+                    if (/\p{Extended_Pictographic}/u.test(g)) total++;
+                }
+            }
+            return { output: out, matched: translated, total: total };
+        }
+
+        function convertNow() {
+            const text = document.getElementById('textInput').value;
+            const resultDiv = document.getElementById('results');
+            const emojiResult = document.getElementById('emojiOutput');
+            const countsEl = document.getElementById('t2eCounts');
+            const noteEl = document.getElementById('t2eNote');
+            let r;
+            if (t2eMode === 'letters') r = convertLetters(text);
+            else if (t2eMode === 'reverse') r = convertReverse(text);
+            else r = convertWords(text, t2eMode);
+            emojiResult.textContent = r.output;
+            if (t2eMode === 'letters') {
+                countsEl.textContent = r.matched + (r.matched === 1 ? ' letter' : ' letters') + ' styled as emoji.';
+                noteEl.textContent = '';
+            } else if (t2eMode === 'reverse') {
+                countsEl.textContent = r.matched + ' of ' + r.total + ' emoji turned back into words.';
+                noteEl.textContent = '';
+            } else {
+                countsEl.textContent = r.matched + ' of ' + r.total + ' words became emoji.';
+                noteEl.textContent = (r.total > 0 && r.matched < r.total) ? '(Some words not found)' : '';
+            }
+            resultDiv.style.display = 'block';
+            return r;
+        }
 
         function convertText() {
             showLoading();
-            const rawText = document.getElementById('textInput').value.trim();
-            const inputText = rawText.toLowerCase();
-            const convertBtn = document.getElementById('convertBtn');
-
             setTimeout(() => {
-                if (!inputText) {
+                const rawText = document.getElementById('textInput').value.trim();
+                if (!rawText) {
                     alert('Please enter some text to convert!');
                     hideLoading();
                     return;
                 }
-
-                const words = inputText.split(/\s+/).map(word => word.replace(/\s+/g, '_'));
-                const rawWords = rawText.split(/\s+/);
-                // Unknown words stay as plain text (as typed) instead of
-                // being dropped behind a ❓ — only words in the dictionary
-                // become emoji.
-                const hasUnknown = words.some(word => !emojiMap[word]);
-                let emojiOutput = words.map((word, i) => emojiMap[word] || rawWords[i]).join(' ');
-
-                const resultDiv = document.getElementById('results');
-                const emojiResult = document.getElementById('emojiOutput');
-
-                if (hasUnknown) {
-                    emojiResult.textContent = emojiOutput + ' (Some words not found)';
-                } else {
-                    emojiResult.textContent = emojiOutput;
-                }
-                resultDiv.style.display = 'block';
-
+                convertNow();
                 hideLoading();
             }, 800);
         }
@@ -2041,13 +2229,12 @@ function copyEmojis() {
         return;
     }
 
-    // Clean the output to remove any extra text like "(Some words not found)"
-    const cleanEmojis = emojiOutput.replace(/\(Some words not found\)/i, '').trim();
+    const cleanEmojis = emojiOutput.trim();
 
     // Try using the Clipboard API
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(cleanEmojis).then(() => {
-            copyBtn.textContent = 'Copied! ✅';
+            copyBtn.textContent = 'Copied!';
             copyBtn.classList.add('copied');
             setTimeout(() => {
                 copyBtn.textContent = 'Copy Emojis';
@@ -2104,6 +2291,46 @@ function fallbackCopy(text, copyBtn) {
             document.getElementById('convertBtn').classList.remove('loading');
             document.getElementById('convertBtn').disabled = false;
         }
+
+        // Mode pills, live conversion, sample / clear / download.
+        document.querySelectorAll('#t2eModes .t2e-mode-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('#t2eModes .t2e-mode-btn').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                t2eMode = btn.getAttribute('data-mode');
+                if (document.getElementById('textInput').value.trim()) convertNow();
+            });
+        });
+        let t2eTimer = null;
+        document.getElementById('textInput').addEventListener('input', function () {
+            clearTimeout(t2eTimer);
+            t2eTimer = setTimeout(function () {
+                if (document.getElementById('textInput').value.trim()) convertNow();
+            }, 300);
+        });
+        document.getElementById('sampleBtn').addEventListener('click', function () {
+            document.getElementById('textInput').value = 'Happy birthday! I love pizza and ice cream. Good luck today!';
+            convertNow();
+        });
+        document.getElementById('clearBtn').addEventListener('click', function () {
+            document.getElementById('textInput').value = '';
+            document.getElementById('emojiOutput').textContent = '';
+            document.getElementById('t2eCounts').textContent = '';
+            document.getElementById('t2eNote').textContent = '';
+            document.getElementById('results').style.display = 'none';
+        });
+        document.getElementById('downloadBtn').addEventListener('click', function () {
+            const out = document.getElementById('emojiOutput').textContent;
+            if (!out || out.trim() === '') { alert('Nothing to download yet — convert some text first.'); return; }
+            const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'emoji-output.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        });
     </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -2112,7 +2339,7 @@ function fallbackCopy(text, copyBtn) {
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Text to Emoji Converter Overview">
-        <p class="sp-summary-text">A plain message — happy birthday, I love pizza, good luck today — reads warmer with an emoji in it. This text to emoji converter looks up each word you type in its emoji dictionary and swaps it for the matching emoji. Type a word or a short sentence, click Convert to Emoji, and copy the result.</p>
+        <p class="sp-summary-text">A plain message — happy birthday, I love pizza, good luck today — reads warmer with an emoji in it. This text to emoji converter checks phrases first, then looks up each word in its emoji dictionary: happy birthday becomes 🎂🎉, love becomes ❤️, pizza becomes 🍕 and good luck becomes 🍀. Type a word or a short sentence, pick a mode, and the result updates as you type.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -2123,16 +2350,16 @@ function fallbackCopy(text, copyBtn) {
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Text to Emoji Converter Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Whole words only — no phrases</h3>
-            <p>It matches one word at a time. Ice cream is looked up as two words, ice and cream, so it comes out as 🧊 followed by the word cream. Type single words, or words joined with an underscore, like ice_cream.</p>
+            <h3><i class="fas fa-bolt"></i> Phrases first, then single words</h3>
+            <p>The Text to Emoji Converter checks for a known phrase before it splits your text into words, so ice cream becomes 🍦 instead of 🧊 and the word cream. A word with punctuation, like pizza!, still matches — the ! stays after the 🍕.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example, from this page</h3>
-            <p>We typed I love pizza into the Text to Emoji Converter. I has no emoji, so it stays as the word “I”, while love became ❤️ and pizza became 🍕 — the result reads I ❤️ 🍕, with a note saying some words were not found.</p>
+            <p>We typed I love pizza into the Text to Emoji Converter. I has no emoji, so it stays as the word “I”, while love became ❤️ and pizza became 🍕 — the result reads I ❤️ 🍕, with a count line saying 2 of 3 words became emoji. Type happy birthday instead and the whole phrase becomes 🎂🎉.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> A dictionary of 1,139 words</h3>
-            <p>The converter’s emoji dictionary holds 1,291 entries covering 1,139 different words — feelings, food, animals and everyday objects. A word not in the list stays as plain text instead of a guess.</p>
+            <h3><i class="fas fa-sliders-h"></i> A dictionary of 2,832 words and 133 phrases</h3>
+            <p>The converter’s emoji dictionary holds 3,157 entries covering 2,832 different words — feelings, food, animals and everyday objects — plus 133 phrases like happy birthday and ice cream. A word not in the list stays as plain text instead of a guess.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> What an unknown word becomes</h3>
@@ -2146,6 +2373,14 @@ function fallbackCopy(text, copyBtn) {
             <h3><i class="fas fa-layer-group"></i> Free, private and instant</h3>
             <p>It is free with no signup, and it runs entirely in your browser. Nothing you type is uploaded or stored. To draw words as block letters instead, try <a href="https://www.freeontools.com/text-to-ascii-art">text to ASCII art</a>.</p>
         </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exchange-alt"></i> Four modes, one box</h3>
+            <p>Replace words swaps each word for its emoji. Add emoji after word keeps your words and puts the emoji behind them — pizza 🍕. Emoji letters turns letters into regional indicator symbols, the boxed letters behind Discord nicknames. Emoji to words turns emoji back into plain words. For fancier styled text, try the <a href="https://www.freeontools.com/fancy-text-generator">fancy text generator</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-sync-alt"></i> Live as you type, with a count</h3>
+            <p>The result updates as you type — no need to click Convert, though the button still works. A count line under the output says how many words became emoji, and Try Sample, Clear and Download .txt sit beside the copy button.</p>
+        </div>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -2153,10 +2388,10 @@ function fallbackCopy(text, copyBtn) {
         <div class="sp-howto-left">
             <h2>How to Use Text to Emoji Converter</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type or paste your text in the input field to convert text to emoji — single words work best.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Convert to Emoji and wait a second for the result.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the emoji output below the button.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy Emojis to copy the result, then paste it anywhere.</span></li>
+                <li><span class="sp-step-num">1</span><span>Type or paste your text in the box — single words, phrases or a whole sentence. Multi-line text works too.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a mode: Replace words, Add emoji after word, Emoji letters or Emoji to words.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the emoji output as you type, or click Convert to Emoji. The count line says how many words became emoji.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy Emojis to copy the result, Download .txt to save it, or Clear to start over.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -2190,7 +2425,7 @@ function fallbackCopy(text, copyBtn) {
                     <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter text to convert (e.g.…</text>
                     <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">ACTION</text>
                     <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
-                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Convert to Emoji / Copy Emojis</text>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Convert / Copy / Sample / Clear / Download</text>
                     <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
                     <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
                     <!-- Right Live Status Panel -->
@@ -2201,7 +2436,7 @@ function fallbackCopy(text, copyBtn) {
                     <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -2225,6 +2460,10 @@ function fallbackCopy(text, copyBtn) {
                 <tbody>
                     <tr><td>Tool</td><td>Text to Emoji Converter</td></tr>
                     <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
+                    <tr><td>Modes</td><td>Replace words · Add after · Emoji letters · Emoji to words</td></tr>
+                    <tr><td>Phrases</td><td>133 phrases checked before single words</td></tr>
+                    <tr><td>Dictionary</td><td>2,832 words</td></tr>
+                    <tr><td>Live check</td><td>Yes — updates as you type</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
@@ -2341,6 +2580,53 @@ function fallbackCopy(text, copyBtn) {
         </div>
     </section>
 
+    <!-- Words and Phrases the Converter Knows -->
+    <section id="t2e-dict" aria-label="Text to Emoji Converter Dictionary">
+        <h2>Words and phrases the converter knows</h2>
+        <p style="margin-bottom:16px">Every emoji FreeonTools’ Text to Emoji Converter produces is an ordinary Unicode character, not an image, so the result pastes anywhere — chats, captions, bios and documents. The table below shows 30 words and 6 phrases from the dictionary of 2,832 words and 133 phrases. A word that is not in the dictionary stays as plain text; the converter never guesses.</p>
+        <table class="sp-ref-table" aria-label="Text to Emoji Converter dictionary examples">
+            <thead><tr><th>Word or phrase</th><th>Emoji</th><th>Group</th></tr></thead>
+            <tbody>
+                <tr><td>happy</td><td>😊</td><td>Feelings</td></tr>
+                <tr><td>love</td><td>❤️</td><td>Feelings</td></tr>
+                <tr><td>sad</td><td>😢</td><td>Feelings</td></tr>
+                <tr><td>angry</td><td>😣</td><td>Feelings</td></tr>
+                <tr><td>cool</td><td>😎</td><td>Feelings</td></tr>
+                <tr><td>excited</td><td>😃</td><td>Feelings</td></tr>
+                <tr><td>pizza</td><td>🍕</td><td>Food</td></tr>
+                <tr><td>coffee</td><td>☕</td><td>Food</td></tr>
+                <tr><td>cake</td><td>🎂</td><td>Food</td></tr>
+                <tr><td>ice</td><td>🧊</td><td>Food</td></tr>
+                <tr><td>good</td><td>👍</td><td>Everyday</td></tr>
+                <tr><td>luck</td><td>🍀</td><td>Everyday</td></tr>
+                <tr><td>today</td><td>📅</td><td>Everyday</td></tr>
+                <tr><td>house</td><td>🏠</td><td>Everyday</td></tr>
+                <tr><td>phone</td><td>📱</td><td>Everyday</td></tr>
+                <tr><td>car</td><td>🚗</td><td>Everyday</td></tr>
+                <tr><td>book</td><td>📕</td><td>Everyday</td></tr>
+                <tr><td>school</td><td>🏫</td><td>Everyday</td></tr>
+                <tr><td>cat</td><td>😺</td><td>Animals</td></tr>
+                <tr><td>dog</td><td>🐶</td><td>Animals</td></tr>
+                <tr><td>sun</td><td>☀️</td><td>Nature</td></tr>
+                <tr><td>moon</td><td>🌙</td><td>Nature</td></tr>
+                <tr><td>flower</td><td>🌸</td><td>Nature</td></tr>
+                <tr><td>fire</td><td>🔥</td><td>Nature</td></tr>
+                <tr><td>water</td><td>💧</td><td>Nature</td></tr>
+                <tr><td>star</td><td>⭐</td><td>Nature</td></tr>
+                <tr><td>family</td><td>👨‍👩‍👧‍👦</td><td>People</td></tr>
+                <tr><td>friend</td><td>👫</td><td>People</td></tr>
+                <tr><td>king</td><td>🤴</td><td>People</td></tr>
+                <tr><td>queen</td><td>👸</td><td>People</td></tr>
+                <tr><td>happy birthday</td><td>\u{1F382}\u{1F389}</td><td>Phrase</td></tr>
+                <tr><td>good morning</td><td>\u{2600}\u{FE0F}</td><td>Phrase</td></tr>
+                <tr><td>good luck</td><td>\u{1F340}</td><td>Phrase</td></tr>
+                <tr><td>thank you</td><td>\u{1F64F}</td><td>Phrase</td></tr>
+                <tr><td>ice cream</td><td>🍦</td><td>Phrase</td></tr>
+                <tr><td>i love you</td><td>\u{2764}\u{FE0F}</td><td>Phrase</td></tr>
+            </tbody>
+        </table>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Text to Emoji Converter FAQs">
         <h2>Text to Emoji Converter FAQs</h2>
@@ -2356,7 +2642,7 @@ function fallbackCopy(text, copyBtn) {
                 <span>Can it convert a whole phrase like ice cream?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — the Text to Emoji Converter has no phrase matching. It splits your text into single words, so ice cream becomes 🧊 and the word cream. Type ice_cream, with an underscore, and you get 🍦.</div>
+            <div class="sp-faq-ans">Yes — phrases are matched first. Ice cream becomes 🍦, happy birthday becomes 🎂🎉 and good luck becomes 🍀. A phrase the converter does not know is split into single words, and typing ice_cream, with an underscore, still gives 🍦.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -2377,9 +2663,123 @@ function fallbackCopy(text, copyBtn) {
                 <span>What if a word doesn’t have an emoji?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It stays as plain text, and the result adds (Some words not found). The converter never guesses — if your word is not in its dictionary of 1,139 words, you see the word itself instead of an emoji.</div>
+            <div class="sp-faq-ans">It stays as plain text, and the result adds (Some words not found). The converter never guesses — if your word is not in its dictionary of 2,832 words, you see the word itself instead of an emoji.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the four modes do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Replace words swaps each word for its emoji. Add emoji after word keeps your words and puts the emoji behind them — pizza 🍕. Emoji letters turns letters into regional indicator symbols, the boxed letters used in Discord nicknames. Emoji to words turns emoji back into plain words — 😊 becomes happy.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it convert phrases like happy birthday?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Phrases are checked before single words: happy birthday becomes 🎂🎉, good morning becomes ☀️ and thank you becomes 🙏. The converter knows 133 phrases, and every word joined with an underscore in its dictionary — like ice_cream — works as a phrase too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I turn emoji back into words?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, with the Emoji to words mode. Type 😊 🍕 and you get happy pizza. Only emoji in the converter’s dictionary translate back; any other emoji stays as it is.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it convert as I type?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. The result updates as you type, and a count line under the output says how many words became emoji. The Convert to Emoji button still works if you prefer to click.</div>
         </div>
     </section>
+
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What types of text can I convert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Single words and short sentences in English. Happy, love and pizza all have emoji; a word the dictionary does not know stays as plain text, so short, everyday words work best."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert a whole phrase like ice cream?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — phrases are matched first. Ice cream becomes 🍦, happy birthday becomes 🎂🎉 and good luck becomes 🍀. A phrase the converter does not know is split into single words, and typing ice_cream, with an underscore, still gives 🍦."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is completely free, with no signup and no fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The converter runs in your browser, so it works on a phone, a tablet or a computer, with nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a word doesn’t have an emoji?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It stays as plain text, and the result adds (Some words not found). The converter never guesses — if your word is not in its dictionary of 2,832 words, you see the word itself instead of an emoji."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the four modes do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Replace words swaps each word for its emoji. Add emoji after word keeps your words and puts the emoji behind them — pizza 🍕. Emoji letters turns letters into regional indicator symbols, the boxed letters used in Discord nicknames. Emoji to words turns emoji back into plain words — 😊 becomes happy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it convert phrases like happy birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Phrases are checked before single words: happy birthday becomes 🎂🎉, good morning becomes ☀️ and thank you becomes 🙏. The converter knows 133 phrases, and every word joined with an underscore in its dictionary — like ice_cream — works as a phrase too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn emoji back into words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with the Emoji to words mode. Type 😊 🍕 and you get happy pizza. Only emoji in the converter’s dictionary translate back; any other emoji stays as it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it convert as I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The result updates as you type, and a count line under the output says how many words became emoji. The Convert to Emoji button still works if you prefer to click."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Emoji in the dictionary follow the Unicode Standard (Unicode Emoji, Version 15.1) — every emoji the converter produces is a standard Unicode character. Phrase meanings follow everyday English use; the converter matches words from its built-in dictionary and does not read meaning or context.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

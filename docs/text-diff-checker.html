@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Text Diff Checker — Free Online Tool | FreeonTools</title>
+<title>Text Diff Checker — Side by Side &amp; Unified | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/text-diff-checker">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online text diff checker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Text Diff Checker compares two texts line by line — side by side or unified, with word highlights and a downloadable diff. Free, no signup." name="description"/>
 <meta content="text diff checker, online text compare diff checker, online text diff checker, diff checker text, diff text checker, check text diff" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Text Diff Checker — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online text diff checker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Text Diff Checker — Side by Side &amp; Unified | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Text Diff Checker compares two texts line by line — side by side or unified, with word highlights and a downloadable diff. Free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/text-diff-checker" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Text Diff Checker — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online text diff checker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Text Diff Checker — Side by Side &amp; Unified | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Text Diff Checker compares two texts line by line — side by side or unified, with word highlights and a downloadable diff. Free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -249,6 +249,163 @@ margin-top: -70px;
             padding: 2px 4px;
             border-radius: 4px;
             text-decoration: line-through;
+        }
+
+        /* Text Diff Checker gap fill: view pills, options, diff rows */
+        #tdOptions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0 18px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        #tdView {
+            display: inline-flex;
+            gap: 6px;
+        }
+
+        #tdView .td-pill {
+            background: #fff !important;
+            color: #334155 !important;
+            border: 1px solid #dbe2ea !important;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #tdView .td-pill.active {
+            background: #f28c38 !important;
+            color: #fff !important;
+            border-color: #f28c38 !important;
+        }
+
+        #tdOptions label.td-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        #tdCounts {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #475569;
+            margin: 0 0 12px;
+        }
+
+        #tdCounts b {
+            color: #0f172a;
+        }
+
+        #tdNav {
+            display: none;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin: 0 0 12px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        #tdControls .btn-secondary,
+        #tdNav .btn-secondary {
+            background: #fff !important;
+            color: #334155 !important;
+            border: 1px solid #dbe2ea !important;
+        }
+
+        #tdControls .btn-secondary:hover,
+        #tdNav .btn-secondary:hover {
+            background: #f8fafc !important;
+        }
+
+        .td-file-btn {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #64748b;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .td-file-btn input {
+            display: none;
+        }
+
+        .td-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .td-cell {
+            padding: 8px 10px;
+            font-family: ui-monospace, Menlo, Consolas, monospace;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .td-cell .td-lineno {
+            display: inline-block;
+            min-width: 2em;
+            margin-right: 8px;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            user-select: none;
+        }
+
+        .td-cell.td-del {
+            background: #ffebee;
+        }
+
+        .td-cell.td-add {
+            background: #e6ffed;
+        }
+
+        .td-cell.td-empty {
+            background: #f8fafc;
+        }
+
+        #result.td-unified .td-row {
+            display: block;
+        }
+
+        .td-word-del {
+            background: #fecaca;
+            color: #991b1b;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .td-word-add {
+            background: #bbf7d0;
+            color: #166534;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .td-change-current {
+            outline: 2px solid #f28c38;
+            outline-offset: -2px;
+        }
+
+        @media (max-width: 768px) {
+            .td-row {
+                grid-template-columns: 1fr;
+            }
+
+            .td-cell.td-empty {
+                display: none;
+            }
         }
 
         /* Responsive Design */
@@ -674,7 +831,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="hero" style="text-align: center; margin: 2rem 0;">
 <h1>
     Text Diff Checker
-   </h1><p>Compare two texts and spot every change with this free text diff checker. Paste both versions and see additions in green and removals in red.</p>
+   </h1><p>Compare two texts and spot every change with this free text diff checker. Paste both versions and see additions in green and removals in red, line by line, side by side or in one column.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
@@ -685,78 +842,427 @@ gtag('config', 'G-0JHCW4E0ET');
       Original Text
      </label>
 <textarea id="original" placeholder="Enter original text here..."></textarea>
+<label class="td-file-btn">Open a file<input type="file" id="fileOriginal" accept=".txt,.csv,.json,.xml,.md,.log,.html,.css,.js,text/plain"></label>
 </div>
 <div class="text-box">
 <label for="modified">
       Modified Text
      </label>
 <textarea id="modified" placeholder="Enter modified text here..."></textarea>
+<label class="td-file-btn">Open a file<input type="file" id="fileModified" accept=".txt,.csv,.json,.xml,.md,.log,.html,.css,.js,text/plain"></label>
 </div>
 </section>
+<div id="tdOptions">
+<div id="tdView" role="group" aria-label="Diff view">
+<button type="button" class="td-pill active" data-view="side">Side by side</button>
+<button type="button" class="td-pill" data-view="unified">Unified</button>
+</div>
+<label class="td-check"><input type="checkbox" id="tdIgnoreCase"> Ignore case</label>
+<label class="td-check"><input type="checkbox" id="tdIgnoreWs"> Ignore whitespace</label>
+<label class="td-check"><input type="checkbox" id="tdIgnoreBlank"> Ignore blank lines</label>
+<label class="td-check"><input type="checkbox" id="tdOnlyChanges"> Show only changes</label>
+</div>
 <div class="controls">
 <button class="btn" onclick="compareTexts()">
      Compare
+    </button>
+<button class="btn" onclick="swapTexts()">
+     Swap
+    </button>
+<button class="btn" onclick="loadSample()">
+     Try Sample
     </button>
 <button class="btn" onclick="clearTexts()">
      Clear
     </button>
 </div>
+<div id="tdCounts"></div>
+<div id="tdNav">
+<button type="button" class="btn btn-secondary" onclick="stepChange(-1)">&larr; Previous change</button>
+<span id="tdNavLabel"></span>
+<button type="button" class="btn btn-secondary" onclick="stepChange(1)">Next change &rarr;</button>
+</div>
 <div id="result">
+</div>
+<div class="controls" id="tdControls" style="margin-top: 20px;">
+<button type="button" class="btn btn-secondary" id="tdCopyBtn" onclick="copyDiff()">Copy Diff</button>
+<button type="button" class="btn btn-secondary" id="tdDownloadBtn" onclick="downloadDiff()">Download .diff</button>
 </div>
 </div>
 <!-- Informational content container -->
 
 <!-- Page footer section -->
 <script>
-        // Function: compareTexts
-   function compareTexts() {
-        // DOM element manipulation
-            const original = document.getElementById('original').value;
-        // DOM element manipulation
-            const modified = document.getElementById('modified').value;
-        // DOM element manipulation
-            const result = document.getElementById('result');
+        // Text Diff Checker: line-level diff using the longest common subsequence
+        // method (the same idea behind the Unix diff command and Git). Matching
+        // lines stay lined up, so one inserted line no longer flags everything
+        // after it. Inside a changed line, a second word-level pass marks the
+        // exact words that differ.
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
 
-            if (!original || !modified) {
-                result.innerHTML = '<p>Please enter text in both fields.</p>';
-                return;
-            }
-
-            // Simple word-by-word comparison
-            const origWords = original.split(/\s+/);
-            const modWords = modified.split(/\s+/);
-            let output = [];
-
-            const maxLength = Math.max(origWords.length, modWords.length);
-
-            for (let i = 0; i < maxLength; i++) {
-                const origWord = origWords[i] || '';
-                const modWord = modWords[i] || '';
-
-                if (origWord === modWord) {
-                    output.push(origWord);
-                } else {
-                    if (origWord) {
-                        output.push(`<span class="diff-removed">${origWord}</span>`);
-                    }
-                    if (modWord) {
-                        output.push(`<span class="diff-added">${modWord}</span>`);
-                    }
+        // Generic LCS diff over two arrays of tokens, compared by keyFn.
+        // Returns ops: [{type:'equal'|'del'|'add', a: index|null, b: index|null}]
+        function lcsOps(a, b, keyFn) {
+            var n = a.length, m = b.length;
+            var dp = [];
+            for (var i = 0; i <= n; i++) dp.push(new Uint32Array(m + 1));
+            for (var i2 = n - 1; i2 >= 0; i2--) {
+                for (var j2 = m - 1; j2 >= 0; j2--) {
+                    dp[i2][j2] = keyFn(a[i2]) === keyFn(b[j2]) ? dp[i2 + 1][j2 + 1] + 1 : Math.max(dp[i2 + 1][j2], dp[i2][j2 + 1]);
                 }
             }
-
-            result.innerHTML = output.join(' ') || '<p>No differences found.</p>';
+            var ops = [];
+            var i3 = 0, j3 = 0;
+            while (i3 < n && j3 < m) {
+                if (keyFn(a[i3]) === keyFn(b[j3])) { ops.push({ type: 'equal', a: i3, b: j3 }); i3++; j3++; }
+                else if (dp[i3 + 1][j3] >= dp[i3][j3 + 1]) { ops.push({ type: 'del', a: i3, b: null }); i3++; }
+                else { ops.push({ type: 'add', a: null, b: j3 }); j3++; }
+            }
+            while (i3 < n) { ops.push({ type: 'del', a: i3, b: null }); i3++; }
+            while (j3 < m) { ops.push({ type: 'add', a: null, b: j3 }); j3++; }
+            return ops;
         }
 
+        // Split a line into tokens: words (letters/digits/apostrophes), punctuation
+        // runs, whitespace runs. Punctuation is its own token so "review." vs
+        // "review today." only flags "today" as added.
+        function splitWords(line) {
+            var parts = line.match(/[\p{L}\p{N}'’]+|[^\p{L}\p{N}\s]+|\s+/gu);
+            return parts || [];
+        }
+        function isWordTok(t) { return /^[\p{L}\p{N}'’]+$/u.test(t); }
+
+        // Word-level highlight for one changed line pair.
+        // Returns {oldHtml, newHtml, wordsAdded, wordsRemoved}
+        function wordDiff(oldLine, newLine, keyFn) {
+            var ow = splitWords(oldLine), nw = splitWords(newLine);
+            var ops = lcsOps(ow, nw, function (t) { return isWordTok(t) ? keyFn(t) : t; });
+            var oldHtml = '', newHtml = '', wordsAdded = 0, wordsRemoved = 0;
+            ops.forEach(function (op) {
+                if (op.type === 'equal') { oldHtml += escapeHtml(ow[op.a]); newHtml += escapeHtml(nw[op.b]); }
+                else if (op.type === 'del') {
+                    if (isWordTok(ow[op.a])) { oldHtml += '<span class="td-word-del">' + escapeHtml(ow[op.a]) + '</span>'; wordsRemoved++; }
+                    else oldHtml += escapeHtml(ow[op.a]);
+                } else {
+                    if (isWordTok(nw[op.b])) { newHtml += '<span class="td-word-add">' + escapeHtml(nw[op.b]) + '</span>'; wordsAdded++; }
+                    else newHtml += escapeHtml(nw[op.b]);
+                }
+            });
+            return { oldHtml: oldHtml, newHtml: newHtml, wordsAdded: wordsAdded, wordsRemoved: wordsRemoved };
+        }
+
+        function countWords(line) {
+            var t = line.trim();
+            return t ? t.split(/\s+/).length : 0;
+        }
+
+        // Full comparison. opts: {ignoreCase, ignoreWs, ignoreBlank}
+        // Returns {rows, counts, ops, aLines, bLines}. Line numbers stay true to
+        // the original text even when blank lines are ignored.
+        function compareTextsCore(aText, bText, opts) {
+            var aObjs = aText.split('\n').map(function (l, i) { return { text: l, num: i + 1 }; });
+            var bObjs = bText.split('\n').map(function (l, i) { return { text: l, num: i + 1 }; });
+            if (opts.ignoreBlank) {
+                aObjs = aObjs.filter(function (o) { return o.text.trim() !== ''; });
+                bObjs = bObjs.filter(function (o) { return o.text.trim() !== ''; });
+            }
+            function lineKey(o) {
+                var k = o.text;
+                if (opts.ignoreWs) k = k.replace(/\s+/g, ' ').trim();
+                if (opts.ignoreCase) k = k.toLowerCase();
+                return k;
+            }
+            function wordKey(w) {
+                var k = w;
+                if (opts.ignoreWs) k = k.replace(/\s+/g, ' ');
+                if (opts.ignoreCase) k = k.toLowerCase();
+                return k;
+            }
+            var ops = lcsOps(aObjs, bObjs, lineKey);
+            var rows = [];
+            var counts = { added: 0, removed: 0, changed: 0, unchanged: 0, wordsAdded: 0, wordsRemoved: 0 };
+            var i = 0;
+            while (i < ops.length) {
+                var op = ops[i];
+                if (op.type === 'equal') {
+                    rows.push({ kind: 'equal', aLine: aObjs[op.a].text, bLine: bObjs[op.b].text, aNum: aObjs[op.a].num, bNum: bObjs[op.b].num });
+                    counts.unchanged++;
+                    i++;
+                    continue;
+                }
+                var j = i;
+                var dels = [], adds = [];
+                while (j < ops.length && ops[j].type !== 'equal') {
+                    if (ops[j].type === 'del') dels.push(ops[j]);
+                    else adds.push(ops[j]);
+                    j++;
+                }
+                var pairs = Math.min(dels.length, adds.length);
+                for (var k = 0; k < pairs; k++) {
+                    var wd = wordDiff(aObjs[dels[k].a].text, bObjs[adds[k].b].text, wordKey);
+                    rows.push({ kind: 'change', aLine: aObjs[dels[k].a].text, bLine: bObjs[adds[k].b].text, aNum: aObjs[dels[k].a].num, bNum: bObjs[adds[k].b].num, oldHtml: wd.oldHtml, newHtml: wd.newHtml });
+                    counts.changed++;
+                    counts.wordsAdded += wd.wordsAdded;
+                    counts.wordsRemoved += wd.wordsRemoved;
+                }
+                for (var k2 = pairs; k2 < dels.length; k2++) {
+                    rows.push({ kind: 'del', aLine: aObjs[dels[k2].a].text, bLine: null, aNum: aObjs[dels[k2].a].num, bNum: null });
+                    counts.removed++;
+                    counts.wordsRemoved += countWords(aObjs[dels[k2].a].text);
+                }
+                for (var k3 = pairs; k3 < adds.length; k3++) {
+                    rows.push({ kind: 'add', aLine: null, bLine: bObjs[adds[k3].b].text, aNum: null, bNum: bObjs[adds[k3].b].num });
+                    counts.added++;
+                    counts.wordsAdded += countWords(bObjs[adds[k3].b].text);
+                }
+                i = j;
+            }
+            return { rows: rows, counts: counts, ops: ops, aLines: aObjs.map(function (o) { return o.text; }), bLines: bObjs.map(function (o) { return o.text; }) };
+        }
+
+        // Standard unified diff text (--- original / +++ modified / @@ hunks @@),
+        // 3 lines of context, the same format diff -u and git diff print.
+        function buildUnifiedDiff(cmp) {
+            var ops = cmp.ops, aLines = cmp.aLines, bLines = cmp.bLines;
+            var N = ops.length, C = 3;
+            var inHunk = new Array(N).fill(false);
+            ops.forEach(function (op, i) {
+                if (op.type !== 'equal') {
+                    for (var k = Math.max(0, i - C); k <= Math.min(N - 1, i + C); k++) inHunk[k] = true;
+                }
+            });
+            var out = ['--- original', '+++ modified'];
+            var i = 0;
+            while (i < N) {
+                if (!inHunk[i]) { i++; continue; }
+                var j = i;
+                while (j < N && inHunk[j]) j++;
+                var aConsumed = 0, bConsumed = 0;
+                for (var k = 0; k < i; k++) {
+                    if (ops[k].type !== 'add') aConsumed++;
+                    if (ops[k].type !== 'del') bConsumed++;
+                }
+                var aCount = 0, bCount = 0;
+                for (var k2 = i; k2 < j; k2++) {
+                    if (ops[k2].type !== 'add') aCount++;
+                    if (ops[k2].type !== 'del') bCount++;
+                }
+                var aStart = aCount === 0 ? aConsumed : aConsumed + 1;
+                var bStart = bCount === 0 ? bConsumed : bConsumed + 1;
+                out.push('@@ -' + aStart + ',' + aCount + ' +' + bStart + ',' + bCount + ' @@');
+                for (var k3 = i; k3 < j; k3++) {
+                    var op = ops[k3];
+                    if (op.type === 'equal') out.push(' ' + aLines[op.a]);
+                    else if (op.type === 'del') out.push('-' + aLines[op.a]);
+                    else out.push('+' + bLines[op.b]);
+                }
+                i = j;
+            }
+            return out.join('\n');
+        }
+
+        // ---- Text Diff Checker UI ----
+        var tdState = { compared: false, cmp: null, view: 'side', changeIndex: -1 };
+        var TD_SAMPLE_A = 'The quick brown fox jumps over the lazy dog.\nIt was a bright morning in May.\nThe report is ready for review.';
+        var TD_SAMPLE_B = 'The quick brown fox leaps over the lazy dog.\nIt was a bright morning in May.\nThe report is ready for review today.';
+
+        function tdOpts() {
+            return {
+                ignoreCase: document.getElementById('tdIgnoreCase').checked,
+                ignoreWs: document.getElementById('tdIgnoreWs').checked,
+                ignoreBlank: document.getElementById('tdIgnoreBlank').checked
+            };
+        }
+        function tdPlural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+        function tdCellHtml(text, num, cls, inner) {
+            var numHtml = num ? '<span class="td-lineno">' + num + '</span>' : '';
+            return '<div class="td-cell ' + cls + '">' + numHtml + (inner !== undefined ? inner : escapeHtml(text == null ? '' : text)) + '</div>';
+        }
+        function tdRender() {
+            var cmp = tdState.cmp;
+            var result = document.getElementById('result');
+            var countsEl = document.getElementById('tdCounts');
+            var navEl = document.getElementById('tdNav');
+            if (!cmp) { result.innerHTML = ''; countsEl.innerHTML = ''; navEl.style.display = 'none'; return; }
+            var onlyChanges = document.getElementById('tdOnlyChanges').checked;
+            var c = cmp.counts;
+            var parts = [];
+            parts.push('<b>' + tdPlural(c.added, 'line added', 'lines added') + '</b>');
+            parts.push('<b>' + tdPlural(c.removed, 'line removed', 'lines removed') + '</b>');
+            parts.push('<b>' + tdPlural(c.changed, 'line changed', 'lines changed') + '</b>');
+            parts.push('<b>' + tdPlural(c.unchanged, 'line unchanged', 'lines unchanged') + '</b>');
+            parts.push(tdPlural(c.wordsAdded, 'word added', 'words added'));
+            parts.push(tdPlural(c.wordsRemoved, 'word removed', 'words removed'));
+            countsEl.innerHTML = parts.join(' &middot; ');
+            var hidden = 0;
+            var html = '';
+            var side = tdState.view === 'side';
+            cmp.rows.forEach(function (row) {
+                var isChange = row.kind !== 'equal';
+                if (onlyChanges && !isChange) { hidden++; return; }
+                var cls = isChange ? ' td-change' : '';
+                if (side) {
+                    if (row.kind === 'equal') {
+                        html += '<div class="td-row">' + tdCellHtml(row.aLine, row.aNum, '') + tdCellHtml(row.bLine, row.bNum, '') + '</div>';
+                    } else if (row.kind === 'del') {
+                        html += '<div class="td-row' + cls + '">' + tdCellHtml(row.aLine, row.aNum, 'td-del') + tdCellHtml('', null, 'td-empty') + '</div>';
+                    } else if (row.kind === 'add') {
+                        html += '<div class="td-row' + cls + '">' + tdCellHtml('', null, 'td-empty') + tdCellHtml(row.bLine, row.bNum, 'td-add') + '</div>';
+                    } else {
+                        html += '<div class="td-row' + cls + '">' + tdCellHtml(row.aLine, row.aNum, 'td-del', row.oldHtml) + tdCellHtml(row.bLine, row.bNum, 'td-add', row.newHtml) + '</div>';
+                    }
+                } else {
+                    if (row.kind === 'equal') {
+                        html += '<div class="td-row">' + tdCellHtml('  ' + row.aLine, row.aNum, '') + '</div>';
+                    } else if (row.kind === 'del') {
+                        html += '<div class="td-row' + cls + '">' + tdCellHtml('\u2212 ' + row.aLine, row.aNum, 'td-del') + '</div>';
+                    } else if (row.kind === 'add') {
+                        html += '<div class="td-row' + cls + '">' + tdCellHtml('+ ' + row.bLine, row.bNum, 'td-add') + '</div>';
+                    } else {
+                        html += '<div class="td-row' + cls + '">' + tdCellHtml('', row.aNum, 'td-del', '\u2212 ' + row.oldHtml) + '</div>';
+                        html += '<div class="td-row' + cls + '">' + tdCellHtml('', row.bNum, 'td-add', '+ ' + row.newHtml) + '</div>';
+                    }
+                }
+            });
+            if (hidden > 0) {
+                html = '<p style="text-align:center;color:#64748b;font-size:0.9rem;margin:0 0 8px;">' + hidden + ' unchanged ' + (hidden === 1 ? 'line' : 'lines') + ' hidden &mdash; untick &ldquo;Show only changes&rdquo; to see ' + (hidden === 1 ? 'it' : 'them') + '.</p>' + html;
+            }
+            if (c.added === 0 && c.removed === 0 && c.changed === 0) {
+                html = '<p style="text-align:center;color:#15803d;font-weight:600;">No differences found &mdash; the two texts match.</p>' + html;
+            }
+            result.innerHTML = html;
+            result.classList.toggle('td-unified', !side);
+            var changes = result.querySelectorAll('.td-change');
+            if (changes.length > 0) {
+                navEl.style.display = 'flex';
+                document.getElementById('tdNavLabel').textContent = changes.length + (changes.length === 1 ? ' change' : ' changes');
+                tdState.changeIndex = -1;
+            } else {
+                navEl.style.display = 'none';
+            }
+        }
+        // Function: compareTexts
+        function compareTexts() {
+            var original = document.getElementById('original').value;
+            var modified = document.getElementById('modified').value;
+            var result = document.getElementById('result');
+            if (!original || !modified) {
+                result.innerHTML = '<p>Please enter text in both fields.</p>';
+                document.getElementById('tdCounts').innerHTML = '';
+                document.getElementById('tdNav').style.display = 'none';
+                tdState.cmp = null;
+                tdState.compared = false;
+                return;
+            }
+            tdState.cmp = compareTextsCore(original, modified, tdOpts());
+            tdState.compared = true;
+            tdRender();
+        }
         // Function: clearTexts
         function clearTexts() {
-        // DOM element manipulation
             document.getElementById('original').value = '';
-        // DOM element manipulation
             document.getElementById('modified').value = '';
-        // DOM element manipulation
             document.getElementById('result').innerHTML = '';
+            document.getElementById('tdCounts').innerHTML = '';
+            document.getElementById('tdNav').style.display = 'none';
+            tdState.cmp = null;
+            tdState.compared = false;
         }
+        function swapTexts() {
+            var a = document.getElementById('original');
+            var b = document.getElementById('modified');
+            var t = a.value; a.value = b.value; b.value = t;
+            if (tdState.compared) compareTexts();
+        }
+        function loadSample() {
+            document.getElementById('original').value = TD_SAMPLE_A;
+            document.getElementById('modified').value = TD_SAMPLE_B;
+            compareTexts();
+        }
+        function stepChange(dir) {
+            var rows = document.querySelectorAll('#result .td-change');
+            if (!rows.length) return;
+            tdState.changeIndex = (tdState.changeIndex + dir + rows.length) % rows.length;
+            rows.forEach(function (r) { r.classList.remove('td-change-current'); });
+            var el = rows[tdState.changeIndex];
+            el.classList.add('td-change-current');
+            el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            document.getElementById('tdNavLabel').textContent = 'Change ' + (tdState.changeIndex + 1) + ' of ' + rows.length;
+        }
+        function tdUnifiedText() {
+            if (!tdState.cmp) return '';
+            return buildUnifiedDiff(tdState.cmp);
+        }
+        function copyDiff() {
+            var btn = document.getElementById('tdCopyBtn');
+            var text = tdUnifiedText();
+            if (!text) { alert('Compare two texts first.'); return; }
+            function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy Diff'; }, 2000); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () { tdFallbackCopy(text, done); });
+            } else { tdFallbackCopy(text, done); }
+        }
+        function tdFallbackCopy(text, done) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { alert('Copy did not work in this browser — select the result and copy it yourself.'); }
+            document.body.removeChild(ta);
+        }
+        function downloadDiff() {
+            var text = tdUnifiedText();
+            if (!text) { alert('Compare two texts first.'); return; }
+            var blob = new Blob([text], { type: 'text/plain' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'text-diff.diff';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+        function tdBindFile(inputId, targetId) {
+            var input = document.getElementById(inputId);
+            if (!input) return;
+            input.addEventListener('change', function () {
+                var f = input.files && input.files[0];
+                if (!f) return;
+                var reader = new FileReader();
+                reader.onload = function () {
+                    document.getElementById(targetId).value = String(reader.result || '');
+                    if (tdState.compared) compareTexts();
+                };
+                reader.readAsText(f);
+                input.value = '';
+            });
+        }
+        tdBindFile('fileOriginal', 'original');
+        tdBindFile('fileModified', 'modified');
+        document.querySelectorAll('#tdView .td-pill').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('#tdView .td-pill').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                tdState.view = btn.getAttribute('data-view');
+                if (tdState.compared) tdRender();
+            });
+        });
+        var tdTimer = null;
+        function tdSchedule() {
+            if (!tdState.compared) return;
+            clearTimeout(tdTimer);
+            tdTimer = setTimeout(compareTexts, 500);
+        }
+        document.getElementById('original').addEventListener('input', tdSchedule);
+        document.getElementById('modified').addEventListener('input', tdSchedule);
+        ['tdIgnoreCase', 'tdIgnoreWs', 'tdIgnoreBlank', 'tdOnlyChanges'].forEach(function (id) {
+            document.getElementById(id).addEventListener('change', function () {
+                if (id === 'tdOnlyChanges') { if (tdState.compared) tdRender(); }
+                else tdSchedule();
+            });
+        });
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -765,7 +1271,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Text Diff Checker Overview">
-        <p class="sp-summary-text">You edited a paragraph, a teammate rewrote a page, or a contract came back with unexpected changes. Reading both versions side by side is slow, and the eye skips small edits. Paste both versions below and press Compare.</p>
+        <p class="sp-summary-text">You edited a paragraph, a teammate rewrote a page, or a contract came back with unexpected changes. Reading both versions side by side is slow, and the eye skips small edits. FreeonTools' Text Diff Checker lines the two versions up line by line, marks every addition in green and every removal in red, and counts the changes — so one inserted line no longer makes everything after it look changed.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -780,12 +1286,12 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>“The quick brown fox jumps over the lazy dog” against the same sentence with “leaps” for “jumps” highlights only “jumps” in red and “leaps” in green.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i> How this text diff checker actually compares</h3>
-            <p>It lines the two texts up word by word, in order, and marks each position that differs — that is the whole method. There is no line matching, so read the next box before you trust a long result.</p>
+            <h3><i class="fas fa-check-double"></i> How FreeonTools' Text Diff Checker actually compares</h3>
+            <p>It matches the lines both versions share, using the longest common subsequence method — the same idea behind the Unix diff command and Git. Shared lines stay lined up, so only the lines between them count as added or removed. Inside a changed line, a second pass marks the exact words that differ.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> One inserted word shifts everything after it</h3>
-            <p>Add one word near the start and every word after it is flagged as removed and added, even though only one word changed. For long texts, compare short sections at a time.</p>
+            <h3><i class="fas fa-sliders-h"></i> One inserted line no longer hides the rest</h3>
+            <p>Add a line near the top and only that line shows as added — the lines after it stay matched. The old word-by-word compare flagged everything after an insertion; FreeonTools' Text Diff Checker does not. Try it with Try Sample, then add a line in the middle and compare again.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Good for prose, usable for code</h3>
@@ -797,7 +1303,15 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> What it cannot do</h3>
-            <p>It has no side-by-side view, no line numbers, no ignore-case or ignore-whitespace switch, and no way to save the result. Both boxes must be filled in first.</p>
+            <p>It compares exactly two texts you paste in: no merging of changes into one version, and no opening Word or PDF files. It cannot tell you whether a sentence appears somewhere else online — it only compares the two texts in front of it.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-columns"></i> Side by side or unified, your call</h3>
+            <p>Side by side puts the original on the left and the changed version on the right, each line numbered, so long documents stay easy to scan. Unified stacks both versions in one column, the way Git shows a diff, which reads better on a phone. Switch any time without comparing again.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-download"></i> Counts, copy and download</h3>
+            <p>Above the result, FreeonTools' Text Diff Checker counts lines added, removed, changed and unchanged, plus words added and removed. Copy Diff gives the result as a standard unified patch — the --- / +++ format git apply understands — or download it as a .diff file. The Previous and Next buttons jump from one change to the next.</p>
         </div>
     </section>
 
@@ -806,10 +1320,11 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to compare two texts</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Paste the original text into the Original Text box.</span></li>
-                <li><span class="sp-step-num">2</span><span>Paste the changed version into the Modified Text box.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Compare. Matching words stay plain; changed words show in red (removed) and green (added).</span></li>
-                <li><span class="sp-step-num">4</span><span>Read the result, then press Clear to compare another pair. To check a third version, run it against the winner.</span></li>
+                <li><span class="sp-step-num">1</span><span>Paste the original text into the Original Text box, or open a text file from your device — the file stays in your browser.</span></li>
+                <li><span class="sp-step-num">2</span><span>Paste the changed version into the Modified Text box. Swap exchanges the two boxes if you pasted them the wrong way round.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Compare. Matching lines stay plain; changed lines show in red (removed) and green (added), with the exact words that differ marked inside them.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the counts above the result, switch between side-by-side and unified views, or tick Ignore case, Ignore whitespace or Ignore blank lines to hide noise.</span></li>
+                <li><span class="sp-step-num">5</span><span>Use Previous change and Next change to jump between edits, then Copy Diff or Download .diff to keep the result as a standard unified patch.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -843,7 +1358,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter original text here...</text>
                     <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">MODIFIED TEXT</text>
                     <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
-                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter modified text here...</text>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Compare / Swap / Sample</text>
                     <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
                     <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
                     <!-- Right Live Status Panel -->
@@ -854,7 +1369,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">2</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">6</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -878,6 +1393,9 @@ gtag('config', 'G-0JHCW4E0ET');
                 <tbody>
                     <tr><td>Tool</td><td>Text Diff Checker</td></tr>
                     <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
+                    <tr><td>Views</td><td>Side by side / Unified</td></tr>
+                    <tr><td>Ignore options</td><td>Case, whitespace, blank lines</td></tr>
+                    <tr><td>Counts</td><td>Lines added, removed, changed, unchanged; words added and removed</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
@@ -994,45 +1512,184 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- How to read the diff + worked example -->
+    <section id="td-read" aria-label="How to Read a Text Diff">
+        <h2>How to read the diff</h2>
+        <p style="margin-bottom:16px">FreeonTools' Text Diff Checker compares your two texts line by line. The lines both versions share stay lined up, and only the lines between them count as added or removed. Inside a changed line, the exact words that differ are marked. The table below is the whole legend.</p>
+        <table class="sp-ref-table" aria-label="How to read a text diff">
+            <thead><tr><th>Mark</th><th>What it means</th><th>Where it shows</th></tr></thead>
+            <tbody>
+                <tr><td>Green line (+)</td><td>Added — this line is only in the changed text</td><td>Right side, or a + line in unified view</td></tr>
+                <tr><td>Red line (&minus;)</td><td>Removed — this line is only in the original text</td><td>Left side, or a &minus; line in unified view</td></tr>
+                <tr><td>Changed line</td><td>Old line in red, new line in green, with the words that differ marked inside each</td><td>Both sides, or a &minus; line followed by a + line in unified view</td></tr>
+                <tr><td>Plain line</td><td>Unchanged — the same line in both texts</td><td>Both sides</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:16px">Worked example — press Try Sample and FreeonTools' Text Diff Checker compares &ldquo;The quick brown fox jumps over the lazy dog. / It was a bright morning in May. / The report is ready for review.&rdquo; with the same three lines where &ldquo;jumps&rdquo; becomes &ldquo;leaps&rdquo; and &ldquo;today&rdquo; is added to the last line. The counts read 0 lines added &middot; 0 lines removed &middot; 2 lines changed &middot; 1 line unchanged &middot; 2 words added &middot; 1 word removed, and Copy Diff gives this standard unified patch:</p>
+        <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;overflow-x:auto;font-size:0.9rem;line-height:1.6;">--- original
++++ modified
+@@ -1,3 +1,3 @@
+-The quick brown fox jumps over the lazy dog.
++The quick brown fox leaps over the lazy dog.
+ It was a bright morning in May.
+-The report is ready for review.
++The report is ready for review today.</pre>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Text Diff Checker FAQs">
         <h2>Text Diff Checker FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Can the text diff checker compare entire documents?</span>
+                <span>Can FreeonTools' Text Diff Checker compare entire documents?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It can take long pastes, but it compares word by word, so one insertion near the top flags everything after it. Compare section by section, and check the length with the <a href="https://www.freeontools.com/word-counter">word counter</a> first.</div>
+            <div class="sp-faq-ans">Yes. It matches lines, so a long paste stays lined up and one insertion near the top only shows as one added line. Very long texts still take longer to render, so for a whole book, compare one chapter at a time — and check the length with the <a href="https://www.freeontools.com/word-counter">word counter</a> first.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does it show both additions and deletions?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Words only in the original show in red, words only in the changed version show in green, and matching words stay plain. A replaced word shows twice, old in red and new in green.</div>
+            <div class="sp-faq-ans">Yes. Lines only in the original show in red, lines only in the changed version show in green, and matching lines stay plain. A changed line shows twice, old in red and new in green, with the words that differ marked inside each. To see how similar the two texts are overall, use the <a href="https://www.freeontools.com/text-similarity-checker">text similarity checker</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I use it for code or programming languages?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">You can, but only as a rough check. It compares words, not lines, so a moved block of code looks like many changes rather than one move. For code, use the <a href="https://www.freeontools.com/code-diff-checker">code diff checker</a>, which is built for it.</div>
+            <div class="sp-faq-ans">Yes, and it now compares line by line, so a changed function reads as one changed block instead of a mess of flagged words. A moved block still looks like a removal plus an addition, because FreeonTools' Text Diff Checker does not track moved lines. For code, use the <a href="https://www.freeontools.com/code-diff-checker">code diff checker</a>, which is built for it.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does the tool keep my text after I compare it?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. This diff checker online runs entirely in your browser and your text is not stored, uploaded or shared. Closing the page clears both boxes, so copy anything you need first.</div>
+            <div class="sp-faq-ans">No. FreeonTools' Text Diff Checker runs entirely in your browser and your text is not stored, uploaded or shared. Closing the page clears both boxes, so copy anything you need first.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Can I use this tool to compare more than two texts at once?</span>
+                <span>Can I compare more than two texts at once with FreeonTools' Text Diff Checker?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — it compares exactly two versions at a time. To check three, compare the first two, keep the one you want, then compare it against the third.</div>
+            <div class="sp-faq-ans">No — FreeonTools' Text Diff Checker compares exactly two versions at a time. To check three, compare the first two, keep the one you want, then compare it against the third.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Side by side or unified — which view should I use?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Side by side puts the original on the left and the changed version on the right, which suits long documents on a wide screen. Unified stacks both versions in one column, the way Git shows a diff, which reads better on a phone. Both views show the same changes — switch any time without comparing again.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do Ignore case, Ignore whitespace and Ignore blank lines do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">They decide what counts as a change. Ignore case treats "Hello" and "hello" as the same line. Ignore whitespace treats extra spaces and different indentation as the same line. Ignore blank lines skips empty lines entirely, so a blank line added between paragraphs does not show as a change.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the marked words inside a changed line mean?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">When a line changed, FreeonTools' Text Diff Checker runs a second, word-level pass on that line alone. Words only in the old line are marked in dark red, words only in the new line in dark green, and the words both lines share stay plain — so you see that only "jumps" became "leaps", not the whole line.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I save the diff or use it with Git?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Copy Diff copies a standard unified patch — the --- / +++ format with @@ hunks — and Download .diff saves the same text as a file. It applies with git apply or patch. Note that a change hidden by an ignore option is not in the patch either, because the comparison itself skips it.</div>
+        </div>
         </div>
     </section>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' Text Diff Checker compare entire documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It matches lines, so a long paste stays lined up and one insertion near the top only shows as one added line. Very long texts still take longer to render, so for a whole book, compare one chapter at a time — and check the length with the Word Counter first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show both additions and deletions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Lines only in the original show in red, lines only in the changed version show in green, and matching lines stay plain. A changed line shows twice, old in red and new in green, with the words that differ marked inside each. To see how similar the two texts are overall, use the Text Similarity Checker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for code or programming languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and it now compares line by line, so a changed function reads as one changed block instead of a mess of flagged words. A moved block still looks like a removal plus an addition, because FreeonTools' Text Diff Checker does not track moved lines. For code, use the Code Diff Checker, which is built for it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the tool keep my text after I compare it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Text Diff Checker runs entirely in your browser and your text is not stored, uploaded or shared. Closing the page clears both boxes, so copy anything you need first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare more than two texts at once with FreeonTools' Text Diff Checker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' Text Diff Checker compares exactly two versions at a time. To check three, compare the first two, keep the one you want, then compare it against the third."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Side by side or unified — which view should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Side by side puts the original on the left and the changed version on the right, which suits long documents on a wide screen. Unified stacks both versions in one column, the way Git shows a diff, which reads better on a phone. Both views show the same changes — switch any time without comparing again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do Ignore case, Ignore whitespace and Ignore blank lines do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They decide what counts as a change. Ignore case treats \"Hello\" and \"hello\" as the same line. Ignore whitespace treats extra spaces and different indentation as the same line. Ignore blank lines skips empty lines entirely, so a blank line added between paragraphs does not show as a change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the marked words inside a changed line mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When a line changed, FreeonTools' Text Diff Checker runs a second, word-level pass on that line alone. Words only in the old line are marked in dark red, words only in the new line in dark green, and the words both lines share stay plain — so you see that only \"jumps\" became \"leaps\", not the whole line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save the diff or use it with Git?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Copy Diff copies a standard unified patch — the --- / +++ format with @@ hunks — and Download .diff saves the same text as a file. It applies with git apply or patch. Note that a change hidden by an ignore option is not in the patch either, because the comparison itself skips it."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the line diff uses the longest common subsequence method, the same idea behind the Unix diff command and Git; the unified patch format follows the GNU diffutils definition of --- / +++ headers and @@ hunks. The worked example counts and patch were worked out by hand from the two sample texts and checked in the browser. FreeonTools' Text Diff Checker compares only the two texts you paste in — it does not search the internet, so it cannot say whether a sentence appears somewhere else.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

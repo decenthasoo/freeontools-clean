@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Passive Voice Detector — Free Online Tool | FreeonTools</title>
+<title>Passive Voice Detector — Percentage &amp; Fixes | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/passive-voice-detector">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online passive voice detector. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
-<meta content="passive voice detector, passive voice detector online free, passive voice detector word, active and passive voice detector, passive voice detector free, passive and active voice detector" name="keywords"/>
+<meta content="FreeonTools' Passive Voice Detector shows your passive percentage, the pattern in each flagged sentence and an active rewrite hint — free, no signup." name="description"/>
+<meta content="passive voice detector, passive voice checker, passive voice detector online free, passive voice detector word, active and passive voice detector, passive voice detector free, passive and active voice detector" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Passive Voice Detector — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online passive voice detector. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Passive Voice Detector — Percentage &amp; Fixes | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Passive Voice Detector shows your passive percentage, the pattern in each flagged sentence and an active rewrite hint — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/passive-voice-detector" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Passive Voice Detector — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online passive voice detector. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Passive Voice Detector — Percentage &amp; Fixes | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Passive Voice Detector shows your passive percentage, the pattern in each flagged sentence and an active rewrite hint — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -247,6 +247,46 @@ margin-top: 15px !important;
         .no-passive {
             color: #28a745;
             font-weight: 500;
+        }
+
+        .pv-summary {
+            margin: 16px 0 4px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .pv-summary .pv-rating {
+            color: #ea580c;
+        }
+
+        .pv-hit {
+            background: #ffedd5;
+            color: #c2410c;
+            font-weight: 600;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+
+        .result.possible {
+            border-left-color: #94a3b8;
+            background: #f8fafc;
+        }
+
+        .pv-line {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .pv-line strong {
+            color: #334155;
+        }
+
+        .pv-suggest {
+            font-size: 0.95rem;
+            color: #15803d;
+            margin-top: 4px;
         }
 
         /* Responsive media queries */
@@ -685,7 +725,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Passive Voice Detector
    </h1>
-<p>Find passive sentences in your writing with this free passive voice detector. Paste your text and see every sentence labelled passive or active.</p>
+<p>Find passive sentences in your writing with FreeonTools' Passive Voice Detector. Paste your text and see every sentence labelled passive or active, with your passive percentage and rating.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
@@ -698,8 +738,14 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="clearText()">
       Clear
      </button>
-<button onclick="copyResults()">
+<button onclick="copyResults(this)">
       Copy Results
+     </button>
+<button onclick="loadSample()">
+      Try Sample
+     </button>
+<button onclick="downloadResults()">
+      Download .txt
      </button>
 </div>
 </div>
@@ -714,7 +760,17 @@ gtag('config', 'G-0JHCW4E0ET');
 <span id="passiveCount">
       Passive Sentences: 0
      </span>
+<span id="possibleCount">
+      Possible: 0
+     </span>
+<span id="passivePercent">
+      Passive share: &mdash;
+     </span>
+<span id="passiveRating">
+      Rating: &mdash;
+     </span>
 </div>
+<div class="pv-summary" id="pvSummary"></div>
 <div id="resultList">
 </div>
 </div>
@@ -724,12 +780,253 @@ gtag('config', 'G-0JHCW4E0ET');
 <script>
    let debounceTimer;
 
-        // Passive voice detection logic
-        // Function: isPassiveVoice
-        function isPassiveVoice(sentence) {
-            const beForms = /\b(am|is|are|was|were|been|being)\b/i;
-            const pastParticiple = /\b(\w+ed|\w+n)\b/i;
-            return beForms.test(sentence) && pastParticiple.test(sentence);
+        // Passive voice detection — pattern check, not a grammar parser.
+        // A sentence counts as passive when a form of BE or GET is followed,
+        // within a word or two, by a past participle (regular -ed or one of
+        // about 150 irregular forms). Participles that usually work as
+        // adjectives (tired, closed) count only as "possible" unless the
+        // sentence names a doer with a by-phrase.
+        const PV_BE = new Set(['am', 'is', 'are', 'was', 'were', 'be', 'been', 'being']);
+        const PV_GET = new Set(['get', 'gets', 'got', 'gotten']);
+        const PV_MODALS = new Set(['will', 'would', 'can', 'could', 'shall', 'should', 'may', 'might', 'must']);
+        const PV_AUX_SKIP = new Set(['have', 'has', 'had', 'been', 'being']);
+        const PV_ADVERBS = new Set(['not', 'often', 'always', 'never', 'just', 'already', 'still', 'really', 'frequently', 'rarely', 'quickly', 'slowly', 'carefully', 'thoroughly', 'recently', 'finally', 'completely', 'entirely', 'usually', 'sometimes', 'hardly', 'barely', 'almost', 'quite', 'very', 'well', 'badly', 'easily', 'clearly', 'directly', 'immediately', 'regularly', 'routinely', 'automatically', 'manually', 'publicly', 'privately', 'formally', 'officially', 'seldom', 'constantly', 'continually', 'gradually', 'deliberately', 'intentionally']);
+        // Irregular past participle -> [base form, past tense]
+        const PV_IRREG = {
+            written: ['write', 'wrote'], taken: ['take', 'took'], made: ['make', 'made'], given: ['give', 'gave'],
+            done: ['do', 'did'], seen: ['see', 'saw'], built: ['build', 'built'], chosen: ['choose', 'chose'],
+            driven: ['drive', 'drove'], broken: ['break', 'broke'], spoken: ['speak', 'spoke'], brought: ['bring', 'brought'],
+            bought: ['buy', 'bought'], caught: ['catch', 'caught'], taught: ['teach', 'taught'], thought: ['think', 'thought'],
+            told: ['tell', 'told'], sold: ['sell', 'sold'], sent: ['send', 'sent'], kept: ['keep', 'kept'],
+            held: ['hold', 'held'], left: ['leave', 'left'], found: ['find', 'found'], heard: ['hear', 'heard'],
+            understood: ['understand', 'understood'], meant: ['mean', 'meant'], read: ['read', 'read'], set: ['set', 'set'],
+            put: ['put', 'put'], cut: ['cut', 'cut'], run: ['run', 'ran'], won: ['win', 'won'], lost: ['lose', 'lost'],
+            paid: ['pay', 'paid'], met: ['meet', 'met'], fed: ['feed', 'fed'], led: ['lead', 'led'], grown: ['grow', 'grew'],
+            known: ['know', 'knew'], shown: ['show', 'showed'], drawn: ['draw', 'drew'], worn: ['wear', 'wore'],
+            born: ['bear', 'bore'], borne: ['bear', 'bore'], beaten: ['beat', 'beat'], bitten: ['bite', 'bit'],
+            blown: ['blow', 'blew'], flown: ['fly', 'flew'], forgotten: ['forget', 'forgot'], frozen: ['freeze', 'froze'],
+            hidden: ['hide', 'hid'], ridden: ['ride', 'rode'], risen: ['rise', 'rose'], shaken: ['shake', 'shook'],
+            stolen: ['steal', 'stole'], sworn: ['swear', 'swore'], torn: ['tear', 'tore'], woken: ['wake', 'woke'],
+            become: ['become', 'became'], begun: ['begin', 'began'], drunk: ['drink', 'drank'], eaten: ['eat', 'ate'],
+            fallen: ['fall', 'fell'], forgiven: ['forgive', 'forgave'], proven: ['prove', 'proved'], spent: ['spend', 'spent'],
+            lent: ['lend', 'lent'], bent: ['bend', 'bent'], dealt: ['deal', 'dealt'], slept: ['sleep', 'slept'],
+            swept: ['sweep', 'swept'], shot: ['shoot', 'shot'], shut: ['shut', 'shut'], split: ['split', 'split'],
+            hit: ['hit', 'hit'], hurt: ['hurt', 'hurt'], cost: ['cost', 'cost'], struck: ['strike', 'struck'],
+            stuck: ['stick', 'stuck'], swung: ['swing', 'swung'], hung: ['hang', 'hung'], dug: ['dig', 'dug'],
+            lit: ['light', 'lit'], quit: ['quit', 'quit'], upset: ['upset', 'upset'], overcome: ['overcome', 'overcame'],
+            withdrawn: ['withdraw', 'withdrew'], rewritten: ['rewrite', 'rewrote'], misunderstood: ['misunderstand', 'misunderstood'],
+            broadcast: ['broadcast', 'broadcast'], forecast: ['forecast', 'forecast'], thrown: ['throw', 'threw'],
+            sung: ['sing', 'sang'], rung: ['ring', 'rang'], sprung: ['spring', 'sprang'], sunk: ['sink', 'sank'],
+            shrunk: ['shrink', 'shrank'], stunk: ['stink', 'stank'], swum: ['swim', 'swam'], spun: ['spin', 'spun'],
+            arisen: ['arise', 'arose'], awoken: ['awake', 'awoke'], bound: ['bind', 'bound'], bred: ['breed', 'bred'],
+            clung: ['cling', 'clung'], crept: ['creep', 'crept'], dreamt: ['dream', 'dreamt'], dwelt: ['dwell', 'dwelt'],
+            fled: ['flee', 'fled'], flung: ['fling', 'flung'], forbidden: ['forbid', 'forbade'], foreseen: ['foresee', 'foresaw'],
+            foretold: ['foretell', 'foretold'], forgone: ['forgo', 'forwent'], ground: ['grind', 'ground'],
+            knelt: ['kneel', 'knelt'], laid: ['lay', 'laid'], lain: ['lie', 'lain'], leapt: ['leap', 'leapt'],
+            misled: ['mislead', 'misled'], mistaken: ['mistake', 'mistook'], outdone: ['outdo', 'outdid'],
+            outrun: ['outrun', 'outran'], overdone: ['overdo', 'overdid'], overgrown: ['overgrow', 'overgrew'],
+            overridden: ['override', 'overrode'], overrun: ['overrun', 'overran'], overseen: ['oversee', 'oversaw'],
+            overtaken: ['overtake', 'overtook'], overthrown: ['overthrow', 'overthrew'], partaken: ['partake', 'partook'],
+            redone: ['redo', 'redid'], remade: ['remake', 'remade'], retaken: ['retake', 'retook'],
+            shorn: ['shear', 'shore'], smelt: ['smell', 'smelt'], spelt: ['spell', 'spelt'], spilt: ['spill', 'spilt'],
+            spoilt: ['spoil', 'spoilt'], stridden: ['stride', 'strode'], striven: ['strive', 'strove'],
+            undergone: ['undergo', 'underwent'], underpaid: ['underpay', 'underpaid'], undertaken: ['undertake', 'undertook'],
+            underwritten: ['underwrite', 'underwrote'], undone: ['undo', 'undid'], upheld: ['uphold', 'upheld'],
+            wept: ['weep', 'wept'], withstood: ['withstand', 'withstood'], wrung: ['wring', 'wrung']
+        };
+        const PV_IRREG_SET = new Set(Object.keys(PV_IRREG));
+        // Participles that usually work as adjectives, not as actions
+        const PV_ADJ = new Set(['tired', 'closed', 'interested', 'worried', 'surprised', 'excited', 'bored', 'confused', 'pleased', 'satisfied', 'disappointed', 'annoyed', 'exhausted', 'relaxed', 'married', 'engaged', 'involved', 'concerned', 'prepared', 'finished', 'determined', 'committed', 'dedicated', 'advanced', 'related', 'based', 'focused', 'limited', 'organized', 'organised', 'located', 'situated', 'relieved', 'delighted', 'thrilled', 'shocked', 'embarrassed', 'frustrated', 'amazed', 'astonished', 'depressed', 'stressed', 'convinced', 'devoted', 'experienced', 'qualified', 'talented', 'gifted', 'blessed', 'cursed', 'damaged']);
+        // Words ending in -ed that are not past participles
+        const PV_ED_EXCL = new Set(['red', 'bed', 'dead', 'bread', 'ahead', 'instead', 'need', 'seed', 'feed', 'speed', 'indeed', 'shed', 'naked', 'wicked', 'crooked', 'sacred', 'rugged', 'jagged', 'beloved', 'hatred']);
+        // Common regular verbs whose base ends in a silent 'e' (approve -> approved)
+        const PV_E_VERBS = new Set(['approve', 'use', 'create', 'change', 'close', 'decide', 'provide', 'include', 'require', 'produce', 'introduce', 'reduce', 'increase', 'improve', 'remove', 'move', 'receive', 'achieve', 'observe', 'serve', 'deserve', 'love', 'live', 'raise', 'base', 'case', 'promise', 'practice', 'notice', 'advice', 'dance', 'glance', 'release', 'please', 'state', 'update', 'complete', 'delete', 'like', 'hope', 'note', 'vote', 'quote', 'invite', 'divide', 'guide', 'exclude', 'conclude', 'deduce', 'bake', 'care', 'share', 'prepare', 'compare', 'declare', 'ensure', 'ignore', 'imagine', 'manage', 'measure', 'organise', 'organize', 'recognise', 'recognize', 'refuse', 'replace', 'resolve', 'save', 'smile', 'solve', 'suppose', 'taste', 'waste', 'agree', 'free', 'secure', 'store', 'explore', 'handle', 'believe', 'arrive', 'behave']);
+        const PV_DOUBLE_ING = new Set(['begin', 'prefer', 'occur', 'admit', 'commit', 'permit', 'refer', 'regret', 'forget', 'control', 'patrol', 'equip', 'compel', 'propel', 'expel', 'rebel', 'repel', 'excel', 'submit', 'transmit', 'omit', 'infer', 'confer', 'defer', 'deter', 'incur', 'recur', 'transfer']);
+        const PV_TRAIL_CUT = new Set(['yesterday', 'today', 'tomorrow', 'now', 'then', 'here', 'there', 'ago', 'early', 'late', 'last', 'next', 'this', 'in', 'on', 'at', 'during', 'before', 'after']);
+        const PV_TIME_WORDS = new Set(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'today', 'tomorrow', 'yesterday', 'tonight', 'noon', 'midnight', 'morning', 'evening', 'afternoon', 'night']);
+
+        // Function: pvIsParticiple
+        function pvIsParticiple(w) {
+            if (PV_IRREG_SET.has(w)) return true;
+            if (w.length > 2 && w.endsWith('ed') && !PV_ED_EXCL.has(w)) return true;
+            return false;
+        }
+
+        // Function: pvVerbForms
+        function pvVerbForms(part) {
+            if (PV_IRREG_SET.has(part)) return PV_IRREG[part];
+            if (part.endsWith('ied')) return [part.slice(0, -3) + 'y', part];
+            if (part.endsWith('ed')) {
+                const stem = part.slice(0, -2);
+                if (stem.length > 1 && stem[stem.length - 1] === stem[stem.length - 2]) return [stem.slice(0, -1), part];
+                if (PV_E_VERBS.has(stem + 'e')) return [stem + 'e', part];
+                return [stem, part];
+            }
+            return [part, part];
+        }
+
+        // Function: pvIngForm
+        function pvIngForm(base) {
+            if (base.endsWith('ie')) return base.slice(0, -2) + 'ying';
+            if (base.endsWith('e') && base !== 'be') return base.slice(0, -1) + 'ing';
+            const vowelGroups = (base.match(/[aeiou]+/g) || []).length;
+            const canDouble = /[^aeiou][aeiou][bcdfgklmnprstz]$/.test(base) && base.length > 2 && !/[wxy]$/.test(base);
+            if (canDouble && (vowelGroups === 1 || PV_DOUBLE_ING.has(base))) return base + base[base.length - 1] + 'ing';
+            return base + 'ing';
+        }
+
+        // Function: pvActorSingular
+        function pvActorSingular(actor) {
+            const words = actor.trim().split(/\s+/);
+            const last = words[words.length - 1].toLowerCase();
+            if (['they', 'we', 'you', 'these', 'those'].includes(last)) return false;
+            if (words.length === 1 && /^[A-Z]/.test(words[0]) && last.endsWith('s')) return true;
+            if (last.endsWith('s') && !last.endsWith('ss') && !last.endsWith('us')) return false;
+            return true;
+        }
+
+        // Function: pvCapFirst
+        function pvCapFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+        // Function: pvLowerFirst
+        function pvLowerFirst(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+
+        // Function: pvEscapeHtml
+        function pvEscapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Function: analyzeSentence — returns { type: 'likely' | 'possible' | null, ... }
+        function analyzeSentence(sentence) {
+            const tokens = sentence.match(/[A-Za-z0-9']+/g) || [];
+            const lower = tokens.map(function (t) { return t.toLowerCase(); });
+            for (let i = 0; i < tokens.length; i++) {
+                const w = lower[i];
+                const isGet = PV_GET.has(w);
+                if (!PV_BE.has(w) && !isGet) continue;
+                let j = i + 1, skips = 0, sawBeing = false, sawBeen = false;
+                while (j < tokens.length && skips < 3) {
+                    const lw = lower[j];
+                    if (lw === 'being') { sawBeing = true; j++; skips++; continue; }
+                    if (lw === 'been') { sawBeen = true; j++; skips++; continue; }
+                    if (PV_ADVERBS.has(lw) || lw.endsWith('ly')) { j++; skips++; continue; }
+                    break;
+                }
+                if (j >= tokens.length) continue;
+                const part = lower[j];
+                if (!pvIsParticiple(part)) continue;
+                let actor = null, byIdx = -1, actorTail = [];
+                for (let k = j + 1; k < Math.min(tokens.length, j + 9); k++) {
+                    if (lower[k] === 'by') {
+                        byIdx = k;
+                        let rest = tokens.slice(k + 1);
+                        const cut = rest.findIndex(function (t) { return t === ',' || t === ';'; });
+                        if (cut >= 0) rest = rest.slice(0, cut);
+                        const trail = rest.findIndex(function (t) { return PV_TRAIL_CUT.has(t.toLowerCase()); });
+                        if (trail >= 0) { actorTail = rest.slice(trail); rest = rest.slice(0, trail); }
+                        actor = rest.join(' ').trim();
+                        if (!actor) actor = null;
+                        else if (rest.length === 1 && (PV_TIME_WORDS.has(rest[0].toLowerCase()) || /^\d+$/.test(rest[0]))) actor = null;
+                        break;
+                    }
+                }
+                const isAdj = PV_ADJ.has(part);
+                const type = (isAdj && !actor) ? 'possible' : 'likely';
+                if (type === 'possible') return { type: type, aux: tokens[i], part: part, actor: actor, suggestion: null, pattern: null, auxIndex: i, partIndex: j };
+                const forms = pvVerbForms(part);
+                const base = forms[0], past = forms[1];
+                const subjTokens = tokens.slice(0, i).filter(function (t) { return !PV_AUX_SKIP.has(t.toLowerCase()) && !PV_MODALS.has(t.toLowerCase()); });
+                let modal = null;
+                for (let m = i - 1; m >= 0 && m >= i - 3; m--) {
+                    if (PV_MODALS.has(lower[m])) { modal = lower[m]; break; }
+                    if (!PV_AUX_SKIP.has(lower[m])) break;
+                }
+                const endIdx = byIdx >= 0 ? byIdx : tokens.length;
+                const trailing = tokens.slice(j + 1, endIdx);
+                let object = (subjTokens.length ? pvLowerFirst(subjTokens.join(' ')) : '') + (trailing.length ? ' ' + pvLowerFirst(trailing.join(' ')) : '');
+                object = object.trim();
+                const auxL = w;
+                const actorSing = actor ? pvActorSingular(actor) : true;
+                let verb;
+                if (modal) verb = modal + ' ' + base;
+                else if (sawBeing) {
+                    const beWord = (auxL === 'was' || auxL === 'were') ? (actorSing ? 'was' : 'were') : (actorSing ? 'is' : 'are');
+                    verb = beWord + ' ' + pvIngForm(base);
+                } else if (sawBeen || auxL === 'been') {
+                    let hv = 'has';
+                    for (let m = i - 1; m >= 0; m--) {
+                        if (lower[m] === 'have') { hv = 'have'; break; }
+                        if (lower[m] === 'had') { hv = 'had'; break; }
+                        if (lower[m] === 'has') { hv = 'has'; break; }
+                    }
+                    verb = hv + ' ' + past;
+                } else if (isGet) {
+                    verb = (auxL === 'got' || auxL === 'gotten') ? past : (actorSing ? base + 's' : base);
+                } else if (auxL === 'was' || auxL === 'were') verb = past;
+                else if (auxL === 'is' || auxL === 'are' || auxL === 'am') verb = actorSing ? base + 's' : base;
+                else verb = base;
+                let suggestion = null, pattern = null;
+                if (actor && actor.split(/\s+/).length <= 5 && object) {
+                    suggestion = pvCapFirst(actor + ' ' + verb + ' ' + object + (actorTail.length ? ' ' + actorTail.join(' ') : '') + '.');
+                } else if (object) {
+                    pattern = '[Who?] ' + verb + ' ' + object + '.';
+                }
+                return { type: type, aux: tokens[i], part: part, actor: actor, suggestion: suggestion, pattern: pattern, auxIndex: i, partIndex: j };
+            }
+            return { type: null };
+        }
+
+        // Function: pvHighlightMatch
+        function pvHighlightMatch(sentence, auxIdx, partIdx) {
+            const parts = sentence.split(/([A-Za-z0-9']+)/g);
+            let wi = -1;
+            return parts.map(function (p) {
+                if (/^[A-Za-z0-9']+$/.test(p)) {
+                    wi++;
+                    if (wi === auxIdx || wi === partIdx) return '<mark class="pv-hit">' + pvEscapeHtml(p) + '</mark>';
+                    return pvEscapeHtml(p);
+                }
+                return pvEscapeHtml(p);
+            }).join('');
+        }
+
+        // Function: pvRating
+        function pvRating(pct) {
+            if (pct <= 10) return 'Excellent';
+            if (pct <= 20) return 'Good';
+            if (pct <= 35) return 'Acceptable';
+            return 'Too Much Passive Voice';
+        }
+
+        // Function: pvReportText
+        function pvReportText() {
+            const input = document.getElementById('inputText').value.trim();
+            if (!input) return '';
+            const sentences = input.match(/[^.!?]+[.!?]+/g) || [input];
+            let likely = 0, possible = 0;
+            const lines = [];
+            sentences.forEach(function (sentence, index) {
+                const r = analyzeSentence(sentence.trim());
+                if (r.type === 'likely') likely++;
+                if (r.type === 'possible') possible++;
+                lines.push('Sentence ' + (index + 1) + ': ' + sentence.trim());
+                if (r.type === 'likely') {
+                    lines.push('Likely passive. Pattern: ' + r.aux + ' ... ' + r.part + '.' + (r.actor ? ' Doer: ' + r.actor + '.' : ''));
+                    if (r.suggestion) lines.push('Try: ' + r.suggestion);
+                    else if (r.pattern) lines.push('Rewrite pattern: ' + r.pattern);
+                } else if (r.type === 'possible') {
+                    lines.push('Possible passive — \'' + r.part + '\' often works as an adjective here. It does not count towards the percentage.');
+                } else {
+                    lines.push('Active voice.');
+                }
+                lines.push('');
+            });
+            const words = input.split(/\s+/).filter(function (word) { return word.length > 0; }).length;
+            const pct = sentences.length ? (likely / sentences.length * 100) : 0;
+            const head = 'FreeonTools\' Passive Voice Detector — results\n' +
+                'Words: ' + words + ' | Sentences: ' + sentences.length + ' | Passive sentences: ' + likely + ' | Possible: ' + possible + '\n' +
+                'Passive share: ' + pct.toFixed(1) + '% — ' + pvRating(pct) + '\n';
+            return head + '\n' + lines.join('\n');
         }
 
         // Function: analyzeText
@@ -744,6 +1041,14 @@ gtag('config', 'G-0JHCW4E0ET');
             const sentenceCountEl = document.getElementById('sentenceCount');
         // DOM element manipulation
             const passiveCountEl = document.getElementById('passiveCount');
+        // DOM element manipulation
+            const possibleCountEl = document.getElementById('possibleCount');
+        // DOM element manipulation
+            const passivePercentEl = document.getElementById('passivePercent');
+        // DOM element manipulation
+            const passiveRatingEl = document.getElementById('passiveRating');
+        // DOM element manipulation
+            const pvSummaryEl = document.getElementById('pvSummary');
 
             resultList.innerHTML = '';
 
@@ -751,33 +1056,59 @@ gtag('config', 'G-0JHCW4E0ET');
                 wordCountEl.textContent = 'Words: 0';
                 sentenceCountEl.textContent = 'Sentences: 0';
                 passiveCountEl.textContent = 'Passive Sentences: 0';
+                possibleCountEl.textContent = 'Possible: 0';
+                passivePercentEl.textContent = 'Passive share: —';
+                passiveRatingEl.textContent = 'Rating: —';
+                pvSummaryEl.textContent = '';
                 resultList.innerHTML = '<p>Please enter some text to analyze.</p>';
                 return;
             }
 
             const sentences = input.match(/[^.!?]+[.!?]+/g) || [input];
             let passiveCount = 0;
+            let possibleCount = 0;
 
             sentences.forEach((sentence, index) => {
-                const isPassive = isPassiveVoice(sentence);
-                if (isPassive) passiveCount++;
-                
+                const clean = sentence.trim();
+                const r = analyzeSentence(clean);
+                if (r.type === 'likely') passiveCount++;
+                if (r.type === 'possible') possibleCount++;
+
                 const resultDiv = document.createElement('div');
-                resultDiv.className = 'result' + (isPassive ? ' passive' : '');
-                resultDiv.innerHTML = `
-                    <p><strong>Sentence ${index + 1}:</strong> ${sentence.trim()}</p>
-                    <p>${isPassive ? 'Detected as passive voice.' : 'Active voice.'}</p>
-                `;
+                if (r.type === 'likely') {
+                    resultDiv.className = 'result passive';
+                    let html = '<p><strong>Sentence ' + (index + 1) + ':</strong> ' + pvHighlightMatch(clean, r.auxIndex, r.partIndex) + '</p>';
+                    html += '<p>Likely passive.</p>';
+                    html += '<p class="pv-line"><strong>Pattern:</strong> ' + pvEscapeHtml(r.aux) + ' &hellip; ' + pvEscapeHtml(r.part) + '.' + (r.actor ? ' <strong>Doer:</strong> ' + pvEscapeHtml(r.actor) + '.' : '') + '</p>';
+                    if (r.suggestion) html += '<p class="pv-suggest"><strong>Try:</strong> ' + pvEscapeHtml(r.suggestion) + '</p>';
+                    else if (r.pattern) html += '<p class="pv-suggest"><strong>Rewrite pattern:</strong> ' + pvEscapeHtml(r.pattern) + '</p>';
+                    resultDiv.innerHTML = html;
+                } else if (r.type === 'possible') {
+                    resultDiv.className = 'result possible';
+                    let html = '<p><strong>Sentence ' + (index + 1) + ':</strong> ' + pvHighlightMatch(clean, r.auxIndex, r.partIndex) + '</p>';
+                    html += '<p>Possible passive.</p>';
+                    html += '<p class="pv-line">\u2018' + pvEscapeHtml(r.part) + '\u2019 often works as an adjective here, so it does not count towards the percentage. If the sentence named a doer, it would count as likely.</p>';
+                    resultDiv.innerHTML = html;
+                } else {
+                    resultDiv.className = 'result';
+                    resultDiv.innerHTML = '<p><strong>Sentence ' + (index + 1) + ':</strong> ' + pvEscapeHtml(clean) + '</p><p>Active voice.</p>';
+                }
                 resultList.appendChild(resultDiv);
             });
 
             const words = input.split(/\s+/).filter(word => word.length > 0).length;
-            wordCountEl.textContent = `Words: ${words}`;
-            sentenceCountEl.textContent = `Sentences: ${sentences.length}`;
-            passiveCountEl.textContent = `Passive Sentences: ${passiveCount}`;
-
-            if (passiveCount === 0) {
-                resultList.innerHTML = '<p class="no-passive">No passive voice detected!</p>';
+            const pct = sentences.length ? (passiveCount / sentences.length * 100) : 0;
+            const rating = pvRating(pct);
+            wordCountEl.textContent = 'Words: ' + words;
+            sentenceCountEl.textContent = 'Sentences: ' + sentences.length;
+            passiveCountEl.textContent = 'Passive Sentences: ' + passiveCount;
+            possibleCountEl.textContent = 'Possible: ' + possibleCount;
+            passivePercentEl.textContent = 'Passive share: ' + pct.toFixed(1) + '%';
+            passiveRatingEl.textContent = 'Rating: ' + rating;
+            if (passiveCount === 0 && possibleCount === 0) {
+                pvSummaryEl.innerHTML = '<span class="no-passive">No passive voice detected!</span>';
+            } else {
+                pvSummaryEl.innerHTML = pvEscapeHtml(passiveCount + ' of ' + sentences.length + ' sentences are passive \u2014 ' + pct.toFixed(1) + '% \u2014 ') + '<span class="pv-rating">' + pvEscapeHtml(rating) + '</span>' + (possibleCount ? pvEscapeHtml(' (' + possibleCount + ' possible, not counted)') : '');
             }
         }
 
@@ -789,16 +1120,54 @@ gtag('config', 'G-0JHCW4E0ET');
         }
 
         // Function: copyResults
-        function copyResults() {
+        function copyResults(btn) {
         // DOM element manipulation
-            const results = document.getElementById('resultList').innerText;
-            if (results) {
-                navigator.clipboard.writeText(results).then(() => {
-                    alert('Results copied to clipboard!');
-                });
-            } else {
-                alert('Nothing to copy!');
+            const text = pvReportText();
+            if (!text) {
+                if (btn) { btn.textContent = 'Nothing to copy!'; setTimeout(function () { btn.textContent = 'Copy Results'; }, 2000); }
+                return;
             }
+            function done() {
+                if (btn) { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy Results'; }, 2000); }
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function () { pvCopyFallback(text, done); });
+            } else {
+                pvCopyFallback(text, done);
+            }
+        }
+
+        // Function: pvCopyFallback
+        function pvCopyFallback(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+        }
+
+        // Function: downloadResults
+        function downloadResults() {
+            const text = pvReportText();
+            if (!text) return;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'passive-voice-results.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+
+        // Function: loadSample
+        function loadSample() {
+            document.getElementById('inputText').value = 'The report was written by Sarah. Sarah reviewed the budget. The budget was approved by the committee. The team met on Monday. Everyone read the results.';
+            analyzeText();
         }
 
         // Event listener for user interactions
@@ -816,7 +1185,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Passive Voice Detector Overview">
-        <p class="sp-summary-text">Passive voice hides the doer: “The ball was thrown by Tom” puts the ball first and Tom last. A page full of it feels distant and hard to follow. This passive voice detector flags the sentences that match the passive pattern.</p>
+        <p class="sp-summary-text">Passive voice hides the doer: “The ball was thrown by Tom” puts the ball first and Tom last. A page full of it feels distant and hard to follow. FreeonTools' Passive Voice Detector flags the sentences that match the passive pattern, shows your passive percentage and rating, and suggests an active rewrite for each one.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -828,27 +1197,35 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Passive Voice Detector Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> How the check works</h3>
-            <p>The tool splits your text into sentences, then checks each one for a form of be — am, is, are, was, were, been, being — plus a word ending in -ed or -n. A sentence with both is labelled passive.</p>
+            <p>FreeonTools' Passive Voice Detector splits your text into sentences, then checks each one for a form of be or get — am, is, are, was, were, be, been, being, got — followed within a word or two by a past participle. It knows about 150 irregular participles, from written and taken to built and chosen, as well as regular -ed forms, and it also catches passives after modal verbs, like should be approved, and progressive and perfect passives, like is being written and has been approved.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example, with a false alarm</h3>
-            <p>“The ball was thrown by Tom. Tom threw the ball. The meeting was on Monday.” The tool calls the first passive, the second active — and the third passive too, because was plus on ends in n. That flag is wrong.</p>
+            <p>“The ball was thrown by Tom. Tom threw the ball. She was tired after the trip.” FreeonTools' Passive Voice Detector calls the first sentence likely passive, the second active — and the third only possible passive, because tired usually works as an adjective there. The old check called “The meeting was on Monday” passive; the new one does not, because on is not a participle.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> What the results show</h3>
-            <p>Above the list you get three counts: words, sentences, and passive sentences. Each sentence gets its own verdict. To check the draft's length too, the <a href="https://www.freeontools.com/word-counter">word counter</a> counts words and characters.</p>
+            <p>Above the list you get words, sentences, passive sentences and possible ones, plus your passive share as a percentage and a rating from Excellent to Too Much Passive Voice. Each flagged sentence shows the pattern it matched, the doer when the sentence names one, and an active rewrite to try. To check the draft's length too, the <a href="https://www.freeontools.com/word-counter">word counter</a> counts words and characters.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Free, with no signup</h3>
-            <p>Every check is free, with no account and nothing to download. Paste a rewritten sentence into the <a href="https://www.freeontools.com/readability-score-checker">readability score checker</a> to see if it reads more easily.</p>
+            <p>Every check with FreeonTools' Passive Voice Detector is free, with no account and nothing to download. Paste a rewritten sentence into the <a href="https://www.freeontools.com/readability-score-checker">readability score checker</a> to see if it reads more easily.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Checks as you type</h3>
-            <p>No click is needed: the check runs a third of a second after you stop typing. Analyze runs it at once, Clear empties the box, and Copy Results copies the verdicts.</p>
+            <p>FreeonTools' Passive Voice Detector checks as you type — no click is needed, the check runs a third of a second after you stop typing. Analyze runs it at once, Clear empties the box, Copy Results copies the verdicts, and Try Sample loads a five-sentence example.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> A style choice, not an error</h3>
-            <p>Science, legal writing and reports often use the passive on purpose, when the doer does not matter. This is not a passive to active voice converter — it will not rewrite a sentence for you.</p>
+            <p>Science, legal writing and reports often use the passive on purpose, when the doer does not matter. FreeonTools' Passive Voice Detector is not a passive to active voice converter — it will not rewrite a sentence for you, it only suggests an active version to start from.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-percentage"></i> Your passive percentage and rating</h3>
+            <p>FreeonTools' Passive Voice Detector divides the likely passive sentences by all the sentences in your text. Two passive sentences out of five is 40.0%, which rates as Too Much Passive Voice. Possible passives do not count towards the percentage. Read the full bands in the <a href="https://www.freeontools.com/passive-voice-detector#pv-rating">rating table</a> below.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-pen"></i> An active rewrite for every flag</h3>
+            <p>When a flagged sentence names its doer, FreeonTools' Passive Voice Detector suggests the active version: “The report was written by Sarah” becomes “Sarah wrote the report.” When no doer is named, it shows a [Who?] pattern instead, so you can see what is missing. The suggestion is a starting point — check the tense and wording yourself. For a fuller reword, try the <a href="https://www.freeontools.com/paraphrase-tool-simple">paraphrase tool</a>.</p>
         </div>
     </section>
 
@@ -859,8 +1236,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your text in the box. A paragraph or a whole essay both work.</span></li>
                 <li><span class="sp-step-num">2</span><span>Wait a moment — the check runs by itself — or click Analyze.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the counts at the top, then work down the list.</span></li>
-                <li><span class="sp-step-num">4</span><span>Rewrite a flagged sentence with the doer first — “Tom threw the ball” — then check again.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the percentage and rating at the top, then work down the list.</span></li>
+                <li><span class="sp-step-num">4</span><span>Rewrite a flagged sentence with the doer first — use the suggestion under it — then check again.</span></li>
+                <li><span class="sp-step-num">5</span><span>Try Sample loads a five-sentence example at 40% passive. Copy Results or Download .txt saves the verdicts.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -894,7 +1272,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter your text here...</text>
                     <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">ACTION</text>
                     <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
-                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Analyze / Clear</text>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Analyze / Clear / Copy</text>
                     <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
                     <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
                     <!-- Right Live Status Panel -->
@@ -905,7 +1283,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
                     <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
                     <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
-                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">3</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
                     <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
                     <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
                     <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
@@ -932,11 +1310,30 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Passive share</td><td>Likely passive sentences &divide; all sentences, one decimal place</td></tr>
+                    <tr><td>Rating</td><td>Excellent up to 10%, Good up to 20%, Acceptable up to 35%, Too Much above 35%</td></tr>
+                    <tr><td>Rewrite help</td><td>Suggested active sentence, or a [Who?] pattern when no doer is named</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
 
+
+    <!-- Rating bands + worked example -->
+    <section id="pv-rating" aria-label="Passive Voice Detector Rating Bands">
+        <h2>What your passive percentage means</h2>
+        <p style="margin-bottom:16px">FreeonTools' Passive Voice Detector divides the likely passive sentences by all the sentences in your text, rounded to one decimal place. Two passive sentences out of five is 40.0%. The rating bands below are the ones editors commonly use — there is no official limit, and a scientific methods section can run far higher than general writing.</p>
+        <table class="sp-ref-table" aria-label="Passive voice rating bands">
+            <thead><tr><th>Passive share</th><th>Rating</th><th>What to do</th></tr></thead>
+            <tbody>
+                <tr><td>0% to 10%</td><td>Excellent</td><td>Nothing to fix. Read the flagged lines only if one looks unclear.</td></tr>
+                <tr><td>Over 10% to 20%</td><td>Good</td><td>Rewrite the flagged sentences where naming the doer would help.</td></tr>
+                <tr><td>Over 20% to 35%</td><td>Acceptable</td><td>Rewrite most flagged sentences, starting with the key sections.</td></tr>
+                <tr><td>Over 35%</td><td>Too Much Passive Voice</td><td>Rework the draft a paragraph at a time until the share falls.</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:16px">Worked example: “The report was written by Sarah. Sarah reviewed the budget. The budget was approved by the committee. The team met on Monday. Everyone read the results.” FreeonTools' Passive Voice Detector flags two of the five sentences — “was written” and “was approved” — so the share is 2 &divide; 5 = 40.0%, which rates as Too Much Passive Voice. Rewrite both with the doer first — “Sarah wrote the report” and “The committee approved the budget” — and the share drops to 0%.</p>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Passive Voice Detector Workflow">
@@ -1060,7 +1457,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How accurate is this passive voice detector?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It is a pattern check, not a grammar parser. It catches the common be plus participle pattern, but misses passives without a be verb and flags some active sentences, like “The meeting was on Monday.”</div>
+            <div class="sp-faq-ans">It is a pattern check, not a grammar parser. It catches the common be or get plus participle pattern, including about 150 irregular participles, but it misses passives with no be verb, like “The report, written in haste, was late”, and it can still flag a sentence wrongly — read each flag before you rewrite.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1074,16 +1471,128 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How much passive voice is too much?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">There is no official limit. Many editors aim for about 10% passive sentences in general writing, while a scientific methods section can run far higher.</div>
+            <div class="sp-faq-ans">There is no official limit. Many editors aim for about 10% passive sentences in general writing, while a scientific methods section can run far higher. FreeonTools' Passive Voice Detector rates up to 10% as Excellent, up to 20% as Good, up to 35% as Acceptable, and anything above 35% as Too Much Passive Voice.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Does this passive voice checker work on my phone?</span>
+                <span>Does FreeonTools' Passive Voice Detector work on my phone?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. It runs in any browser on a phone, tablet or computer, and your text stays in your browser.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools' Passive Voice Detector runs in any browser on a phone, tablet or computer, and your text stays in your browser.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does “possible passive” mean?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It means the flagged word is often an adjective rather than an action. “She was tired” describes a state, not something someone did to her, so FreeonTools' Passive Voice Detector marks it only as possible, and possible passives do not count towards the percentage. If the sentence names a doer — “tired by the long walk” — it counts as likely.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can FreeonTools' Passive Voice Detector rewrite a sentence for me?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It suggests an active version when the sentence names its doer — “The report was written by Sarah” becomes “Sarah wrote the report.” When no doer is named it shows a [Who?] pattern instead. The suggestion is a starting point, not a finished sentence — check the tense and wording yourself. It does not replace your text.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it catch the get-passive, like “got promoted”?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. A form of get followed by a past participle counts too — “The cake got eaten” is flagged as likely passive. FreeonTools' Passive Voice Detector also catches passives after modal verbs, like “should be approved”, and progressive and perfect passives, like “is being written” and “has been approved”.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I check text from Word or Google Docs?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Copy the text from Word, Google Docs or your email and paste it into the box. Nothing is uploaded — the check runs in your browser — and there is no character limit.</div>
         </div>
     </section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is passive voice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Passive voice is when the subject receives the action instead of doing it: \u201cThe report was written by Sarah\u201d instead of \u201cSarah wrote the report.\u201d It is built from a form of be plus a past participle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is this passive voice detector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a pattern check, not a grammar parser. It catches the common be or get plus participle pattern, including about 150 irregular participles, but it misses passives with no be verb, like \u201cThe report, written in haste, was late\u201d, and it can still flag a sentence wrongly \u2014 read each flag before you rewrite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my sentence is both active and passive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool judges each sentence as a whole, so a mixed sentence gets one label. If the main clause is passive, rewrite that clause."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much passive voice is too much?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no official limit. Many editors aim for about 10% passive sentences in general writing, while a scientific methods section can run far higher. FreeonTools' Passive Voice Detector rates up to 10% as Excellent, up to 20% as Good, up to 35% as Acceptable, and anything above 35% as Too Much Passive Voice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Passive Voice Detector work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Passive Voice Detector runs in any browser on a phone, tablet or computer, and your text stays in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \u201cpossible passive\u201d mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means the flagged word is often an adjective rather than an action. \u201cShe was tired\u201d describes a state, not something someone did to her, so FreeonTools' Passive Voice Detector marks it only as possible, and possible passives do not count towards the percentage. If the sentence names a doer \u2014 \u201ctired by the long walk\u201d \u2014 it counts as likely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' Passive Voice Detector rewrite a sentence for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It suggests an active version when the sentence names its doer \u2014 \u201cThe report was written by Sarah\u201d becomes \u201cSarah wrote the report.\u201d When no doer is named it shows a [Who?] pattern instead. The suggestion is a starting point, not a finished sentence \u2014 check the tense and wording yourself. It does not replace your text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it catch the get-passive, like \u201cgot promoted\u201d?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A form of get followed by a past participle counts too \u2014 \u201cThe cake got eaten\u201d is flagged as likely passive. FreeonTools' Passive Voice Detector also catches passives after modal verbs, like \u201cshould be approved\u201d, and progressive and perfect passives, like \u201cis being written\u201d and \u201chas been approved\u201d."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check text from Word or Google Docs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Copy the text from Word, Google Docs or your email and paste it into the box. Nothing is uploaded \u2014 the check runs in your browser \u2014 and there is no character limit."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the 150-word irregular participle list uses standard dictionary forms; the rating bands follow the ranges editors commonly use, and the 10% guide is the level plain-language and editorial style guides commonly suggest. FreeonTools' Passive Voice Detector is a pattern check — it matches a form of be or get plus a past participle and does not parse grammar, so a flag is a hint, not a verdict.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

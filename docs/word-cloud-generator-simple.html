@@ -7,24 +7,24 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Word Cloud Generator — Free Online Tool | FreeonTools</title>
+<title>Word Cloud Generator — Shapes, Colors & PNG | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/word-cloud-generator-simple">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online word cloud generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Make a word cloud from any text with FreeonTools' Word Cloud Generator. Shapes, color themes, a frequency table, PNG and SVG download — free, no signup." name="description"/>
 <meta content="word cloud generator, word cloud generator online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Word Cloud Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online word cloud generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Word Cloud Generator — Shapes, Colors & PNG | FreeonTools" property="og:title"/>
+<meta content="Make a word cloud from any text with FreeonTools' Word Cloud Generator. Shapes, color themes, a frequency table, PNG and SVG download — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/word-cloud-generator-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Word Cloud Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online word cloud generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Word Cloud Generator — Shapes, Colors & PNG | FreeonTools" name="twitter:title"/>
+<meta content="Make a word cloud from any text with FreeonTools' Word Cloud Generator. Shapes, color themes, a frequency table, PNG and SVG download — free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +47,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the word cloud generator remove common words like ‘the’?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It drops a stopword list — the, and, of, to, in and other common words — plus words of one or two letters, so the biggest words are the ones that carry meaning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I customize the colours or fonts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Word Cloud Generator has six colour themes — brand orange, ocean, forest, sunset, pastel and plain dark grey — and three fonts: sans, serif and mono. The same colours and font carry into the PNG and SVG downloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many words can a cloud show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 100 at a time. The Max Words slider runs from 10 to 100 and starts at 50, and the cloud keeps the 50 most frequent words by default. Words that cannot fit after 100 tries are left out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the word cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Download and the cloud saves as word_cloud.png, a flat PNG you cannot edit afterwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded or saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The word cloud generator counts and draws everything in your browser, so your text never leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a heart-shaped or round word cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Circle or Heart under Shape and FreeonTools' Word Cloud Generator packs the words inside that shape. Rectangle fits the most words; the circle and heart trade a little density for the shape."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the word cloud as an SVG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Download SVG and FreeonTools' Word Cloud Generator saves word_cloud.svg, where every word stays live, editable text that stays sharp at any size. Use Download PNG for slides and documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the frequency table under the cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the same list FreeonTools' Word Cloud Generator draws the cloud from: each word with its count and its share of the counted words. The biggest word is always the top row. Click Download CSV to save the table for a report or a spreadsheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep the word “the” in my cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Untick “Remove common words” and FreeonTools' Word Cloud Generator keeps the, and, of and the other stopwords, so they count and draw like any other word. Keep it ticked for the usual cloud, where the biggest words carry the meaning."
+      }
+    }
+  ]
 }
 </script>
 
@@ -188,6 +268,44 @@ margin-top: -50px;
             cursor: pointer;
             transition: transform 0.3s, color 0.3s;
         }
+        .controls select, .controls input[type="text"] {
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+            color: #333;
+        }
+        .controls select:focus, .controls input[type="text"]:focus {
+            border-color: #f28c38;
+            outline: none;
+        }
+        .control-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 180px;
+            flex: 1;
+        }
+        .control-field > label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #333;
+        }
+        .check-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #333;
+        }
+        .check-field input {
+            width: 18px;
+            height: 18px;
+            accent-color: #f28c38;
+        }
+        .wc-note{font-size:13px;color:#64748b;line-height:1.6;text-align:left;max-width:820px;margin:0 auto 8px;}
 
         .word:hover {
             transform: scale(1.2);
@@ -688,12 +806,52 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="generateWordCloud()">
       Generate
      </button>
+<button onclick="trySample()">
+      Try Sample
+     </button>
 <button onclick="clearWordCloud()">
       Clear
      </button>
 <button onclick="downloadWordCloud()">
-      Download
+      Download PNG
      </button>
+<button onclick="downloadSVG()">
+      Download SVG
+     </button>
+<div class="control-field">
+<label for="countMode">Count</label>
+<select id="countMode">
+<option value="words" selected>Single words</option>
+<option value="phrases">Two-word phrases</option>
+</select>
+</div>
+<div class="control-field">
+<label for="colorTheme">Colors</label>
+<select id="colorTheme">
+<option value="orange" selected>Orange (brand)</option>
+<option value="ocean">Ocean</option>
+<option value="forest">Forest</option>
+<option value="sunset">Sunset</option>
+<option value="pastel">Pastel</option>
+<option value="mono">Mono (dark grey)</option>
+</select>
+</div>
+<div class="control-field">
+<label for="cloudShape">Shape</label>
+<select id="cloudShape">
+<option value="rectangle" selected>Rectangle</option>
+<option value="circle">Circle</option>
+<option value="heart">Heart</option>
+</select>
+</div>
+<div class="control-field">
+<label for="cloudFont">Font</label>
+<select id="cloudFont">
+<option value="sans" selected>Sans (Inter)</option>
+<option value="serif">Serif (Georgia)</option>
+<option value="mono">Mono (Courier New)</option>
+</select>
+</div>
 <div class="slider-container">
 <label for="maxWords">
        Max Words:
@@ -721,46 +879,124 @@ gtag('config', 'G-0JHCW4E0ET');
 </label>
 <input id="maxFontSize" max="100" min="30" type="range" value="60"/>
 </div>
+<div class="control-field">
+<label for="minWordLength">Shortest word</label>
+<select id="minWordLength">
+<option value="2">2 letters</option>
+<option value="3" selected>3 letters</option>
+<option value="4">4 letters</option>
+<option value="5">5 letters</option>
+</select>
+</div>
+<div class="control-field">
+<label for="excludeWords">Leave out (comma-separated)</label>
+<input id="excludeWords" type="text" placeholder="e.g. project, team"/>
+</div>
+<label class="check-field"><input checked id="removeStopwords" type="checkbox"/> Remove common words (the, and, of…)</label>
+<label class="check-field"><input id="transparentBg" type="checkbox"/> Transparent background (PNG)</label>
 </div>
 </section>
 <div id="wordCloud">
+</div>
+<div class="input-section" id="freqTableWrap" style="display:none">
+<h3>Word frequency</h3>
+<p id="freqSummary"></p>
+<table class="sp-ref-table" aria-label="Word frequency table">
+<thead>
+<tr><th>Word</th><th>Count</th><th>Share</th></tr>
+</thead>
+<tbody id="freqTableBody">
+</tbody>
+</table>
+<button onclick="downloadCSV()">Download CSV</button>
 </div>
 </div>
 <!-- Informational content container -->
 
 <script>
         // DOM element manipulation
-   const textInput = document.getElementById('textInput');
-        // DOM element manipulation
+        const textInput = document.getElementById('textInput');
         const wordCloud = document.getElementById('wordCloud');
-        // DOM element manipulation
         const maxWordsInput = document.getElementById('maxWords');
-        // DOM element manipulation
         const minFontSizeInput = document.getElementById('minFontSize');
-        // DOM element manipulation
         const maxFontSizeInput = document.getElementById('maxFontSize');
-        // DOM element manipulation
         const maxWordsValue = document.getElementById('maxWordsValue');
-        // DOM element manipulation
         const minFontSizeValue = document.getElementById('minFontSizeValue');
-        // DOM element manipulation
         const maxFontSizeValue = document.getElementById('maxFontSizeValue');
+        const countModeInput = document.getElementById('countMode');
+        const colorThemeInput = document.getElementById('colorTheme');
+        const cloudShapeInput = document.getElementById('cloudShape');
+        const cloudFontInput = document.getElementById('cloudFont');
+        const minWordLengthInput = document.getElementById('minWordLength');
+        const excludeWordsInput = document.getElementById('excludeWords');
+        const removeStopwordsInput = document.getElementById('removeStopwords');
+        const transparentBgInput = document.getElementById('transparentBg');
+        const freqTableWrap = document.getElementById('freqTableWrap');
+        const freqTableBody = document.getElementById('freqTableBody');
+        const freqSummary = document.getElementById('freqSummary');
+
+        // Colour themes: each word takes a random colour from the chosen theme.
+        const THEMES = {
+            orange: ['#f28c38', '#ea580c', '#c2410c', '#fb923c', '#fdba74', '#9a3412'],
+            ocean: ['#0ea5e9', '#0284c7', '#0369a1', '#38bdf8', '#075985', '#7dd3fc'],
+            forest: ['#16a34a', '#15803d', '#166534', '#4ade80', '#14532d', '#86efac'],
+            sunset: ['#dc2626', '#ea580c', '#d97706', '#f59e0b', '#be123c', '#f97316'],
+            pastel: ['#f472b6', '#a78bfa', '#60a5fa', '#34d399', '#fbbf24', '#f87171'],
+            mono: ['#1e293b', '#334155', '#475569', '#64748b', '#0f172a', '#94a3b8']
+        };
+        const FONTS = {
+            sans: 'Inter, Arial, sans-serif',
+            serif: 'Georgia, "Times New Roman", serif',
+            mono: '"Courier New", Courier, monospace'
+        };
+
+        // Last generated cloud, kept for PNG/SVG/CSV export.
+        let lastCloud = [];
+        let lastFreq = [];
+        let lastTotal = 0;
+        let lastCloudW = 0;
+        let lastCloudH = 0;
 
         // Update slider values in real-time
-        // Event listener for user interactions
         maxWordsInput.addEventListener('input', () => {
             maxWordsValue.textContent = maxWordsInput.value;
         });
-        // Event listener for user interactions
         minFontSizeInput.addEventListener('input', () => {
             minFontSizeValue.textContent = minFontSizeInput.value;
         });
-        // Event listener for user interactions
         maxFontSizeInput.addEventListener('input', () => {
             maxFontSizeValue.textContent = maxFontSizeInput.value;
         });
 
-        // Function: generateWordCloud
+        // Heart path (parametric heart curve) scaled to fit the cloud box.
+        function buildHeartPath(w, h) {
+            const path = new Path2D();
+            const s = Math.min(w / 2, h / 1.375) * 0.95;
+            const cx = w / 2, cy = h / 2;
+            for (let i = 0; i <= 120; i++) {
+                const t = (i / 120) * Math.PI * 2;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+                const px = cx + (x / 16) * s;
+                const py = cy - ((y + 6) / 16) * s;
+                if (i === 0) path.moveTo(px, py); else path.lineTo(px, py);
+            }
+            path.closePath();
+            return path;
+        }
+
+        function pointInShape(x, y, shape, w, h, heartPath, heartCtx) {
+            if (shape === 'circle') {
+                const dx = x - w / 2, dy = y - h / 2;
+                const r = Math.min(w, h) / 2 * 0.98;
+                return dx * dx + dy * dy <= r * r;
+            }
+            if (shape === 'heart') {
+                return heartCtx.isPointInPath(heartPath, x, y);
+            }
+            return true;
+        }
+
         function generateWordCloud() {
             const text = textInput.value.trim();
             if (!text) {
@@ -771,18 +1007,41 @@ gtag('config', 'G-0JHCW4E0ET');
             const maxWords = parseInt(maxWordsInput.value);
             const minFontSize = parseInt(minFontSizeInput.value);
             const maxFontSize = parseInt(maxFontSizeInput.value);
+            const minLen = parseInt(minWordLengthInput.value);
+            const mode = countModeInput.value;
+            const theme = THEMES[colorThemeInput.value] || THEMES.orange;
+            const shape = cloudShapeInput.value;
+            const fontFamily = FONTS[cloudFontInput.value] || FONTS.sans;
+            const dropStopwords = removeStopwordsInput.checked;
+            const exclude = new Set(excludeWordsInput.value.toLowerCase().split(',').map(s => s.trim()).filter(Boolean));
 
             // Basic English stopword list: common words carry no meaning in
             // a cloud, so they are dropped instead of rendering biggest.
             const STOPWORDS = new Set(["a", "about", "after", "am", "an", "and", "are", "as", "at", "be", "before", "between", "but", "by", "can", "could", "did", "do", "does", "done", "during", "for", "from", "had", "has", "have", "he", "her", "his", "if", "in", "into", "is", "it", "its", "just", "may", "might", "must", "no", "not", "of", "on", "or", "our", "over", "shall", "she", "should", "so", "than", "that", "the", "their", "then", "these", "they", "this", "those", "through", "to", "too", "under", "very", "was", "we", "were", "will", "with", "would", "yes", "you", "your"]);
-            // Process text into words and their frequencies
-            const words = text.toLowerCase().match(/\b\w+\b/g) || [];
+
+            // Tokenise: lowercase words; keep words of at least minLen letters,
+            // drop stopwords when the box is ticked, drop the leave-out list.
+            const tokens = (text.toLowerCase().match(/\b\w+\b/g) || []).filter(word =>
+                word.length >= minLen && (!dropStopwords || !STOPWORDS.has(word)) && !exclude.has(word)
+            );
+
+            // Count single words, or adjacent pairs in phrase mode.
             const wordFreq = {};
-            words.forEach(word => {
-                if (word.length > 2 && !STOPWORDS.has(word)) { // Ignore short words and stopwords
-                    wordFreq[word] = (wordFreq[word] || 0) + 1;
+            if (mode === 'phrases') {
+                for (let i = 0; i + 1 < tokens.length; i++) {
+                    const pair = tokens[i] + ' ' + tokens[i + 1];
+                    wordFreq[pair] = (wordFreq[pair] || 0) + 1;
                 }
-            });
+            } else {
+                tokens.forEach(word => {
+                    wordFreq[word] = (wordFreq[word] || 0) + 1;
+                });
+            }
+            const totalUnits = Object.values(wordFreq).reduce((a, b) => a + b, 0);
+            if (!totalUnits) {
+                alert('No words left to show — untick "Remove common words" or lower the shortest word.');
+                return;
+            }
 
             // Sort words by frequency and limit to maxWords
             const sortedWords = Object.entries(wordFreq)
@@ -791,10 +1050,22 @@ gtag('config', 'G-0JHCW4E0ET');
 
             // Clear previous cloud
             wordCloud.innerHTML = '';
+            lastCloud = [];
+            lastFreq = sortedWords;
+            lastTotal = totalUnits;
 
             // Get cloud dimensions
             const cloudWidth = wordCloud.offsetWidth;
             const cloudHeight = wordCloud.offsetHeight;
+            lastCloudW = cloudWidth;
+            lastCloudH = cloudHeight;
+
+            // Shape test setup (offscreen canvas only used for the heart path).
+            const shapeCanvas = document.createElement('canvas');
+            shapeCanvas.width = cloudWidth;
+            shapeCanvas.height = cloudHeight;
+            const shapeCtx = shapeCanvas.getContext('2d');
+            const heartPath = shape === 'heart' ? buildHeartPath(cloudWidth, cloudHeight) : null;
 
             // Normalize frequencies for font sizing
             const maxFreq = sortedWords[0]?.[1] || 1;
@@ -806,6 +1077,9 @@ gtag('config', 'G-0JHCW4E0ET');
                 // Calculate font size based on frequency
                 const fontSize = minFontSize + (freq / maxFreq) * (maxFontSize - minFontSize);
                 wordElement.style.fontSize = `${fontSize}px`;
+                wordElement.style.fontFamily = fontFamily;
+                const color = theme[Math.floor(Math.random() * theme.length)];
+                wordElement.style.color = color;
 
                 // Append temporarily to measure size
                 wordElement.style.visibility = 'hidden';
@@ -829,8 +1103,14 @@ gtag('config', 'G-0JHCW4E0ET');
                         continue;
                     }
 
+                    // Keep the word centre inside the chosen shape
+                    const cx = x + wordWidth / 2, cy = y + wordHeight / 2;
+                    if (!pointInShape(cx, cy, shape, cloudWidth, cloudHeight, heartPath, shapeCtx)) {
+                        fits = false;
+                        continue;
+                    }
+
                     // Simple collision detection
-        // DOM element manipulation
                     const existingWords = document.querySelectorAll('.word');
                     const newRect = {
                         left: x,
@@ -861,50 +1141,82 @@ gtag('config', 'G-0JHCW4E0ET');
                     return;
                 }
 
+                const rotation = Math.random() * 60 - 30;
                 wordElement.style.left = `${x}px`;
                 wordElement.style.top = `${y}px`;
-                wordElement.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+                wordElement.style.transform = `rotate(${rotation}deg)`;
+                lastCloud.push({ text: word, size: fontSize, cx: x + wordWidth / 2, cy: y + wordHeight / 2, w: wordWidth, h: wordHeight, rotation: rotation, color: color, font: fontFamily });
             });
+
+            renderFreqTable(sortedWords, totalUnits);
+        }
+
+        // Frequency table under the cloud: same list the cloud is drawn from.
+        function renderFreqTable(sortedWords, totalUnits) {
+            freqTableBody.innerHTML = '';
+            sortedWords.forEach(([word, freq]) => {
+                const tr = document.createElement('tr');
+                const share = (freq / totalUnits * 100).toFixed(1) + '%';
+                [word, String(freq), share].forEach(v => {
+                    const td = document.createElement('td');
+                    td.textContent = v;
+                    tr.appendChild(td);
+                });
+                freqTableBody.appendChild(tr);
+            });
+            const top = sortedWords[0];
+            freqSummary.textContent = totalUnits + ' counted words, showing the top ' + sortedWords.length + '. Most frequent: \u2018' + top[0] + '\u2019 (' + top[1] + ' times).';
+            freqTableWrap.style.display = '';
         }
 
         // Function: clearWordCloud
         function clearWordCloud() {
             wordCloud.innerHTML = '';
             textInput.value = '';
+            freqTableBody.innerHTML = '';
+            freqSummary.textContent = '';
+            freqTableWrap.style.display = 'none';
+            lastCloud = [];
+            lastFreq = [];
+            lastTotal = 0;
         }
 
-        // Function: downloadWordCloud
+        // Function: trySample — fill in a sample paragraph and generate.
+        function trySample() {
+            textInput.value = 'Data tells stories. Good charts tell data stories well. Charts turn data into pictures, and pictures turn data into decisions. Data, data, data — charts, charts, stories, stories. Word clouds turn text into pictures, and pictures help readers see what matters most.';
+            generateWordCloud();
+        }
+
+        // Function: downloadWordCloud (PNG, white or transparent background)
         function downloadWordCloud() {
-            if (!wordCloud.children.length) {
+            if (!lastCloud.length) {
                 alert('Generate a word cloud first!');
                 return;
             }
 
             // Create a canvas to draw the word cloud
             const canvas = document.createElement('canvas');
-            canvas.width = wordCloud.offsetWidth;
-            canvas.height = wordCloud.offsetHeight;
+            canvas.width = lastCloudW;
+            canvas.height = lastCloudH;
             const ctx = canvas.getContext('2d');
 
-            // Set background
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            // Set background (skip for a transparent PNG)
+            if (!transparentBgInput.checked) {
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
 
-            // Draw words
-        // DOM element manipulation
-            const words = document.querySelectorAll('.word');
-            words.forEach(word => {
-                const fontSize = parseFloat(window.getComputedStyle(word).fontSize);
-                ctx.font = `${fontSize}px Inter`;
-                ctx.fillStyle = '#333';
-                ctx.translate(
-                    parseFloat(word.style.left) + word.offsetWidth / 2,
-                    parseFloat(word.style.top) + word.offsetHeight / 2
-                );
-                const rotation = word.style.transform.match(/rotate\(([^)]+)\)/)?.[1] || '0deg';
-                ctx.rotate(parseFloat(rotation) * Math.PI / 180);
-                ctx.fillText(word.textContent, -word.offsetWidth / 2, word.offsetHeight / 4);
-                ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset transform
+            // Draw words at their placed positions, colours and fonts
+            lastCloud.forEach(wd => {
+                ctx.save();
+                ctx.translate(wd.cx, wd.cy);
+                ctx.rotate(wd.rotation * Math.PI / 180);
+                ctx.font = wd.size + 'px ' + wd.font;
+                ctx.fillStyle = wd.color;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(wd.text, 0, 0);
+                ctx.restore();
             });
 
             // Download the image
@@ -912,6 +1224,50 @@ gtag('config', 'G-0JHCW4E0ET');
             link.download = 'word_cloud.png';
             link.href = canvas.toDataURL('image/png');
             link.click();
+        }
+
+        // Function: downloadSVG — same cloud as editable vector text.
+        function downloadSVG() {
+            if (!lastCloud.length) {
+                alert('Generate a word cloud first!');
+                return;
+            }
+            let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + lastCloudW + '" height="' + lastCloudH + '" viewBox="0 0 ' + lastCloudW + ' ' + lastCloudH + '">';
+            if (!transparentBgInput.checked) {
+                svg += '<rect width="100%" height="100%" fill="#ffffff"/>';
+            }
+            lastCloud.forEach(wd => {
+                const esc = wd.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const fontAttr = wd.font.replace(/"/g, '');
+                svg += '<text x="' + wd.cx.toFixed(1) + '" y="' + wd.cy.toFixed(1) + '" font-size="' + wd.size.toFixed(1) + '" fill="' + wd.color + '" font-family="' + fontAttr + '" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + wd.rotation.toFixed(1) + ' ' + wd.cx.toFixed(1) + ' ' + wd.cy.toFixed(1) + ')">' + esc + '</text>';
+            });
+            svg += '</svg>';
+            const blob = new Blob([svg], { type: 'image/svg+xml' });
+            const link = document.createElement('a');
+            link.download = 'word_cloud.svg';
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+
+        // Function: downloadCSV — the frequency table as a spreadsheet file.
+        function downloadCSV() {
+            if (!lastFreq.length) {
+                alert('Generate a word cloud first!');
+                return;
+            }
+            let csv = 'Word,Count,Share (%)\n';
+            lastFreq.forEach(([word, freq]) => {
+                const share = (freq / lastTotal * 100).toFixed(1);
+                const w = /[",\n]/.test(word) ? '"' + word.replace(/"/g, '""') + '"' : word;
+                csv += w + ',' + freq + ',' + share + '\n';
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.download = 'word_frequency.csv';
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -940,20 +1296,32 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>In a test paragraph about a cat, a dog and a garden, ‘the’ appeared 6 times but no longer shows at all, so ‘cat’ drew the biggest type — the most repeated word that is not a stopword.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> Small words are not removed</h3>
-            <p>Common words are filtered out first. This generator drops a stopword list — the, and, of, to, in and the like — plus words of one or two letters, so the biggest words are the ones that carry meaning.</p>
+            <h3><i class="fas fa-sliders-h"></i> Common words stay out of the way</h3>
+            <p>Common words are filtered out first. By default, FreeonTools' Word Cloud Generator drops a stopword list — the, and, of, to, in and the like — plus words shorter than the shortest-word setting, so the biggest words are the ones that carry meaning. Untick “Remove common words” to keep them, and type any extra words to leave out in the leave-out box.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> Three sliders, nothing else to learn</h3>
-            <p>Max Words runs 10 to 100 and starts at 50. Min Font Size runs 8 to 20 and Max Font Size 30 to 100, starting at 12 and 60.</p>
+            <h3><i class="fas fa-shield-alt"></i> Colours, shapes and fonts — still simple</h3>
+            <p>Max Words runs 10 to 100 and starts at 50. Min Font Size runs 8 to 20 and Max Font Size 30 to 100, starting at 12 and 60. Around them sit the extras: six colour themes, three shapes, three fonts, a shortest-word setting, a leave-out box and a stopword switch — every control does one job, and the defaults make a good cloud on their own.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Download the cloud as a picture</h3>
-            <p>Click Download and the cloud saves as word_cloud.png, a PNG with a white background and dark grey words. The picture is flat, so the words cannot be edited after saving.</p>
+            <p>Click Download PNG and the cloud saves as word_cloud.png, with a white background — or tick “Transparent background” to drop it onto a coloured slide. Download SVG saves the same cloud as word_cloud.svg, where every word stays editable text. The frequency table below the cloud downloads as a CSV too.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-calculator"></i> How FreeonTools' Word Cloud Generator counts</h3>
+            <p>FreeonTools' Word Cloud Generator counts every word, drops the stopwords, and sizes each word from its count: font size = smallest size + (word count ÷ top count) × (largest − smallest). Try it: “Data tells stories. Good charts tell data stories well.” counts data twice and stories twice, so data and stories draw at 60 pixels while tells, good, charts, tell and well draw at 36 — and tell and tells count separately, because FreeonTools' Word Cloud Generator does not merge word forms.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-palette"></i> Shapes, colours and fonts</h3>
+            <p>FreeonTools' Word Cloud Generator draws the cloud as a rectangle, a circle or a heart — pick the shape and the words pack inside it. Six colour themes cover the brand orange, ocean, forest, sunset, pastel and plain dark grey, and three fonts (sans, serif and mono) change the whole look. The same colours and font carry into the PNG and SVG downloads, so what you see is what you save.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-table"></i> The frequency table shows your work</h3>
+            <p>Under every cloud, FreeonTools' Word Cloud Generator lists each word with its count and its share of the counted words — share is count ÷ total counted words × 100. It is the same table the cloud is drawn from, so the biggest word is always the top row. Download it as a CSV to keep the numbers for a report or a spreadsheet.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, private, one cloud at a time</h3>
-            <p>Counting and drawing happen in your browser, so your text is never uploaded. There is no signup and no colour or font choice. Count your words first with the <a href="https://www.freeontools.com/word-counter">word counter</a>, or see which words repeat most with the <a href="https://www.freeontools.com/keyword-density-checker">keyword density checker</a>.</p>
+            <p>Counting and drawing happen in your browser, so your text is never uploaded. There is no signup. Pick a colour theme, a shape and a font — or leave the defaults — and FreeonTools' Word Cloud Generator makes the cloud. Count your words first with the <a href="https://www.freeontools.com/word-counter">word counter</a>, or see which words repeat most with the <a href="https://www.freeontools.com/keyword-density-checker">keyword density checker</a>.</p>
         </div>
     </section>
 
@@ -963,9 +1331,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to make a word cloud</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste text above to make a word cloud from text.</span></li>
-                <li><span class="sp-step-num">2</span><span>Set Max Words and the font-size sliders if the defaults do not suit your text.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a colour theme, a shape and a font — or leave the defaults — and set Max Words and the font-size sliders if they do not suit your text.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Generate to create a word cloud — the most frequent words appear largest.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Download to save it as a PNG, or Clear to start again.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Download PNG or Download SVG to save it, check the frequency table below the cloud, or click Clear to start again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1165,7 +1533,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I customize the colours or fonts?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not in this simple version. Every word draws in the same plain type, and the only controls are Max Words and the two font-size sliders. For colours or fonts, use a full word cloud maker instead.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools' Word Cloud Generator has six colour themes — brand orange, ocean, forest, sunset, pastel and plain dark grey — and three fonts: sans, serif and mono. The same colours and font carry into the PNG and SVG downloads.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1188,7 +1556,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. The word cloud generator counts and draws everything in your browser, so your text never leaves your device.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I make a heart-shaped or round word cloud?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick Circle or Heart under Shape and FreeonTools' Word Cloud Generator packs the words inside that shape. Rectangle fits the most words; the circle and heart trade a little density for the shape.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the word cloud as an SVG?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Download SVG and FreeonTools' Word Cloud Generator saves word_cloud.svg, where every word stays live, editable text that stays sharp at any size. Use Download PNG for slides and documents.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the frequency table under the cloud?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It is the same list FreeonTools' Word Cloud Generator draws the cloud from: each word with its count and its share of the counted words. The biggest word is always the top row. Click Download CSV to save the table for a report or a spreadsheet.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I keep the word “the” in my cloud?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Untick “Remove common words” and FreeonTools' Word Cloud Generator keeps the, and, of and the other stopwords, so they count and draw like any other word. Keep it ticked for the usual cloud, where the biggest words carry the meaning.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the word-frequency method is the standard count-and-scale approach used by word cloud tools; the stopword list is a standard English list of common words.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
