@@ -408,8 +408,8 @@ text-align: left !important;
         #storyOutput .sig-reroll { background: #fff !important; color: #475569 !important; border: 1px solid #cbd5e1 !important; font-size: 0.8rem !important; padding: 2px 10px !important; margin-left: 8px !important; border-radius: 999px !important; width: auto !important; min-height: 0 !important; }
         #storyOutput .sig-save-one { background: #fff !important; color: #f28c38 !important; border: 1px solid #f28c38 !important; }
         #sigSaved .sig-remove { background: #fff !important; color: #475569 !important; border: 1px solid #cbd5e1 !important; }
-        #sigBatchActions { margin-top: 16px; }
-        #sigBatchActions button { width: auto !important; margin-right: 10px !important; }
+        #sigBatchActions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+        #sigBatchActions button { width: auto !important; }
         .sig-saved-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin: 0 0 12px; background: #fff; text-align: left; }
         .sig-saved-item p { white-space: pre-line; color: #334155; margin: 0 0 10px; }
         #sigSeed { width: 100%; padding: 10px 12px; border: 1px solid #dbe2ea; border-radius: 8px; font-size: 1rem; box-sizing: border-box; font-family: inherit; }
@@ -767,19 +767,6 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <!-- Main content container -->
 <div class="container">
-<!-- Page header section -->
-<section id="storyOutput">
-<h2>
-      Your Story Idea
-     </h2>
-<div id="storyContent">
-<p>Click Generate Story Idea to get your first story starter.</p>
-</div>
-<div id="sigBatchActions" style="display:none;">
-<button type="button" id="sigCopyAllBtn" onclick="sigCopyAll()">Copy All Ideas</button>
-<button type="button" id="sigDownloadBtn" onclick="sigDownload()">Download Ideas</button>
-</div>
-</section>
 <section class="generator-form">
 <div class="form-group">
 <label for="genre">
@@ -840,6 +827,18 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="generateStoryIdea()">
       Generate Story Idea
      </button>
+</section>
+<section id="storyOutput">
+<h2>
+      Your Story Idea
+     </h2>
+<div id="storyContent">
+<p>Click Generate Story Idea to get your first story starter.</p>
+</div>
+<div id="sigBatchActions" style="display:none;">
+<button type="button" id="sigCopyAllBtn" onclick="sigCopyAll()">Copy All Ideas</button>
+<button type="button" id="sigDownloadBtn" onclick="sigDownload()">Download Ideas</button>
+</div>
 </section>
 <section id="sigSaved" style="display:none;" aria-label="Your saved story ideas">
 <h2>Your Saved Ideas</h2>
@@ -1444,7 +1443,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 card.appendChild(actions);
                 content.appendChild(card);
             });
-            document.getElementById('sigBatchActions').style.display = sigIdeas.length ? 'block' : 'none';
+            document.getElementById('sigBatchActions').style.display = sigIdeas.length ? 'flex' : 'none';
         }
 
         function sigRerollPart(idx, part) {
@@ -1477,6 +1476,7 @@ gtag('config', 'G-0JHCW4E0ET');
             }
             sigRenderIdeas();
             document.getElementById('storyOutput').style.display = 'block';
+            document.getElementById('storyOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function sigCopyText(text, btn, label) {
