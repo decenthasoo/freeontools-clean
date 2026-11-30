@@ -7,25 +7,25 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Schema Markup Generator — Free Online Tool | FreeonTools</title>
+<title>Schema Markup Generator — Free JSON-LD Tool | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/schema-markup-generator">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online schema markup generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free schema markup generator: build valid JSON-LD for Article, Recipe, FAQ, Product and 8 more types — no signup, right in your browser." name="description"/>
 <meta content="schema markup generator, json ld schema markup generator, schema markup generator tool, merkle schema markup generator, article schema markup generator, faq schema markup generator" name="keywords"/>
 <meta content="index, follow" name="robots">
 <!-- Open Graph Tags -->
-<meta content="Schema Markup Generator — Free Online Tool | FreeonTools" property="og:title">
-<meta content="Free online schema markup generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="Schema Markup Generator — Free JSON-LD Tool | FreeonTools" property="og:title">
+<meta content="Free schema markup generator: build valid JSON-LD for Article, Recipe, FAQ, Product and 8 more types — no signup, right in your browser." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/schema-markup-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
-<meta content="Schema Markup Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online schema markup generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Schema Markup Generator — Free JSON-LD Tool | FreeonTools" name="twitter:title"/>
+<meta content="Free schema markup generator: build valid JSON-LD for Article, Recipe, FAQ, Product and 8 more types — no signup, right in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -89,6 +89,87 @@
       "position": 2,
       "name": "Schema Markup Generator",
       "item": "https://www.freeontools.com/schema-markup-generator"
+    }
+  ]
+}
+</script>
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ schema markup generator free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with no signup, and the code runs in your browser, so nothing you type is uploaded to a server. No usage limits apply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which schema types can I generate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eleven types work end to end: Article, Event, FAQ, How-to, Job Posting, Local Business, Organization, Person, Product, Video, and Breadcrumb. FreeonTools’ schema markup generator checks each type’s required fields first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does schema markup guarantee rich results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Valid markup makes a page eligible for rich results, but Google decides what to show. Markup that does not match the visible page can cost a site its rich results entirely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I paste the JSON-LD code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the whole script block of type application/ld+json into the page’s head, or anywhere in the body. FreeonTools’ schema markup generator writes JSON-LD, the format Google recommends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test the markup after adding it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the block into Google’s Rich Results Test. FreeonTools’ schema markup generator output passed as valid JSON for the article example above. See the result in context with FreeonTools’ SERP preview tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does schema markup improve my Google ranking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. Google has said structured data is not a general ranking factor. What FreeonTools’ schema markup generator does is make a page eligible for rich results — review stars, prices, breadcrumbs — which can earn more clicks from the same ranking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between JSON-LD, Microdata and RDFa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All three carry the same schema.org vocabulary. JSON-LD is one script block apart from the visible HTML, which is why Google recommends it and why FreeonTools’ schema markup generator writes it. Microdata and RDFa weave attributes into the page HTML, so a layout change can break the markup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many schema types can one page have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As many as describe what is really on the page — for example Organization, BreadcrumbList and Product on one product page. Generate each block with FreeonTools’ schema markup generator, or combine them into one block with an @graph array."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ schema markup generator support Recipe markup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Recipe, add the name, times, servings, ingredients and steps, and FreeonTools’ schema markup generator writes Recipe JSON-LD that Google can show as a recipe rich result with cook time and ingredients."
+      }
     }
   ]
 }
@@ -157,7 +238,7 @@
             color: #666;
             float: right;
         }
-        .image-url-group, .breadcrumb-item, .faq-group, .supply-tool-group {
+        .image-url-group, .breadcrumb-item, .faq-group, .supply-tool-group, .recipe-ingredient-group, .recipe-step-group {
             position: relative;
             margin-bottom: 10px;
         }
@@ -214,6 +295,24 @@
         .invalid {
             border-color: #dc3545 !important;
         }
+        .wrap-toggle {
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+        .wrap-toggle input {
+            width: auto;
+            margin: 0;
+        }
+        .ft-note {
+            color: #64748b;
+            font-size: 13px;
+            margin: 4px 0 16px;
+        }
         .breadcrumb-container, .date-time-group, .location-group, .salary-group {
             display: flex;
             flex-direction: column;
@@ -224,6 +323,7 @@
             justify-content: flex-end;
             gap: 10px;
             margin-bottom: 10px;
+            flex-wrap: wrap;
         }
         .copy-btn, .clear-btn {
             padding: 8px 15px;
@@ -753,7 +853,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Schema Markup Generator
    </h1>
-<p>Build valid JSON-LD structured data — pick a type, fill the form, copy the code.</p>
+<p>Build valid JSON-LD structured data — twelve types from Article to Recipe. Pick a type, fill the form, copy the code.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
@@ -795,6 +895,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <option value="Product">
        Product
       </option>
+<option value="Recipe">
+       Recipe
+      </option>
 <option value="Video">
        Video
       </option>
@@ -807,6 +910,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="output-section">
 <div class="output-controls">
+<label class="wrap-toggle"><input type="checkbox" id="wrapScript" checked> Wrap in &lt;script&gt; tags</label>
 <button class="clear-btn" onclick="clearOutput()">
        Clear
       </button>
@@ -1473,6 +1577,72 @@ gtag('config', 'G-0JHCW4E0ET');
                         <label>Number of Reviews</label>
                         <input type="number" id="productReviewCount" min="0">
                     </div>`;
+            } else if (schema === 'Recipe') {
+                html = `
+                    <div class="form-group">
+                        <label>Recipe Name:</label>
+                        <input type="text" id="recipeName">
+                    </div>
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <textarea id="recipeDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL:</label>
+                        <input type="url" id="recipeImage">
+                    </div>
+                    <div class="form-group">
+                        <label>Author Name:</label>
+                        <input type="text" id="recipeAuthor">
+                    </div>
+                    <div class="form-group">
+                        <label>Date Published:</label>
+                        <input type="date" id="recipeDatePublished">
+                    </div>
+                    <div class="form-group">
+                        <label>Prep Time (e.g. PT15M):</label>
+                        <input type="text" id="recipePrepTime" placeholder="PT15M">
+                    </div>
+                    <div class="form-group">
+                        <label>Cook Time (e.g. PT30M):</label>
+                        <input type="text" id="recipeCookTime" placeholder="PT30M">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Time (e.g. PT45M):</label>
+                        <input type="text" id="recipeTotalTime" placeholder="PT45M">
+                    </div>
+                    <div class="form-group">
+                        <label>Servings:</label>
+                        <input type="text" id="recipeYield" placeholder="4 servings">
+                    </div>
+                    <div class="form-group">
+                        <label>Category:</label>
+                        <input type="text" id="recipeCategory" placeholder="Dessert">
+                    </div>
+                    <div class="form-group">
+                        <label>Cuisine:</label>
+                        <input type="text" id="recipeCuisine" placeholder="Italian">
+                    </div>
+                    <div class="form-group">
+                        <label>Ingredients:</label>
+                        <div id="recipeIngredientsList">
+                            <div class="recipe-ingredient-group">
+                                <input type="text" class="recipeIngredient" placeholder="Ingredient #1">
+                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-btn" onclick="addRecipeIngredient()">Add Ingredient</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Instructions:</label>
+                        <div id="recipeStepsList">
+                            <div class="recipe-step-group">
+                                <input type="text" class="recipeStep" placeholder="Step #1">
+                                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">×</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-btn" onclick="addRecipeStep()">Add Step</button>
+                    </div>`;
             } else if (schema === 'Video') {
                 html = `
                     <div class="form-group">
@@ -1668,6 +1838,32 @@ gtag('config', 'G-0JHCW4E0ET');
                 <button class="remove-btn" onclick="this.parentElementSSD.remove()">×</button>`;
         // DOM element manipulation
             document.getElementById('stepsList').appendChild(div);
+        }
+
+        // Function: addRecipeIngredient
+        let recipeIngredientCount = 1;
+        function addRecipeIngredient() {
+            recipeIngredientCount++;
+            const div = document.createElement('div');
+            div.className = 'recipe-ingredient-group';
+            div.innerHTML = `
+                <input type="text" placeholder="Ingredient #${recipeIngredientCount}" class="recipeIngredient">
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">×</button>`;
+        // DOM element manipulation
+            document.getElementById('recipeIngredientsList').appendChild(div);
+        }
+
+        // Function: addRecipeStep
+        let recipeStepCount = 1;
+        function addRecipeStep() {
+            recipeStepCount++;
+            const div = document.createElement('div');
+            div.className = 'recipe-step-group';
+            div.innerHTML = `
+                <input type="text" placeholder="Step #${recipeStepCount}" class="recipeStep">
+                <button type="button" class="remove-btn" onclick="this.parentElement.remove()">×</button>`;
+        // DOM element manipulation
+            document.getElementById('recipeStepsList').appendChild(div);
         }
 
         // Schema Generation
@@ -2308,6 +2504,52 @@ gtag('config', 'G-0JHCW4E0ET');
                             "reviewCount": reviewCount
                         };
                     }
+                } else if (schemaType === 'Recipe') {
+                    const recipeName = document.getElementById('recipeName').value;
+                    const recipeDescription = document.getElementById('recipeDescription').value;
+                    const recipeImage = document.getElementById('recipeImage').value;
+                    const recipeAuthor = document.getElementById('recipeAuthor').value;
+                    const recipeDatePublished = document.getElementById('recipeDatePublished').value;
+                    const recipePrepTime = document.getElementById('recipePrepTime').value;
+                    const recipeCookTime = document.getElementById('recipeCookTime').value;
+                    const recipeTotalTime = document.getElementById('recipeTotalTime').value;
+                    const recipeYield = document.getElementById('recipeYield').value;
+                    const recipeCategory = document.getElementById('recipeCategory').value;
+                    const recipeCuisine = document.getElementById('recipeCuisine').value;
+                    const recipeIngredients = Array.from(document.querySelectorAll('.recipeIngredient')).map(i => i.value.trim()).filter(v => v);
+                    const recipeSteps = Array.from(document.querySelectorAll('.recipeStep')).map(i => i.value.trim()).filter(v => v);
+
+                    if (!recipeName.trim()) {
+                        showError('Recipe Name is required');
+                        document.getElementById('recipeName').classList.add('invalid');
+                        return;
+                    }
+
+                    schema["@type"] = "Recipe";
+                    schema.name = recipeName;
+                    if (recipeDescription) schema.description = recipeDescription;
+                    if (recipeImage && validateURL(recipeImage)) schema.image = recipeImage;
+                    if (recipeAuthor) {
+                        schema.author = {
+                            "@type": "Person",
+                            "name": recipeAuthor
+                        };
+                    }
+                    if (recipeDatePublished) schema.datePublished = recipeDatePublished;
+                    if (recipePrepTime) schema.prepTime = recipePrepTime;
+                    if (recipeCookTime) schema.cookTime = recipeCookTime;
+                    if (recipeTotalTime) schema.totalTime = recipeTotalTime;
+                    if (recipeYield) schema.recipeYield = recipeYield;
+                    if (recipeCategory) schema.recipeCategory = recipeCategory;
+                    if (recipeCuisine) schema.recipeCuisine = recipeCuisine;
+                    if (recipeIngredients.length > 0) schema.recipeIngredient = recipeIngredients;
+                    if (recipeSteps.length > 0) {
+                        schema.recipeInstructions = recipeSteps.map((stepText, index) => ({
+                            "@type": "HowToStep",
+                            "position": index + 1,
+                            "text": stepText
+                        }));
+                    }
                 } else if (schemaType === 'Video') {
         // DOM element manipulation
                     const nameInput = document.getElementById('videoName');
@@ -2410,7 +2652,9 @@ gtag('config', 'G-0JHCW4E0ET');
                 });
 
         // DOM element manipulation
-                document.getElementById('output').textContent = JSON.stringify(schema, null, 2);
+                const schemaJson = JSON.stringify(schema, null, 2);
+                const wrapChecked = document.getElementById('wrapScript') && document.getElementById('wrapScript').checked;
+                document.getElementById('output').textContent = wrapChecked ? '<script type="application/ld+json">\n' + schemaJson + '\n<\/script>' : schemaJson;
             } catch (error) {
                 showError('Error generating schema: ' + error.message);
                 console.error(error);
@@ -2474,8 +2718,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Schema Markup Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Eleven working types, from Article to Video</h3>
-            <p>FreeonTools’ schema markup generator builds Article, Event, FAQ, How-to, Job Posting, Local Business, Organization, Person, Product, Video, and Breadcrumb markup, showing only the fields each type needs.</p>
+            <h3><i class="fas fa-bolt"></i> Twelve working types, including Recipe</h3>
+            <p>FreeonTools’ schema markup generator builds Article, Event, FAQ, How-to, Job Posting, Local Business, Organization, Person, Product, Recipe, Video, and Breadcrumb markup, showing only the fields each type needs.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> JSON-LD, the format Google recommends</h3>
@@ -2491,7 +2735,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Copy, clear, and start the next page</h3>
-            <p>One click copies the finished block, and Clear empties the form for the next page. FreeonTools’ schema markup generator keeps everything in the browser.</p>
+            <p>One click copies the finished block — tick Wrap in script tags and FreeonTools’ schema markup generator copies the block ready to paste — and Clear empties the form for the next page. FreeonTools’ schema markup generator keeps everything in the browser.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, no signup, no code to learn</h3>
@@ -2506,10 +2750,10 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Choose Your Schema Type: pick the content you are marking up — Article, Event, FAQ, or Local Business.</span></li>
                 <li><span class="sp-step-num">2</span><span>Fill in the Details: answer the fields the form shows.</span></li>
-                <li><span class="sp-step-num">3</span><span>Generate the Markup: hit Generate Schema and read the JSON-LD block below the form.</span></li>
+                <li><span class="sp-step-num">3</span><span>Generate the Markup: hit Generate Schema and read the JSON-LD block below the form. Tick Wrap in script tags first if you want the block ready to paste.</span></li>
                 <li><span class="sp-step-num">4</span><span>Copy the Code: use the Copy Code button to take the whole block.</span></li>
                 <li><span class="sp-step-num">5</span><span>Add to Your Website: paste the block into the page’s HTML, in the head or the body.</span></li>
-                <li><span class="sp-step-num">6</span><span>Test Your Markup: paste the block into Google’s Rich Results Test and fix anything flagged.</span></li>
+                <li><span class="sp-step-num">6</span><span>Test Your Markup: paste the block into Google’s Rich Results Test and fix anything flagged. Check the Schema Markup Validator too, and check your theme or SEO plugin does not already output the same type — two conflicting blocks can cost a page its rich results.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -2648,8 +2892,8 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Schema Markup Generator</h2>
-            <p>Customize Schema Markup Generator using built-in options such as Select Schema Type, Article, Breadcrumb, Event to match your exact task without switching tools.</p>
-            <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
+            <p>Customize Schema Markup Generator using built-in options such as Select Schema Type, Article, Recipe, Breadcrumb, Event to match your exact task without switching tools.</p>
+            <p>FreeonTools’ schema markup generator only writes the values you type, so the markup matches what visitors see on the page — marking up content that is not on the page can cost a site its rich results.</p>
         </div>
     </section>
 
@@ -2731,7 +2975,40 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Paste the block into Google’s Rich Results Test. FreeonTools’ schema markup generator output passed as valid JSON for the article example above. See the result in context with <a href="https://www.freeontools.com/serp-preview-tool">FreeonTools’ SERP preview tool</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does schema markup improve my Google ranking?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not directly. Google has said structured data is not a general ranking factor. What FreeonTools’ schema markup generator does is make a page eligible for rich results — review stars, prices, breadcrumbs — which can earn more clicks from the same ranking.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between JSON-LD, Microdata and RDFa?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">All three carry the same schema.org vocabulary. JSON-LD is one script block apart from the visible HTML, which is why Google recommends it and why FreeonTools’ schema markup generator writes it. Microdata and RDFa weave attributes into the page HTML, so a layout change can break the markup.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many schema types can one page have?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">As many as describe what is really on the page — for example Organization, BreadcrumbList and Product on one product page. Generate each block with FreeonTools’ schema markup generator, or combine them into one block with an @graph array.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ schema markup generator support Recipe markup?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick Recipe, add the name, times, servings, ingredients and steps, and FreeonTools’ schema markup generator writes Recipe JSON-LD that Google can show as a recipe rich result with cook time and ingredients.</div>
+        </div>
     </section>
+
+
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Sources: Google’s rich-result gallery and the August 2023 FAQ rich-result change; the Recipe type and its fields follow schema.org.</p>
+    <p class="ft-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

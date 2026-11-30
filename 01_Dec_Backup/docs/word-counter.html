@@ -1,0 +1,2800 @@
+<!-- HTML5 document declaration -->
+<!DOCTYPE html>
+
+<!-- HTML root element -->
+<html lang="en">
+<head>
+<!-- Character encoding and responsive viewport -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Word Counter Online Free — Words &amp; Characters | FreeonTools</title>
+<link rel="canonical" href="https://www.freeontools.com/word-counter">
+<link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
+<link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/style.css" rel="stylesheet"/>
+<meta content="Count words, characters, sentences and paragraphs free with FreeonTools’ Word Counter. Live reading and speaking time, keyword density, no signup." name="description"/>
+<meta content="word counter online free, word counter for writers, word density counter, word counter" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Word Counter Online Free — Words &amp; Characters | FreeonTools" property="og:title"/>
+<meta content="Count words, characters, sentences and paragraphs free with FreeonTools’ Word Counter. Live reading and speaking time, keyword density, no signup." property="og:description">
+<meta content="https://www.freeontools.com/word-counter" property="og:url">
+<meta content="website" property="og:type"/>
+<meta content="freeontools" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Word Counter Online Free — Words &amp; Characters | FreeonTools" name="twitter:title"/>
+<meta content="Count words, characters, sentences and paragraphs free with FreeonTools’ Word Counter. Live reading and speaking time, keyword density, no signup." name="twitter:description"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "freeontools", "url": "https://www.freeontools.com", "logo": "https://www.freeontools.com/images/logo.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Word Counter", "operatingSystem": "Web Browser", "applicationCategory": "WebApplication", "url": "https://www.freeontools.com/word-counter", "offers": {"@type": "Offer", "price": 0.0, "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.freeontools.com/"}, {"@type": "ListItem", "position": 2, "name": "Text & Content Tools", "item": "https://www.freeontools.com/#cat-text"}, {"@type": "ListItem", "position": 3, "name": "Word Counter", "item": "https://www.freeontools.com/word-counter"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the word counter count characters without spaces?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — it works as a character counter too. Characters counts your text with spaces included, and Characters (No Spaces) counts the same text with every space removed."}}, {"@type": "Question", "name": "How is reading time calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Reading time divides your word count by 200 words per minute and rounds up to the nearest minute. A 30-word sample reads as 1 minute; a 201-word draft reads as 2 minutes."}}, {"@type": "Question", "name": "Is my text saved or sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. This word counter online free does all its counting in your browser with JavaScript, so your text stays on your device. Nothing is uploaded, logged or saved."}}, {"@type": "Question", "name": "Is there a word limit or signup required?", "acceptedAnswer": {"@type": "Answer", "text": "No. No signup, no login, no word cap — paste a short caption or a full multi-thousand-word article and the counts still update live."}}, {"@type": "Question", "name": "How many words are on a page?", "acceptedAnswer": {"@type": "Answer", "text": "About 250 words for a double-spaced page and about 500 for a single-spaced page, in the usual academic format. FreeonTools’ Word Counter counts your words — paste the page in and read the Words card."}}, {"@type": "Question", "name": "How long does it take to read 1,000 words?", "acceptedAnswer": {"@type": "Answer", "text": "About 5 minutes at 200 words a minute, which is FreeonTools’ Word Counter’s default reading speed. At 250 words a minute it is 4 minutes. Change the reading speed above to see the time at your pace."}}, {"@type": "Question", "name": "When do I use characters with spaces and when without?", "acceptedAnswer": {"@type": "Answer", "text": "Use characters with spaces for X posts, text messages, meta descriptions and most form fields, since the platform counts every character. Use characters without spaces for a translation quote or when an academic rule asks for it. FreeonTools’ Word Counter shows both figures side by side."}}, {"@type": "Question", "name": "How do I count words without citations?", "acceptedAnswer": {"@type": "Answer", "text": "Tick “Leave out in-text citations” above the results and FreeonTools’ Word Counter removes references like (Smith, 2020) and [12] before it counts, then shows how many it left out. It matches patterns, not meaning, so a bracket such as (Figure 2019 data) can be removed by mistake. Paste only the body of your essay — a reference list is still counted."}}, {"@type": "Question", "name": "How many words is a 5-minute speech?", "acceptedAnswer": {"@type": "Answer", "text": "About 650 words at 130 words a minute, which is FreeonTools’ Word Counter’s default speaking speed. Type your minutes into the speech planner above and FreeonTools’ Word Counter works out the words for your talk at your speed."}}]}</script>
+
+
+
+<style>
+        /* Reset default styles */
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+
+
+
+        .input-section {
+            margin-bottom: 20px;
+        }
+
+
+
+        button {
+            background-color: #f28c38;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            white-space: nowrap; /* Prevent button text from wrapping */
+        }
+
+        button:hover {
+            background-color: #d6772e;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 1.1rem;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .stat-card p {
+            font-size: 1.5rem;
+            color: #f28c38;
+            font-weight: 600;
+        }
+
+        .keyword-density {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 8px;
+        }
+
+        .keyword-density.active {
+            display: block;
+        }
+
+        .keyword-density h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .keyword-density ul {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .keyword-density li {
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        /* Responsive media queries */
+        @media (max-width: 768px) {
+
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+
+            button {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+        }
+
+        /* Responsive media queries */
+        @media (max-width: 480px) {
+
+            .stat-card p {
+                font-size: 1.2rem;
+            }
+
+
+            button {
+                padding: 6px 12px; /* Slightly smaller padding for mobile */
+                font-size: 0.8rem; /* Smaller font for mobile */
+            }
+
+        }
+  
+        /* Smallpdf-inspired internal tool page layout (FreeonTools Orange Theme) */
+        .sp-page {
+            max-width: 1136px;
+            margin: 0 auto;
+            padding: 16px 20px 48px;
+        }
+        .sp-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .sp-breadcrumb a {
+            color: #64748b;
+            text-decoration: none;
+        }
+        .sp-breadcrumb a:hover {
+            color: #ea580c;
+        }
+        .sp-hero-title {
+            text-align: center;
+            font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 22px;
+        }
+        .sp-workspace-shell {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-top: 4px solid #f28c38;
+            border-radius: 14px;
+            padding: 26px 28px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            margin-bottom: 32px;
+        }
+        .sp-workspace-inner textarea {
+            width: 100%;
+            min-height: 220px;
+            padding: 16px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.65;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+        .sp-workspace-inner textarea:focus {
+            background-color: #ffffff;
+            border-color: #f28c38;
+            box-shadow: 0 0 0 3px rgba(242, 140, 56, 0.15);
+        }
+        .sp-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 16px 0 22px;
+        }
+        .sp-actions-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .sp-btn-primary {
+            background-color: #f28c38 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            padding: 10px 22px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 6px rgba(242, 140, 56, 0.25);
+        }
+        .sp-btn-primary:hover,
+        .sp-btn-primary:focus {
+            background-color: #ea580c !important;
+        }
+        .sp-btn-secondary {
+            background-color: #ffffff !important;
+            color: #334155 !important;
+            border: 1px solid #cbd5e1 !important;
+            font-weight: 500;
+            padding: 10px 16px !important;
+            border-radius: 8px !important;
+        }
+        .sp-btn-secondary:hover,
+        .sp-btn-secondary:focus {
+            background-color: #fff7ed !important;
+            border-color: #f28c38 !important;
+            color: #ea580c !important;
+        }
+        .sp-workspace-inner .stat-card {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 10px !important;
+            padding: 16px 14px !important;
+        }
+        .sp-workspace-inner .stat-card h3 {
+            font-size: 0.85rem !important;
+            font-weight: 600 !important;
+            color: #64748b !important;
+            margin-bottom: 4px;
+        }
+        .sp-workspace-inner .stat-card p {
+            font-size: 1.6rem !important;
+            font-weight: 700 !important;
+            color: #ea580c !important;
+            font-variant-numeric: tabular-nums;
+        }
+        .sp-summary-strip {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 28px;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 32px;
+        }
+        .sp-summary-text {
+            font-size: 1rem;
+            color: #334155;
+            line-height: 1.65;
+        }
+        .sp-trust-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sp-trust-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.94rem;
+            color: #1e293b;
+            font-weight: 500;
+        }
+        .sp-trust-list li i {
+            color: #16a34a;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .sp-features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+        .sp-feature-item {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px 22px;
+        }
+        .sp-feature-item h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        .sp-feature-item h3 i {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #fff7ed;
+            color: #ea580c;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .sp-feature-item p {
+            font-size: 0.92rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+        .sp-howto-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+            margin-bottom: 44px;
+        }
+        .sp-howto-left {
+            padding: 32px;
+        }
+        .sp-howto-left h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+        }
+        .sp-steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .sp-steps-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+        .sp-step-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #fff7ed;
+            color: #ea580c;
+            border: 1px solid #fed7aa;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .sp-howto-right {
+            background: #fff7ed;
+            padding: 32px;
+            border-left: 1px solid #fed7aa;
+        }
+        .sp-howto-right h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #9a3412;
+            margin-bottom: 14px;
+        }
+        .sp-ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+        .sp-ref-table th, .sp-ref-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: left;
+        }
+        .sp-ref-table th {
+            background: #ffedd5;
+            color: #9a3412;
+            font-weight: 600;
+        }
+        .wc-settings{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 20px;padding:14px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;}
+        .wc-speed{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;color:#334155;}
+        .wc-speed select,.wc-speed input[type="number"]{padding:8px 10px;border:1.5px solid #e2e8f0;border-radius:8px;background:#fff;color:#0f172a;font-family:inherit;font-size:.92rem;}
+        .wc-speed input[type="number"]{width:120px;}
+        .wc-check{display:flex;align-items:center;gap:8px;font-size:.92rem;color:#334155;cursor:pointer;}
+        .wc-check input{width:16px;height:16px;accent-color:#f28c38;}
+        .wc-cite-note{flex:1 1 100%;font-size:.85rem;color:#64748b;margin:0;}
+        .wc-panel{margin-top:20px;padding:15px;background:#f8f8f8;border-radius:8px;}
+        .wc-panel h3{font-size:1.2rem;margin-bottom:10px;}
+        .wc-limit-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;}
+        @media (max-width: 600px) {
+            #limit-checker .wc-limit-row{flex-direction:column;gap:10px;}
+            #limit-checker .wc-limit-row .wc-speed{width:100%;}
+            #limit-checker .wc-limit-row .wc-speed select,
+            #limit-checker .wc-limit-row .wc-speed input[type="number"]{flex:1;min-width:0;max-width:100%;}
+            #limit-checker .wc-limit-row .wc-speed input[type="number"]{width:auto;}
+        }
+        .wc-limit-bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:8px;}
+        .wc-limit-fill{height:100%;width:0%;background:#f28c38;border-radius:999px;transition:width .2s;}
+        .wc-limit-fill.over{background:#dc2626;}
+        .wc-limit-status{font-size:.92rem;color:#475569;margin:0;}
+        .wc-note{font-size:13px;color:#64748b;line-height:1.6;text-align:left;max-width:820px;margin:0 auto 8px;}
+        .sp-faq-section {
+            max-width: 780px;
+            margin: 0 auto 44px;
+        }
+        .sp-faq-section h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+        }
+        .sp-faq-item {
+            border-bottom: 1px solid #e5e7eb;
+            background: #ffffff;
+            padding: 0 18px;
+        }
+        .sp-faq-item:first-of-type {
+            border-top: 1px solid #e5e7eb;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .sp-faq-item:last-of-type {
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+        .sp-faq-btn {
+            width: 100%;
+            background: transparent !important;
+            color: #111827 !important;
+            padding: 16px 0 !important;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            white-space: normal !important;
+        }
+        .sp-faq-btn:hover {
+            background: transparent !important;
+            color: #ea580c !important;
+        }
+        .sp-faq-ans {
+            display: none;
+            padding-bottom: 16px;
+            font-size: 0.94rem;
+            color: #475569;
+            line-height: 1.65;
+        }
+        .sp-faq-item.open .sp-faq-ans {
+            display: block;
+        }
+        .sp-related-box {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .sp-related-box h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 14px;
+        }
+        .sp-related-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .sp-related-pills a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #1e293b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .sp-related-pills a:hover {
+            border-color: #f28c38;
+            color: #ea580c;
+            background: #fff7ed;
+        }
+        @media (max-width: 768px) {
+            .sp-summary-strip, .sp-features-grid, .sp-howto-card {
+                grid-template-columns: 1fr;
+            }
+            .sp-howto-right {
+                border-left: none;
+                border-top: 1px solid #fed7aa;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* Dark Mode support */
+        [data-theme="dark"] .sp-hero-title,
+        [data-theme="dark"] .sp-feature-item h3,
+        [data-theme="dark"] .sp-howto-left h2,
+        [data-theme="dark"] .sp-faq-section h2,
+        [data-theme="dark"] .sp-faq-btn,
+        [data-theme="dark"] .sp-related-box h2 { color: #f1f5f9 !important; }
+        [data-theme="dark"] .sp-workspace-inner,
+        [data-theme="dark"] .sp-howto-card,
+        [data-theme="dark"] .sp-faq-item,
+        [data-theme="dark"] .sp-summary-strip,
+        [data-theme="dark"] .sp-feature-item,
+        [data-theme="dark"] .sp-related-box { background: #1e293b !important; border-color: #334155 !important; }
+        [data-theme="dark"] .sp-summary-text,
+        [data-theme="dark"] .sp-trust-list li,
+        [data-theme="dark"] .sp-feature-item p,
+        [data-theme="dark"] .sp-steps-list li,
+        [data-theme="dark"] .sp-faq-ans { color: #cbd5e1 !important; }
+        [data-theme="dark"] .sp-howto-right { background: #0f172a !important; border-color: #334155 !important; }
+        [data-theme="dark"] .sp-ref-table { background: #1e293b; color: #e2e8f0; }
+        [data-theme="dark"] .sp-ref-table th { background: #334155; color: #fb923c; }
+        [data-theme="dark"] .sp-related-pills a { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+
+
+        /* Blog Articles 3-card row (Smallpdf-style) */
+        .sp-blog-section {
+            margin-bottom: 40px;
+        }
+        .sp-blog-section h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 24px;
+        }
+        .sp-blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+        .sp-blog-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .sp-blog-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+        .sp-blog-thumb {
+            height: 150px;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ea580c;
+            font-size: 2.5rem;
+        }
+        .sp-blog-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .sp-blog-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #ea580c;
+        }
+        .sp-blog-body h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.35;
+        }
+        .sp-blog-body p {
+            font-size: 0.88rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        .sp-blog-more {
+            text-align: center;
+        }
+        .sp-blog-more a {
+            color: #ea580c;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: underline;
+        }
+
+        /* Interactive Rating Bar (Smallpdf-style) */
+        .sp-rating-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 24px 0;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        .sp-rating-bar span.sp-rate-label {
+            font-weight: 600;
+            color: #111827;
+            font-size: 1rem;
+        }
+        .sp-stars {
+            display: inline-flex;
+            gap: 6px;
+        }
+        .sp-star-btn {
+            background: transparent !important;
+            color: #f59e0b !important;
+            padding: 4px !important;
+            font-size: 1.25rem !important;
+            min-height: auto !important;
+        }
+        .sp-rate-msg {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Categorized Related Tools Matrix (Smallpdf-style) */
+        .sp-matrix-section {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .sp-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .sp-matrix-col h3 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+        .sp-matrix-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .sp-matrix-col a {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #1e293b;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+        .sp-matrix-col a:hover {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+        .sp-matrix-col a.active-tool {
+            background: #ffedd5;
+            color: #c2410c;
+            font-weight: 600;
+        }
+        .sp-mini-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .ic-text { background: #4f46e5; }
+        .ic-seo { background: #ea580c; }
+        .ic-dev { background: #0284c7; }
+        .ic-prod { background: #059669; }
+        @media (max-width: 900px) {
+            .sp-blog-grid { grid-template-columns: 1fr; }
+            .sp-matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+            .sp-matrix-grid { grid-template-columns: 1fr; }
+        }
+
+
+        /* Ultra-clean minimalist polish */
+        body {
+            background-color: #ffffff !important;
+        }
+        [data-theme="dark"] body {
+            background-color: #0b1120 !important;
+        }
+        .sp-page {
+            max-width: 1060px !important;
+            padding: 20px 24px 56px !important;
+        }
+        .sp-hero-title {
+            font-size: clamp(1.85rem, 3.2vw, 2.4rem) !important;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px !important;
+        }
+        .sp-workspace-shell {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-top: 3px solid #f28c38 !important;
+            border-radius: 16px !important;
+            padding: 28px !important;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05) !important;
+            margin-bottom: 40px !important;
+        }
+        .sp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: inherit;
+            font-size: 0.9rem !important;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .sp-btn-primary {
+            background-color: #f28c38 !important;
+            color: #ffffff !important;
+            border: 1px solid #f28c38 !important;
+            font-weight: 600 !important;
+            padding: 11px 22px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 6px rgba(242, 140, 56, 0.25);
+        }
+        .sp-btn-primary:hover,
+        .sp-btn-primary:focus {
+            background-color: #ea580c !important;
+            border-color: #ea580c !important;
+            color: #ffffff !important;
+        }
+        body.sp-clean-page .sp-workspace-shell button.sp-btn-secondary {
+            background-color: #f28c38 !important;
+            color: #ffffff !important;
+            border: 1px solid #f28c38 !important;
+            font-weight: 600 !important;
+            padding: 11px 18px !important;
+            border-radius: 8px !important;
+            box-shadow: 0 2px 6px rgba(242, 140, 56, 0.22) !important;
+        }
+        body.sp-clean-page .sp-workspace-shell button.sp-btn-secondary:hover,
+        body.sp-clean-page .sp-workspace-shell button.sp-btn-secondary:focus {
+            background-color: #ea580c !important;
+            border-color: #ea580c !important;
+            color: #ffffff !important;
+        }
+        .sp-workspace-inner .stats {
+            gap: 14px !important;
+            margin-bottom: 0 !important;
+        }
+        .sp-workspace-inner .stat-card {
+            background: #f8fafc !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 10px !important;
+            padding: 16px 12px !important;
+        }
+        .sp-workspace-inner .stat-card h3 {
+            font-size: 0.78rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b !important;
+            margin-bottom: 6px !important;
+        }
+        .sp-workspace-inner .stat-card p {
+            font-size: 1.65rem !important;
+            color: #ea580c !important;
+        }
+        /* Airy borderless summary & features (no box clutter) */
+        .sp-summary-strip {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            border-radius: 0 !important;
+            padding: 8px 4px 36px !important;
+            margin-bottom: 44px !important;
+        }
+        .sp-features-grid {
+            gap: 32px 44px !important;
+            margin-bottom: 48px !important;
+        }
+        .sp-feature-item {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+        }
+        .sp-howto-card {
+            border-color: #e5e7eb !important;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04) !important;
+            margin-bottom: 52px !important;
+        }
+        .sp-howto-right {
+            background: #fffaf5 !important;
+            border-left-color: #ffedd5 !important;
+        }
+        .sp-faq-section {
+            max-width: 760px !important;
+            margin: 0 auto 48px !important;
+        }
+        .sp-faq-item {
+            background: transparent !important;
+            padding: 0 4px !important;
+            border-radius: 0 !important;
+        }
+        .sp-matrix-section {
+            background: #f8fafc !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 14px !important;
+            padding: 28px 32px !important;
+        }
+
+
+        /* Smallpdf-exact clean white matrix & 5-column footer */
+        body.sp-clean-page {
+            background-color: #ffffff !important;
+            color: #111827 !important;
+        }
+        body.sp-clean-page .sp-matrix-section {
+            background: #ffffff !important;
+            border: none !important;
+            border-top: 1px solid #eceef2 !important;
+            border-radius: 0 !important;
+            padding: 40px 4px 12px !important;
+            margin-top: 12px !important;
+        }
+        body.sp-clean-page .sp-matrix-col h3 {
+            font-size: 0.8rem !important;
+            font-weight: 600 !important;
+            color: #6b7280 !important;
+            text-transform: none !important;
+            letter-spacing: 0 !important;
+            margin-bottom: 12px !important;
+            text-align: left !important;
+        }
+        body.sp-clean-page .sp-matrix-col a {
+            padding: 6px 8px !important;
+            font-size: 0.9rem !important;
+            color: #1f2937 !important;
+        }
+        .sp-footer {
+            width: 100%;
+            background: #ffffff;
+            border-top: 1px solid #eceef2;
+            margin-top: 40px;
+            color: #4b5563;
+        }
+        .sp-footer-main {
+            max-width: 1136px;
+            margin: 0 auto;
+            padding: 48px 24px 40px;
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr);
+            gap: 32px;
+        }
+        .sp-footer-brand img {
+            height: 34px;
+            width: auto;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .sp-footer-brand p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.55;
+            max-width: 240px;
+            text-align: left !important;
+        }
+        .sp-footer-col h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 14px;
+            text-align: left !important;
+        }
+        .sp-footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sp-footer-col a {
+            color: #4b5563;
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.15s;
+        }
+        .sp-footer-col a:hover {
+            color: #ea580c;
+        }
+        .sp-footer-social-bar {
+            border-top: 1px solid #eceef2;
+            background: #ffffff;
+        }
+        .sp-footer-social-inner {
+            max-width: 1136px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .sp-social-links {
+            display: flex;
+            gap: 14px;
+        }
+        .sp-social-links a {
+            color: #374151;
+            font-size: 1.05rem;
+            text-decoration: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+        }
+        .sp-social-links a:hover {
+            color: #ea580c;
+            background: #fff7ed;
+        }
+        .sp-footer-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .sp-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #374151;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+        .sp-badge-pill i {
+            color: #16a34a;
+        }
+        .sp-footer-legal-bar {
+            background: #f8fafc;
+            border-top: 1px solid #eceef2;
+        }
+        .sp-footer-legal-inner {
+            max-width: 1136px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: #6b7280;
+        }
+        .sp-legal-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .sp-legal-links a {
+            color: #4b5563;
+            text-decoration: none;
+        }
+        .sp-legal-links a:hover {
+            color: #ea580c;
+        }
+        @media (max-width: 900px) {
+            .sp-footer-main {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 520px) {
+            .sp-footer-main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Generous Smallpdf-grade vertical spacing & snug top rhythm */
+        html:not([data-theme="dark"]),
+        html:not([data-theme="dark"]) body.sp-clean-page {
+            background-color: #ffffff !important;
+        }
+        body.sp-clean-page {
+            padding-top: 64px !important;
+        }
+        body.sp-clean-page .sp-page {
+            max-width: 1120px !important;
+            padding: 4px 24px 24px !important;
+        }
+        body.sp-clean-page .sp-breadcrumb {
+            margin-top: 0 !important;
+            margin-bottom: 4px !important;
+        }
+        body.sp-clean-page .sp-hero-title {
+            margin-top: 2px !important;
+            margin-bottom: 14px !important;
+        }
+        body.sp-clean-page .sp-workspace-shell {
+            padding: 32px !important;
+            margin-bottom: 56px !important;
+        }
+        body.sp-clean-page .sp-actions-row {
+            margin: 20px 0 26px !important;
+        }
+        body.sp-clean-page .sp-summary-strip {
+            gap: 40px !important;
+            padding: 0 4px 48px !important;
+            margin-bottom: 56px !important;
+        }
+        body.sp-clean-page .sp-features-grid {
+            gap: 40px 56px !important;
+            margin-bottom: 64px !important;
+        }
+        body.sp-clean-page .sp-howto-card {
+            margin-bottom: 64px !important;
+        }
+        body.sp-clean-page .sp-howto-left,
+        body.sp-clean-page .sp-howto-right {
+            padding: 40px !important;
+        }
+        body.sp-clean-page .sp-steps-list {
+            gap: 18px !important;
+        }
+        body.sp-clean-page .sp-faq-section {
+            margin: 0 auto 64px !important;
+        }
+        body.sp-clean-page .sp-faq-section h2 {
+            margin-bottom: 28px !important;
+        }
+        body.sp-clean-page .sp-faq-btn {
+            padding: 20px 0 !important;
+        }
+        body.sp-clean-page .sp-faq-ans {
+            padding-bottom: 20px !important;
+        }
+        body.sp-clean-page .sp-rating-bar {
+            padding: 32px 0 !important;
+            margin-bottom: 48px !important;
+        }
+        body.sp-clean-page .sp-matrix-section {
+            padding: 48px 4px 20px !important;
+        }
+        body.sp-clean-page .sp-matrix-grid {
+            gap: 32px !important;
+        }
+        body.sp-clean-page .sp-footer-main {
+            padding: 56px 24px 48px !important;
+            gap: 40px !important;
+        }
+        /* 7-column Smallpdf matrix & Screenshot 2 footer polish */
+        body.sp-clean-page .sp-matrix-section .sp-matrix-grid.sp-matrix-7col {
+            display: grid !important;
+            grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+            gap: 14px !important;
+        }
+        body.sp-clean-page .sp-matrix-7col a {
+            font-size: 0.8rem !important;
+            padding: 5px 4px !important;
+            gap: 6px !important;
+            white-space: nowrap;
+        }
+        body.sp-clean-page .sp-mini-icon.ic-img { background-color: #9333ea !important; color: #ffffff !important; }
+        body.sp-clean-page .sp-mini-icon.ic-fin { background-color: #16a34a !important; color: #ffffff !important; }
+        body.sp-clean-page .sp-mini-icon.ic-edu { background-color: #e11d48 !important; color: #ffffff !important; }
+        body.sp-clean-page .sp-social-links a {
+            background: transparent !important;
+            color: #111827 !important;
+            font-size: 1.15rem !important;
+            width: auto !important;
+            height: auto !important;
+            padding: 4px !important;
+        }
+        body.sp-clean-page .sp-social-links a:hover {
+            color: #ea580c !important;
+        }
+        body.sp-clean-page .sp-dark-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #111827;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        body.sp-clean-page .sp-dark-badge i {
+            color: #f28c38;
+        }
+        body.sp-clean-page .sp-footer-legal-bar {
+            background: #f4f5f7 !important;
+        }
+        body.sp-clean-page .sp-lang-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #111827;
+            font-weight: 500;
+        }
+        @media (max-width: 1120px) {
+            body.sp-clean-page .sp-matrix-section .sp-matrix-grid.sp-matrix-7col {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 720px) {
+            body.sp-clean-page .sp-matrix-section .sp-matrix-grid.sp-matrix-7col {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        /* === Smallpdf-style Visual Showcase Sections (Screenshots 3, 4, 5) === */
+        body.sp-clean-page .sp-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+            margin-bottom: 72px;
+        }
+        body.sp-clean-page .sp-showcase-copy,
+        body.sp-clean-page .sp-showcase-copy h2,
+        body.sp-clean-page .sp-showcase-copy p {
+            text-align: left !important;
+        }
+        body.sp-clean-page .sp-showcase-copy h2 {
+            font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+        body.sp-clean-page .sp-showcase-copy p {
+            font-size: 0.98rem;
+            color: #475569;
+            line-height: 1.72;
+            margin-bottom: 14px;
+        }
+        body.sp-clean-page .sp-showcase-frame {
+            background: #f3f6fc;
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body.sp-clean-page .sp-showcase-frame.tint-orange {
+            background: #fff7ed;
+        }
+        body.sp-clean-page .sp-showcase-plain {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+        body.sp-clean-page .sp-showcase-svg {
+            width: 100%;
+            max-width: 470px;
+            height: auto;
+            display: block;
+        }
+
+        /* === Neat 4-Column Vertical Tool Directory (Zero Horizontal Cramming) === */
+        body.sp-clean-page .sp-matrix-section {
+            margin: 48px 0 12px !important;
+            padding-top: 40px !important;
+            border-top: 1px solid #e5e7eb !important;
+        }
+        body.sp-clean-page .sp-matrix-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        body.sp-clean-page .sp-matrix-head h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+        }
+        body.sp-clean-page .sp-matrix-all-link {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #ea580c;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        body.sp-clean-page .sp-matrix-all-link:hover {
+            text-decoration: underline;
+        }
+        body.sp-clean-page .sp-matrix-vertical-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 28px 36px !important;
+            align-items: start !important;
+        }
+        body.sp-clean-page .sp-matrix-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        body.sp-clean-page .sp-matrix-group h3 {
+            font-size: 0.78rem !important;
+            font-weight: 600 !important;
+            color: #6b7280 !important;
+            text-transform: none !important;
+            letter-spacing: 0.01em !important;
+            margin: 0 0 10px 6px !important;
+        }
+        body.sp-clean-page .sp-matrix-group ul {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 4px !important;
+        }
+        body.sp-clean-page .sp-matrix-group a {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            padding: 6px 8px !important;
+            border-radius: 7px !important;
+            text-decoration: none !important;
+            color: #1f2937 !important;
+            font-size: 0.86rem !important;
+            font-weight: 450 !important;
+            line-height: 1.3 !important;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        body.sp-clean-page .sp-matrix-group a:hover {
+            background: #f8fafc !important;
+            color: #ea580c !important;
+        }
+        body.sp-clean-page .sp-matrix-group a.active-tool {
+            background: #fff7ed !important;
+            color: #c2410c !important;
+            font-weight: 600 !important;
+        }
+        body.sp-clean-page .sp-matrix-group .sp-mini-icon {
+            width: 24px !important;
+            height: 24px !important;
+            border-radius: 6px !important;
+            font-size: 0.72rem !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Prevent floating back-to-top button from overlapping footer badges or "English" */
+        body.sp-clean-page .scroll-up-btn,
+        body.sp-clean-page #scrollToTopBtn,
+        body.sp-clean-page .scroll-to-top,
+        body.sp-clean-page .back-to-top {
+            bottom: 132px !important;
+            right: 22px !important;
+        }
+
+        /* === Clean Full-Width FreeonTools Footer (Original Buttons & Animated Symbol) === */
+        body.sp-clean-page .sp-footer {
+            background: #ffffff !important;
+            border-top: 1px solid #e5e7eb !important;
+            margin-top: 20px !important;
+            width: 100% !important;
+        }
+        body.sp-clean-page .sp-footer-main {
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 36px 28px 40px !important;
+            display: grid !important;
+            grid-template-columns: 2.2fr 1fr 1fr 1fr 0.85fr !important;
+            gap: 28px !important;
+            align-items: start !important;
+        }
+        body.sp-clean-page .sp-footer-brand img {
+            height: 36px !important;
+            width: auto !important;
+            display: block !important;
+        }
+        body.sp-clean-page .sp-footer-brand p {
+            margin-top: 16px !important;
+            font-size: 0.94rem !important;
+            color: #1f2937 !important;
+            line-height: 1.5 !important;
+            max-width: 260px !important;
+        }
+        body.sp-clean-page .sp-footer-col h4 {
+            font-size: 0.92rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin: 0 0 22px 0 !important;
+        }
+        body.sp-clean-page .sp-footer-col ul {
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 20px !important;
+        }
+        body.sp-clean-page .sp-footer-col a {
+            font-size: 0.92rem !important;
+            color: #1f2937 !important;
+            text-decoration: none !important;
+            line-height: 1.3 !important;
+        }
+        body.sp-clean-page .sp-footer-col a:hover {
+            color: #ea580c !important;
+        }
+        body.sp-clean-page .sp-footer-social-bar {
+            border-top: 1px solid #e5e7eb !important;
+            background: #ffffff !important;
+        }
+        body.sp-clean-page .sp-footer-social-inner {
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 20px 28px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            flex-wrap: wrap !important;
+            gap: 16px !important;
+        }
+        body.sp-clean-page .sp-social-links {
+            display: flex !important;
+            align-items: center !important;
+            gap: 22px !important;
+        }
+        body.sp-clean-page .sp-social-links a {
+            background: transparent !important;
+            color: #111827 !important;
+            width: auto !important;
+            height: auto !important;
+            font-size: 1.32rem !important;
+            padding: 4px !important;
+        }
+        body.sp-clean-page .sp-social-links a:hover {
+            color: #ea580c !important;
+            background: transparent !important;
+        }
+        body.sp-clean-page .sp-footer-cta-group {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            flex-wrap: wrap !important;
+        }
+        body.sp-clean-page .sp-footer-cta {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 9px !important;
+            height: 40px !important;
+            padding: 0 18px !important;
+            border-radius: 6px !important;
+            font-size: 0.88rem !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+        }
+        body.sp-clean-page .sp-footer-cta-primary {
+            background: #f28c38 !important;
+            color: #ffffff !important;
+            border: 1px solid #f28c38 !important;
+        }
+        body.sp-clean-page .sp-footer-cta-primary:hover {
+            background: #ea580c !important;
+            border-color: #ea580c !important;
+            color: #ffffff !important;
+        }
+        body.sp-clean-page .sp-footer-cta-dark {
+            background: #141414 !important;
+            color: #ffffff !important;
+            border: 1px solid #141414 !important;
+        }
+        body.sp-clean-page .sp-footer-cta-dark:hover {
+            background: #f28c38 !important;
+            border-color: #f28c38 !important;
+            color: #ffffff !important;
+        }
+        body.sp-clean-page .sp-footer-legal-bar {
+            background: #f2f2f2 !important;
+            border-top: 1px solid #e5e7eb !important;
+        }
+        body.sp-clean-page .sp-footer-legal-inner {
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 16px 28px !important;
+            font-size: 0.88rem !important;
+            color: #1f2937 !important;
+        }
+        body.sp-clean-page .sp-legal-links {
+            gap: 28px !important;
+            align-items: center !important;
+        }
+        body.sp-clean-page .sp-legal-links a {
+            color: #1f2937 !important;
+        }
+        @keyframes spSparkFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); color: #f28c38; text-shadow: 0 0 0 rgba(242,140,56,0); }
+            50% { transform: scale(1.22) rotate(12deg); color: #ea580c; text-shadow: 0 0 8px rgba(242,140,56,0.45); }
+        }
+        body.sp-clean-page .sp-anim-spark {
+            display: inline-block;
+            color: #f28c38;
+            font-size: 1rem;
+            line-height: 1;
+            margin: 0 3px;
+            animation: spSparkFloat 2.4s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.sp-clean-page .sp-anim-spark {
+                animation: none;
+            }
+        }
+        @media (max-width: 960px) {
+            body.sp-clean-page .sp-footer-main {
+                grid-template-columns: 1fr 1fr !important;
+                padding: 32px 20px !important;
+            }
+            body.sp-clean-page .sp-footer-social-inner,
+            body.sp-clean-page .sp-footer-legal-inner {
+                padding: 16px 20px !important;
+            }
+        }
+
+        @media (max-width: 960px) {
+            body.sp-clean-page .sp-showcase {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                margin-bottom: 52px;
+            }
+            body.sp-clean-page .sp-showcase.sp-mobile-flip .sp-showcase-visual {
+                order: -1;
+            }
+            body.sp-clean-page .sp-matrix-vertical-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 560px) {
+            body.sp-clean-page .sp-matrix-vertical-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+</style>
+</meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0JHCW4E0ET');
+</script>
+<link href="/css/clean-template.css" rel="stylesheet"/>
+</head>
+<!-- Document body content -->
+<body class="sp-clean-page">
+<!-- Placeholder for dynamic content -->
+<div class="header-container">
+    <div class="header">
+        <!-- All Tools Drawer Button -->
+        <div class="nav-has-dropdown">
+            <button class="nav-dropdown-btn" aria-label="Browse all tools" title="Browse all tools">
+                <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+            </button>
+            <div class="dropdown-content">
+                <button class="close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <button class="dropdown-scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+                <div class="tool-list">
+                    <div class="tool-category">
+                        <div class="tool-category-title">SEO</div>
+<a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tag"></i>Meta Tag Generator</a>
+                    <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fas fa-image"></i>YouTube Thumbnail Downloader</a>
+                    <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                    <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                    <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                    <a href="https://www.freeontools.com/keyword-density-checker"><i class="fas fa-key"></i>Keyword Density Checker</a>
+                    <a href="https://www.freeontools.com/slug-generator"><i class="fas fa-link"></i>Slug Generator</a>
+                    <a href="https://www.freeontools.com/robots-txt-generator"><i class="fas fa-robot"></i>robots.txt Generator</a>
+                    <a href="https://www.freeontools.com/sitemap-generator-simple"><i class="fas fa-sitemap"></i>Sitemap Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/open-graph-tag-generator"><i class="fas fa-share-alt"></i>Open Graph Tag Generator</a>
+                    <a href="https://www.freeontools.com/canonical-tag-generator"><i class="fas fa-link"></i>Canonical Tag Generator</a>
+                    <a href="https://www.freeontools.com/hreflang-tag-generator"><i class="fas fa-globe"></i>Hreflang Tag Generator</a>
+                    <a href="https://www.freeontools.com/meta-description-length-checker"><i class="fas fa-text-width"></i>Meta Description Length Checker</a>
+                    <a href="https://www.freeontools.com/title-tag-length-checker"><i class="fas fa-heading"></i>Title Tag Length Checker</a>
+                    <a href="https://www.freeontools.com/backlink-anchor-text-generator"><i class="fas fa-anchor"></i>Backlink Anchor Text Generator</a>
+                    <a href="https://www.freeontools.com/google-analytics-code-generator"><i class="fas fa-chart-line"></i>Google Analytics Code Generator</a>
+                    <a href="https://www.freeontools.com/social-share-button-generator"><i class="fas fa-share"></i>Social Share Button Generator</a>
+                    <a href="https://www.freeontools.com/alt-text-generator"><i class="fas fa-image"></i>Alt Text Generator</a>
+                    <a href="https://www.freeontools.com/301-redirect-generator"><i class="fas fa-redo"></i>301 Redirect Generator</a>
+                    <a href="https://www.freeontools.com/twitter-card-generator"><i class="fab fa-twitter"></i>Twitter Card Generator</a>
+                    <a href="https://www.freeontools.com/keyword-combiner"><i class="fas fa-key"></i>Keyword Combiner</a>
+                    <a href="https://www.freeontools.com/ppc-ad-preview-tool"><i class="fas fa-ad"></i>PPC Ad Preview Tool</a>
+                    <a href="https://www.freeontools.com/breadcrumb-generator"><i class="fas fa-sitemap"></i>Breadcrumb Generator</a>
+                    <a href="https://www.freeontools.com/seo-audit-checklist"><i class="fas fa-check"></i>SEO Audit Checklist</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Text</div>
+<a href="https://www.freeontools.com/random-name-generator"><i class="fas fa-user"></i>Random Name Generator</a>
+                    <a href="https://www.freeontools.com/title-capitalization-tool"><i class="fas fa-text-height"></i>Title Capitalization Tool</a>
+                    <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                    <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                    <a href="https://www.freeontools.com/story-idea-generator"><i class="fas fa-lightbulb"></i>Story Idea Generator</a>
+                    <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                    <a href="https://www.freeontools.com/sentence-case-converter"><i class="fas fa-text-height"></i>Sentence Case Converter</a>
+                    <a href="https://www.freeontools.com/text-to-speech-simple"><i class="fas fa-volume-up"></i>Text to Speech (Simple)</a>
+                    <a href="https://www.freeontools.com/reverse-text-generator"><i class="fas fa-backward"></i>Reverse Text Generator</a>
+                    <a href="https://www.freeontools.com/text-to-ascii-art"><i class="fas fa-font"></i>Text to ASCII Art</a>
+                    <a href="https://www.freeontools.com/synonym-finder"><i class="fas fa-book"></i>Synonym Finder</a>
+                    <a href="https://www.freeontools.com/acronym-generator"><i class="fas fa-text-width"></i>Acronym Generator</a>
+                    <a href="https://www.freeontools.com/text-randomizer"><i class="fas fa-random"></i>Text Randomizer</a>
+                    <a href="https://www.freeontools.com/passive-voice-detector"><i class="fas fa-pen"></i>Passive Voice Detector</a>
+                    <a href="https://www.freeontools.com/text-diff-checker"><i class="fas fa-exchange-alt"></i>Text Diff Checker</a>
+                    <a href="https://www.freeontools.com/paraphrase-tool-simple"><i class="fas fa-retweet"></i>Paraphrase Tool (Simple)</a>
+                    <a href="https://www.freeontools.com/bullet-point-generator"><i class="fas fa-list-ul"></i>Bullet Point Generator</a>
+                    <a href="https://www.freeontools.com/text-to-morse-code"><i class="fas fa-signal"></i>Text to Morse Code</a>
+                    <a href="https://www.freeontools.com/word-cloud-generator-simple"><i class="fas fa-cloud"></i>Word Cloud Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/text-to-binary-converter"><i class="fas fa-code"></i>Text to Binary Converter</a>
+                    <a href="https://www.freeontools.com/hashtag-generator"><i class="fas fa-hashtag"></i>Hashtag Generator</a>
+                    <a href="https://www.freeontools.com/text-expander"><i class="fas fa-expand"></i>Text Expander</a>
+                    <a href="https://www.freeontools.com/email-signature-generator"><i class="fas fa-envelope"></i>Email Signature Generator</a>
+                    <a href="https://www.freeontools.com/text-to-hex-converter"><i class="fas fa-code"></i>Text to Hex Converter</a>
+                    <a href="https://www.freeontools.com/text-similarity-checker"><i class="fas fa-copy"></i>Text Similarity Checker</a>
+                    <a href="https://www.freeontools.com/text-to-emoji-converter"><i class="fas fa-smile"></i>Text to Emoji Converter</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Image</div>
+<a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                    <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                    <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                    <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                    <a href="https://www.freeontools.com/image-resizer"><i class="fas fa-expand-arrows-alt"></i>Image Resizer</a>
+                    <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress"></i>Image Compressor (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-grayscale"><i class="fas fa-adjust"></i>Image to Grayscale</a>
+                    <a href="https://www.freeontools.com/image-cropper"><i class="fas fa-crop"></i>Image Cropper</a>
+                    <a href="https://www.freeontools.com/image-rotator"><i class="fas fa-redo"></i>Image Rotator</a>
+                    <a href="https://www.freeontools.com/pixel-art-generator"><i class="fas fa-th"></i>Pixel Art Generator</a>
+                    <a href="https://www.freeontools.com/image-to-ascii-art"><i class="fas fa-font"></i>Image to ASCII Art</a>
+                    <a href="https://www.freeontools.com/watermark-tool"><i class="fas fa-stamp"></i>Watermark Tool</a>
+                    <a href="https://www.freeontools.com/image-border-generator"><i class="fas fa-border-all"></i>Image Border Generator</a>
+                    <a href="https://www.freeontools.com/image-brightness-adjuster"><i class="fas fa-sun"></i>Image Brightness Adjuster</a>
+                    <a href="https://www.freeontools.com/image-contrast-adjuster"><i class="fas fa-adjust"></i>Image Contrast Adjuster</a>
+                    <a href="https://www.freeontools.com/image-blur-tool"><i class="fas fa-cloud"></i>Image Blur Tool</a>
+                    <a href="https://www.freeontools.com/image-sepia-filter"><i class="fas fa-filter"></i>Image Sepia Filter</a>
+                    <a href="https://www.freeontools.com/image-flip-tool"><i class="fas fa-exchange-alt"></i>Image Flip Tool</a>
+                    <a href="https://www.freeontools.com/image-to-hex-color-extractor"><i class="fas fa-eye-dropper"></i>Image to Hex Color Extractor</a>
+                    <a href="https://www.freeontools.com/image-to-svg-converter-simple"><i class="fas fa-vector-square"></i>Image to SVG Converter (Simple)</a>
+                    <a href="https://www.freeontools.com/image-noise-generator"><i class="fas fa-snowflake"></i>Image Noise Generator</a>
+                    <a href="https://www.freeontools.com/image-posterize-tool"><i class="fas fa-paint-roller"></i>Image Posterize Tool</a>
+                    <a href="https://www.freeontools.com/image-transparency-tool"><i class="fas fa-eraser"></i>Image Transparency Tool</a>
+                    <a href="https://www.freeontools.com/image-collage-maker-simple"><i class="fas fa-images"></i>Image Collage Maker (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-icon-converter"><i class="fas fa-icons"></i>Image to Icon Converter</a>
+                    <a href="https://www.freeontools.com/image-to-text-extractor-simple"><i class="fas fa-font"></i>Image to Text Extractor (Simple)</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Finance</div>
+<a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                    <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                    <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST/VAT Tax Calculator</a>
+                    <a href="https://www.freeontools.com/crypto-price-tracker"><i class="fab fa-bitcoin"></i>Crypto Price Tracker</a>
+                    <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                    <a href="https://www.freeontools.com/discount-calculator"><i class="fas fa-tag"></i>Discount Calculator</a>
+                    <a href="https://www.freeontools.com/tip-calculator"><i class="fas fa-coins"></i>Tip Calculator</a>
+                    <a href="https://www.freeontools.com/compound-interest-calculator"><i class="fas fa-chart-line"></i>Compound Interest Calculator</a>
+                    <a href="https://www.freeontools.com/loan-repayment-calculator"><i class="fas fa-hand-holding-usd"></i>Loan Repayment Calculator</a>
+                    <a href="https://www.freeontools.com/savings-goal-calculator"><i class="fas fa-piggy-bank"></i>Savings Goal Calculator</a>
+                    <a href="https://www.freeontools.com/budget-planner-simple"><i class="fas fa-wallet"></i>Budget Planner (Simple)</a>
+                    <a href="https://www.freeontools.com/time-value-of-money-calculator"><i class="fas fa-clock"></i>Time Value of Money Calculator</a>
+                    <a href="https://www.freeontools.com/profit-margin-calculator"><i class="fas fa-chart-bar"></i>Profit Margin Calculator</a>
+                    <a href="https://www.freeontools.com/tax-bracket-estimator-simple"><i class="fas fa-file-invoice-dollar"></i>Tax Bracket Estimator (Simple)</a>
+                    <a href="https://www.freeontools.com/payroll-calculator"><i class="fas fa-money-check-alt"></i>Payroll Calculator</a>
+                    <a href="https://www.freeontools.com/break-even-point-calculator"><i class="fas fa-balance-scale"></i>Break-Even Point Calculator</a>
+                    <a href="https://www.freeontools.com/investment-return-calculator"><i class="fas fa-arrow-up"></i>Investment Return Calculator</a>
+                    <a href="https://www.freeontools.com/age-calculator"><i class="fas fa-birthday-cake"></i>Age Calculator</a>
+                    <a href="https://www.freeontools.com/time-duration-calculator"><i class="fas fa-hourglass-half"></i>Time Duration Calculator</a>
+                    <a href="https://www.freeontools.com/fuel-cost-calculator"><i class="fas fa-gas-pump"></i>Fuel Cost Calculator</a>
+                    <a href="https://www.freeontools.com/rental-yield-calculator"><i class="fas fa-home"></i>Rental Yield Calculator</a>
+                    <a href="https://www.freeontools.com/depreciation-calculator"><i class="fas fa-arrow-down"></i>Depreciation Calculator</a>
+                    <a href="https://www.freeontools.com/inflation-calculator-simple"><i class="fas fa-chart-area"></i>Inflation Calculator (Simple)</a>
+                    <a href="https://www.freeontools.com/net-worth-calculator"><i class="fas fa-money-bill-wave"></i>Net Worth Calculator</a>
+                    <a href="https://www.freeontools.com/retirement-savings-calculator"><i class="fas fa-piggy-bank"></i>Retirement Savings Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Developer</div>
+<a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                    <a href="https://www.freeontools.com/html-encoder-decoder"><i class="fas fa-file-code"></i>HTML Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/css-minifier"><i class="fas fa-compress"></i>CSS Minifier</a>
+                    <a href="https://www.freeontools.com/base64-encoder-decoder"><i class="fas fa-lock"></i>Base64 Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/javascript-beautifier"><i class="fab fa-js"></i>JavaScript Beautifier</a>
+                    <a href="https://www.freeontools.com/xml-formatter"><i class="fas fa-code"></i>XML Formatter</a>
+                    <a href="https://www.freeontools.com/regex-tester"><i class="fas fa-search-plus"></i>Regex Tester</a>
+                    <a href="https://www.freeontools.com/url-encoder-decoder"><i class="fas fa-link"></i>URL Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/html-color-picker"><i class="fas fa-eye-dropper"></i>HTML Color Picker</a>
+                    <a href="https://www.freeontools.com/api-tester-simple"><i class="fas fa-plug"></i>API Tester (Simple)</a>
+                    <a href="https://www.freeontools.com/uuid-generator"><i class="fas fa-fingerprint"></i>UUID Generator</a>
+                    <a href="https://www.freeontools.com/timestamp-converter"><i class="fas fa-clock"></i>Timestamp Converter</a>
+                    <a href="https://www.freeontools.com/json-to-csv-converter"><i class="fas fa-file-csv"></i>JSON to CSV Converter</a>
+                    <a href="https://www.freeontools.com/css-gradient-generator"><i class="fas fa-palette"></i>CSS Gradient Generator</a>
+                    <a href="https://www.freeontools.com/html-table-generator"><i class="fas fa-table"></i>HTML Table Generator</a>
+                    <a href="https://www.freeontools.com/code-diff-checker"><i class="fas fa-not-equal"></i>Code Diff Checker</a>
+                    <a href="https://www.freeontools.com/random-ip-generator"><i class="fas fa-network-wired"></i>Random IP Generator</a>
+                    <a href="https://www.freeontools.com/sql-formatter"><i class="fas fa-database"></i>SQL Formatter</a>
+                    <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
+                    <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
+                    <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
+                    <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
+                    <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
+                    <a href="https://www.freeontools.com/css-triangle-generator"><i class="fas fa-caret-up"></i>CSS Triangle Generator</a>
+                    <a href="https://www.freeontools.com/css-shadow-generator"><i class="fas fa-square"></i>CSS Shadow Generator</a>
+                    <a href="https://www.freeontools.com/random-hash-generator"><i class="fas fa-hashtag"></i>Random Hash Generator</a>
+                    <a href="https://www.freeontools.com/sql-query-builder-simple"><i class="fas fa-database"></i>SQL Query Builder (Simple)</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-to-html"><i class="fas fa-file-code"></i>Lorem Ipsum to HTML</a>
+
+                    <a href="https://www.freeontools.com/profile"><i class="fas fa-user"></i> Profile</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Fun</div>
+<a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                    <a href="https://www.freeontools.com/would-you-rather-generator"><i class="fas fa-question"></i>Would You Rather Generator</a>
+                    <a href="https://www.freeontools.com/random-quote-generator"><i class="fas fa-quote-left"></i>Random Quote Generator</a>
+                    <a href="https://www.freeontools.com/personality-quiz-maker-simple"><i class="fas fa-user-check"></i>Personality Quiz Maker Simple</a>
+                    <a href="https://www.freeontools.com/random-number-generator"><i class="fas fa-dice"></i>Random Number Generator</a>
+                    <a href="https://www.freeontools.com/magic-8-ball-simulator"><i class="fas fa-magic"></i>Magic 8 Ball Simulator</a>
+                    <a href="https://www.freeontools.com/random-color-generator"><i class="fas fa-palette"></i>Random Color Generator</a>
+                    <a href="https://www.freeontools.com/emoji-story-generator"><i class="fas fa-smile"></i>Emoji Story Generator</a>
+                    <a href="https://www.freeontools.com/random-team-generator"><i class="fas fa-users"></i>Random Team Generator</a>
+                    <a href="https://www.freeontools.com/dice-roller"><i class="fas fa-dice-six"></i>Dice Roller</a>
+                    <a href="https://www.freeontools.com/coin-flipper"><i class="fas fa-coins"></i>Coin Flipper</a>
+                    <a href="https://www.freeontools.com/random-song-lyric-generator"><i class="fas fa-music"></i>Random Song Lyric Generator</a>
+                    <a href="https://www.freeontools.com/truth-or-dare-generator"><i class="fas fa-gamepad"></i>Truth Or Dare Generator</a>
+                    <a href="https://www.freeontools.com/random-animal-generator"><i class="fas fa-paw"></i>Random Animal Generator</a>
+                    <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
+                    <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
+                    <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
+                    <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
+                    <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
+                    <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
+                    <a href="https://www.freeontools.com/random-trivia-question"><i class="fas fa-brain"></i>Random Trivia Question</a>
+                    <a href="https://www.freeontools.com/random-country-generator"><i class="fas fa-globe-americas"></i>Random Country Generator</a>
+                    <a href="https://www.freeontools.com/random-recipe-generator"><i class="fas fa-utensils"></i>Random Recipe Generator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Productivity</div>
+<a href="https://www.freeontools.com/pomodoro-timer"><i class="fas fa-stopwatch"></i>Pomodoro Timer</a>
+                    <a href="https://www.freeontools.com/to-do-list-maker"><i class="fas fa-list-check"></i>To Do List Maker</a>
+                    <a href="https://www.freeontools.com/countdown-timer"><i class="fas fa-hourglass-end"></i>Countdown Timer</a>
+                    <a href="https://www.freeontools.com/habit-tracker-simple"><i class="fas fa-check-square"></i>Habit Tracker Simple</a>
+                    <a href="https://www.freeontools.com/meeting-agenda-generator"><i class="fas fa-clipboard-list"></i>Meeting Agenda Generator</a>
+                    <a href="https://www.freeontools.com/random-decision-maker"><i class="fas fa-random"></i>Random Decision Maker</a>
+                    <a href="https://www.freeontools.com/daily-goal-setter"><i class="fas fa-bullseye"></i>Daily Goal Setter</a>
+                    <a href="https://www.freeontools.com/word-per-minute-calculator"><i class="fas fa-tachometer-alt"></i>Word Per Minute Calculator</a>
+                    <a href="https://www.freeontools.com/sticky-note-simulator"><i class="fas fa-sticky-note"></i>Sticky Note Simulator</a>
+                    <a href="https://www.freeontools.com/email-subject-line-generator"><i class="fas fa-envelope-open-text"></i>Email Subject Line Generator</a>
+                    <a href="https://www.freeontools.com/file-name-generator"><i class="fas fa-file-alt"></i>File Name Generator</a>
+                    <a href="https://www.freeontools.com/random-priority-sorter"><i class="fas fa-sort-amount-up"></i>Random Priority Sorter</a>
+                    <a href="https://www.freeontools.com/meeting-duration-calculator"><i class="fas fa-clock"></i>Meeting Duration Calculator</a>
+                    <a href="https://www.freeontools.com/task-deadline-calculator"><i class="fas fa-calendar-alt"></i>Task Deadline Calculator</a>
+                    <a href="https://www.freeontools.com/random-schedule-generator"><i class="fas fa-calendar-day"></i>Random Schedule Generator</a>
+                    <a href="https://www.freeontools.com/word-goal-tracker"><i class="fas fa-pen-alt"></i>Word Goal Tracker</a>
+                    <a href="https://www.freeontools.com/focus-mode-toggle"><i class="fas fa-eye-slash"></i>Focus Mode Toggle</a>
+                    <a href="https://www.freeontools.com/random-brainstorm-idea-generator"><i class="fas fa-lightbulb"></i>Random Brainstorm Idea Generator</a>
+                    <a href="https://www.freeontools.com/progress-bar-generator"><i class="fas fa-tasks"></i>Progress Bar Generator</a>
+                    <a href="https://www.freeontools.com/meeting-cost-calculator"><i class="fas fa-dollar-sign"></i>Meeting Cost Calculator</a>
+                    <a href="https://www.freeontools.com/sleep-cycle-calculator"><i class="fas fa-bed"></i>Sleep Cycle Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Education</div>
+<a href="https://www.freeontools.com/flashcard-maker"><i class="fas fa-address-card"></i>Flashcard Maker</a>
+                    <a href="https://www.freeontools.com/grade-calculator"><i class="fas fa-calculator"></i>Grade Calculator</a>
+                    <a href="https://www.freeontools.com/gpa-calculator"><i class="fas fa-calculator"></i>GPA Calculator</a>
+                    <a href="https://www.freeontools.com/math-equation-solver-simple"><i class="fas fa-square-root-alt"></i>Math Equation Solver Simple</a>
+                    <a href="https://www.freeontools.com/spelling-checker-simple"><i class="fas fa-spell-check"></i>Spelling Checker Simple</a>
+                    <a href="https://www.freeontools.com/citation-generator"><i class="fas fa-quote-right"></i>Citation Generator</a>
+                    <a href="https://www.freeontools.com/vocabulary-quiz-generator"><i class="fas fa-book-open"></i>Vocabulary Quiz Generator</a>
+                    <a href="https://www.freeontools.com/times-table-generator"><i class="fas fa-table"></i>Times Table Generator</a>
+                    <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
+                    <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
+                    <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
+                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
+                    <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
+                    <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
+                    <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
+                    <a href="https://www.freeontools.com/number-to-words-converter"><i class="fas fa-sort-numeric-up"></i>Number To Words Converter</a>
+                    <a href="https://www.freeontools.com/random-book-title-generator"><i class="fas fa-book"></i>Random Book Title Generator</a>
+                    <a href="https://www.freeontools.com/math-percentage-increase-decrease"><i class="fas fa-percentage"></i>Math Percentage Increase Decrease</a>
+                    <a href="https://www.freeontools.com/study-timer"><i class="fas fa-stopwatch"></i>Study Timer</a>
+                    <a href="https://www.freeontools.com/random-writing-prompt"><i class="fas fa-pen"></i>Random Writing Prompt</a>
+                    <a href="https://www.freeontools.com/simple-calculator"><i class="fas fa-plus"></i>Simple Calculator</a>
+                    <a href="https://www.freeontools.com/random-poem-generator"><i class="fas fa-feather-alt"></i>Random Poem Generator</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logo -->
+        <a href="https://www.freeontools.com/" class="logo" title="FreeonTools - 200+ Free Online Tools" aria-label="FreeonTools Home">
+            <img src="/images/logo.svg" alt="FreeonTools Logo" class="logo-image" width="220" height="40">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav">
+            <div class="nav-links-group">
+                <div class="dropdown">
+                    <button class="dropbtn" type="button">
+                        <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+                        <span class="desktop-text">Popular Tools</span>
+                        <i class="fas fa-tools mobile-icon"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <button class="close-btn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tags"></i>Meta Tag Generator</a>
+                            <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fab fa-youtube"></i>YouTube Thumbnail Downloader</a>
+                            <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                            <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                            <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                            <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                            <a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                            <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                            <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                            <a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                            <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                            <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                            <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                            <a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                            <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                            <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST &amp; VAT Tax Calculator</a>
+                            <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Password Generator</a>
+                            <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress-alt"></i>Image Compressor</a>
+                            <a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.freeontools.com/seo-tools" class="nav-text-link">SEO Tools</a>
+                <a href="https://www.freeontools.com/text-tools" class="nav-text-link">Text Tools</a>
+                <a href="https://www.freeontools.com/image-tools" class="nav-text-link">Image Tools</a>
+                <a href="https://www.freeontools.com/finance-tools" class="nav-text-link">Finance</a>
+                <a href="https://www.freeontools.com/developer-tools" class="nav-text-link">Developer</a>
+                <a href="https://www.freeontools.com/blog" class="nav-text-link">Blog</a>
+            </div>
+
+            <!-- Right Actions: Search trigger, Theme toggle, Auth -->
+            <div class="header-actions">
+                <a href="https://www.freeontools.com/#tool-search" class="header-icon-btn" id="header-search-btn" title="Search tools (Ctrl+K)" aria-label="Search tools">
+                    <i class="fas fa-search"></i>
+                    <span class="search-shortcut-hint">Ctrl K</span>
+                </a>
+                
+                <div class="header-buttons">
+                    <a href="https://www.freeontools.com/signup" class="header-btn signup-btn">Sign Up</a>
+                    <a href="https://www.freeontools.com/login" class="header-btn login-btn">Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hamburger-menu">
+            <button class="hamburger-btn" type="button" aria-label="Toggle navigation menu"><i class="fas fa-bars"></i></button>
+            <div class="hamburger-content">
+                <button type="button" class="hamburger-close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <a href="https://www.freeontools.com/signup" class="hamburger-signup-btn">Sign Up</a>
+                <a href="https://www.freeontools.com/login" class="hamburger-plain-link">Login</a>
+                <a href="https://www.freeontools.com/" class="hamburger-plain-link">Home</a>
+                <a href="https://www.freeontools.com/#tool-search" class="hamburger-plain-link">Search Tools</a>
+                <a href="https://www.freeontools.com/blog" class="hamburger-plain-link">Blog</a>
+                <a href="https://www.freeontools.com/faq" class="hamburger-plain-link">FAQ</a>
+            </div>
+        </div>
+    </div>
+</div>
+<nav class="sp-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.freeontools.com/"><i class="fas fa-home"></i> Home</a>
+        <span>&rsaquo;</span>
+        <a href="https://www.freeontools.com/text-tools">Text &amp; Content Tools</a>
+        <span>&rsaquo;</span>
+        <span>Word Counter</span>
+    </nav>
+<main class="sp-page">
+    
+
+    <h1 class="sp-hero-title">Word Counter</h1>
+
+    <!-- Branded Tool Workspace (Smallpdf-inspired) -->
+    <section class="sp-workspace-shell" aria-label="Word Counter Workspace">
+        <div class="sp-workspace-inner">
+            <div class="input-section">
+                <textarea class="sp-textarea" aria-label="Text input for word counter" placeholder="Type or paste your text here to count words, characters without spaces, sentences, and reading time..."></textarea>
+                <div class="sp-actions-row">
+                    <div class="sp-actions-left">
+                        <button type="button" class="sp-btn sp-btn-secondary" onclick="loadSampleText()"><i class="fas fa-magic"></i> Try Sample</button>
+                        <button type="button" class="sp-btn sp-btn-secondary" onclick="toggleKeywordDensity()"><i class="fas fa-chart-bar"></i> Keyword Density</button>
+                        <button type="button" class="sp-btn sp-btn-secondary" onclick="clearText()"><i class="fas fa-trash-alt"></i> Clear</button>
+                    </div>
+                    <button type="button" class="sp-btn sp-btn-primary" onclick="copyText()"><i class="fas fa-copy"></i> Copy Text</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card"><h3>Words</h3><p id="word-count">0</p></div>
+                <div class="stat-card"><h3>Characters</h3><p id="char-count">0</p></div>
+                <div class="stat-card"><h3>Characters (No Spaces)</h3><p id="char-no-spaces">0</p></div>
+                <div class="stat-card"><h3>Sentences</h3><p id="sentence-count">0</p></div>
+                <div class="stat-card"><h3>Paragraphs</h3><p id="paragraph-count">0</p></div>
+                <div class="stat-card"><h3>Lines</h3><p id="line-count">0</p></div>
+                <div class="stat-card"><h3>Reading Time</h3><p id="reading-time">0 min</p></div>
+                <div class="stat-card"><h3>Speaking Time</h3><p id="speaking-time">0 min</p></div>
+                <div class="stat-card"><h3>Unique Words</h3><p id="unique-words">0</p></div>
+                <div class="stat-card"><h3>Average Word Length</h3><p id="avg-word-length">0</p></div>
+                <div class="stat-card"><h3>Longest Word</h3><p id="longest-word">—</p></div>
+            </div>
+
+            <div class="wc-settings" aria-label="Counting options">
+                <label class="wc-speed">Reading speed
+                    <select id="reading-speed" aria-label="Reading speed in words per minute">
+                        <option value="150">150 wpm</option>
+                        <option value="200" selected>200 wpm</option>
+                        <option value="250">250 wpm</option>
+                        <option value="300">300 wpm</option>
+                    </select>
+                </label>
+                <label class="wc-speed">Speaking speed
+                    <select id="speaking-speed" aria-label="Speaking speed in words per minute">
+                        <option value="110">110 wpm</option>
+                        <option value="130" selected>130 wpm</option>
+                        <option value="150">150 wpm</option>
+                        <option value="170">170 wpm</option>
+                    </select>
+                </label>
+                <label class="wc-check"><input type="checkbox" id="exclude-citations"> Leave out in-text citations (Smith, 2020) and [12]</label>
+                <p class="wc-cite-note" id="citation-note" hidden></p>
+            </div>
+
+            <div class="wc-panel" id="limit-checker">
+                <h3>Check a limit</h3>
+                <div class="wc-limit-row">
+                    <label class="wc-speed">Preset
+                        <select id="limit-preset" aria-label="Limit preset">
+                            <option value="custom" selected>Custom</option>
+                            <option value="280|chars">X post &mdash; 280 characters</option>
+                            <option value="2200|chars">Instagram caption &mdash; 2,200 characters</option>
+                            <option value="160|chars">Meta description &mdash; 160 characters</option>
+                        </select>
+                    </label>
+                    <label class="wc-speed">Limit
+                        <input type="number" id="limit-value" min="1" step="1" placeholder="e.g. 280" aria-label="Limit value">
+                    </label>
+                    <label class="wc-speed">Counted in
+                        <select id="limit-unit" aria-label="Counted in">
+                            <option value="chars" selected>Characters</option>
+                            <option value="no-spaces">Characters (no spaces)</option>
+                            <option value="words">Words</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="wc-limit-bar" aria-hidden="true"><div class="wc-limit-fill" id="limit-fill"></div></div>
+                <p class="wc-limit-status" id="limit-status">Set a limit above to see how much room is left.</p>
+            </div>
+
+            <div class="wc-panel" id="speech-planner">
+                <h3>Speech planner</h3>
+                <div class="wc-limit-row">
+                    <label class="wc-speed">Minutes you have to speak
+                        <input type="number" id="speech-minutes" min="0" step="1" placeholder="e.g. 5" aria-label="Minutes you have to speak">
+                    </label>
+                </div>
+                <p class="wc-limit-status" id="speech-result">Enter the minutes you have to speak to see how many words fit.</p>
+            </div>
+
+            <div class="keyword-density" id="keyword-density">
+                <h3>Keyword Density</h3>
+                <label class="wc-check"><input type="checkbox" id="hide-common"> Hide common words (the, and, of&hellip;)</label>
+                <ul id="keyword-list"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2-Column Summary & Trust Strip -->
+    <section class="sp-summary-strip">
+        <p class="sp-summary-text">
+            FreeonTools’ Word Counter counts words, characters, sentences and paragraphs as you type — a free word count checker that shows live totals, reading and speaking time, and keyword density, with no signup and no word limit. Paste an essay or a blog draft and watch the stat cards fill in.
+        </p>
+        <ul class="sp-trust-list">
+            <li><i class="fas fa-check-circle"></i> Instant live stats as you type or paste</li>
+            <li><i class="fas fa-check-circle"></i> 100% browser-based — your text never leaves your device</li>
+            <li><i class="fas fa-check-circle"></i> Free forever with no signup or word limits</li>
+        </ul>
+    </section>
+
+    <!-- 6-Item Feature Highlights Grid -->
+    <section class="sp-features-grid" aria-label="Word Counter Features">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-tachometer-alt"></i> Live counts as you type</h3>
+            <p>Every keystroke updates words, characters, characters without spaces, sentences, paragraphs, lines, reading time, speaking time and unique words — no Count button to press. Paste an essay and it works as an essay word counter beside your document.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-shield-alt"></i> A real example: 30 words in 1 minute</h3>
+            <p>Click Try Sample and the box fills with two paragraphs. The cards read 30 words, 195 characters, 165 without spaces, 2 sentences, 2 paragraphs and 1 minute of reading time — plus 2 lines, 29 unique words, an average word length of 5.3 letters, a longest word of FreeonTools (11 letters), and 1 minute of speaking time.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-clock"></i> Reading time at 200 words a minute</h3>
+            <p>Reading time divides your word count by your reading speed — 200 words a minute by default — and rounds up, so 30 words reads as 1 minute and 201 words as 2 minutes. Speaking time does the same at 130 words a minute, so the same 30 words take 1 minute to say. Change either speed above to match your pace. It is a rough pace for an average adult reader, not a stopwatch. If the text still reads hard, the <a href="https://www.freeontools.com/readability-score-checker">readability checker</a> scores it.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-chart-pie"></i> Keyword density without the guesswork</h3>
+            <p>Click <strong>Keyword Density</strong> and every plain word is listed with its count and share — ‘and’ appears twice in the sample text, shown as 8.70%. For a deeper check, the standalone <a href="https://www.freeontools.com/keyword-density-checker">keyword density checker</a> does the same job on its own page.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-align-left"></i> Private by design</h3>
+            <p>Every count is worked out in your browser with JavaScript, so drafts, essays and client documents never leave your tab. No upload, no login, no saved copy — close the tab and the text is gone.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-mobile-alt"></i> Works on desktop and mobile</h3>
+            <p>The layout is responsive, so the same stat cards and buttons work on a phone, tablet or desktop browser. There is no dark-mode switch on this page — it stays light — but it reads cleanly on Windows, Mac, iOS and Android.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-square-root-alt"></i> How FreeonTools&rsquo; Word Counter counts</h3>
+            <p>FreeonTools&rsquo; Word Counter counts every run of characters separated by spaces as a word, so a hyphenated word like well-known counts as one word, and so does a number like 2024. Characters count every character you type &mdash; an emoji counts as one. Reading time is words &divide; reading speed, speaking time is words &divide; speaking speed, and keyword density is occurrences &divide; total words &times; 100. Try it: &ldquo;Hello, world!&rdquo; has 13 characters with spaces and 12 without.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-clock"></i> Reading and speaking time, side by side</h3>
+            <p>FreeonTools&rsquo; Word Counter shows both times live. At 200 words a minute to read and 130 to speak, 250 words take about 2 minutes to read and 2 minutes to say, 500 words take 3 and 4 minutes, 1,000 words take 5 and 8 minutes, and 1,500 words take 8 and 12 minutes. For a closer look at reading time alone, the <a href="https://www.freeontools.com/reading-time-estimator">reading time estimator</a> breaks it down.</p>
+        </div>
+    </section>
+
+    <!-- How to Use + Reference Table Split Card -->
+        <!-- Showcase 1 (Screenshot 3 style): How-To + Tool UI Mockup Graphic -->
+    <section class="sp-howto-card" aria-label="How to Use the Word Counter">
+        <div class="sp-howto-left">
+            <h2>How to Count Words Online for Free:</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Paste your essay or draft above to see how many words are in it — or click <strong>Try Sample</strong>.</span></li>
+                <li><span class="sp-step-num">2</span><span>Watch the live totals update for <strong>Words</strong>, <strong>Characters</strong>, and <strong>Characters (No Spaces)</strong>.</span></li>
+                <li><span class="sp-step-num">3</span><span>Check <strong>Sentences</strong>, <strong>Paragraphs</strong> and <strong>Reading Time</strong> to see your article’s shape.</span></li>
+                <li><span class="sp-step-num">4</span><span>Open <strong>Keyword Density</strong> to inspect every plain word with its count and percentage.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click <strong>Copy Text</strong> to take your draft anywhere — zero signup needed.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <div class="sp-showcase-frame tint-orange" style="padding: 20px; width: 100%; margin-bottom: 18px;">
+                <!-- Custom Tool-Specific UI Mockup Graphic for Word Counter (Screenshot 3 style) -->
+                <svg class="sp-showcase-svg" viewBox="0 0 460 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Word Counter Workspace Preview">
+                    <defs>
+                        <filter id="wcCardShadow" x="-8%" y="-8%" width="116%" height="120%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+                        </filter>
+                    </defs>
+                    <!-- App Window -->
+                    <rect x="14" y="14" width="432" height="250" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#wcCardShadow)"/>
+                    <!-- Left Mini Sidebar -->
+                    <rect x="14" y="14" width="40" height="250" rx="10" fill="#0f172a"/>
+                    <rect x="44" y="14" width="10" height="250" fill="#0f172a"/>
+                    <rect x="24" y="26" width="20" height="20" rx="5" fill="#f28c38"/>
+                    <text x="34" y="40" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">F</text>
+                    <rect x="25" y="64" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <rect x="25" y="92" width="18" height="18" rx="4" fill="#f28c38" fill-opacity="0.28"/>
+                    <circle cx="34" cy="101" r="3.5" fill="#f28c38"/>
+                    <rect x="25" y="120" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <rect x="25" y="148" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <!-- Top App Bar -->
+                    <rect x="54" y="14" width="392" height="36" fill="#ffffff"/>
+                    <line x1="54" y1="50" x2="446" y2="50" stroke="#f1f5f9"/>
+                    <text x="68" y="36" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Word Counter</text>
+                    <rect x="372" y="23" width="60" height="18" rx="4" fill="#f28c38"/>
+                    <text x="402" y="35" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="600">Copy Text</text>
+                    <!-- Editor Canvas -->
+                    <rect x="68" y="62" width="236" height="128" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <rect x="80" y="76" width="175" height="7" rx="3.5" fill="#cbd5e1"/>
+                    <rect x="80" y="91" width="204" height="7" rx="3.5" fill="#94a3b8"/>
+                    <rect x="80" y="106" width="152" height="7" rx="3.5" fill="#cbd5e1"/>
+                    <!-- Highlighted Keyword -->
+                    <rect x="80" y="124" width="72" height="16" rx="4" fill="#ffedd5"/>
+                    <text x="116" y="135" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">SEO Content</text>
+                    <rect x="158" y="128" width="118" height="7" rx="3.5" fill="#cbd5e1"/>
+                    <rect x="80" y="148" width="188" height="7" rx="3.5" fill="#e2e8f0"/>
+                    <rect x="80" y="163" width="130" height="7" rx="3.5" fill="#e2e8f0"/>
+                    <!-- Right Live Metrics Panel -->
+                    <rect x="314" y="62" width="118" height="128" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+                    <text x="325" y="78" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">LIVE ANALYSIS</text>
+                    <rect x="324" y="86" width="98" height="24" rx="5" fill="#fff7ed"/>
+                    <text x="332" y="101" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="8">Words</text>
+                    <text x="414" y="101" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">248</text>
+                    <rect x="324" y="116" width="98" height="24" rx="5" fill="#f8fafc"/>
+                    <text x="332" y="131" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="8">Chars</text>
+                    <text x="414" y="131" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1,420</text>
+                    <rect x="324" y="146" width="98" height="24" rx="5" fill="#f0fdf4"/>
+                    <text x="332" y="161" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="8">Read Time</text>
+                    <text x="414" y="161" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">2 min</text>
+                    <!-- Bottom Stat Strip -->
+                    <rect x="68" y="202" width="112" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="124" y="218" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">NO SPACES</text>
+                    <text x="124" y="236" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">1,178</text>
+                    <rect x="192" y="202" width="112" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="248" y="218" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">SENTENCES</text>
+                    <text x="248" y="236" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">14</text>
+                    <rect x="316" y="202" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="374" y="218" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">PARAGRAPHS</text>
+                    <text x="374" y="236" text-anchor="middle" fill="#0d9488" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">4</text>
+                </svg>
+            </div>
+            <h3>Quick Platform Length Reference</h3>
+            <table class="sp-ref-table" aria-label="Recommended text length by platform">
+                <thead>
+                    <tr><th>Platform / Format</th><th>Recommended Limit</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Google Title Tag</td><td>50 &ndash; 60 characters</td></tr>
+                    <tr><td>Google Meta Description</td><td>135 &ndash; 155 characters</td></tr>
+                    <tr><td>X (Twitter) Post</td><td>280 characters</td></tr>
+                    <tr><td>Instagram Bio</td><td>150 characters</td></tr>
+                    <tr><td>SMS Text Message</td><td>160 characters</td></tr>
+                    <tr><td>Instagram Caption</td><td>2,200 characters</td></tr>
+                    <tr><td>LinkedIn Post</td><td>3,000 characters</td></tr>
+                    <tr><td>YouTube Description</td><td>5,000 characters</td></tr>
+                    <tr><td>UCAS Personal Statement</td><td>4,000 characters</td></tr>
+                    <tr><td>Common App Essay</td><td>250 &ndash; 650 words</td></tr>
+                    <tr><td>SEO Blog Article</td><td>800 &ndash; 1,500+ words</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Showcase 2 (Screenshot 5 style): Custom Graphic Left, Copy Right -->
+    <section class="sp-showcase" aria-label="Multi-Metric Text Analysis">
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 440 285" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Word, Sentence, and Keyword Density Breakdown Illustration">
+                <!-- Soft Backdrop Blob -->
+                <path d="M90 52 C160 22, 310 30, 355 95 C395 152, 340 245, 230 255 C130 264, 65 215, 62 145 C59 95, 60 66, 90 52 Z" fill="#fff7ed"/>
+                <!-- Card 1: Draft Document -->
+                <rect x="44" y="34" width="114" height="122" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="56" y="48" width="90" height="5" rx="2.5" fill="#f28c38"/>
+                <rect x="56" y="64" width="76" height="5" rx="2.5" fill="#cbd5e1"/>
+                <rect x="56" y="76" width="88" height="5" rx="2.5" fill="#e2e8f0"/>
+                <rect x="56" y="88" width="64" height="5" rx="2.5" fill="#e2e8f0"/>
+                <rect x="56" y="106" width="84" height="5" rx="2.5" fill="#cbd5e1"/>
+                <rect x="56" y="118" width="70" height="5" rx="2.5" fill="#e2e8f0"/>
+                <rect x="56" y="132" width="52" height="12" rx="4" fill="#ffedd5"/>
+                <text x="82" y="141" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">128 Words</text>
+
+                <!-- Card 2: Sentence & Structure -->
+                <rect x="176" y="24" width="118" height="126" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="188" y="38" width="94" height="5" rx="2.5" fill="#4f46e5"/>
+                <rect x="188" y="54" width="88" height="5" rx="2.5" fill="#cbd5e1"/>
+                <rect x="188" y="66" width="72" height="5" rx="2.5" fill="#e2e8f0"/>
+                <rect x="188" y="82" width="92" height="22" rx="5" fill="#eef2ff"/>
+                <text x="234" y="96" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700">9 Sentences</text>
+                <rect x="188" y="112" width="92" height="22" rx="5" fill="#f0fdf4"/>
+                <text x="234" y="126" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700">1 min read</text>
+
+                <!-- Card 3: Keyword Density Card -->
+                <rect x="308" y="42" width="104" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="320" y="56" width="80" height="5" rx="2.5" fill="#0d9488"/>
+                <rect x="320" y="72" width="78" height="12" rx="3" fill="#f1f5f9"/>
+                <rect x="320" y="72" width="58" height="12" rx="3" fill="#fed7aa"/>
+                <rect x="320" y="92" width="78" height="12" rx="3" fill="#f1f5f9"/>
+                <rect x="320" y="92" width="44" height="12" rx="3" fill="#c7d2fe"/>
+                <rect x="320" y="112" width="78" height="12" rx="3" fill="#f1f5f9"/>
+                <rect x="320" y="112" width="32" height="12" rx="3" fill="#99f6e4"/>
+                <text x="360" y="144" text-anchor="middle" fill="#0f766e" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Top Keywords</text>
+
+                <!-- Card 4: Bottom Left Clean Draft -->
+                <rect x="66" y="172" width="118" height="92" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="78" y="186" width="94" height="5" rx="2.5" fill="#f28c38"/>
+                <rect x="78" y="200" width="84" height="5" rx="2.5" fill="#cbd5e1"/>
+                <rect x="78" y="212" width="90" height="5" rx="2.5" fill="#e2e8f0"/>
+                <rect x="78" y="224" width="66" height="5" rx="2.5" fill="#e2e8f0"/>
+                <rect x="78" y="238" width="70" height="14" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="113" y="248" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">684 Chars</text>
+
+                <!-- Dashed Target Slot -->
+                <rect x="206" y="176" width="114" height="86" rx="8" fill="#ffffff" fill-opacity="0.7" stroke="#f28c38" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <circle cx="263" cy="219" r="14" fill="#ffedd5"/>
+                <path d="M263 213 V225 M257 219 H269" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Dashed Flow Arrows -->
+                <path d="M126 116 C126 52, 184 52, 206 76" stroke="#f28c38" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M198 76 L208 78 L205 68" stroke="#f28c38" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M276 138 C286 168, 224 196, 194 196" stroke="#ec4899" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M201 190 L192 196 L201 202" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Floating Accent Badges -->
+                <circle cx="44" cy="112" r="18" fill="#f28c38"/>
+                <text x="44" y="117" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">W</text>
+                <circle cx="358" cy="108" r="17" fill="#0d9488"/>
+                <text x="358" y="113" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">%</text>
+                <circle cx="326" cy="242" r="16" fill="#ec4899"/>
+                <text x="326" y="247" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Aa</text>
+                <!-- Sparkle Dots -->
+                <circle cx="32" cy="40" r="3" stroke="#f28c38" stroke-width="1.8"/>
+                <circle cx="390" cy="212" r="3.5" stroke="#4f46e5" stroke-width="1.8"/>
+                <path d="M40 246 L46 252 M46 246 L40 252" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="sp-showcase-copy">
+            <h2>Track Words, Structure &amp; Keywords Without Losing Focus</h2>
+            <p>Whether you are tightening a 155-character meta description, hitting an essay word target, or balancing keyword density for SEO, every metric stays visible side by side as you edit.</p>
+            <p>Your formatting, line breaks, and punctuation remain untouched so you can paste directly back into Google Docs, WordPress, or social media.</p>
+        </div>
+    </section>
+
+    <!-- Showcase 3 (Screenshot 4 style): Copy Left, Privacy Graphic Right -->
+    <section class="sp-showcase sp-mobile-flip" aria-label="Browser-Based Privacy">
+        <div class="sp-showcase-copy">
+            <h2>Private, Instant &amp; 100% Browser-Based</h2>
+            <p>Every count, reading-time calculation, and keyword density breakdown runs locally inside your browser using JavaScript. Nothing you type or paste is ever sent to a remote server.</p>
+            <p>Use it freely for confidential client drafts, academic papers, legal notes, and unpublished articles&mdash;no account, no tracking of your text, and zero waiting.</p>
+        </div>
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 430 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="100% Local Browser Privacy Illustration">
+                <!-- Soft Angled Backing Sheets -->
+                <rect x="108" y="34" width="184" height="210" rx="10" transform="rotate(-11 108 34)" fill="#ffedd5"/>
+                <rect x="176" y="54" width="184" height="196" rx="10" transform="rotate(9 176 54)" fill="#e0e7ff"/>
+                <!-- Main Document Card -->
+                <rect x="132" y="24" width="212" height="224" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="152" y="48" width="110" height="7" rx="3.5" fill="#e2e8f0"/>
+                <rect x="152" y="64" width="90" height="7" rx="3.5" fill="#e2e8f0"/>
+                <rect x="152" y="92" width="170" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="152" y="106" width="156" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="120" width="164" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="134" width="142" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="148" width="160" height="6" rx="3" fill="#e2e8f0"/>
+                <!-- Bottom Trust Seals inside Card -->
+                <rect x="154" y="184" width="62" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+                <text x="185" y="205" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">LOCAL</text>
+                <text x="185" y="219" text-anchor="middle" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">IN BROWSER</text>
+
+                <rect x="230" y="184" width="62" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+                <path d="M254 203 V198 A7 7 0 0 1 268 198 V203" stroke="#2563eb" stroke-width="2" fill="none"/>
+                <rect x="251" y="202" width="20" height="15" rx="3" fill="#2563eb"/>
+                <text x="261" y="213" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700">SSL</text>
+
+                <!-- Floating Badge Left: 100% Private -->
+                <circle cx="130" cy="108" r="40" fill="#1d4ed8"/>
+                <circle cx="130" cy="108" r="34" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3 4"/>
+                <text x="130" y="104" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">100%</text>
+                <text x="130" y="119" text-anchor="middle" fill="#dbeafe" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600">Private</text>
+
+                <!-- Floating Badge Top Right: Zero Upload Seal -->
+                <circle cx="322" cy="60" r="27" fill="#f28c38"/>
+                <circle cx="322" cy="60" r="22" stroke="#ffedd5" stroke-width="1.5"/>
+                <text x="322" y="58" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="700">NO</text>
+                <text x="322" y="69" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">UPLOAD</text>
+
+                <!-- Floating Badge Bottom Right: Instant 0s -->
+                <circle cx="348" cy="206" r="29" fill="#16a34a"/>
+                <text x="348" y="203" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700">0 ms</text>
+                <text x="348" y="217" text-anchor="middle" fill="#dcfce7" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Client-Side</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Word-count targets & character rules -->
+    <section class="sp-features-grid" aria-label="Word Count Targets and Character Rules">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-book-open"></i> Word-count targets for common documents</h3>
+            <p>How long should your document be? As common practice, a blog post runs 1,000 to 1,500 words, a news article 300 to 500, a college essay 500 to 650, an academic abstract 250, a cover letter 250 to 400, a short story 1,000 to 7,500, and a novel 70,000 to 100,000. Paste your draft into FreeonTools&rsquo; Word Counter to see where it lands, and set a goal with the <a href="https://www.freeontools.com/word-goal-tracker">word goal tracker</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-text-width"></i> Characters with spaces &mdash; and without</h3>
+            <p>Use characters with spaces for X posts, text messages, meta descriptions and most form fields, since the platform counts every character you type. Use characters without spaces when a translation quote or an academic rule asks for it. FreeonTools&rsquo; Word Counter shows both figures side by side, and an emoji counts as one character in each.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="sp-faq-section">
+        <h2>Word Counter FAQs</h2>
+        <div class="sp-faq-item open">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the word counter count characters without spaces?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — it works as a character counter too. <strong>Characters</strong> counts your text with spaces included, and <strong>Characters (No Spaces)</strong> counts the same text with every space removed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How is reading time calculated?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Reading time divides your word count by 200 words per minute and rounds up to the nearest minute. A 30-word sample reads as 1 minute; a 201-word draft reads as 2 minutes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is my text saved or sent to a server?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. This word counter online free does all its counting in your browser with JavaScript, so your text stays on your device. Nothing is uploaded, logged or saved.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is there a word limit or signup required?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. No signup, no login, no word cap — paste a short caption or a full multi-thousand-word article and the counts still update live.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many words are on a page?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">About 250 words for a double-spaced page and about 500 for a single-spaced page, in the usual academic format. FreeonTools&rsquo; Word Counter counts your words — paste the page in and read the Words card.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long does it take to read 1,000 words?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">About 5 minutes at 200 words a minute, which is FreeonTools&rsquo; Word Counter&rsquo;s default reading speed. At 250 words a minute it is 4 minutes. Change the reading speed above to see the time at your pace.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>When do I use characters with spaces and when without?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Use characters with spaces for X posts, text messages, meta descriptions and most form fields, since the platform counts every character. Use characters without spaces for a translation quote or when an academic rule asks for it. FreeonTools&rsquo; Word Counter shows both figures side by side.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I count words without citations?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Tick &ldquo;Leave out in-text citations&rdquo; above the results and FreeonTools&rsquo; Word Counter removes references like (Smith, 2020) and [12] before it counts, then shows how many it left out. It matches patterns, not meaning, so a bracket such as (Figure 2019 data) can be removed by mistake. Paste only the body of your essay — a reference list is still counted.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many words is a 5-minute speech?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">About 650 words at 130 words a minute, which is FreeonTools&rsquo; Word Counter&rsquo;s default speaking speed. Type your minutes into the speech planner above and FreeonTools&rsquo; Word Counter works out the words for your talk at your speed.</div>
+        </div>
+    </section>
+
+    
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Character limits are the platforms&rsquo; own published limits (X, Instagram, LinkedIn, YouTube, UCAS, Common App). Document word counts are common practice, not rules &mdash; confirm the current limit with the platform or your institution.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
+
+        <!-- 7-Column Categorized Related Tools Directory (Smallpdf Screenshot 3 Match) -->
+        <!-- Neat 4-Column Vertical Tool Directory (Scalable for 200+ FreeonTools) -->
+        <!-- Neat 4-Column Vertical Tool Directory -->
+    <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
+        <div class="sp-matrix-head">
+            <h2>Explore More Free Online Tools</h2>
+            <a class="sp-matrix-all-link" href="/">Browse all 200+ tools <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="sp-matrix-vertical-grid">
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Text &amp; Content</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/word-counter" class="active-tool"><span class="sp-mini-icon ic-text"><i class="fas fa-calculator"></i></span>Word Counter</a></li>
+                        <li><a href="https://www.freeontools.com/readability-score-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-book-open"></i></span>Readability Checker</a></li>
+                        <li><a href="https://www.freeontools.com/sentence-case-converter"><span class="sp-mini-icon ic-text"><i class="fas fa-text-height"></i></span>Sentence Case Converter</a></li>
+                        <li><a href="https://www.freeontools.com/title-capitalization-tool"><span class="sp-mini-icon ic-text"><i class="fas fa-heading"></i></span>Title Capitalization</a></li>
+                        <li><a href="https://www.freeontools.com/text-diff-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-exchange-alt"></i></span>Text Diff Checker</a></li>
+                        <li><a href="https://www.freeontools.com/lorem-ipsum-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-paragraph"></i></span>Lorem Ipsum Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Writing Helpers</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/passive-voice-detector"><span class="sp-mini-icon ic-text"><i class="fas fa-pen-nib"></i></span>Passive Voice Detector</a></li>
+                        <li><a href="https://www.freeontools.com/paraphrase-tool-simple"><span class="sp-mini-icon ic-text"><i class="fas fa-retweet"></i></span>Paraphrase Tool</a></li>
+                        <li><a href="https://www.freeontools.com/synonym-finder"><span class="sp-mini-icon ic-text"><i class="fas fa-book"></i></span>Synonym Finder</a></li>
+                        <li><a href="https://www.freeontools.com/bullet-point-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-list-ul"></i></span>Bullet Point Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>SEO &amp; Marketing</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/meta-tag-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-tags"></i></span>Meta Tag Generator</a></li>
+                        <li><a href="https://www.freeontools.com/keyword-density-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-key"></i></span>Keyword Density Checker</a></li>
+                        <li><a href="https://www.freeontools.com/serp-preview-tool"><span class="sp-mini-icon ic-seo"><i class="fas fa-search"></i></span>SERP Preview Tool</a></li>
+                        <li><a href="https://www.freeontools.com/schema-markup-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-code"></i></span>Schema Markup Generator</a></li>
+                        <li><a href="https://www.freeontools.com/title-tag-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-ruler-horizontal"></i></span>Title Tag Length Checker</a></li>
+                        <li><a href="https://www.freeontools.com/meta-description-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-align-left"></i></span>Meta Description Checker</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Technical SEO</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/301-redirect-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-redo"></i></span>301 Redirect Generator</a></li>
+                        <li><a href="https://www.freeontools.com/robots-txt-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-robot"></i></span>robots.txt Generator</a></li>
+                        <li><a href="https://www.freeontools.com/utm-link-builder"><span class="sp-mini-icon ic-seo"><i class="fas fa-link"></i></span>UTM Link Builder</a></li>
+                        <li><a href="https://www.freeontools.com/slug-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-slash"></i></span>URL Slug Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Image &amp; Design</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/image-compressor-simple"><span class="sp-mini-icon ic-img"><i class="fas fa-compress-arrows-alt"></i></span>Image Compressor</a></li>
+                        <li><a href="https://www.freeontools.com/image-resizer"><span class="sp-mini-icon ic-img"><i class="fas fa-expand-arrows-alt"></i></span>Image Resizer</a></li>
+                        <li><a href="https://www.freeontools.com/image-cropper"><span class="sp-mini-icon ic-img"><i class="fas fa-crop-alt"></i></span>Image Cropper</a></li>
+                        <li><a href="https://www.freeontools.com/qr-code-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-qrcode"></i></span>QR Code Generator</a></li>
+                        <li><a href="https://www.freeontools.com/favicon-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-icons"></i></span>Favicon Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Developer Tools</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/json-formatter"><span class="sp-mini-icon ic-dev"><i class="fas fa-code"></i></span>JSON Formatter</a></li>
+                        <li><a href="https://www.freeontools.com/html-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-file-code"></i></span>HTML Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/base64-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-lock"></i></span>Base64 Converter</a></li>
+                        <li><a href="https://www.freeontools.com/url-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-link"></i></span>URL Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/regex-tester"><span class="sp-mini-icon ic-dev"><i class="fas fa-search-plus"></i></span>Regex Tester</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Finance &amp; Math</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/percentage-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-percentage"></i></span>Percentage Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/simple-emi-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-calculator"></i></span>EMI Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/gst-vat-tax-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-receipt"></i></span>GST / VAT Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/compound-interest-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-chart-line"></i></span>Compound Interest</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Productivity &amp; Study</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/reading-time-estimator"><span class="sp-mini-icon ic-prod"><i class="fas fa-clock"></i></span>Reading Time Estimator</a></li>
+                        <li><a href="https://www.freeontools.com/pomodoro-timer"><span class="sp-mini-icon ic-prod"><i class="fas fa-stopwatch"></i></span>Pomodoro Timer</a></li>
+                        <li><a href="https://www.freeontools.com/grade-calculator"><span class="sp-mini-icon ic-edu"><i class="fas fa-graduation-cap"></i></span>Grade Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/citation-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-quote-right"></i></span>Citation Generator</a></li>
+                        <li><a href="https://www.freeontools.com/random-password-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-key"></i></span>Password Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<script>
+        // DOM element manipulation
+   const textarea = document.querySelector('textarea');
+        // DOM element manipulation
+        const wordCount = document.getElementById('word-count');
+        // DOM element manipulation
+        const charCount = document.getElementById('char-count');
+        // DOM element manipulation
+        const charNoSpaces = document.getElementById('char-no-spaces');
+        // DOM element manipulation
+        const sentenceCount = document.getElementById('sentence-count');
+        // DOM element manipulation
+        const paragraphCount = document.getElementById('paragraph-count');
+        // DOM element manipulation
+        const readingTime = document.getElementById('reading-time');
+        // DOM element manipulation
+        const keywordDensity = document.getElementById('keyword-density');
+        // DOM element manipulation
+        const keywordList = document.getElementById('keyword-list');
+        // DOM element manipulation
+        const lineCount = document.getElementById('line-count');
+        // DOM element manipulation
+        const speakingTime = document.getElementById('speaking-time');
+        // DOM element manipulation
+        const uniqueWords = document.getElementById('unique-words');
+        // DOM element manipulation
+        const avgWordLength = document.getElementById('avg-word-length');
+        // DOM element manipulation
+        const longestWord = document.getElementById('longest-word');
+        // DOM element manipulation
+        const readingSpeed = document.getElementById('reading-speed');
+        // DOM element manipulation
+        const speakingSpeed = document.getElementById('speaking-speed');
+        // DOM element manipulation
+        const excludeCitations = document.getElementById('exclude-citations');
+        // DOM element manipulation
+        const citationNote = document.getElementById('citation-note');
+        // DOM element manipulation
+        const limitPreset = document.getElementById('limit-preset');
+        // DOM element manipulation
+        const limitValue = document.getElementById('limit-value');
+        // DOM element manipulation
+        const limitUnit = document.getElementById('limit-unit');
+        // DOM element manipulation
+        const limitFill = document.getElementById('limit-fill');
+        // DOM element manipulation
+        const limitStatus = document.getElementById('limit-status');
+        // DOM element manipulation
+        const speechMinutes = document.getElementById('speech-minutes');
+        // DOM element manipulation
+        const speechResult = document.getElementById('speech-result');
+        // DOM element manipulation
+        const hideCommon = document.getElementById('hide-common');
+
+        // Grapheme-aware character length: an emoji counts as one character
+        function charLen(s) {
+            if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+                return Array.from(new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(s)).length;
+            }
+            return Array.from(s).length;
+        }
+
+        // Remove in-text citations like (Smith, 2020) and [12]; returns {text, removed}
+        function stripCitations(s) {
+            let removed = 0;
+            let out = s.replace(/\([^)]*\b\d{4}\b[^)]*\)/g, function(m){ removed++; return ''; });
+            out = out.replace(/\[\d+(?:\s*[,\u2013-]\s*\d+)*\]/g, function(m){ removed++; return ''; });
+            return {text: out, removed: removed};
+        }
+
+        // Event listener for user interactions
+        textarea.addEventListener('input', updateStats);
+        readingSpeed.addEventListener('change', updateStats);
+        speakingSpeed.addEventListener('change', updateStats);
+        excludeCitations.addEventListener('change', updateStats);
+        limitPreset.addEventListener('change', function(){
+            const v = limitPreset.value;
+            if (v === 'custom') { limitValue.value = ''; limitValue.focus(); }
+            else {
+                const parts = v.split('|');
+                limitValue.value = parts[0];
+                limitUnit.value = parts[1];
+            }
+            updateStats();
+        });
+        limitValue.addEventListener('input', function(){
+            if (limitPreset.value !== 'custom') limitPreset.value = 'custom';
+            updateStats();
+        });
+        limitUnit.addEventListener('change', updateStats);
+        speechMinutes.addEventListener('input', updateStats);
+        hideCommon.addEventListener('change', function(){ if (keywordDensity.classList.contains('active')) updateKeywordDensity(); });
+
+        // Function: updateStats
+        function updateStats() {
+            const raw = textarea.value;
+            const cite = stripCitations(raw);
+            const useCitations = excludeCitations.checked;
+            const text = (useCitations ? cite.text : raw).trim();
+            const removed = useCitations ? cite.removed : 0;
+
+            // Word count
+            const words = text ? text.split(/\s+/).filter(word => word.length > 0).length : 0;
+            wordCount.textContent = words;
+
+            // Character count (an emoji counts as one character)
+            const chars = charLen(text);
+            charCount.textContent = chars;
+
+            // Characters without spaces
+            const charsNoSpaces = charLen(text.replace(/\s/g, ''));
+            charNoSpaces.textContent = charsNoSpaces;
+
+            // Sentence count
+            const sentences = text ? text.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0).length : 0;
+            sentenceCount.textContent = sentences;
+
+            // Paragraph count
+            const paragraphs = text ? text.split(/\n+/).filter(para => para.trim().length > 0).length : 0;
+            paragraphCount.textContent = paragraphs;
+
+            // Lines (lines that contain text)
+            const lines = text ? text.split('\n').filter(line => line.trim().length > 0).length : 0;
+            lineCount.textContent = lines;
+
+            // Reading time (adjustable speed, default 200 words a minute)
+            const readSpeed = parseInt(readingSpeed.value, 10) || 200;
+            const readingMinutes = words > 0 ? Math.ceil(words / readSpeed) : 0;
+            readingTime.textContent = `${readingMinutes} min`;
+
+            // Speaking time (adjustable speed, default 130 words a minute)
+            const speakSpeed = parseInt(speakingSpeed.value, 10) || 130;
+            const speakingMinutes = words > 0 ? Math.ceil(words / speakSpeed) : 0;
+            speakingTime.textContent = `${speakingMinutes} min`;
+
+            // Unique words, average word length, longest word
+            const tokens = text ? text.split(/\s+/).filter(word => word.length > 0) : [];
+            const cleaned = tokens.map(function(w){ return w.replace(/[^a-zA-Z]/g, '').toLowerCase(); }).filter(function(w){ return w.length > 0; });
+            uniqueWords.textContent = new Set(cleaned).size;
+            let totalLetters = 0;
+            cleaned.forEach(function(w){ totalLetters += w.length; });
+            avgWordLength.textContent = cleaned.length ? (totalLetters / cleaned.length).toFixed(1) : '0';
+            let longestDisplay = '\u2014';
+            if (tokens.length) {
+                let bestTok = '';
+                tokens.forEach(function(tok){
+                    const c = tok.replace(/[^a-zA-Z]/g, '');
+                    const bestC = bestTok.replace(/[^a-zA-Z]/g, '');
+                    if (c.length > bestC.length) bestTok = tok;
+                });
+                longestDisplay = bestTok.replace(/[^a-zA-Z]/g, '') || '\u2014';
+            }
+            longestWord.textContent = longestDisplay;
+
+            // Citation note
+            if (useCitations) {
+                citationNote.hidden = false;
+                citationNote.textContent = removed > 0 ? (removed + (removed === 1 ? ' citation' : ' citations') + ' left out of the counts.') : 'No citations found \u2014 nothing was left out.';
+            } else {
+                citationNote.hidden = true;
+            }
+
+            updateLimit(words, chars, charsNoSpaces);
+            updateSpeechPlanner(words, speakSpeed);
+            if (keywordDensity.classList.contains('active')) {
+                updateKeywordDensity();
+            }
+        }
+
+        // Function: updateLimit
+        function updateLimit(words, chars, charsNoSpaces) {
+            const limit = parseInt(limitValue.value, 10);
+            if (!limit || limit <= 0) {
+                limitStatus.textContent = 'Set a limit above to see how much room is left.';
+                limitFill.style.width = '0%';
+                limitFill.classList.remove('over');
+                return;
+            }
+            const unit = limitUnit.value;
+            const current = unit === 'words' ? words : (unit === 'no-spaces' ? charsNoSpaces : chars);
+            const unitLabel = unit === 'words' ? 'words' : 'characters';
+            const pct = Math.min(100, Math.round((current / limit) * 100));
+            limitFill.style.width = pct + '%';
+            if (current <= limit) {
+                limitFill.classList.remove('over');
+                limitStatus.textContent = current + ' of ' + limit + ' ' + unitLabel + ' \u2014 ' + (limit - current) + ' left.';
+            } else {
+                limitFill.classList.add('over');
+                limitStatus.textContent = current + ' of ' + limit + ' ' + unitLabel + ' \u2014 ' + (current - limit) + ' over the limit.';
+            }
+        }
+
+        // Function: updateSpeechPlanner
+        function updateSpeechPlanner(words, speakSpeed) {
+            const mins = parseFloat(speechMinutes.value);
+            if (!mins || mins <= 0) {
+                speechResult.textContent = 'Enter the minutes you have to speak to see how many words fit.';
+                return;
+            }
+            const needed = Math.round(mins * speakSpeed);
+            const diff = words - needed;
+            let msg = 'A ' + mins + '-minute talk at ' + speakSpeed + ' words a minute needs about ' + needed + ' words. ';
+            if (words === 0) {
+                msg += 'Your text is empty \u2014 paste your talk to compare.';
+            } else if (diff < 0) {
+                msg += 'Your text has ' + words + ' words \u2014 ' + (-diff) + ' words short.';
+            } else if (diff > 0) {
+                msg += 'Your text has ' + words + ' words \u2014 ' + diff + ' words over.';
+            } else {
+                msg += 'Your text has exactly ' + words + ' words \u2014 right on target.';
+            }
+            speechResult.textContent = msg;
+        }
+
+        // Function: loadSampleText
+        function rateTool(stars) {
+            const msg = document.getElementById('sp-rate-msg');
+            if (msg) msg.textContent = `Thanks! You rated Word Counter ${stars}/5.`;
+        }
+        function loadSampleText() {
+            textarea.value = "FreeonTools helps writers, students, and SEO editors count words, characters without spaces, sentences, and reading time instantly in the browser.\n\nNo files or text are ever uploaded to a server.";
+            updateStats();
+            if (keywordDensity.classList.contains('active')) {
+                updateKeywordDensity();
+            }
+        }
+
+        // Function: clearText
+        function clearText() {
+            textarea.value = '';
+            updateStats();
+            keywordDensity.classList.remove('active');
+            keywordList.innerHTML = '';
+        }
+
+        // Function: copyText
+        function copyText() {
+            textarea.select();
+            document.execCommand('copy');
+            alert('Text copied to clipboard!');
+        }
+
+        // Function: toggleKeywordDensity
+        function toggleKeywordDensity() {
+            if (keywordDensity.classList.contains('active')) {
+                keywordDensity.classList.remove('active');
+            } else {
+                keywordDensity.classList.add('active');
+                updateKeywordDensity();
+            }
+        }
+
+        // Common words hidden by the "Hide common words" option
+        const STOP_WORDS = ['the','and','of','a','an','to','in','is','are','was','were','be','been','it','its','for','on','with','as','by','at','from','or','that','this','these','those','he','she','they','we','you','i','have','has','had','do','does','did','will','would','can','could','should','not','no','so','but','if','then','than','too','very','just','about','into','over','after','before','between','through','during','under','again','further','once','here','there','when','where','why','how','all','any','both','each','few','more','most','other','some','such','only','own','same','now'];
+
+        // Function: updateKeywordDensity
+        function updateKeywordDensity() {
+            const raw = textarea.value;
+            const counting = excludeCitations.checked ? stripCitations(raw).text : raw;
+            const text = counting.trim().toLowerCase();
+            if (!text) {
+                keywordList.innerHTML = '<li>No text to analyze.</li>';
+                return;
+            }
+
+            // Split into words and clean
+            const words = text.split(/\s+/).filter(word => word.length > 0 && !/[^a-zA-Z]/.test(word));
+            let list = words;
+            if (hideCommon.checked) {
+                list = words.filter(function(w){ return STOP_WORDS.indexOf(w) === -1; });
+            }
+            const wordMap = {};
+
+            // Count word frequency
+            list.forEach(word => {
+                wordMap[word] = (wordMap[word] || 0) + 1;
+            });
+
+            // Sort by frequency
+            const sortedWords = Object.entries(wordMap).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+            keywordList.innerHTML = sortedWords.length ? sortedWords.map(([word, count]) => `<li>${word}: ${count} (${((count / list.length) * 100).toFixed(2)}%)</li>`).join('') : '<li>No keywords found.</li>';
+        }
+  </script>
+<!-- Placeholder for dynamic content -->
+ <!-- Footer -->
+    <!-- Clean Smallpdf-Style Footer -->
+<footer class="sp-footer">
+    <div class="sp-footer-main">
+        <div class="sp-footer-brand">
+            <a href="https://www.freeontools.com/" class="sp-footer-logo">
+                <img src="/images/logo.svg" alt="FreeonTools" height="36">
+            </a>
+            <p>We make online tools easy.</p>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Popular Tools</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/meta-tag-generator">Meta Tag Generator</a></li>
+                <li><a href="https://www.freeontools.com/youtube-thumbnail-downloader">YouTube Thumbnail Downloader</a></li>
+                <li><a href="https://www.freeontools.com/crypto-price-tracker">Crypto Price Tracker</a></li>
+                <li><a href="https://www.freeontools.com/random-password-generator">Password Generator</a></li>
+                <li><a href="https://www.freeontools.com/word-counter">Word Counter</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/blog">Blog</a></li>
+                <li><a href="https://www.freeontools.com/tutorials">Tutorials</a></li>
+                <li><a href="https://www.freeontools.com/documentation">Documentation</a></li>
+                <li><a href="https://www.freeontools.com/faq">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/help-center">Help Center</a></li>
+                <li><a href="https://www.freeontools.com/contact-support">Contact Support</a></li>
+                <li><a href="https://www.freeontools.com/status">System Status</a></li>
+                <li><a href="https://www.freeontools.com/feedback">Feedback</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/about-us">About Us</a></li>
+                <li><a href="https://www.freeontools.com/contact-us">Contact Us</a></li>
+                <li><a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a></li>
+                <li><a href="https://www.freeontools.com/terms-of-service">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="sp-footer-social-bar">
+        <div class="sp-footer-social-inner">
+            <div class="sp-social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div class="sp-footer-cta-group">
+                <a href="https://www.freeontools.com/" class="sp-footer-cta sp-footer-cta-primary"><i class="fas fa-th-large"></i> Browse 200+ Tools</a>
+                <a href="https://www.freeontools.com/feedback" class="sp-footer-cta sp-footer-cta-dark"><i class="fas fa-lightbulb"></i> Request a Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-footer-legal-bar">
+        <div class="sp-footer-legal-inner">
+            <span>&copy; 2026 FreeonTools &mdash; Crafted with <span class="sp-anim-spark" aria-hidden="true">&#10022;</span> for fast, everyday productivity.</span>
+            <div class="sp-legal-links">
+                <a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a>
+                <a href="https://www.freeontools.com/terms-of-service">Terms of Service</a>
+                <a href="https://www.freeontools.com/disclaimer">Disclaimer</a>
+                <a href="https://www.freeontools.com/contact-us">Contact Us</a>
+                <span class="sp-lang-pill"><i class="fas fa-globe"></i> English</span>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+</footer>
+
+    <script>
+        // Scroll-up button functionality
+        document.querySelector('.scroll-up-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+<script defer="" src="/js/script.js"></script>
+<script defer="" src="/js/auth.js"></script>
+</body>
+</html>

@@ -8,24 +8,24 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Document head with metadata and resources -->
-<title>Social Share Button Generator — Free Online | FreeonTools</title>
+<title>Social Share Button Generator — Pick Networks | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/social-share-button-generator">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online social share button generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free social share button generator: pick your networks, add a page title and share text, then copy one HTML block with plain share links — no signup." name="description"/>
 <meta content="social share button generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Social Share Button Generator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online social share button generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Social Share Button Generator — Pick Networks | FreeonTools" property="og:title"/>
+<meta content="Free social share button generator: pick your networks, add a page title and share text, then copy one HTML block with plain share links — no signup." property="og:description">
 <meta content="https://www.freeontools.com/social-share-button-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Social Share Button Generator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online social share button generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Social Share Button Generator — Pick Networks | FreeonTools" name="twitter:title"/>
+<meta content="Free social share button generator: pick your networks, add a page title and share text, then copy one HTML block with plain share links — no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,6 +53,87 @@
 
 <script type="application/ld+json">
 []
+</script>
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I choose which networks appear?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick the networks you want under Networks — all nine are on by default. Untick any you do not need and FreeonTools' Social Share Button Generator rebuilds the preview and the code with only the ones left."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the copied code need to work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Font Awesome stylesheet link, which draws the icons, and your page address in each share link. Without the stylesheet, the buttons show with no icons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the buttons show share counts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The buttons are plain links, and the networks no longer publish share counts, so no counter is possible. Each click still opens the network's own share box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Instagram button share my page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not really. Instagram has no web share address, so the button FreeonTools' builder makes just opens instagram.com. On a phone, visitors can still share from the Instagram app, but the button itself posts nothing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the buttons slow my page down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Barely. Nothing loads from any network until a visitor clicks — far lighter than official share widgets, which load a script per network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the Page Title and Share Text do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They pre-fill the post on the networks that accept text: X gets the title and text with the link, Telegram and WhatsApp get the text with the link, Reddit gets the title. Facebook and LinkedIn ignore them and build the preview from your page's Open Graph tags instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Copy Link button do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It copies the page address from the Page URL box — or the address of the page you are on, if the box is empty — so you can paste the link anywhere without copying the whole button code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add social share buttons to a website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your page address into FreeonTools' Social Share Button Generator, tick the networks you want, pick a style and size, press Copy Code and paste the HTML block where the buttons should appear — no plugin, no JavaScript and no account needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the email button work without a mail app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The email button opens a mailto: link with your page title as the subject and the address in the body, so it needs the visitor's own mail app or webmail to send from."
+      }
+    }
+  ]
+}
 </script>
 <style>
         /* Reset default styles */
@@ -199,6 +280,30 @@ margin-top: -30px !important;
         .color-preview:hover {
             transform: scale(1.1);
         }
+
+        .network-checks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+
+        .network-check-label {
+            font-weight: 400;
+            color: #4a5568;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .network-check-label input {
+            width: auto;
+            padding: 0;
+            margin: 0;
+            accent-color: #f28c38;
+        }
+
+        .ft-note { color: #64748b; font-size: 13px; margin: 4px 0 16px; }
 
         input[type="color"] {
             position: absolute;
@@ -654,7 +759,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="hero" style="text-align: center; margin: 2rem 0;">
 <h1>
      Social Share Button Generator
-    </h1><p>Add share buttons to any page in seconds — paste a link, pick a style, copy the HTML for eight networks.</p>
+    </h1><p>Add share buttons to any page in seconds — paste a link, add a title and share text, pick your networks and style, copy the HTML for nine networks.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
@@ -664,6 +769,24 @@ gtag('config', 'G-0JHCW4E0ET');
        Page URL
       </label>
 <input id="pageUrl" placeholder="https://example.com" type="url"/>
+</div>
+<div class="form-group">
+<label for="pageTitle">
+       Page Title
+      </label>
+<input id="pageTitle" placeholder="e.g., 10 Ways to Save Money" type="text"/>
+</div>
+<div class="form-group">
+<label for="shareText">
+       Share Text
+      </label>
+<input id="shareText" placeholder="e.g., A quick guide worth sharing" type="text"/>
+</div>
+<div class="form-group">
+<label for="pinImage">
+       Pinterest Image URL
+      </label>
+<input id="pinImage" placeholder="https://example.com/image.jpg" type="url"/>
 </div>
 <div class="form-group">
 <label for="buttonStyle">
@@ -720,6 +843,22 @@ gtag('config', 'G-0JHCW4E0ET');
 <input id="buttonColor" type="color" value="#4299e1"/>
 </div>
 </div>
+<div class="form-group">
+<label>
+       Networks
+      </label>
+<div class="network-checks">
+<label class="network-check-label"><input class="network-check" type="checkbox" value="facebook" checked/> Facebook</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="twitter" checked/> X (Twitter)</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="linkedin" checked/> LinkedIn</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="pinterest" checked/> Pinterest</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="instagram" checked/> Instagram</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="whatsapp" checked/> WhatsApp</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="reddit" checked/> Reddit</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="telegram" checked/> Telegram</label>
+<label class="network-check-label"><input class="network-check" type="checkbox" value="email" checked/> Email</label>
+</div>
+</div>
 </div>
 <div class="preview-section">
 <h2>
@@ -727,6 +866,7 @@ gtag('config', 'G-0JHCW4E0ET');
      </h2>
 <div class="social-buttons" id="previewButtons">
 </div>
+<button class="copy-btn" id="copy-link-btn" type="button">Copy Link</button>
 </div>
 <div class="code-section">
 <h2>
@@ -749,12 +889,19 @@ gtag('config', 'G-0JHCW4E0ET');
             instagram: { color: '#e1306c', icon: '<i class="fab fa-instagram"></i>' },
             whatsapp: { color: '#25d366', icon: '<i class="fab fa-whatsapp"></i>' },
             reddit: { color: '#ff4500', icon: '<i class="fab fa-reddit-alien"></i>' },
-            telegram: { color: '#0088cc', icon: '<i class="fab fa-telegram-plane"></i>' }
+            telegram: { color: '#0088cc', icon: '<i class="fab fa-telegram-plane"></i>' },
+            email: { color: '#6b7280', icon: '<i class="fas fa-envelope"></i>' }
         };
 
         const formElements = {
         // DOM element manipulation
             pageUrl: document.getElementById('pageUrl'),
+        // DOM element manipulation
+            pageTitle: document.getElementById('pageTitle'),
+        // DOM element manipulation
+            shareText: document.getElementById('shareText'),
+        // DOM element manipulation
+            pinImage: document.getElementById('pinImage'),
         // DOM element manipulation
             buttonStyle: document.getElementById('buttonStyle'),
         // DOM element manipulation
@@ -787,8 +934,14 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: generateButtons
         function generateButtons() {
-            const { pageUrl, buttonStyle, buttonSize, usePlatformColors, buttonColor, preview } = formElements;
+            const { pageUrl, pageTitle, shareText, pinImage, buttonStyle, buttonSize, usePlatformColors, buttonColor, preview } = formElements;
             preview.innerHTML = '';
+            const selected = new Set([...document.querySelectorAll('.network-check:checked')].map(c => c.value));
+            if (selected.size === 0) {
+                preview.innerHTML = '<p>Tick at least one network above to build your buttons.</p>';
+                formElements.codeOutput.value = '<!-- Tick at least one network to generate share buttons -->';
+                return;
+            }
             
             const sizeStyles = {
                 small: { padding: '8px 16px', fontSize: '14px', circleSize: '36px' },
@@ -818,8 +971,9 @@ gtag('config', 'G-0JHCW4E0ET');
             htmlCode += '  \n';
             
             for (const [platform, { color, icon }] of Object.entries(socialPlatforms)) {
+                if (!selected.has(platform)) continue;
                 const btnColor = usePlatformColors.value === 'platform' ? color : buttonColor.value;
-                const shareUrl = generateShareUrl(platform, pageUrl.value);
+                const shareUrl = generateShareUrl(platform, pageUrl.value, pageTitle.value, shareText.value, pinImage.value);
                 
                 const btn = document.createElement('a');
                 btn.className = 'social-btn';
@@ -841,18 +995,48 @@ gtag('config', 'G-0JHCW4E0ET');
         }
 
         // Function: generateShareUrl
-        function generateShareUrl(platform, url) {
-            const encodedUrl = encodeURIComponent(url || window.location.href);
+        function generateShareUrl(platform, url, title, text, image) {
+            const pageAddress = url || window.location.href;
+            const encodedUrl = encodeURIComponent(pageAddress);
+            const encodedTitle = encodeURIComponent(title || '');
+            const encodedText = encodeURIComponent(text || title || '');
+            const encodedImage = encodeURIComponent(image || '');
+            const message = (text || title) ? (text || title) + ' ' : '';
             switch(platform) {
                 case 'facebook': return `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
-                case 'twitter': return `https://twitter.com/intent/tweet?url=${encodedUrl}`;
-                case 'linkedin': return `https://www.linkedin.com/shareArticle?url=${encodedUrl}`;
-                case 'pinterest': return `https://pinterest.com/pin/create/button/?url=${encodedUrl}`;
+                case 'twitter': return `https://x.com/intent/post?url=${encodedUrl}` + (encodedText ? `&text=${encodedText}` : '');
+                case 'linkedin': return `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+                case 'pinterest': return `https://pinterest.com/pin/create/button/?url=${encodedUrl}` + (encodedImage ? `&media=${encodedImage}` : '') + (encodedText ? `&description=${encodedText}` : '');
                 case 'instagram': return `https://www.instagram.com/?url=${encodedUrl}`;
-                case 'whatsapp': return `https://api.whatsapp.com/send?text=${encodedUrl}`;
-                case 'reddit': return `https://reddit.com/submit?url=${encodedUrl}`;
-                case 'telegram': return `https://t.me/share/url?url=${encodedUrl}`;
+                case 'whatsapp': return `https://api.whatsapp.com/send?text=${encodeURIComponent(message + pageAddress)}`;
+                case 'reddit': return `https://reddit.com/submit?url=${encodedUrl}` + (encodedTitle ? `&title=${encodedTitle}` : '');
+                case 'telegram': return `https://t.me/share/url?url=${encodedUrl}` + (encodedText ? `&text=${encodedText}` : '');
+                case 'email': return `mailto:?subject=${encodedTitle}&body=${encodeURIComponent((message ? message + '\n\n' : '') + pageAddress)}`;
                 default: return '#';
+            }
+        }
+
+        // Function: copyLink
+        function copyLink() {
+            const url = formElements.pageUrl.value || window.location.href;
+            const btn = document.getElementById('copy-link-btn');
+            const done = () => {
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = 'Copy Link'; }, 2000);
+            };
+            const fallbackCopy = () => {
+                const ta = document.createElement('textarea');
+                ta.value = url;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                done();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
             }
         }
 
@@ -873,6 +1057,10 @@ gtag('config', 'G-0JHCW4E0ET');
                 });
             }
         });
+        // Event listener for user interactions
+        document.querySelectorAll('.network-check').forEach(cb => cb.addEventListener('change', generateButtons));
+        // Event listener for user interactions
+        document.getElementById('copy-link-btn').addEventListener('click', copyLink);
 
         // Initial setup
         toggleCustomColor();
@@ -885,7 +1073,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Social Share Button Generator Overview">
-        <p class="sp-summary-text">FreeonTools' Social Share Button Generator turns one page link into share buttons for Facebook, X (Twitter), LinkedIn, Pinterest, Instagram, WhatsApp, Reddit and Telegram. Paste a link such as https://example.com/blog-post and FreeonTools' generator builds each network's share address — the Facebook button points to facebook.com/sharer/sharer.php — and hands you one HTML block to paste into your site.</p>
+        <p class="sp-summary-text">FreeonTools' Social Share Button Generator turns one page link into share buttons for Facebook, X (Twitter), LinkedIn, Pinterest, Instagram, WhatsApp, Reddit, Telegram and email. Paste a link such as https://example.com/blog-post, add a page title and share text to pre-fill the post on X, Telegram, Reddit and WhatsApp, and FreeonTools' generator builds each network's share address — the Facebook button points to facebook.com/sharer/sharer.php — and hands you one HTML block to paste into your site.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -896,12 +1084,12 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Social Share Button Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Eight networks in one block</h3>
-            <p>FreeonTools' share-button builder covers Facebook, X (Twitter), LinkedIn, Pinterest, Instagram, WhatsApp, Reddit and Telegram in one paste-ready block.</p>
+            <h3><i class="fas fa-bolt"></i> Nine networks in one block</h3>
+            <p>FreeonTools' share-button builder covers Facebook, X (Twitter), LinkedIn, Pinterest, Instagram, WhatsApp, Reddit, Telegram and email in one paste-ready block — tick only the networks you want.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Plain links, no heavy widgets</h3>
-            <p>Each button is an ordinary link to the network's own share page — twitter.com/intent/tweet for X — so nothing loads from a social network until a visitor clicks. What each network shows comes from your page's Open Graph tags — build them with FreeonTools' <a href="https://www.freeontools.com/open-graph-tag-generator">open graph tag generator</a>.</p>
+            <p>Each button is an ordinary link to the network's own share page — x.com/intent/post for X — so nothing loads from a social network until a visitor clicks. What each network shows comes from your page's Open Graph tags — build them with FreeonTools' <a href="https://www.freeontools.com/open-graph-tag-generator">open graph tag generator</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Rounded, square or circle</h3>
@@ -913,7 +1101,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> One click copies the code</h3>
-            <p>Press Copy Code to copy the block, including the Font Awesome stylesheet link the icons need. Paste it where the buttons should appear.</p>
+            <p>Press Copy Code to copy the block, including the Font Awesome stylesheet link the icons need. Paste it where the buttons should appear. Copy Link copies just the page address.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Made for blogs and small sites</h3>
@@ -927,10 +1115,12 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to add share buttons to a page</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste the address readers should share into Page URL — for example, https://example.com/blog-post.</span></li>
-                <li><span class="sp-step-num">2</span><span>Pick a Button Style — Rounded, Square or Circle — and a Button Size.</span></li>
-                <li><span class="sp-step-num">3</span><span>Choose Platform Colors, or Custom Color for one colour throughout.</span></li>
-                <li><span class="sp-step-num">4</span><span>Watch the preview rebuild as you type.</span></li>
-                <li><span class="sp-step-num">5</span><span>Press Copy Code, then paste FreeonTools' block into your page.</span></li>
+                <li><span class="sp-step-num">2</span><span>Add a Page Title and Share Text to pre-fill the post on X, Telegram, Reddit and WhatsApp — and a Pinterest image address if you want the pin to carry a picture.</span></li>
+                <li><span class="sp-step-num">3</span><span>Tick the networks you want — all nine are on by default.</span></li>
+                <li><span class="sp-step-num">4</span><span>Pick a Button Style — Rounded, Square or Circle — a Button Size, and Platform Colors or a Custom Color.</span></li>
+                <li><span class="sp-step-num">5</span><span>Watch the preview rebuild as you type.</span></li>
+                <li><span class="sp-step-num">6</span><span>Press Copy Code, then paste FreeonTools' block into your page — or Copy Link to copy just the address.</span></li>
+                
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1001,7 +1191,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>SEO &amp; Marketing Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>8 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>9 selectable networks</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1069,7 +1259,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Social Share Button Generator</h2>
-            <p>Customize Social Share Button Generator using built-in options such as Rounded, Square, Circle to match your exact task without switching tools.</p>
+            <p>Customize Social Share Button Generator using built-in options such as Rounded, Square, Circle, nine networks to pick from, and a page title and share text that pre-fill each post, to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1123,7 +1313,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I choose which networks appear?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — FreeonTools' builder always builds all eight: Facebook, X (Twitter), LinkedIn, Pinterest, Instagram, WhatsApp, Reddit and Telegram. To show fewer, delete the lines you do not need from the copied code.</div>
+            <div class="sp-faq-ans">Yes. Tick the networks you want under Networks — all nine are on by default. Untick any you do not need and FreeonTools' Social Share Button Generator rebuilds the preview and the code with only the ones left.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1153,7 +1343,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Barely. Nothing loads from any network until a visitor clicks — far lighter than official share widgets, which load a script per network.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the Page Title and Share Text do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">They pre-fill the post on the networks that accept text: X gets the title and text with the link, Telegram and WhatsApp get the text with the link, Reddit gets the title. Facebook and LinkedIn ignore them and build the preview from your page's Open Graph tags instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the Copy Link button do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It copies the page address from the Page URL box — or the address of the page you are on, if the box is empty — so you can paste the link anywhere without copying the whole button code.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I add social share buttons to a website?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste your page address into FreeonTools' Social Share Button Generator, tick the networks you want, pick a style and size, press Copy Code and paste the HTML block where the buttons should appear — no plugin, no JavaScript and no account needed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the email button work without a mail app?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. The email button opens a mailto: link with your page title as the subject and the address in the body, so it needs the visitor's own mail app or webmail to send from.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Sources: the share addresses follow each network's own share endpoint (facebook.com/sharer/sharer.php, x.com/intent/post, linkedin.com/sharing/share-offsite, pinterest.com/pin/create/button); Instagram has no web share address, so its button only opens instagram.com.</p>
+    <p class="ft-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

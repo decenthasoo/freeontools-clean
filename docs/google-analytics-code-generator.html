@@ -15,17 +15,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online google analytics code generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build Google Analytics code free in your browser. Paste your Measurement ID for a ready-to-paste GA4 gtag.js snippet — events, anonymize IP, no signup." name="description"/>
 <meta content="google analytics code generator, google analytics sitemap generator, google analytics regex tester" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Google Analytics Code Generator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online google analytics code generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build Google Analytics code free in your browser. Paste your Measurement ID for a ready-to-paste GA4 gtag.js snippet — events, anonymize IP, no signup." property="og:description">
 <meta content="https://www.freeontools.com/google-analytics-code-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Google Analytics Code Generator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online google analytics code generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build Google Analytics code free in your browser. Paste your Measurement ID for a ready-to-paste GA4 gtag.js snippet — events, anonymize IP, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,6 +53,87 @@
 
 <script type="application/ld+json">
 []
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is in the code FreeonTools' Google Analytics Code Generator creates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The GA4 tab gives you the Google tag: a loader script that fetches gtag.js with your Measurement ID, and a config call. With Anonymize IP ticked, the config line reads gtag('config', 'G-ABC123DEF4', { \"anonymize_ip\": true });."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I still use the Universal Analytics tab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google stopped processing Universal Analytics hits on 1 July 2023, so code built in the Universal tab sends data nowhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find my Measurement ID?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Admin, then Data Streams, then your web stream. The Measurement ID sits at the top and starts with G-, for example G-ABC123DEF4 — paste exactly that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the snippet go on my site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste it into the <head> of every page. If you use Google Tag Manager instead, install the GA4 tag there — running both double-counts page views. Tag campaigns with FreeonTools' UTM Link Builder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know the code is working?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the snippet, open your site, then watch the Realtime report in GA4 — your visit should appear within seconds. If nothing shows, check the ID matches your property and no ad blocker is stopping gtag.js. Preview the page in search with FreeonTools' SERP Preview Tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my Measurement ID kept private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Google Analytics Code Generator builds the snippet in your browser and never sends your ID anywhere. Your ID is public once it ships on your site, so never put personal data in event parameters. Build the rest of the head tags with FreeonTools' Meta Tag Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between gtag() and dataLayer.push()?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "gtag() is the direct Google Analytics method — call it on pages where the GA4 tag loads, which is the snippet FreeonTools’ Google Analytics Code Generator writes. dataLayer.push() is for Google Tag Manager: you push events to the dataLayer and GTM picks them up and forwards them to GA4. Use one route or the other, not both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which GA4 events should I track first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with recommended events — purchase, sign_up, search, view_item, generate_lead — because they plug into Google Ads, BigQuery exports and GA4’s built-in reports. Build a custom event only when no recommended event fits, keep names under 40 characters with letters, numbers and underscores, and register each custom parameter as a custom dimension before expecting it in reports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my GA4 data missing or doubled?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Missing data usually means the snippet is absent from the page, the Measurement ID is wrong, or an ad blocker is stopping gtag.js — check DebugView while the page is open. Doubled data usually means the snippet is installed twice, such as in the theme and in a plugin, or as a direct snippet and a GTM tag together."
+      }
+    }
+  ]
+}
 </script>
 <style>
 :root {
@@ -1482,6 +1563,63 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- GA4 Events Beyond Page Views: How-To + Recommended Events Split Card -->
+    <section class="sp-howto-card" aria-label="Track More Than Page Views with Google Analytics Code Generator">
+        <div class="sp-howto-left">
+            <h2>Go beyond page views with FreeonTools&rsquo; Google Analytics Code Generator events</h2>
+            <p style="text-align:left">In GA4, everything is an event — page views, button clicks, purchases, scrolls. FreeonTools&rsquo; Google Analytics Code Generator writes the tracking snippet, and its Custom Events box folds your events into the same snippet, so one paste covers the page view and the actions on it.</p>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Start with a recommended event — purchase, sign_up, search — before inventing a custom one. Recommended events plug into Google Ads, BigQuery exports and GA4&rsquo;s built-in reports automatically.</span></li>
+                <li><span class="sp-step-num">2</span><span>Keep event names short and plain: at most 40 characters, letters, numbers and underscores only, and at most 25 parameters per event, with string values at most 100 characters.</span></li>
+                <li><span class="sp-step-num">3</span><span>Paste the events as a JSON array in the GA4 tab&rsquo;s Custom Events box, then click Generate Code and check the snippet shows your event lines.</span></li>
+                <li><span class="sp-step-num">4</span><span>Register each custom parameter as a custom dimension or custom metric in your GA4 property settings — until you do, it will not appear in your reports.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Recommended events to start with</h3>
+            <table class="sp-ref-table" aria-label="GA4 Recommended Events Quick Reference">
+                <thead>
+                    <tr><th>Event</th><th>What it tracks</th><th>Key parameters</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>purchase</td><td>A completed order</td><td>currency, value, transaction_id</td></tr>
+                    <tr><td>sign_up</td><td>A new account created</td><td>method</td></tr>
+                    <tr><td>search</td><td>A site search</td><td>search_term</td></tr>
+                    <tr><td>view_item</td><td>A product viewed</td><td>currency, value, items</td></tr>
+                    <tr><td>generate_lead</td><td>A form submitted</td><td>currency, value</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Check It Works and Fix What Breaks -->
+    <section class="sp-features-grid" aria-label="Check Google Analytics Code Generator Output">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-code"></i> gtag() or dataLayer.push()?</h3>
+            <p>FreeonTools&rsquo; Google Analytics Code Generator writes the direct gtag() snippet — call it on pages where the GA4 tag loads. If you manage tracking through Google Tag Manager instead, push events to the dataLayer and let GTM forward them to GA4; use one route or the other, not both.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-bug"></i> Verify in DebugView, not just Realtime</h3>
+            <p>Open Admin, then DebugView, and fire the event — it appears as it happens, with its parameters. The Realtime report shows the visit within seconds. In DevTools, the Network tab should show requests to google-analytics.com/g/collect carrying the event payload.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-copy"></i> Installed twice means counted twice</h3>
+            <p>The most common inflated-numbers fault is a duplicate install: the snippet in the theme and in a plugin, or the direct snippet and a GTM tag together. One install per page — if page views look far too high, search the page source for a second gtag.js load.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-file-alt"></i> The snippet belongs on every page</h3>
+            <p>A page without the code records nothing, so missing data usually points at a template the snippet never reached. Check the global header or template every page shares, and confirm the same Measurement ID is on all of them.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-shield-alt"></i> Ad blockers and consent stop the tag</h3>
+            <p>An ad blocker can stop gtag.js loading, so test with the blocker off before concluding the install is broken. And if your site asks for consent, the tag must respect the banner&rsquo;s answer — a visitor who declines should not be tracked.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-link"></i> UTM tags feed the GA4 channels</h3>
+            <p>GA4 sorts traffic into channels from your UTM tags, not from free text — so tag every campaign link with FreeonTools&rsquo; <a href="https://www.freeontools.com/utm-link-builder">UTM Link Builder</a>. A wrong medium lands in Unassigned: newsletter is a source, so its medium is email, and affiliates in the plural matches nothing.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Advanced Google Analytics Code Generator FAQs">
         <h2>Advanced Google Analytics Code Generator FAQs</h2>
@@ -1527,7 +1665,32 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' Google Analytics Code Generator builds the snippet in your browser and never sends your ID anywhere. Your ID is public once it ships on your site, so never put personal data in event parameters. Build the rest of the head tags with FreeonTools' <a href="https://www.freeontools.com/meta-tag-generator">Meta Tag Generator</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between gtag() and dataLayer.push()?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">gtag() is the direct Google Analytics method — call it on pages where the GA4 tag loads, which is the snippet FreeonTools&rsquo; Google Analytics Code Generator writes. dataLayer.push() is for Google Tag Manager: you push events to the dataLayer and GTM picks them up and forwards them to GA4. Use one route or the other, not both.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which GA4 events should I track first?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Start with recommended events — purchase, sign_up, search, view_item, generate_lead — because they plug into Google Ads, BigQuery exports and GA4&rsquo;s built-in reports. Build a custom event only when no recommended event fits, keep names under 40 characters with letters, numbers and underscores, and register each custom parameter as a custom dimension before expecting it in reports.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is my GA4 data missing or doubled?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Missing data usually means the snippet is absent from the page, the Measurement ID is wrong, or an ad blocker is stopping gtag.js — check DebugView while the page is open. Doubled data usually means the snippet is installed twice, such as in the theme and in a plugin, or as a direct snippet and a GTM tag together.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the event limits and the gtag() versus dataLayer guidance follow Google&apos;s GA4 event documentation and recommended-event schemas as of November 2026 — 40-character event names, 25 parameters per event, 100-character string values, custom parameters registered as custom dimensions. FreeonTools&apos; Google Analytics Code Generator writes the direct gtag() snippet only; it does not install the tag, build GTM containers, or send events itself.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online twitter card generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build Twitter card tags free: title, description, image and handle into five copy-ready meta tags, with a live preview. No signup." name="description"/>
 <meta content="twitter card generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Twitter Card Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online twitter card generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build Twitter card tags free: title, description, image and handle into five copy-ready meta tags, with a live preview. No signup." property="og:description">
 <meta content="https://www.freeontools.com/twitter-card-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Twitter Card Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online twitter card generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build Twitter card tags free: title, description, image and handle into five copy-ready meta tags, with a live preview. No signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,6 +53,87 @@
 </script>
 
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are Twitter Cards, exactly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Twitter Card is the rich preview X shows for a shared link — title, description and image — set by twitter:card tags in the page head. Without them, the link stays bare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need this if I use WordPress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Maybe not. SEO plugins such as Yoast write card tags for you, and X falls back to your Open Graph tags when twitter: tags are missing. FreeonTools' card builder is for hand-written tags."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my card show the headline over the image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Since 2024, X draws the headline on top of the image on large-image cards and drops the description entirely. Put the key words in the image itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Twitter card image size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 1200×628 pixels for a summary_large_image card, at least 300×157 and under 5 MB, as a JPEG or PNG. Smaller images fall back to the small summary card without warning — size yours first with FreeonTools' image resizer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check the card before I post?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Post the live link in a private draft on X and check the preview before you send it — the old Card Validator is gone, and FreeonTools' preview is only a mock-up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between summary and summary_large_image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A summary card puts a small square thumbnail beside the title and description, while summary_large_image puts a full-width image on top with the headline over it. FreeonTools’ Twitter Card Generator always builds summary_large_image; change the twitter:card value to summary by hand for the small card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I leave out the twitter: tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X reads the twitter: tags first and falls back to your Open Graph tags for the title, description and image, so an Open Graph-only page still shows a preview. Without twitter:card, X picks the layout itself — only twitter:card chooses the layout, and FreeonTools’ Twitter Card Generator always writes it as summary_large_image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add an image alt text or an author handle to my card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with this tool. FreeonTools’ Twitter Card Generator writes five tags only and does not write twitter:image:alt, which holds up to 420 characters, or twitter:creator for the author’s handle. Copy the five tags, then add those two lines by hand inside your page’s head."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my card data uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Twitter Card Generator runs entirely in your browser: the title, description, image address and handle you type never leave your device, and there is no signup or account."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
 
@@ -744,7 +825,7 @@ gtag('config', 'G-0JHCW4E0ET');
         Card description will appear here
        </p>
 <span class="card-domain" id="previewSite">
-        yourdomain.com
+        @yourhandle
        </span>
 </div>
 </div>
@@ -770,9 +851,9 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="input-group">
 <label>
-       Site/Domain*
+       Site Handle*
       </label>
-<input id="site" placeholder="yourdomain.com" type="text"/>
+<input id="site" placeholder="yourhandle" type="text"/>
 </div>
 <button class="button" onclick="generateCard()">
       Generate Card
@@ -804,7 +885,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             document.getElementById('previewSite').textContent = 
         // DOM element manipulation
-                document.getElementById('site').value || 'yourdomain.com';
+                document.getElementById('site').value || '@yourhandle';
             
         // DOM element manipulation
             document.getElementById('previewImage').src = 
@@ -1020,7 +1101,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <rect x="322" y="68" width="80" height="11" rx="3" fill="#fed7aa"/>
                 <rect x="322" y="86" width="66" height="11" rx="3" fill="#c7d2fe"/>
                 <rect x="322" y="104" width="74" height="11" rx="3" fill="#99f6e4"/>
-                <text x="362" y="140" text-anchor="middle" fill="#0f766e" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">Site/Domain*</text>
+                <text x="362" y="140" text-anchor="middle" fill="#0f766e" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">Site Handle*</text>
 
                 <!-- Bottom Summary Card -->
                 <rect x="68" y="170" width="126" height="86" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -1097,6 +1178,47 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- The Four Card Types (gap fill: CodeShack and SkillsInsider explain all four card types and when to use each; this page only ever named summary_large_image) -->
+    <section class="sp-faq-section" aria-label="The Four Card Types">
+        <h2>The Four Card Types</h2>
+        <p style="text-align:left">Picking the card type is most of the work &mdash; everything else is just filling in fields. FreeonTools&rsquo; Twitter Card Generator always builds the large-image card; there is no card-type picker, so change the twitter:card value by hand for any other type.</p>
+        <div style="overflow-x:auto">
+        <table class="sp-ref-table" aria-label="The Four Card Types">
+            <thead>
+                <tr><th>Card type</th><th>What it shows</th><th>When to use it</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>summary_large_image</td><td>Full-width image on top, with the headline drawn over the image since 2024 and the description dropped</td><td>Most blog posts and landing pages &mdash; the card FreeonTools&rsquo; Twitter Card Generator always builds</td></tr>
+                <tr><td>summary</td><td>Small square thumbnail beside the title and description</td><td>Short links where the words matter more than the picture; set twitter:card to summary by hand</td></tr>
+                <tr><td>app</td><td>App icon, rating and an install button</td><td>Driving mobile-app installs &mdash; largely legacy now, since X has mostly stopped supporting it, so test before relying on it</td></tr>
+                <tr><td>player</td><td>An embedded audio or video player</td><td>Video or audio pages &mdash; the one card type X still approves by hand</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <!-- What X Reads First (gap fill: CodeShack and SkillsInsider show the fallback chain; this page only mentioned it in one FAQ answer) -->
+    <section class="sp-faq-section" aria-label="What X Reads First">
+        <h2>What X Reads First: Twitter Tags, Then Open Graph</h2>
+        <p style="text-align:left">When X&rsquo;s crawler fetches your page, it reads the twitter: tags first and falls back to Open Graph when a tag is missing. That is why an Open Graph-only page still shows a link preview on X &mdash; and why adding twitter:card alone is not enough for different wording on X: without twitter:title, twitter:description and twitter:image, X uses your Open Graph tags for those fields.</p>
+        <div style="overflow-x:auto">
+        <table class="sp-ref-table" aria-label="What X Reads First">
+            <thead>
+                <tr><th>Field</th><th>X reads first</th><th>Falls back to</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Card layout</td><td>twitter:card</td><td>Nothing &mdash; Open Graph has no layout concept, so without twitter:card X picks the layout itself</td></tr>
+                <tr><td>Title</td><td>twitter:title</td><td>og:title</td></tr>
+                <tr><td>Description</td><td>twitter:description</td><td>og:description</td></tr>
+                <tr><td>Image</td><td>twitter:image</td><td>og:image</td></tr>
+                <tr><td>Site handle</td><td>twitter:site</td><td>Nothing &mdash; no Open Graph equivalent</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p style="text-align:left">The one tag Open Graph cannot supply is twitter:card itself. Build your Open Graph tags with FreeonTools&rsquo; <a href="https://www.freeontools.com/open-graph-tag-generator">Open Graph tag generator</a> and your Twitter tags here, and every platform gets the preview you intended. Note that FreeonTools&rsquo; Twitter Card Generator does not write twitter:image:alt, which holds up to 420 characters, or twitter:creator for the author&rsquo;s handle &mdash; add those two lines by hand after copying.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Twitter Card Generator FAQs">
         <h2>Twitter Card Generator FAQs</h2>
@@ -1135,9 +1257,42 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Post the live link in a private draft on X and check the preview before you send it — the old Card Validator is gone, and FreeonTools' preview is only a mock-up.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between summary and summary_large_image?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A summary card puts a small square thumbnail beside the title and description, while summary_large_image puts a full-width image on top with the headline over it. FreeonTools&rsquo; Twitter Card Generator always builds summary_large_image; change the twitter:card value to summary by hand for the small card.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens if I leave out the twitter: tags?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">X reads the twitter: tags first and falls back to your Open Graph tags for the title, description and image, so an Open Graph-only page still shows a preview. Without twitter:card, X picks the layout itself &mdash; only twitter:card chooses the layout, and FreeonTools&rsquo; Twitter Card Generator always writes it as summary_large_image.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I add an image alt text or an author handle to my card?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not with this tool. FreeonTools&rsquo; Twitter Card Generator writes five tags only and does not write twitter:image:alt, which holds up to 420 characters, or twitter:creator for the author&rsquo;s handle. Copy the five tags, then add those two lines by hand inside your page&rsquo;s head.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is my card data uploaded anywhere?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools&rsquo; Twitter Card Generator runs entirely in your browser: the title, description, image address and handle you type never leave your device, and there is no signup or account.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the four card types, the twitter-first fallback to Open Graph, the 70-character title and 200-character description limits, the 420-character image alt limit, the 1200&times;628 image size and the 2024 headline-over-image change are the Twitter Card behaviour documented by X and measured by the card generators that rank for this tool; the official Card Validator was deprecated around 2022 and X has shipped no replacement. FreeonTools&rsquo; Twitter Card Generator always builds a summary_large_image card, writes five tags only, checks no lengths or image sizes, and its preview is a mock-up, not a render from X&rsquo;s servers.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

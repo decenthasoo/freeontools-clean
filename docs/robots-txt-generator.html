@@ -15,17 +15,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online robots txt generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build a valid robots.txt file free in your browser. Set allow and disallow rules for Googlebot, Bingbot and more, add a crawl delay and sitemap, then download." name="description"/>
 <meta content="online robots txt generator, robots txt generator, create robots txt generator, free robots txt generator, robots txt file generator, seoptimer robots txt generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Online Robots Txt Generator — Tool | FreeonTools" property="og:title"/>
-<meta content="Free online robots txt generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build a valid robots.txt file free in your browser. Set allow and disallow rules for Googlebot, Bingbot and more, add a crawl delay and sitemap, then download." property="og:description">
 <meta content="https://www.freeontools.com/robots-txt-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontoolschosen" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Online Robots Txt Generator — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online robots txt generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build a valid robots.txt file free in your browser. Set allow and disallow rules for Googlebot, Bingbot and more, add a crawl delay and sitemap, then download." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +52,84 @@
 </script>
 
 <script type="application/ld+json">
-[]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I use the generated robots.txt file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the file and upload it to the root folder of your website, so it opens at yourdomain.com/robots.txt. A file in any other folder is ignored, and your site can have only one robots.txt file. For example, blocking all crawlers with a 10-second crawl delay and a sitemap produced User-agent: *, Disallow: /, Crawl-delay: 10, Disallow: /admin/ and a Sitemap line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a robots.txt file remove a page from Google?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Blocking a page only stops crawlers fetching it, and Google may still show the address in results if other sites link to it. To remove a page from search, use a noindex rule on the page itself, and list the pages you do want found in a sitemap built with FreeonTools' Sitemap Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a crawl delay, and should I set one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A crawl delay asks polite crawlers to wait a number of seconds between requests, which can help a small server. Google ignores it, so leave it blank unless a crawler that reads it is overloading your site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I block one search engine and allow the others?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' online robots txt generator lets you set Googlebot, Bingbot, Yandex or Baiduspider to allowed or refused on their own, while the User-agent: * group covers every other crawler."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this robots.txt generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free with no sign-up, and everything runs in your browser, so your draft rules never leave your computer. Check the rest of your setup with FreeonTools' 301 Redirect Generator and Canonical Tag Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I block AI crawlers like GPTBot and ClaudeBot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add one group per AI bot to the file after you generate it: User-agent: GPTBot, then Disallow: / on the next line, and the same for ClaudeBot, CCBot, Google-Extended and PerplexityBot. Blocking them stops AI training crawlers, not Googlebot, so search indexing is not affected. Check the rest of your setup with FreeonTools' SEO Audit Checklist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Disallow and noindex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Disallow tells a crawler not to fetch a page, while noindex tells a crawler not to show a page in search results. A blocked page can stay listed because Google never fetches it to see the noindex rule, so to remove a page, allow crawling and put noindex on the page itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When Allow and Disallow both match a URL, which rule wins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The longest, most specific matching path wins, not the rule written first. Disallow: /blog/ plus Allow: /blog/free/ keeps /blog/free/ crawlable while the rest of /blog/ stays blocked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check that my robots.txt file works after uploading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open yourdomain.com/robots.txt in a browser: it should show plain text starting with User-agent and return HTTP 200, not an error page. Then check the robots.txt report in Google Search Console to see which URLs Google reads as blocked or allowed."
+      }
+    }
+  ]
+}
 </script>
 <style>
 .hero {
@@ -1059,6 +1136,61 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
 
+
+    <!-- What Each Line Does + AI Crawlers (gap fill 30 Nov 2026) -->
+    <section class="sp-howto-card" aria-label="What Each Line in a Robots.txt File Does">
+        <div class="sp-howto-left">
+            <h2>What Each Line in a Robots.txt File Does</h2>
+            <p style="text-align:left">A robots.txt file has a tiny vocabulary: four directives do all the work. FreeonTools&apos; online robots txt generator writes them from your choices, so you never type the syntax by hand &mdash; but knowing what each line does keeps one wrong rule from hiding your whole site.</p>
+            <p style="text-align:left">Matching is by prefix, and the longest matching path wins. Disallow: /admin blocks /admin, /admin/users and also /administrator, so add the trailing slash &mdash; Disallow: /admin/ &mdash; when you mean the folder only.</p>
+            <p style="text-align:left">An empty Disallow: line allows everything for that crawler, while Disallow: / blocks everything &mdash; the two are easy to confuse when you edit the file by hand, so read the generated output before you upload it.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>The Four Directives</h3>
+            <table class="sp-ref-table" aria-label="Robots.txt Directives Quick Reference">
+                <thead>
+                    <tr><th>Directive</th><th>Example</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>User-agent</td><td>User-agent: *</td><td>Which crawler the rules below apply to; * means every crawler.</td></tr>
+                    <tr><td>Disallow</td><td>Disallow: /admin/</td><td>Paths the crawler should not fetch; one path per line.</td></tr>
+                    <tr><td>Allow</td><td>Allow: /admin/public/</td><td>An exception inside a blocked path; the longer rule wins.</td></tr>
+                    <tr><td>Sitemap</td><td>Sitemap: https://example.com/sitemap.xml</td><td>Where crawlers find your sitemap; a full URL, usually the last line.</td></tr>
+                    <tr><td>Wildcards</td><td>Disallow: /*.pdf$</td><td>* matches any characters and $ marks the end of a URL; Google and Bing honour both.</td></tr>
+                    <tr><td>Crawl-delay</td><td>Crawl-delay: 10</td><td>Seconds a polite crawler waits between requests; Google ignores it.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 6-Block Feature Grid: Blocking AI Crawlers -->
+    <section class="sp-features-grid" aria-label="Blocking AI Crawlers with Robots.txt Generator">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-robot"></i> GPTBot</h3>
+            <p>OpenAI&apos;s crawler. Block GPTBot to opt out of ChatGPT training, or allow it to be cited in ChatGPT browse and search answers.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-robot"></i> ClaudeBot</h3>
+            <p>Anthropic&apos;s crawler for Claude. The same trade-off as GPTBot: training opt-out against citation visibility in Claude answers.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-robot"></i> Google-Extended</h3>
+            <p>Google&apos;s AI training crawler. Blocking Google-Extended does not block Googlebot, so search indexing carries on while Gemini training is refused.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-robot"></i> CCBot</h3>
+            <p>Common Crawl&apos;s bot, whose data feeds many AI models. Blocking CCBot cuts off one of the largest training-data sources.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-robot"></i> PerplexityBot</h3>
+            <p>Perplexity&apos;s crawler. Block PerplexityBot to keep your pages out of Perplexity training, or allow it to be cited in Perplexity answers.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-plus"></i> Add the AI group by hand</h3>
+            <p>FreeonTools&apos; online robots txt generator writes the search and backlink groups for you; add the AI groups by hand after generating, one group per bot: <code>User-agent: GPTBot<br>Disallow: /</code></p>
+        </div>
+    </section>
+
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Robots.txt Generator Workflow">
         <div class="sp-showcase-plain sp-showcase-visual">
@@ -1204,7 +1336,40 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. It is free with no sign-up, and everything runs in your browser, so your draft rules never leave your computer. Check the rest of your setup with FreeonTools' <a href="https://www.freeontools.com/301-redirect-generator">301 Redirect Generator</a> and <a href="https://www.freeontools.com/canonical-tag-generator">Canonical Tag Generator</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I block AI crawlers like GPTBot and ClaudeBot?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Add one group per AI bot to the file after you generate it: User-agent: GPTBot, then Disallow: / on the next line, and the same for ClaudeBot, CCBot, Google-Extended and PerplexityBot. Blocking them stops AI training crawlers, not Googlebot, so search indexing is not affected. Check the rest of your setup with FreeonTools&apos; <a href="https://www.freeontools.com/seo-audit-checklist">SEO Audit Checklist</a>.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between Disallow and noindex?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Disallow tells a crawler not to fetch a page, while noindex tells a crawler not to show a page in search results. A blocked page can stay listed because Google never fetches it to see the noindex rule, so to remove a page, allow crawling and put noindex on the page itself.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>When Allow and Disallow both match a URL, which rule wins?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The longest, most specific matching path wins, not the rule written first. Disallow: /blog/ plus Allow: /blog/free/ keeps /blog/free/ crawlable while the rest of /blog/ stays blocked.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I check that my robots.txt file works after uploading?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Open yourdomain.com/robots.txt in a browser: it should show plain text starting with User-agent and return HTTP 200, not an error page. Then check the robots.txt report in Google Search Console to see which URLs Google reads as blocked or allowed.</div>
+        </div>
     </section>
+
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the four directives, the wildcard patterns and the crawl-delay note follow Google&apos;s robots.txt documentation; the AI crawler names and the training-versus-citation trade-off follow the published crawler documentation of OpenAI, Anthropic, Google, Common Crawl and Perplexity. FreeonTools&apos; online robots txt generator writes the search and backlink bot groups &mdash; it does not write AI crawler groups, upload the file, or check the live file.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

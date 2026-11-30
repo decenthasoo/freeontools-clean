@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online htaccess 301 redirect generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build htaccess 301 redirect code free in your browser. Paste old and new URLs for Apache, Nginx and PHP rules, bulk pairs included, no signup." name="description"/>
 <meta content="htaccess 301 redirect generator, 301 redirect generator, 301 redirect code generator, bulk 301 redirect generator, 301 htaccess redirect generator, 301 redirect generator htaccess" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Htaccess 301 Redirect Generator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online htaccess 301 redirect generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build htaccess 301 redirect code free in your browser. Paste old and new URLs for Apache, Nginx and PHP rules, bulk pairs included, no signup." property="og:description">
 <meta content="https://www.freeontools.com/301-redirect-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Htaccess 301 Redirect Generator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online htaccess 301 redirect generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build htaccess 301 redirect code free in your browser. Paste old and new URLs for Apache, Nginx and PHP rules, bulk pairs included, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +47,87 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a 301 redirect, exactly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A permanent redirect: when a browser or search engine requests the old URL, the server answers 301 and points it at the new address, so visitors land on the right page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ 301 Redirect Generator work for WordPress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as a code source. WordPress plugins like Redirection handle redirects inside WordPress, but if you manage them yourself, paste FreeonTools’ 301 Redirect Generator Apache output into .htaccess."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will this redirect hurt my SEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — done right, it protects it. A 301 passes most of the old page’s ranking value to the new URL, so Google follows the move instead of dropping the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I paste the redirect code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the Apache output at the top of the .htaccess file. For Nginx, paste the rewrite rule inside your server block; for PHP, paste the snippet before any page output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I redirect many URLs at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste old,new pairs one per line in the Bulk Redirects box — for example, https://example.com/old1,https://example.com/new1 — and FreeonTools’ 301 Redirect Generator adds them all to the Apache, Nginx, and PHP outputs together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use 301, 302, 307 or 308?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 301 for a permanent page or site move, once it is tested — Google treats 301 and 308 as strong signals to index the new URL. Use 302 or 307 only while the move is temporary, such as maintenance or a seasonal page. The 308 keeps the request method, so it matters for forms and APIs; a plain 301 can turn a POST into a GET."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I avoid redirect chains and loops?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Point every old URL straight at its final address — A to C, not A to B to C — because each extra hop costs time and Google follows at most 10 hops before giving up. A loop happens when the destination matches its own rule, and the browser stops with “too many redirects”; test every old URL in a private window after deploying."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ htaccess 301 redirect generator keep query strings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rule itself is built from the path only, so a ?query on the old URL is not part of the rule. Apache and Nginx normally carry the query forward to the new address, but that depends on the server setup, so test a query URL on the live server before relying on it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ htaccess 301 redirect generator move a whole domain or force HTTPS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools’ htaccess 301 redirect generator writes single-page and bulk-pair rules for Apache, Nginx and PHP. Whole-domain moves, HTTPS forcing and folder wildcards use the patterns in the “Common redirect rules” section above — paste those by hand."
+      }
+    }
+  ]
 }
 </script>
 
@@ -159,6 +240,7 @@ margin-top: -50px !important;
 
         .bulk-input-wrapper {
             position: relative;
+            margin-top: 22px; /* layout fix 2026-11-30: the "Format: ..." hint sits 20px above the wrapper and overlapped the Bulk Redirects label */
             background: white;
             border: 1px solid #d1d5db;
             border-radius: 8px;
@@ -1161,6 +1243,62 @@ https://example.com/old2,https://example.com/new2"></textarea>
         </div>
     </section>
 
+    <!-- Safe Migration: How-To + Status Reference Split Card -->
+    <section class="sp-howto-card" aria-label="Put 301 Redirect Generator Output Live Safely">
+        <div class="sp-howto-left">
+            <h2>Put FreeonTools&rsquo; htaccess 301 redirect generator output live safely</h2>
+            <p style="text-align:left">The rules are the easy part; testing is what keeps traffic. One broken line in .htaccess can return a 500 error on every page, and browsers remember a 301 long after the rule is gone, so FreeonTools&rsquo; htaccess 301 redirect generator output goes live in four careful steps.</p>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Back up the current file first — copy .htaccess to .htaccess.bak, so one bad line can be undone in seconds.</span></li>
+                <li><span class="sp-step-num">2</span><span>Go live with temporary redirects while testing. A 302 is easy to change; a 301 cached in visitors&rsquo; browsers is not.</span></li>
+                <li><span class="sp-step-num">3</span><span>Check every old URL in a private window, or with curl -I: each one should reach its new address in a single hop, with the right status and Location.</span></li>
+                <li><span class="sp-step-num">4</span><span>Switch the tested rules to 301, then leave them in place for at least a year — backlinks and bookmarks keep arriving long after the move.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Which status fits the move</h3>
+            <table class="sp-ref-table" aria-label="Redirect Status Quick Reference">
+                <thead>
+                    <tr><th>Status</th><th>Meaning</th><th>Use it for</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>301</td><td>Moved permanently</td><td>Page and site moves, once tested</td></tr>
+                    <tr><td>302</td><td>Found, temporary</td><td>Testing, maintenance, seasonal pages</td></tr>
+                    <tr><td>307</td><td>Temporary, method kept</td><td>Temporary moves of forms or APIs</td></tr>
+                    <tr><td>308</td><td>Permanent, method kept</td><td>Permanent moves of forms or APIs</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Common Redirect Rules Beyond Single Pages -->
+    <section class="sp-features-grid" aria-label="Common Redirect Rules">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-file-alt"></i> A single page — written for you</h3>
+            <p>FreeonTools&rsquo; 301 Redirect Generator writes this one: <code>Redirect 301 /old-page https://example.com/new-page</code>. One old address, one new address, in Apache, Nginx and PHP form.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-folder-open"></i> A whole folder — adapt by hand</h3>
+            <p>Moving /blog to /news, posts included, needs a wildcard rule: <code>RewriteRule ^blog(?:/(.*))?$ /news/$1 [R=301,L]</code>. FreeonTools&rsquo; htaccess 301 redirect generator does not write folder wildcards — paste this pattern by hand.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-globe"></i> A whole domain — adapt by hand</h3>
+            <p>Every address on the old domain goes to the same path on the new one: <code>RewriteCond %{HTTP_HOST} ^(www\.)?old\.example$ [NC]</code> then <code>RewriteRule ^(.*)$ https://new.example%{REQUEST_URI} [R=301,L]</code>. It goes on the old site.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-lock"></i> Force HTTPS — adapt by hand</h3>
+            <p>Every http address goes to the same address on https: <code>RewriteCond %{HTTPS} off</code> then <code>RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]</code>. Behind a proxy that handles HTTPS, this plain version can loop forever.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-check-double"></i> Pick one www form, everywhere</h3>
+            <p>Choose www or non-www and use it in your links, your sitemap and your <a href="https://www.freeontools.com/canonical-tag-generator">canonical tags</a>. Forcing HTTPS and www as two separate rules makes visitors bounce twice — one combined rule reaches the address in one hop.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-question-circle"></i> Query strings — test them live</h3>
+            <p>FreeonTools&rsquo; htaccess 301 redirect generator builds each rule from the path only, so a ?query on the old URL is not part of the rule. Apache and Nginx normally carry the query forward, but test a query URL on the live server before relying on it.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="301 Redirect Generator FAQs">
         <h2>301 Redirect Generator FAQs</h2>
@@ -1199,7 +1337,39 @@ https://example.com/old2,https://example.com/new2"></textarea>
             </button>
             <div class="sp-faq-ans">Yes. Paste old,new pairs one per line in the Bulk Redirects box — for example, https://example.com/old1,https://example.com/new1 — and FreeonTools’ 301 Redirect Generator adds them all to the Apache, Nginx, and PHP outputs together.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>When should I use 301, 302, 307 or 308?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Use 301 for a permanent page or site move, once it is tested — Google treats 301 and 308 as strong signals to index the new URL. Use 302 or 307 only while the move is temporary, such as maintenance or a seasonal page. The 308 keeps the request method, so it matters for forms and APIs; a plain 301 can turn a POST into a GET.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I avoid redirect chains and loops?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Point every old URL straight at its final address — A to C, not A to B to C — because each extra hop costs time and Google follows at most 10 hops before giving up. A loop happens when the destination matches its own rule, and the browser stops with &ldquo;too many redirects&rdquo;; test every old URL in a private window after deploying.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools&rsquo; htaccess 301 redirect generator keep query strings?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The rule itself is built from the path only, so a ?query on the old URL is not part of the rule. Apache and Nginx normally carry the query forward to the new address, but that depends on the server setup, so test a query URL on the live server before relying on it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can FreeonTools&rsquo; htaccess 301 redirect generator move a whole domain or force HTTPS?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — FreeonTools&rsquo; htaccess 301 redirect generator writes single-page and bulk-pair rules for Apache, Nginx and PHP. Whole-domain moves, HTTPS forcing and folder wildcards use the patterns in the &ldquo;Common redirect rules&rdquo; section above — paste those by hand.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the safe-migration steps and the status table follow the deployment guidance in Apache&apos;s mod_rewrite documentation and Google&apos;s site-move guidance — back up first, test with a temporary redirect, keep 301s in place for at least a year. FreeonTools&apos; htaccess 301 redirect generator writes single-page and bulk-pair rules only; it does not write domain moves, HTTPS forcing, or folder wildcards, and it does not test the live server.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

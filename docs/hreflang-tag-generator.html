@@ -11,13 +11,13 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online hreflang tag generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build hreflang tags free in your browser. Enter each language version and copy the reciprocal alternate link tags, with x-default, no signup." name="description"/>
 <meta content="hreflang tag generator, hreflang tag generator tool" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="freeontools Team" name="author"/>
 <!-- Open Graph Tags -->
 <meta content="Hreflang Tag Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online hreflang tag generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="Build hreflang tags free in your browser. Enter each language version and copy the reciprocal alternate link tags, with x-default, no signup." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/hreflang-tag-generator" property="og:url"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
@@ -26,7 +26,7 @@
 <!-- Twitter Card Tags -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Hreflang Tag Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online hreflang tag generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build hreflang tags free in your browser. Enter each language version and copy the reciprocal alternate link tags, with x-default, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontoolsOfficial" name="twitter:site"/>
 <!-- Schema Markup -->
@@ -224,9 +224,7 @@
         }
 
         #copy-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
+            margin-top: 12px;
             padding: 8px 16px;
             font-size: 0.9rem;
         }
@@ -923,9 +921,8 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="input-group">
 <button onclick="generateTags()">Generate Tags</button>
 </div>
-<div id="output">
+<div id="output"></div>
 <button id="copy-btn" onclick="copyTags()">Copy Tags</button>
-</div>
 </section>
 <section class="content-section">
 <div class="page-section">
@@ -1229,13 +1226,13 @@ gtag('config', 'G-0JHCW4E0ET');
             let isValid = true;
 
             entries.forEach((entry, index) => {
-                const url = entry.querySelector(`#url-${index}`).value;
-                const lang = entry.querySelector(`#language-${index}`).value;
+                const url = entry.querySelector('input[type="url"]').value;
+                const lang = entry.querySelector('select').value;
 
                 if (!url || !lang) {
                     isValid = false;
-                    entry.querySelector(`#url-${index}`).style.borderColor = 'red';
-                    entry.querySelector(`#language-${index}`).style.borderColor = 'red';
+                    entry.querySelector('input[type="url"]').style.borderColor = 'red';
+                    entry.querySelector('select').style.borderColor = 'red';
                     return;
                 }
 
@@ -1504,6 +1501,60 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- A Set, Counted (gap fill: AY Rank / hreflangmanager tag-count rule) -->
+    <section class="sp-howto-card" aria-label="Hreflang Tag Generator Set Size Example">
+        <div class="sp-howto-left">
+            <h2>A three-language set is nine tags</h2>
+            <p style="text-align:left;">Every page in a set carries the same complete block, including a tag pointing at itself. Three language versions mean three tags on each of three pages &mdash; nine tags in total, not six. Two tags per page, each pointing only at the other versions, never forms a set: the missing self-reference is the single most common reason a set that looks right in view-source does nothing.</p>
+            <p>Add a language later and the count grows again &mdash; and every existing page&apos;s block must list the new version too. FreeonTools&apos; Hreflang Tag Generator builds the whole block at once, so regenerate the set instead of patching one page.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>How the count grows</h3>
+            <table class="sp-ref-table" aria-label="Hreflang Tag Generator Tag Count by Set Size">
+                <thead>
+                    <tr><th>Language versions</th><th>Tags on each page</th><th>Tags in total</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2</td><td>2</td><td>4</td></tr>
+                    <tr><td>3</td><td>3</td><td>9</td></tr>
+                    <tr><td>4</td><td>4</td><td>16</td></tr>
+                    <tr><td>5</td><td>5</td><td>25</td></tr>
+                    <tr><td>10</td><td>10</td><td>100</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 12px;">Add one x-default line on each page when you use a fallback &mdash; it does not change the count rule.</p>
+        </div>
+    </section>
+
+    <!-- Hreflang Code Rules & Mistakes (gap fill: AY Rank rules, hreflangmanager guide) -->
+    <section class="sp-features-grid" aria-label="Hreflang Tag Generator Code Rules and Mistakes">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-code"></i> The code format, exactly</h3>
+            <p>A hreflang value is an ISO 639-1 language code in lowercase, with an optional script capitalised and an ISO 3166-1 Alpha-2 region in uppercase: en, en-GB, zh-Hant-TW. A country code on its own, such as us or GB, is not valid &mdash; the first code must be a language.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exclamation-triangle"></i> en-UK is wrong &mdash; use en-GB</h3>
+            <p>UK is reserved in ISO 3166-1 and has no effect in hreflang; the code for the United Kingdom is GB. Withdrawn codes fail too: iw for Hebrew is gone, so use he. FreeonTools&apos; Hreflang Tag Generator lists single codes, so pick the language and leave the region out unless the page truly differs by country.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-globe"></i> Region only when the pages truly differ</h3>
+            <p>es is the right tag when one Spanish version serves every Spanish-speaking audience, because it describes what you have. Add a region only when the pages actually differ by country &mdash; different prices, stock or legal text. A region you cannot back with a genuinely different page costs you reach for nothing.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-flag"></i> x-default: one fallback, at most</h3>
+            <p>x-default names the page for visitors whose language matches none of your versions, usually a language selector. It is optional, a set holds at most one, and pointing it at a page already in the set under its own language tag is fine. FreeonTools&apos; Hreflang Tag Generator builds one tag per version you enter, so add the x-default line by hand.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-layer-group"></i> Three formats, all equal</h3>
+            <p>Google treats HTML link tags, XML sitemap entries and the HTTP Link header as equivalent, so pick the one that is easiest to keep up to date. HTML tags are the default for pages; a sitemap suits very large sets &mdash; build it with FreeonTools&apos; <a href="https://www.freeontools.com/sitemap-generator-simple">Sitemap Generator</a> &mdash; and the header is for files with no head, such as PDFs. Never run the same set two ways: the copies drift apart.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-sync-alt"></i> A new language means a new set everywhere</h3>
+            <p>Adding one version means every existing version&apos;s block must list it too, so a previously correct set breaks the moment a new page is added and the others are left alone. Regenerate the whole set with FreeonTools&apos; Hreflang Tag Generator and paste the new block into every page in the set, not just the new one.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Hreflang Tag Generator FAQs">
         <h2>Hreflang Tag Generator FAQs</h2>
@@ -1549,7 +1600,115 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. Hreflang tells Google which version fits which searcher; it does not merge the versions. If two versions are true duplicates, point them at one preferred address with a <a href="https://www.freeontools.com/canonical-tag-generator">canonical tag</a> instead — and build the rest of the head tags with FreeonTools' <a href="https://www.freeontools.com/meta-tag-generator">Meta Tag Generator</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Should I use HTML tags, a sitemap or an HTTP header?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">All three are equivalent to Google. FreeonTools&apos; Hreflang Tag Generator writes HTML link tags, the default for pages. A sitemap suits very large sets, and the HTTP Link header is for files with no head, such as PDFs. Pick one form and use it consistently &mdash; running the same set two ways invites the copies to drift.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I tag a regional version such as en-GB?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not with a combined code in FreeonTools&apos; Hreflang Tag Generator: the list holds single codes, so pick the language (en) for a version that serves all English speakers. A region code on its own, such as GB, is not a valid hreflang value.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do I need to regenerate the set when I add a language?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Every version&apos;s block must list the new version, so rebuild the set with FreeonTools&apos; Hreflang Tag Generator and paste the new block into every page in the set, not just the new one.</div>
+        </div>
     </section>
+
+
+    <!-- FAQPage Schema (matches the 9 visible FAQs exactly) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is hreflang?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hreflang is an HTML annotation that tells search engines a page exists in several languages or regions. Each version carries a line such as <link rel=\"alternate\" hreflang=\"de\" href=\"https://example.com/de/page\" />."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a worked example look like?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a page in English at https://example.com/en/page and German at https://example.com/de/page, the set is two lines: <link rel=\"alternate\" hreflang=\"en\" href=\"https://example.com/en/page\" /> and the matching de line. Paste both lines into the head of both pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is x-default, and does FreeonTools' Hreflang Tag Generator add it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X-default is the fallback line for visitors whose language matches none of your versions \u2014 usually a language selector page. FreeonTools' Hreflang Tag Generator builds one tag per language version you enter, so add the x-default line by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why must every page carry the same block?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google only honours hreflang pairs that point both ways. If the English page lists the German version but the German page never lists the English one, Google ignores the pair. Copy the identical block into every version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I pick a language or a country from the list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick the language the version is written in, such as de for German. The list also holds country names such as Germany (DE), but a region on its own is not a valid hreflang value \u2014 en-GB works, DE alone does not."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does hreflang fix duplicate content?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Hreflang tells Google which version fits which searcher; it does not merge the versions. If two versions are true duplicates, point them at one preferred address with a canonical tag instead \u2014 and build the rest of the head tags with FreeonTools' Meta Tag Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use HTML tags, a sitemap or an HTTP header?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All three are equivalent to Google. FreeonTools' Hreflang Tag Generator writes HTML link tags, the default for pages. A sitemap suits very large sets, and the HTTP Link header is for files with no head, such as PDFs. Pick one form and use it consistently \u2014 running the same set two ways invites the copies to drift."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I tag a regional version such as en-GB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with a combined code in FreeonTools' Hreflang Tag Generator: the list holds single codes, so pick the language (en) for a version that serves all English speakers. A region code on its own, such as GB, is not a valid hreflang value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to regenerate the set when I add a language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every version's block must list the new version, so rebuild the set with FreeonTools' Hreflang Tag Generator and paste the new block into every page in the set, not just the new one."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the reciprocity, self-reference and tag-count rules follow Google&apos;s guidance on localized versions of pages, as quoted by the competing generators checked; the code-format rules follow ISO 639-1 for languages and ISO 3166-1 Alpha-2 for regions. FreeonTools&apos; Hreflang Tag Generator writes HTML link tags only &mdash; it does not check the live pages, validate return links, or output sitemap or header forms.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

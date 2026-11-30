@@ -15,17 +15,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online open graph tag generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Create Open Graph and Twitter Card tags with live Facebook and X previews and checks. FreeonTools' open graph tag generator is free, in your browser, no signup." name="description"/>
 <meta content="open graph tag generator, open graph meta tag generator, open graph generator, open graph protocol generator, generate open graph tags, open graph creator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Open Graph Tag Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online open graph tag generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Create Open Graph and Twitter Card tags with live Facebook and X previews and checks. FreeonTools' open graph tag generator is free, in your browser, no signup." property="og:description">
 <meta content="https://www.freeontools.com/open-graph-tag-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Open Graph Tag Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online open graph tag generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Create Open Graph and Twitter Card tags with live Facebook and X previews and checks. FreeonTools' open graph tag generator is free, in your browser, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,6 +48,87 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Open Graph, and what does it do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Graph is a set of meta tags that tells Facebook, LinkedIn, WhatsApp, X and other platforms what title, description and image to show when a page link is shared. Without them, each platform guesses, and the preview often shows the wrong image, or none at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What open graph image size works best for a share card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a 1200 by 630 pixel image, a 1.91 to 1 shape, under 8 MB, at an absolute URL starting with https. FreeonTools' generator accepts any image URL in that form, and the preview card shows whether it loads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the tags work on Facebook and LinkedIn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Facebook, LinkedIn, WhatsApp, X, Discord and Slack read the same Open Graph tags, so one block covers every platform. After publishing, check the live card with Facebook's Sharing Debugger. For the full head block, build the rest of the tags with FreeonTools' Meta Tag Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this generator for many pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Generate a fresh block for each page, with that page's own title, description, image and URL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to know how to code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Fill in the form, click Generate, and copy it. The generator writes the tags for you, and the only code you touch is pasting the block into the head of your page. Add Twitter Card tags with FreeonTools' Twitter Card Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Open Graph tags are required?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Open Graph protocol defines four core properties: og:title, og:type, og:image and og:url. Description, site name, locale, image dimensions and alt text are optional but often useful. FreeonTools' Open Graph Tag Generator writes all four core tags from the form, and og:url should be the page's canonical address, so the shared object has one stable identity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a relative image URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Use a complete public https URL for the page and the image, so social crawlers can fetch them. A relative path means nothing outside your site, and the preview will show no image. FreeonTools' Open Graph Tag Generator warns you when an image URL is not an absolute https address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Open Graph tags affect Google rankings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. Open Graph tags are not a Google ranking factor; they control how a link looks when shared. A clear preview can still earn more clicks and shares, which is why FreeonTools' Open Graph Tag Generator shows you the card before you publish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my new share image not show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Platforms cache link previews, so a changed image or title can take days to appear on its own. After publishing, confirm the live page source and image, then ask for a fresh scrape with Facebook's Sharing Debugger or LinkedIn's Post Inspector. FreeonTools' Open Graph Tag Generator cannot clear a platform's cache for you."
+      }
+    }
+  ]
 }
 </script>
 
@@ -230,6 +311,16 @@ margin-top: -65px;
      /* Redesign fix 2026-11-17: hero heading/subtitle were white on a light hero background (invisible). */
   .hero h1 { color: #111827; }
   .hero p { color: #374151; }
+
+        .og-counter { font-size: 13px; color: #666; display: block; margin-top: 4px; }
+        .og-checks { list-style: none; padding: 0; margin: 0 0 12px; }
+        .og-checks li { font-size: 14px; margin-bottom: 4px; }
+        .og-checks li.good { color: #28a745; }
+        .og-checks li.warn { color: #dc3545; }
+        .preview-label { font-size: 12px; color: #70757a; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+        .preview-x-small { display: flex; gap: 12px; align-items: flex-start; }
+        .preview-x-small img { width: 90px; height: 90px; object-fit: cover; flex-shrink: 0; }
+        .sp-sources-note { font-size: 13px; color: #666; margin: 24px 0 0; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -591,12 +682,14 @@ gtag('config', 'G-0JHCW4E0ET');
       Title (max 60-70 chars):
      </label>
 <input id="ogTitle" placeholder="e.g., My Awesome Page" type="text"/>
+<span class="og-counter" id="titleCounter"></span>
 </div>
 <div class="input-group">
 <label for="ogDescription">
       Description (max 200 chars):
      </label>
 <input id="ogDescription" placeholder="e.g., A brief description of my awesome page." type="text"/>
+<span class="og-counter" id="descCounter"></span>
 </div>
 <div class="input-group">
 <label for="ogImage">
@@ -698,6 +791,37 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <input class="optional-field" id="ogImageAlt" placeholder="e.g., Image of my page" type="text"/>
 </div>
+<div class="options">
+<label>
+      Twitter Card Type:
+     </label>
+<select id="twitterCard">
+<option value="summary_large_image">
+       Summary Large Image (Default)
+      </option>
+<option value="summary">
+       Summary (Small Thumbnail)
+      </option>
+</select>
+<label for="twitterSite">
+      X Site Handle (optional):
+     </label>
+<input id="twitterSite" placeholder="e.g., @acme" type="text"/>
+<label for="twitterCreator">
+      X Creator Handle (optional):
+     </label>
+<input id="twitterCreator" placeholder="e.g., @author" type="text"/>
+</div>
+<div class="options">
+<label for="ogImageWidth">
+      Image Width in pixels (optional):
+     </label>
+<input id="ogImageWidth" min="1" placeholder="e.g., 1200" type="number"/>
+<label for="ogImageHeight">
+      Image Height in pixels (optional):
+     </label>
+<input id="ogImageHeight" min="1" placeholder="e.g., 630" type="number"/>
+</div>
 <div class="button-group">
 <button onclick="generateOgTags()">
       Generate
@@ -733,6 +857,31 @@ gtag('config', 'G-0JHCW4E0ET');
 
         let generatedTags = '';
 
+        // Escape user values for HTML attributes and for display: without
+        // this, a quote in a title breaks the generated tag, and raw <meta>
+        // tags inserted into the page are parsed as elements instead of
+        // shown as code (the old output block looked empty).
+        function ogEscapeAttr(s) {
+            return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        function ogEscapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        function ogNormHandle(v) {
+            v = v.trim();
+            return v ? (v.charAt(0) === '@' ? v : '@' + v) : '';
+        }
+
+        // Live character counters under the title/description fields.
+        function ogUpdateCounters() {
+            const t = document.getElementById('ogTitle').value;
+            const d = document.getElementById('ogDescription').value;
+            document.getElementById('titleCounter').textContent = t ? ('Title: ' + t.length + ' / 70 characters') : '';
+            document.getElementById('descCounter').textContent = d ? ('Description: ' + d.length + ' / 200 characters') : '';
+        }
+        document.getElementById('ogTitle').addEventListener('input', ogUpdateCounters);
+        document.getElementById('ogDescription').addEventListener('input', ogUpdateCounters);
+
         function generateOgTags() {
             const title = document.getElementById('ogTitle').value.trim();
             const description = document.getElementById('ogDescription').value.trim();
@@ -742,6 +891,11 @@ gtag('config', 'G-0JHCW4E0ET');
             const siteName = document.getElementById('siteNameToggle').checked ? document.getElementById('ogSiteName').value.trim() : '';
             const locale = document.getElementById('localeToggle').checked ? document.getElementById('ogLocale').value : '';
             const imageAlt = document.getElementById('imageAltToggle').checked ? document.getElementById('ogImageAlt').value.trim() : '';
+            const cardType = document.getElementById('twitterCard').value;
+            const twitterSite = ogNormHandle(document.getElementById('twitterSite').value);
+            const twitterCreator = ogNormHandle(document.getElementById('twitterCreator').value);
+            const imageWidth = document.getElementById('ogImageWidth').value.trim();
+            const imageHeight = document.getElementById('ogImageHeight').value.trim();
             const resultDiv = document.getElementById('result');
 
             if (!title || !description || !image || !url) {
@@ -762,31 +916,90 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
+            const esc = ogEscapeAttr;
             let ogTags = '';
-            ogTags += `<meta property="og:title" content="${title}">\n`;
-            ogTags += `<meta property="og:description" content="${description}">\n`;
-            ogTags += `<meta property="og:image" content="${image}">\n`;
-            ogTags += `<meta property="og:url" content="${url}">\n`;
-            ogTags += `<meta property="og:type" content="${type}">\n`;
-            if (siteName) ogTags += `<meta property="og:site_name" content="${siteName}">\n`;
-            if (locale) ogTags += `<meta property="og:locale" content="${locale}">\n`;
-            if (imageAlt) ogTags += `<meta property="og:image:alt" content="${imageAlt}">\n`;
+            ogTags += `<meta property="og:title" content="${esc(title)}">\n`;
+            ogTags += `<meta property="og:description" content="${esc(description)}">\n`;
+            ogTags += `<meta property="og:image" content="${esc(image)}">\n`;
+            if (imageWidth) ogTags += `<meta property="og:image:width" content="${esc(imageWidth)}">\n`;
+            if (imageHeight) ogTags += `<meta property="og:image:height" content="${esc(imageHeight)}">\n`;
+            if (imageAlt) ogTags += `<meta property="og:image:alt" content="${esc(imageAlt)}">\n`;
+            ogTags += `<meta property="og:url" content="${esc(url)}">\n`;
+            ogTags += `<meta property="og:type" content="${esc(type)}">\n`;
+            if (siteName) ogTags += `<meta property="og:site_name" content="${esc(siteName)}">\n`;
+            if (locale) ogTags += `<meta property="og:locale" content="${esc(locale)}">\n`;
+            // Twitter/X reads its own card tags and only falls back to Open
+            // Graph for some fields, so the generator writes a full card block.
+            ogTags += `\n<!-- Twitter Card -->\n`;
+            ogTags += `<meta name="twitter:card" content="${esc(cardType)}">\n`;
+            ogTags += `<meta name="twitter:title" content="${esc(title)}">\n`;
+            ogTags += `<meta name="twitter:description" content="${esc(description)}">\n`;
+            ogTags += `<meta name="twitter:image" content="${esc(image)}">\n`;
+            if (twitterSite) ogTags += `<meta name="twitter:site" content="${esc(twitterSite)}">\n`;
+            if (twitterCreator) ogTags += `<meta name="twitter:creator" content="${esc(twitterCreator)}">\n`;
 
             generatedTags = ogTags;
 
-            const preview = `
+            // Validation checks: what the platforms will accept, in plain words.
+            const checks = [];
+            checks.push(title.length <= 70
+                ? { ok: true, text: 'Title ' + title.length + ' characters \u2014 inside 60\u201370.' }
+                : { ok: false, text: 'Title ' + title.length + ' characters \u2014 over 70, it will be cut on most platforms.' });
+            checks.push(description.length >= 100 && description.length <= 200
+                ? { ok: true, text: 'Description ' + description.length + ' characters \u2014 inside 100\u2013200.' }
+                : { ok: false, text: 'Description ' + description.length + ' characters \u2014 aim for 100\u2013200 so the card has something to show.' });
+            checks.push(/^https:\/\//i.test(image)
+                ? { ok: true, text: 'Image URL is an absolute https address, so crawlers can fetch it.' }
+                : { ok: false, text: 'Image URL is not an absolute https address \u2014 use a full https URL or the preview will show no image.' });
+            checks.push(/^https:\/\//i.test(url)
+                ? { ok: true, text: 'Page URL is an absolute https address.' }
+                : { ok: false, text: 'Page URL is not an absolute https address \u2014 use a full https URL.' });
+            checks.push({ ok: true, text: 'Page type \u2018' + type + '\u2019 set.' });
+            const checksHtml = '<ul class="og-checks">' + checks.map(c =>
+                '<li class="' + (c.ok ? 'good' : 'warn') + '">' + (c.ok ? '\u2713 ' : '\u26a0 ') + ogEscapeHtml(c.text) + '</li>').join('') + '</ul>';
+
+            const escTitle = ogEscapeHtml(title);
+            const escDesc = ogEscapeHtml(description);
+            const escUrl = ogEscapeHtml(url);
+            const fbPreview = `
                 <div class="preview">
-                    ${image ? `<img src="${image}" alt="${imageAlt || 'Preview Image'}">` : ''}
-                    <div class="preview-title">${title}</div>
-                    <div>${description}</div>
-                    <small>${url}</small>
+                    <p class="preview-label">Facebook / LinkedIn preview</p>
+                    <img src="${ogEscapeAttr(image)}" alt="${ogEscapeAttr(imageAlt || 'Preview Image')}">
+                    <div class="preview-title">${escTitle}</div>
+                    <div>${escDesc}</div>
+                    <small>${escUrl}</small>
+                </div>
+            `;
+            const xPreview = cardType === 'summary'
+                ? `
+                <div class="preview">
+                    <p class="preview-label">X preview \u2014 summary card</p>
+                    <div class="preview-x-small">
+                        <img src="${ogEscapeAttr(image)}" alt="${ogEscapeAttr(imageAlt || 'Preview Image')}">
+                        <div>
+                            <div class="preview-title">${escTitle}</div>
+                            <div>${escDesc}</div>
+                            <small>${escUrl}</small>
+                        </div>
+                    </div>
+                </div>
+            `
+                : `
+                <div class="preview">
+                    <p class="preview-label">X preview \u2014 large image card</p>
+                    <img src="${ogEscapeAttr(image)}" alt="${ogEscapeAttr(imageAlt || 'Preview Image')}">
+                    <div class="preview-title">${escTitle}</div>
+                    <div>${escDesc}</div>
+                    <small>${escUrl}</small>
                 </div>
             `;
 
             resultDiv.innerHTML = `
                 <p>Your Open Graph Tags:</p>
-                <div class="tags-output">${ogTags}</div>
-                ${preview}
+                ${checksHtml}
+                <div class="tags-output">${ogEscapeHtml(ogTags)}</div>
+                ${fbPreview}
+                ${xPreview}
             `;
             document.querySelector('.copy').disabled = false;
             document.querySelector('.download').disabled = false;
@@ -828,6 +1041,13 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('imageAltToggle').checked = false;
             document.getElementById('ogImageAlt').value = '';
             document.getElementById('ogImageAlt').style.display = 'none';
+            document.getElementById('twitterCard').value = 'summary_large_image';
+            document.getElementById('twitterSite').value = '';
+            document.getElementById('twitterCreator').value = '';
+            document.getElementById('ogImageWidth').value = '';
+            document.getElementById('ogImageHeight').value = '';
+            document.getElementById('titleCounter').textContent = '';
+            document.getElementById('descCounter').textContent = '';
             document.getElementById('result').innerHTML = '';
             document.querySelector('.copy').disabled = true;
             document.querySelector('.download').disabled = true;
@@ -853,7 +1073,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Open Graph Tag Generator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Title, description, image and URL</h3>
-            <p>Fill in the four fields every share card needs, and FreeonTools' Open Graph Tag Generator turns them into og:title, og:description, og:image and og:url tags. For example, a 35-character title, 'Handmade Ceramic Mugs | Acme Studio', produced five tags plus a preview card showing the title, description and link.</p>
+            <p>Fill in the four fields every share card needs, and FreeonTools' Open Graph Tag Generator turns them into og:title, og:description, og:image and og:url tags. For example, a 35-character title, 'Handmade Ceramic Mugs | Acme Studio', produced a full block of Open Graph and Twitter Card tags plus preview cards showing the title, description and link.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> The 1200 by 630 image rule</h3>
@@ -872,6 +1092,14 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Copy the finished tags with one click, or download them as an HTML file, then paste the block inside the head of your page.</p>
         </div>
         <div class="sp-feature-item">
+            <h3><i class="fas fa-share-alt"></i> Twitter Card tags included</h3>
+            <p>X reads its own card tags and only falls back to Open Graph for some fields. FreeonTools' Open Graph Tag Generator writes twitter:card, twitter:title, twitter:description and twitter:image, plus optional site and creator handles, so the X card is exact instead of guessed.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-ruler-combined"></i> Image width, height and alt text</h3>
+            <p>Adding og:image:width and og:image:height tells platforms the card size before they fetch the image, and og:image:alt describes the image for accessibility. FreeonTools' Open Graph Tag Generator adds all three when you fill them in.</p>
+        </div>
+        <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Private, in your browser</h3>
             <p>FreeonTools' generator runs entirely in your browser, so what you type is never sent to a server or stored.</p>
         </div>
@@ -886,6 +1114,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Pick the page type, such as website or article.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Generate and check the preview card for cut-off text.</span></li>
                 <li><span class="sp-step-num">4</span><span>Copy the tags, or download them, and paste them inside the head of your page.</span></li>
+                <li><span class="sp-step-num">5</span><span>Check the validation list, then test the live card with Facebook's Sharing Debugger after publishing &mdash; platforms cache old cards.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1108,7 +1337,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. Fill in the form, click Generate, and copy it. The generator writes the tags for you, and the only code you touch is pasting the block into the head of your page. Add Twitter Card tags with FreeonTools' <a href="https://www.freeontools.com/twitter-card-generator">Twitter Card Generator</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which Open Graph tags are required?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The Open Graph protocol defines four core properties: og:title, og:type, og:image and og:url. Description, site name, locale, image dimensions and alt text are optional but often useful. FreeonTools' Open Graph Tag Generator writes all four core tags from the form, and og:url should be the page's canonical address, so the shared object has one stable identity.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use a relative image URL?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. Use a complete public https URL for the page and the image, so social crawlers can fetch them. A relative path means nothing outside your site, and the preview will show no image. FreeonTools' Open Graph Tag Generator warns you when an image URL is not an absolute https address.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do Open Graph tags affect Google rankings?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not directly. Open Graph tags are not a Google ranking factor; they control how a link looks when shared. A clear preview can still earn more clicks and shares, which is why FreeonTools' Open Graph Tag Generator shows you the card before you publish.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does my new share image not show?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Platforms cache link previews, so a changed image or title can take days to appear on its own. After publishing, confirm the live page source and image, then ask for a fresh scrape with Facebook's Sharing Debugger or LinkedIn's Post Inspector. FreeonTools' Open Graph Tag Generator cannot clear a platform's cache for you.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="sp-sources-note">Sources: the Open Graph protocol (ogp.me) for the four core properties, Meta's sharing documentation and X's Cards markup reference for card types. The 1200 by 630 pixel image size is the common landscape starting point; platforms crop and cache previews in their own ways.</p>
+    <p class="sp-sources-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

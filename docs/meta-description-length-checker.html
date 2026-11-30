@@ -13,17 +13,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online meta description length checker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Check meta description length in characters and real pixels, with desktop and mobile previews. FreeonTools' meta description length checker is free, no signup." name="description"/>
 <meta content="meta description length checker, meta title and description generator, meta description generator, meta description creator, meta description maker, ai meta description generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Meta Description Length Checker — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online meta description length checker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Check meta description length in characters and real pixels, with desktop and mobile previews. FreeonTools' meta description length checker is free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/meta-description-length-checker" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Meta Description Length Checker — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online meta description length checker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Check meta description length in characters and real pixels, with desktop and mobile previews. FreeonTools' meta description length checker is free, no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +50,84 @@
 </script>
 
 <script type="application/ld+json">
-[]
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long should a meta description be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aim for 120 to 160 characters. Google publishes no fixed limit and cuts the snippet by pixel width, about 920 pixels on desktop, so wide letters can be cut sooner than narrow ones. Check the matching title with FreeonTools' Title Tag Length Checker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Meta Description Length Checker show pixel width too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The checker shows the real meta description pixel width next to the character count, measured with the actual letter widths in 14px Arial, against about 920 pixels on desktop and 680 pixels on phones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check descriptions longer than 160 characters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' checker accepts any length, shows the character count, and recommends trimming back inside 160 characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the checker count spaces and symbols?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Meta Description Length Checker counts spaces, punctuation and symbols as characters, so the count includes everything typed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will Google always use my meta description?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google often writes its own snippet from the page text, and a good description is a suggestion, not a promise. FreeonTools' checker only tells you whether your text would fit if Google uses it, so keep every description honest and specific to the page. Preview the whole search result with FreeonTools' SERP Preview Tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should a meta description be on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 120 characters show in full on most phones, against about 155 on desktop, because a phone result is only about 680 pixels wide. FreeonTools' Meta Description Length Checker shows the mobile width next to the desktop width, so put the part that must be read in the first 120 characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a meta description affect Google rankings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. Google has said since 2009 that it does not use the description in ranking, but the description decides whether people click a result that already ranks. FreeonTools' Meta Description Length Checker helps you write a description that earns the click."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should every page have a different meta description?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for the pages that matter. Google says identical or similar descriptions on every page are not helpful, so write one description per page that describes that page. FreeonTools' checker scores several descriptions at once, one per line, so you can check a batch before you publish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I write a good meta description?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sum up what the page offers in one or two plain sentences, about 120 to 160 characters, with the detail a searcher compares, such as a price, a place or who it is for. Put the important part first, skip keyword lists, and check the length with FreeonTools' Meta Description Length Checker before you publish."
+      }
+    }
+  ]
+}
 </script>
 <style>
 /* Reset default styles */
@@ -136,6 +213,8 @@ textarea {
     font-size: 16px;
 }
 
+.result-table-wrap { overflow-x: auto; }
+
 .result-table {
     width: 100%;
     border-collapse: collapse;
@@ -150,6 +229,22 @@ textarea {
 
 .result-table th {
     background-color: #f8f9fa;
+}
+
+/* Search-result preview (desktop + mobile) */
+.serp-preview-wrap { margin-top: 20px; text-align: left; }
+.serp-preview-wrap h3 { font-size: 16px; margin-bottom: 10px; }
+.serp-preview { border: 1px solid #ddd; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+.serp-preview .serp-url { color: #5f6368; font-size: 13px; margin-bottom: 2px; word-break: break-all; }
+.serp-preview .serp-title { color: #1a0dab; font-size: 18px; line-height: 1.3; margin-bottom: 3px; }
+.serp-preview .serp-desc { color: #4d5156; font-size: 14px; line-height: 1.5; }
+.serp-preview .serp-note { color: #70757a; font-size: 12px; margin-top: 8px; }
+.serp-preview.serp-mobile { max-width: 390px; }
+.serp-preview.serp-mobile .serp-title { font-size: 16px; }
+.sp-sources-note { font-size: 13px; color: #666; margin: 24px 0 0; }
+@media (max-width: 600px) {
+    .serp-preview .serp-title { font-size: 16px; }
+    .serp-preview .serp-desc { font-size: 13px; }
 }
 
 .button-group {
@@ -603,10 +698,22 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="hero" style="text-align: center; margin: 2rem 0;">
 <h1>
      Meta Description Length Checker
-    </h1><p>FreeonTools' Meta Description Length Checker measures your meta description in characters and estimated pixel width, and tells you whether Google is likely to show it whole or cut it short.</p>
+    </h1><p>FreeonTools' Meta Description Length Checker measures your meta description in characters and real pixel width, and tells you whether Google is likely to show it whole or cut it short.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
+<div class="input-group">
+<label for="pageTitle">
+      Page Title (optional &mdash; for the search preview):
+     </label>
+<input id="pageTitle" type="text" placeholder="e.g., Best Pour-Over Coffee | Your Site" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;"/>
+</div>
+<div class="input-group">
+<label for="pageUrl">
+      Page URL (optional &mdash; for the search preview):
+     </label>
+<input id="pageUrl" type="text" placeholder="e.g., www.example.com &rsaquo; pour-over-coffee" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;"/>
+</div>
 <div class="input-group">
 <label for="descriptions">
       Enter Meta Descriptions (one per line):
@@ -631,6 +738,21 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="result" id="result">
 </div>
+<div class="serp-preview-wrap" id="serpPreviewWrap">
+<h3>Search Result Preview</h3>
+<div class="serp-preview">
+<div class="serp-url" id="previewUrl">www.example.com &rsaquo; your-page</div>
+<div class="serp-title" id="previewTitle">Your Page Title | Your Site</div>
+<div class="serp-desc" id="previewDescDesktop">Type a meta description above to see how Google would show it on desktop.</div>
+<p class="serp-note">Desktop preview &mdash; description cut at about 920 pixels.</p>
+</div>
+<div class="serp-preview serp-mobile">
+<div class="serp-url" id="previewUrlMobile">www.example.com &rsaquo; your-page</div>
+<div class="serp-title" id="previewTitleMobile">Your Page Title | Your Site</div>
+<div class="serp-desc" id="previewDescMobile">Type a meta description above to see how Google would show it on a phone.</div>
+<p class="serp-note">Mobile preview &mdash; description cut at about 680 pixels.</p>
+</div>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -642,12 +764,32 @@ let generatedHtml = ''; // Store generated HTML for download
 // Event listeners
 textarea.addEventListener('input', updateLiveFeedback);
 
-// Pixel cap: 160 chars x 8 px/char = 1280 estimated px. The width is a
-// chars x 8 estimate, not measured font metrics, so it runs wide versus
-// Google's real ~920 measured-pixel cut; the tool's own guide is 1280
-// estimated px, which is what makes "Looks good!" reachable for a
-// 120-160 character description.
-const MAX_PIXELS = 1280;
+// Pixel guides: Google cuts snippets by width, not characters. The figures
+// below are the common estimates for a description set in 14px Arial:
+// about 920 measured pixels on desktop, about 680 on phones. Google
+// publishes no pixel figure, so these are guides, not promises.
+// Widths are measured with the real letter widths (canvas measureText),
+// not a per-character estimate, because wide letters take more room.
+const DESKTOP_PX = 920;
+const MOBILE_PX = 680;
+const TITLE_PX = 580;
+const _measureCtx = document.createElement('canvas').getContext('2d');
+function measurePx(text, font) {
+    _measureCtx.font = font;
+    return Math.round(_measureCtx.measureText(text).width);
+}
+function descPx(text) { return measurePx(text, '14px Arial'); }
+function truncateToPx(text, maxPx, font) {
+    if (measurePx(text, font) <= maxPx) return text;
+    let words = text.split(' ');
+    let out = '';
+    for (const w of words) {
+        const next = out ? out + ' ' + w : w;
+        if (measurePx(next + ' ...', font) > maxPx) break;
+        out = next;
+    }
+    return (out || text.slice(0, 20)) + ' ...';
+}
 
 // Function: updateLiveFeedback - Provides real-time character and pixel count
 function updateLiveFeedback() {
@@ -659,22 +801,20 @@ function updateLiveFeedback() {
     
     const lines = text.split('\n').filter(line => line.trim());
     const charCount = lines[0] ? lines[0].length : 0;
-    const pixelWidth = calculatePixelWidth(lines[0] || '');
+    const desktopPx = descPx(lines[0] || '');
+    const mobilePx = desktopPx; // same text, same 14px Arial measure; guides differ
 
-    let charClass = charCount >= 120 && charCount <= 160 ? 'good' : 
+    let charClass = charCount >= 120 && charCount <= 160 ? 'good' :
                    (charCount < 120 ? 'warning' : 'error');
-    let pixelClass = pixelWidth <= MAX_PIXELS ? 'good' : 'error';
+    let desktopClass = desktopPx <= DESKTOP_PX ? 'good' : 'error';
+    let mobileClass = mobilePx <= MOBILE_PX ? 'good' : 'error';
 
     document.getElementById('liveFeedback').innerHTML = `
         <span class="${charClass}">Characters: ${charCount} (120-160 recommended)</span>
-        <span class="${pixelClass}">Pixels: ${pixelWidth} (max ${MAX_PIXELS}px)</span>
+        <span class="${desktopClass}">Desktop: ${desktopPx}px (max ${DESKTOP_PX}px)</span>
+        <span class="${mobileClass}">Mobile: ${mobilePx}px (max ${MOBILE_PX}px)</span>
     `;
-}
-
-// Function: calculatePixelWidth - Estimates pixel width of text
-function calculatePixelWidth(text) {
-    // Rough estimate: average 8px per character (Arial, 16px font)
-    return text.length * 8;
+    updatePreview();
 }
 
 // Function: checkDescriptions - Analyzes all entered descriptions
@@ -690,11 +830,13 @@ function checkDescriptions() {
 
     const descList = descriptions.split('\n').map(desc => desc.trim()).filter(desc => desc);
     let resultHtml = `
+        <div class="result-table-wrap">
         <table class="result-table">
             <tr>
                 <th>Description</th>
                 <th>Characters</th>
-                <th>Pixels</th>
+                <th>Desktop px</th>
+                <th>Mobile px</th>
                 <th>Recommendation</th>
             </tr>
     `;
@@ -702,15 +844,20 @@ function checkDescriptions() {
 
     descList.forEach(desc => {
         const charCount = desc.length;
-        const pixelWidth = calculatePixelWidth(desc);
+        const desktopPx = descPx(desc);
+        const mobilePx = desktopPx;
         let recommendation = '';
-        
-        if (charCount < 120) {
-            recommendation = 'Add more content (aim for 120-160 chars).';
+
+        if (charCount < 70) {
+            recommendation = 'Too short — add more content (aim for 120-160 chars).';
+        } else if (charCount < 120) {
+            recommendation = 'Usable, but short — aim for 120-160 chars.';
         } else if (charCount > 160) {
             recommendation = 'Trim to fit within 160 chars.';
-        } else if (pixelWidth > MAX_PIXELS) {
-            recommendation = `Shorten to fit within ${MAX_PIXELS}px.`;
+        } else if (desktopPx > DESKTOP_PX) {
+            recommendation = 'Shorten — Google is likely to cut it on desktop.';
+        } else if (mobilePx > MOBILE_PX) {
+            recommendation = 'Fits desktop, but likely cut on phones — put the key point first.';
         } else {
             recommendation = 'Looks good!';
         }
@@ -719,17 +866,19 @@ function checkDescriptions() {
             <tr>
                 <td>${desc}</td>
                 <td class="${charCount >= 120 && charCount <= 160 ? 'good' : 'error'}">${charCount}</td>
-                <td class="${pixelWidth <= MAX_PIXELS ? 'good' : 'error'}">${pixelWidth}</td>
+                <td class="${desktopPx <= DESKTOP_PX ? 'good' : 'error'}">${desktopPx}</td>
+                <td class="${mobilePx <= MOBILE_PX ? 'good' : 'error'}">${mobilePx}</td>
                 <td>${recommendation}</td>
             </tr>
         `;
         metaTags += `<meta name="description" content="${desc}">\n`;
     });
 
-    resultHtml += '</table>';
+    resultHtml += '</table></div>';
     generatedHtml = metaTags;
 
     resultDiv.innerHTML = resultHtml;
+    updatePreview();
     document.querySelector('.copy').disabled = false;
     document.querySelector('.download').disabled = false;
     console.log('Analysis complete, buttons enabled');
@@ -798,12 +947,42 @@ ${generatedHtml}</head>
     }
 }
 
+// Function: updatePreview - Live desktop + mobile search-result preview.
+// Truncates the title at ~580px (20px Arial) and the description at
+// ~920px desktop / ~680px mobile (14px Arial), the widths Google
+// typically shows. The cut is an estimate: Google may show different text.
+function updatePreview() {
+    const desc = (textarea.value.split('\n').filter(l => l.trim())[0] || '').trim();
+    const titleInput = document.getElementById('pageTitle');
+    const urlInput = document.getElementById('pageUrl');
+    const title = (titleInput && titleInput.value.trim()) || 'Your Page Title | Your Site';
+    const url = (urlInput && urlInput.value.trim()) || 'www.example.com \u203a your-page';
+    const urlText = url.replace(/^https?:\/\//, '');
+    const titleD = truncateToPx(title, TITLE_PX, '20px Arial');
+    const titleM = truncateToPx(title, 500, '16px Arial');
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set('previewUrl', urlText); set('previewUrlMobile', urlText);
+    set('previewTitle', titleD); set('previewTitleMobile', titleM);
+    if (desc) {
+        set('previewDescDesktop', truncateToPx(desc, DESKTOP_PX, '14px Arial'));
+        set('previewDescMobile', truncateToPx(desc, MOBILE_PX, '14px Arial'));
+    } else {
+        set('previewDescDesktop', 'Type a meta description above to see how Google would show it on desktop.');
+        set('previewDescMobile', 'Type a meta description above to see how Google would show it on a phone.');
+    }
+}
+document.getElementById('pageTitle').addEventListener('input', updatePreview);
+document.getElementById('pageUrl').addEventListener('input', updatePreview);
+
 // Function: clearForm - Resets the form and UI
 function clearForm() {
     console.log('clearForm called');
     textarea.value = '';
+    document.getElementById('pageTitle').value = '';
+    document.getElementById('pageUrl').value = '';
     document.getElementById('liveFeedback').innerHTML = '';
     document.getElementById('result').innerHTML = '';
+    updatePreview();
     document.querySelector('.copy').disabled = true;
     document.querySelector('.download').disabled = true;
     generatedHtml = '';
@@ -817,7 +996,7 @@ function clearForm() {
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Meta Description Length Checker Overview">
-        <p class="sp-summary-text">A meta description is the short summary under your page title in Google search results, and its length decides how much of it people see. FreeonTools' Meta Description Length Checker counts the characters as you type, estimates the pixel width, and flags descriptions that are too short or too long, so you can fix it before you publish.</p>
+        <p class="sp-summary-text">A meta description is the short summary under your page title in Google search results, and its length decides how much of it people see. FreeonTools' Meta Description Length Checker counts the characters as you type, measures the real pixel width, and flags descriptions that are too short or too long, so you can fix it before you publish.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -841,11 +1020,19 @@ function clearForm() {
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> The ideal meta description length</h3>
-            <p>FreeonTools' checker marks 120 to 160 characters as the recommended range, and a 132-character pour-over coffee description measured 1,056 pixels, inside the 1,280-pixel guide.</p>
+            <p>FreeonTools' checker marks 120 to 160 characters as the recommended range and flags anything under 70 characters as too short, because a short description leaves most of the snippet to chance. The count is judged on the room the words take, not only on characters.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Pixel width, estimated honestly</h3>
-            <p>FreeonTools' checker estimates pixel width at 8 pixels per character, a rough guide, not a measured width, because wide letters take more room than narrow ones. That wide estimate is why the tool's guide is 1,280 estimated pixels, not Google's roughly 920 measured ones.</p>
+            <p>FreeonTools' checker measures pixel width with the real widths of the letters in 14px Arial, the size Google uses for snippets, against about 920 pixels on desktop and 680 pixels on phones, because Google cuts snippets by width, not by a fixed character count.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-desktop"></i> Desktop and phone: what fits</h3>
+            <p>About 155 characters fit in a desktop search result and about 120 on a phone, so FreeonTools' Meta Description Length Checker shows the desktop and mobile widths side by side. Put the part that must be read in the first 120 characters, so it is seen on a phone as well.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exchange-alt"></i> Why Google rewrites your description</h3>
+            <p>Google often builds the snippet from the page text instead of your description, especially when the search matches a passage on the page. A clear, honest description that matches the page is still your best chance of controlling what searchers see, so FreeonTools' Meta Description Length Checker helps you check the version Google is most likely to use.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Copy or download the result</h3>
@@ -863,6 +1050,7 @@ function clearForm() {
                 <li><span class="sp-step-num">3</span><span>Click Check to score every line in a results table.</span></li>
                 <li><span class="sp-step-num">4</span><span>Trim the wording until the count sits inside 120 to 160 characters.</span></li>
                 <li><span class="sp-step-num">5</span><span>Copy your description, or download the HTML file with the meta tags.</span></li>
+                <li><span class="sp-step-num">6</span><span>Check the desktop and mobile previews below the tool to see where Google would cut the text.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1062,7 +1250,7 @@ function clearForm() {
                 <span>Does FreeonTools' Meta Description Length Checker show pixel width too?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. The checker shows an estimated meta description pixel width next to the character count, using 8 pixels per character, so you can see whether a description is likely to pass the tool's 1,280-pixel guide before you publish it.</div>
+            <div class="sp-faq-ans">Yes. The checker shows the real meta description pixel width next to the character count, measured with the actual letter widths in 14px Arial, against about 920 pixels on desktop and 680 pixels on phones.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1076,7 +1264,7 @@ function clearForm() {
                 <span>Does the checker count spaces and symbols?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Spaces, punctuation and symbols all count as characters, so the count includes everything typed.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools' Meta Description Length Checker counts spaces, punctuation and symbols as characters, so the count includes everything typed.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1085,7 +1273,39 @@ function clearForm() {
             </button>
             <div class="sp-faq-ans">No. Google often writes its own snippet from the page text, and a good description is a suggestion, not a promise. FreeonTools' checker only tells you whether your text would fit if Google uses it, so keep every description honest and specific to the page. Preview the whole search result with FreeonTools' <a href="https://www.freeontools.com/serp-preview-tool">SERP Preview Tool</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long should a meta description be on a phone?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">About 120 characters show in full on most phones, against about 155 on desktop, because a phone result is only about 680 pixels wide. FreeonTools' Meta Description Length Checker shows the mobile width next to the desktop width, so put the part that must be read in the first 120 characters.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does a meta description affect Google rankings?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not directly. Google has said since 2009 that it does not use the description in ranking, but the description decides whether people click a result that already ranks. FreeonTools' Meta Description Length Checker helps you write a description that earns the click.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Should every page have a different meta description?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, for the pages that matter. Google says identical or similar descriptions on every page are not helpful, so write one description per page that describes that page. FreeonTools' checker scores several descriptions at once, one per line, so you can check a batch before you publish.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I write a good meta description?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Sum up what the page offers in one or two plain sentences, about 120 to 160 characters, with the detail a searcher compares, such as a price, a place or who it is for. Put the important part first, skip keyword lists, and check the length with FreeonTools' Meta Description Length Checker before you publish.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="sp-sources-note">Sources: Google Search Central, &ldquo;How to write meta descriptions&rdquo; and &ldquo;Influencing title links in Google Search&rdquo; &mdash; Google publishes no fixed character or pixel limit; the 920-pixel desktop and 680-pixel phone figures are common estimates.</p>
+    <p class="sp-sources-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

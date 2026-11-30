@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online breadcrumb generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build breadcrumb trails free in your browser. Paste a page URL and copy clean, accessible HTML navigation — Home, section, page — no signup." name="description"/>
 <meta content="breadcrumb generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Breadcrumb Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online breadcrumb generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build breadcrumb trails free in your browser. Paste a page URL and copy clean, accessible HTML navigation — Home, section, page — no signup." property="og:description">
 <meta content="https://www.freeontools.com/breadcrumb-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="freeontools" property="og:site_name"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Breadcrumb Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online breadcrumb generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build breadcrumb trails free in your browser. Paste a page URL and copy clean, accessible HTML navigation — Home, section, page — no signup." name="twitter:description"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +47,87 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ breadcrumb tool good for SEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For visitors, yes — a clear trail helps people move up your site. For Google, the visible HTML alone is not enough: add BreadcrumbList structured data too, so the trail can appear in search results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it output JSON-LD or microdata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ breadcrumb tool outputs visible HTML navigation only. Build the matching JSON-LD in FreeonTools’ Schema Markup Generator and paste both on the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for an online shop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A shop path such as Home › Shop › Shoes › Running Shoes is a classic breadcrumb trail — paste the product URL and FreeonTools’ breadcrumb tool builds the category trail for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ breadcrumb tool runs in your browser — open the page, paste a URL, copy the HTML. Nothing is uploaded and nothing is installed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit the breadcrumbs after generating?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the code is plain HTML. Rename a crumb, fix a link, or delete the domain crumb, then paste the edited trail into your template so every page in the section matches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why don’t my breadcrumbs show in Google on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Since January 2025, Google shows breadcrumbs in desktop results only; on mobile it shows just the site name and domain. Markup that works correctly still will not appear there, so test the page on desktop results instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the breadcrumb trail have to match my URL structure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google asks for the trail a visitor typically follows to the page, not the address bar. FreeonTools’ breadcrumb generator builds the trail from the URL you paste, so rename the crumbs to match the real path — and the BreadcrumbList you write by hand can follow the typical path too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a page have more than one breadcrumb trail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when a page really belongs to two paths — a product in two categories, for example. Build one BreadcrumbList block per trail and add both to the page, and let the visible trail show the path the visitor actually came through."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check my BreadcrumbList markup works?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the live URL into Google’s Rich Results Test. Green checks confirm the page is eligible for a breadcrumb rich result — but eligible is not the same as shown, and Google still decides per query whether to show the trail."
+      }
+    }
+  ]
 }
 </script>
 
@@ -1044,6 +1125,62 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Pair the Trail with BreadcrumbList: How-To + Worked Example Split Card -->
+    <section class="sp-howto-card" aria-label="Pair Breadcrumb Generator Output with BreadcrumbList">
+        <div class="sp-howto-left">
+            <h2>Pair FreeonTools&rsquo; breadcrumb generator output with BreadcrumbList</h2>
+            <p style="text-align:left">FreeonTools&rsquo; breadcrumb generator builds the trail visitors see. Google reads a second copy — BreadcrumbList structured data — so the same trail can appear in search results. The two copies must agree: same names, same order, same levels.</p>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Generate the visible trail with FreeonTools&rsquo; breadcrumb generator, then rename any crumb that still reads like a URL slug.</span></li>
+                <li><span class="sp-step-num">2</span><span>Write the matching BreadcrumbList JSON-LD: one ListItem per level, positions numbered from 1, absolute URLs for every level except the last.</span></li>
+                <li><span class="sp-step-num">3</span><span>Paste both on the page — the HTML where visitors see it, the JSON-LD in the head or body. If your SEO plugin already outputs BreadcrumbList, replace its copy rather than adding a second, conflicting one.</span></li>
+                <li><span class="sp-step-num">4</span><span>Test the live URL in Google&rsquo;s Rich Results Test. Green checks mean the page is eligible — Google still decides per query whether to show the trail.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Worked example: a shop trail</h3>
+            <table class="sp-ref-table" aria-label="BreadcrumbList Worked Example">
+                <thead>
+                    <tr><th>Position</th><th>Name</th><th>Item</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Home</td><td>https://example.com/</td></tr>
+                    <tr><td>2</td><td>Shop</td><td>https://example.com/shop/</td></tr>
+                    <tr><td>3</td><td>Shoes</td><td>https://example.com/shop/shoes/</td></tr>
+                    <tr><td>4</td><td>Running Shoes</td><td>Omitted — the current page</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Breadcrumb Rules Worth Knowing -->
+    <section class="sp-features-grid" aria-label="Breadcrumb Generator Rules">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-check-double"></i> Visible trail and markup must match</h3>
+            <p>FreeonTools&rsquo; breadcrumb generator and the BreadcrumbList you write by hand must show the same levels with the same labels. Markup that describes content visitors cannot see breaks Google&rsquo;s guidelines and can be treated as spam.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-desktop"></i> Google shows trails on desktop only</h3>
+            <p>Since January 2025, Google shows breadcrumbs in desktop results only; on mobile it shows just the site name and domain. The markup is still supported, so a trail that works correctly still will not appear on a phone.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-route"></i> Follow the typical path, not the URL</h3>
+            <p>A product at /p/12345 can still sit at Home › Men › Shirts — the trail should reflect how people reach the page, not the address bar. A page that truly belongs to two paths can carry two BreadcrumbList blocks, one per trail.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-mobile-alt"></i> Long trails collapse on small screens</h3>
+            <p>Past four levels, collapse the middle behind an ellipsis and show only the parent and the current page — shrinking the text until it is unreadable helps nobody. Keep every level in the JSON-LD BreadcrumbList even while the visual trail is collapsed.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-universal-access"></i> The current page is never a link</h3>
+            <p>FreeonTools&rsquo; breadcrumb generator renders the last crumb as plain text with no link, because linking a page to itself helps nobody. Mark it with aria-current=&quot;page&quot;, and hide the separators from screen readers so they are not announced between every crumb.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-pen"></i> Rename slugs into real labels</h3>
+            <p>URL slugs make poor crumb labels. Rename each level so it matches your navigation — &ldquo;seo tips&rdquo;, not &ldquo;seo-tips&rdquo; — and drop the domain crumb when your site already links Home. Check that every crumb URL is a real page, not a redirect or a 404.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Breadcrumb Generator FAQs">
         <h2>Breadcrumb Generator FAQs</h2>
@@ -1082,8 +1219,40 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — the code is plain HTML. Rename a crumb, fix a link, or delete the domain crumb, then paste the edited trail into your template so every page in the section matches.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why don&rsquo;t my breadcrumbs show in Google on my phone?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Since January 2025, Google shows breadcrumbs in desktop results only; on mobile it shows just the site name and domain. Markup that works correctly still will not appear there, so test the page on desktop results instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the breadcrumb trail have to match my URL structure?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. Google asks for the trail a visitor typically follows to the page, not the address bar. FreeonTools&rsquo; breadcrumb generator builds the trail from the URL you paste, so rename the crumbs to match the real path — and the BreadcrumbList you write by hand can follow the typical path too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can a page have more than one breadcrumb trail?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, when a page really belongs to two paths — a product in two categories, for example. Build one BreadcrumbList block per trail and add both to the page, and let the visible trail show the path the visitor actually came through.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I check my BreadcrumbList markup works?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste the live URL into Google&rsquo;s Rich Results Test. Green checks confirm the page is eligible for a breadcrumb rich result — but eligible is not the same as shown, and Google still decides per query whether to show the trail.</div>
+        </div>
     </section>
 
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the BreadcrumbList rules and the desktop-only display note follow schema.org and Google Search Central&apos;s structured-data guidance as of November 2026 — at least two ListItems, positions from 1, absolute URLs, and breadcrumbs shown in desktop results only since January 2025. FreeonTools&apos; breadcrumb generator builds the visible HTML trail only; it does not write BreadcrumbList JSON-LD or microdata.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

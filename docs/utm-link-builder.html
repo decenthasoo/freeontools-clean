@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online utm link builder. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build UTM links free in your browser. Add utm_source, utm_medium and utm_campaign to any URL and copy the tagged link for GA4 — no signup, no download." name="description"/>
 <meta content="utm link builder" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="UTM Link Builder — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online utm link builder. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="Build UTM links free in your browser. Add utm_source, utm_medium and utm_campaign to any URL and copy the tagged link for GA4 — no signup, no download." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/utm-link-builder" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="UTM Link Builder — Free Online Tool | FreeonTools" name="twitter:title">
-<meta content="Free online utm link builder. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description">
+<meta content="Build UTM links free in your browser. Add utm_source, utm_medium and utm_campaign to any URL and copy the tagged link for GA4 — no signup, no download." name="twitter:description">
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image">
 <meta content="summary_large_image" name="twitter:card">
 <!-- Organization Schema -->
@@ -824,7 +824,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Google Analytics treats Newsletter and newsletter as two different sources. Lowercase with underscores, such as spring_sale, is the safest habit — FreeonTools' <a href="https://www.freeontools.com/slug-generator">slug generator</a> turns a campaign name into that shape.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-layer-group"></i> What it will not do</h3>
+            <h3><i class="fas fa-layer-group"></i> What UTM Link Builder will not do</h3>
             <p>FreeonTools' builder builds the link only. It does not shorten it or track clicks.</p>
         </div>
     </section>
@@ -1025,6 +1025,60 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- UTM Examples by Channel (gap fill: Analytify channel table) -->
+    <section class="sp-howto-card" aria-label="UTM Link Builder Examples by Channel">
+        <div class="sp-howto-left">
+            <h2>UTM link examples by channel</h2>
+            <p style="text-align:left;">Most teams use the same source and medium for a channel every time, so Google Analytics groups the visits together. The table shows the usual values for six common places a link appears &mdash; copy the pattern and change only the campaign name.</p>
+            <p>A QR code on a flyer is the odd one out: Google Analytics has no default channel for the qr medium, so those visits land in Unassigned. Find them in Traffic acquisition by filtering the session medium for qr.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Source and medium by channel</h3>
+            <table class="sp-ref-table" aria-label="UTM Link Builder Examples by Channel">
+                <thead>
+                    <tr><th>Channel</th><th>Source</th><th>Medium</th><th>Campaign</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Email newsletter</td><td>newsletter</td><td>email</td><td>october_update</td></tr>
+                    <tr><td>Facebook post</td><td>facebook</td><td>social</td><td>black_friday</td></tr>
+                    <tr><td>Facebook ad</td><td>facebook</td><td>paid_social</td><td>black_friday</td></tr>
+                    <tr><td>LinkedIn post</td><td>linkedin</td><td>social</td><td>webinar_signup</td></tr>
+                    <tr><td>Google Ads</td><td>google</td><td>cpc</td><td>brand_search</td></tr>
+                    <tr><td>QR code on a flyer</td><td>flyer</td><td>qr</td><td>store_opening</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Naming Rules & Common Mistakes (gap fill: Analytify cheat sheet, KittoKit validator) -->
+    <section class="sp-features-grid" aria-label="UTM Link Builder Naming Rules and Mistakes">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-font"></i> Naming rules that keep reports clean</h3>
+            <p>Use lowercase and underscores in every value, with no spaces: spring_sale, not Spring Sale. Google Analytics is case-sensitive, so Newsletter and newsletter become two sources. Agree the spellings once &mdash; newsletter, email, spring_sale &mdash; and use them on every link, so one campaign stays one row in Google Analytics.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exclamation-triangle"></i> Three mistakes that split your data</h3>
+            <p>First, capital letters and spaces, which create duplicate sources. Second, the same link in every spot of one email &mdash; give the header, footer and postscript their own utm_content, such as hero_button and footer_link, so UTM Link Builder tells you which link was clicked. Third, personal data in a value: names and email addresses travel inside the link and land in reports.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-chart-bar"></i> Where Google Analytics puts each click</h3>
+            <p>Google Analytics sorts visits into default channel groups from the source and medium. newsletter with email becomes Email, facebook with social becomes Organic Social, google with cpc becomes Paid Search. A medium Google Analytics does not recognise, such as qr or sponsorship, lands in Unassigned &mdash; check the medium before the link goes out. Read the result in Google Analytics under Reports, then Acquisition, then Traffic acquisition.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-id-card"></i> utm_id: the sixth field</h3>
+            <p>Google Analytics added utm_id for cost import: when ad spend is uploaded as a CSV from Google Ads, Meta or LinkedIn, the ID ties the spend to the clicks. Marketers without a cost-import workflow can leave it out &mdash; FreeonTools&apos; UTM Link Builder does not ask for it, and the five standard tags are enough.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-ad"></i> Google Ads needs no hand tagging</h3>
+            <p>Keep auto-tagging switched on in Google Ads and Google Analytics reads the campaign from the click ID. Hand-tagged links on top of auto-tagging can double-count the campaign, so add manual UTM tags only when auto-tagging is off.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-search"></i> UTM tags and SEO</h3>
+            <p>UTM parameters do not change search rankings. Google indexes the clean URL when a canonical tag points at it, so keep one on every page &mdash; FreeonTools&apos; <a href="https://www.freeontools.com/canonical-tag-generator">Canonical Tag Generator</a> builds it &mdash; and never add UTM tags to links inside your own site, or the visit counts as a new session.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="UTM Link Builder FAQs">
         <h2>UTM Link Builder FAQs</h2>
@@ -1037,14 +1091,14 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Which parameters does this tool add?</span>
+                <span>Which parameters does UTM Link Builder add?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Five: utm_source for who sent the visit, utm_medium for the channel, utm_campaign for the campaign, utm_content for which link, and utm_term for a paid-search keyword.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Does it add utm_campaign?</span>
+                <span>Does UTM Link Builder add utm_campaign?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes. Type the campaign name into the UTM Campaign field and FreeonTools' link builder adds &amp;utm_campaign=spring_sale to the link, right after utm_medium.</div>
@@ -1077,7 +1131,108 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. The values travel inside the link, so anyone who sees the link can read them, and they land in your reports.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do UTM parameters affect SEO?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. UTM parameters do not change search rankings, because Google reads the canonical tag, not the tracking tags, to decide which URL to index. Keep a canonical tag on each page &mdash; FreeonTools&apos; <a href="https://www.freeontools.com/canonical-tag-generator">Canonical Tag Generator</a> builds one &mdash; so Google indexes the clean URL, and never add UTM tags to links inside your own site.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Should I add UTM tags to Google Ads links?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Usually no. Keep Google Ads auto-tagging switched on and Google Analytics 4 reads the campaign data from the click ID. Add manual UTM tags only when auto-tagging is off, for example when a landing page strips the click ID.</div>
+        </div>
     </section>
+
+
+    <!-- FAQPage Schema (matches the 9 visible FAQs exactly) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are UTM parameters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UTM parameters are short labels added after a question mark at the end of a link, so analytics can tell which campaign brought each visit. UTM stands for Urchin Tracking Module."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which parameters does UTM Link Builder add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five: utm_source for who sent the visit, utm_medium for the channel, utm_campaign for the campaign, utm_content for which link, and utm_term for a paid-search keyword."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does UTM Link Builder add utm_campaign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type the campaign name into the UTM Campaign field and FreeonTools' link builder adds &utm_campaign=spring_sale to the link, right after utm_medium."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I read the results in Google Analytics?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In GA4 \u2014 set up with FreeonTools' google analytics code generator \u2014 open Reports, then Acquisition, then Traffic acquisition, and look at the Session source, medium and campaign columns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I tag many links for one campaign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Build one link per placement, and use the same campaign name and the same source and medium spellings each time so GA4 groups them together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my page address already has a question mark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' builder sees the ? and joins the tags with & instead, so plan=pro survives."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put personal data in a UTM value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The values travel inside the link, so anyone who sees the link can read them, and they land in your reports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do UTM parameters affect SEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. UTM parameters do not change search rankings, because Google reads the canonical tag, not the tracking tags, to decide which URL to index. Keep a canonical tag on each page \u2014 FreeonTools' Canonical Tag Generator builds one \u2014 so Google indexes the clean URL, and never add UTM tags to links inside your own site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I add UTM tags to Google Ads links?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually no. Keep Google Ads auto-tagging switched on and Google Analytics 4 reads the campaign data from the click ID. Add manual UTM tags only when auto-tagging is off, for example when a landing page strips the click ID."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the channel examples follow Google Analytics 4&apos;s default channel grouping for source and medium; the worked example in the summary was built with FreeonTools&apos; UTM Link Builder and checked in the browser. FreeonTools&apos; UTM Link Builder runs entirely in the browser &mdash; nothing typed into it is uploaded or stored.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

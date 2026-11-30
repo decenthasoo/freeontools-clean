@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online meta tag title generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' meta tag title generator builds title, description, Open Graph and Twitter Card tags, with live length checks and previews. Free, no signup." name="description"/>
 <meta content="meta tag title generator, meta tag generator, meta tag description generator, meta tag generator google, advanced meta tag generator, blogger meta tag generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Meta Tag Title Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online meta tag title generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="FreeonTools' meta tag title generator builds title, description, Open Graph and Twitter Card tags, with live length checks and previews. Free, no signup." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/meta-tag-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Meta Tag Title Generator — Free Online Tool | FreeonTools" name="twitter:title">
-<meta content="Free online meta tag title generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description">
+<meta content="FreeonTools' meta tag title generator builds title, description, Open Graph and Twitter Card tags, with live length checks and previews. Free, no signup." name="twitter:description">
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image">
 <meta content="summary_large_image" name="twitter:card">
 <!-- Organization Schema -->
@@ -68,7 +68,87 @@
   }
 }
 </script>
-
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are meta tags, and why do I need them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meta tags are lines of code in a page head describing the page to search engines, browsers and social networks. FreeonTools' meta tag title generator writes those lines for you from the title and description you type. They do not show on the page itself, but they decide what Google shows as the title and snippet, and what a shared link shows on Facebook or X."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does FreeonTools' meta tag title generator create?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' meta tag title generator creates a title tag, a meta description, Open Graph and Twitter Card tags, a robots tag, and charset, viewport and language tags, and a canonical link when you enter a Canonical URL, in three blocks you can copy together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' Meta Tags Generator for every page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fill the form in again for each page with that page's own title and description, because Google treats copied titles and descriptions as duplicate content. Check the description length with FreeonTools' Meta Description Length Checker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Meta Tags Generator write a canonical tag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If you fill in the Canonical URL field, FreeonTools' Meta Tags Generator adds a canonical link to the output, in the basic tags block. For a canonical tag on its own, use FreeonTools' Canonical Tag Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' Meta Tags Generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Meta Tags Generator is free with no sign-up, and everything runs in your browser, so what you type is never uploaded anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should a title tag be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aim for about 50 to 60 characters, or about 580 pixels, because Google cuts titles to fit the screen and publishes no fixed limit. Wide letters take more room than narrow ones, so FreeonTools' meta tag title generator shows the real pixel width next to the character count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Google use meta keywords?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Google has ignored the meta keywords tag for ranking since 2009, and it shows competitors the words you target. FreeonTools' Meta Tags Generator only writes a meta keywords tag if you fill in the Keywords field; leave it blank and the tag is left out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should my Open Graph image be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a 1200 × 630 pixel image in JPG or PNG, at a full public https address, and keep important text away from the edges, because some platforms crop the preview. FreeonTools' Meta Tags Generator puts your image address into the og:image and twitter:image tags for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add meta tags to my website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the generated code inside the head of your page, before the closing head tag, and remove any existing title and description first, so there is only one of each. On WordPress, use an SEO plugin such as Yoast SEO or Rank Math and fill in its title and description fields instead of pasting raw HTML. Then check the page source to confirm the tags are there."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
    :root {
@@ -503,6 +583,29 @@ text-align: left;
     text-align: center;
     box-sizing: border-box;
 }
+
+/* Meta tag generator: pixel notes + live previews */
+.px-note { font-size: 13px; color: #666; display: block; margin-top: 4px; }
+.px-note .good { color: #28a745; }
+.px-note .error { color: #dc3545; }
+.mtg-preview-wrap { margin-top: 20px; text-align: left; }
+.mtg-preview-wrap h3 { font-size: 16px; margin-bottom: 10px; }
+.mtg-preview { border: 1px solid #ddd; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+.mtg-preview .serp-url { color: #5f6368; font-size: 13px; margin-bottom: 2px; word-break: break-all; }
+.mtg-preview .serp-title { color: #1a0dab; font-size: 18px; line-height: 1.3; margin-bottom: 3px; }
+.mtg-preview .serp-desc { color: #4d5156; font-size: 14px; line-height: 1.5; }
+.mtg-preview .serp-note { color: #70757a; font-size: 12px; margin-top: 8px; }
+.mtg-social { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: #fff; margin-bottom: 12px; }
+.mtg-social-img { background: #f1f5f9; color: #64748b; font-size: 13px; text-align: center; padding: 28px 12px; }
+.mtg-social-body { padding: 12px 14px; }
+.mtg-social-domain { color: #606770; font-size: 12px; text-transform: uppercase; }
+.mtg-social-title { font-size: 15px; font-weight: 700; color: #1c1e21; margin: 2px 0; }
+.mtg-social-desc { font-size: 13px; color: #606770; line-height: 1.4; }
+.sp-sources-note { font-size: 13px; color: #666; margin: 24px 0 0; }
+@media (max-width: 600px) {
+    .mtg-preview .serp-title { font-size: 16px; }
+    .mtg-preview .serp-desc { font-size: 13px; }
+}
 </style>
 </meta></meta></meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -882,6 +985,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <span class="error-message" id="titleError">
        Title is required.
       </span>
+<span class="px-note" id="titlePxNote"></span>
 </div>
 <div class="input-group">
 <label for="siteDescription">
@@ -900,6 +1004,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <span class="error-message" id="descError">
        Meta description is required.
       </span>
+<span class="px-note" id="descPxNote"></span>
 </div>
 <div class="input-group">
 <label for="siteKeywords">
@@ -1282,6 +1387,23 @@ gtag('config', 'G-0JHCW4E0ET');
 <pre id="advancedOutput"></pre>
 </details>
 </div>
+<div class="mtg-preview-wrap" id="mtgPreviewWrap">
+<h3>Live Preview</h3>
+<div class="mtg-preview">
+<div class="serp-url" id="mtgPreviewUrl">www.example.com &rsaquo; your-page</div>
+<div class="serp-title" id="mtgPreviewTitle">Your Page Title | Your Site</div>
+<div class="serp-desc" id="mtgPreviewDesc">Type a title and description above to see how Google would show this page.</div>
+<p class="serp-note">Google preview &mdash; title cut at about 580 pixels, description at about 920 pixels.</p>
+</div>
+<div class="mtg-social">
+<div class="mtg-social-img" id="mtgSocialImg">No share image set &mdash; add an og:image (1200 &times; 630) so platforms do not pick one themselves.</div>
+<div class="mtg-social-body">
+<div class="mtg-social-domain" id="mtgSocialDomain">example.com</div>
+<div class="mtg-social-title" id="mtgSocialTitle">Your Page Title | Your Site</div>
+<div class="mtg-social-desc" id="mtgSocialDesc">Type a title and description above to see how this page would look when shared.</div>
+</div>
+</div>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -1313,6 +1435,63 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
         const copyBtn = document.querySelector('.copy-btn');
 
+        // Pixel measurement: Google cuts titles/descriptions by width, not
+        // characters, so widths are measured with the real letter widths
+        // (canvas measureText): title in 20px Arial against ~580px, description
+        // in 14px Arial against ~920px. Google publishes no pixel figure.
+        const _mtgCtx = document.createElement('canvas').getContext('2d');
+        function mtgMeasurePx(text, font) {
+            _mtgCtx.font = font;
+            return Math.round(_mtgCtx.measureText(text).width);
+        }
+        function mtgTruncate(text, maxPx, font) {
+            if (mtgMeasurePx(text, font) <= maxPx) return text;
+            const words = text.split(' ');
+            let out = '';
+            for (const w of words) {
+                const next = out ? out + ' ' + w : w;
+                if (mtgMeasurePx(next + ' ...', font) > maxPx) break;
+                out = next;
+            }
+            return (out || text.slice(0, 20)) + ' ...';
+        }
+        // Live Google + social preview, updated as you type and on Generate.
+        function updateMtgPreview() {
+            const title = titleInput.value.trim();
+            const desc = descInput.value.trim();
+            const canon = document.getElementById('canonicalUrl').value.trim();
+            const ogT = document.getElementById('ogTitle').value.trim();
+            const ogD = document.getElementById('ogDescription').value.trim();
+            const ogI = document.getElementById('ogImage').value.trim();
+            const ogU = document.getElementById('ogUrl').value.trim();
+            const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            const urlText = (canon || ogU || 'www.example.com/your-page').replace(/^https?:\/\//, '').replace(/\/$/, '');
+            set('mtgPreviewUrl', urlText);
+            set('mtgPreviewTitle', title ? mtgTruncate(title, 580, '20px Arial') : 'Your Page Title | Your Site');
+            set('mtgPreviewDesc', desc ? mtgTruncate(desc, 920, '14px Arial') : 'Type a title and description above to see how Google would show this page.');
+            let domain = 'example.com';
+            try { domain = new URL(canon || ogU || 'https://www.example.com').hostname.replace(/^www\./, ''); } catch (e) {}
+            set('mtgSocialDomain', domain);
+            set('mtgSocialTitle', (ogT || title) ? mtgTruncate(ogT || title, 500, '16px Arial') : 'Your Page Title | Your Site');
+            set('mtgSocialDesc', ogD || desc || 'Type a title and description above to see how this page would look when shared.');
+            const imgEl = document.getElementById('mtgSocialImg');
+            if (imgEl) imgEl.textContent = ogI ? ('Share image: ' + ogI) : 'No share image set \u2014 add an og:image (1200 \u00d7 630) so platforms do not pick one themselves.';
+        }
+        // Pixel notes under the title/description counters.
+        function updateMtgPxNotes() {
+            const tPx = mtgMeasurePx(titleInput.value, '20px Arial');
+            const dPx = mtgMeasurePx(descInput.value, '14px Arial');
+            const tEl = document.getElementById('titlePxNote');
+            const dEl = document.getElementById('descPxNote');
+            if (tEl) tEl.innerHTML = titleInput.value ? ('Title width: <span class="' + (tPx <= 580 ? 'good' : 'error') + '">' + tPx + ' px</span> of about 580 px') : '';
+            if (dEl) dEl.innerHTML = descInput.value ? ('Description width: <span class="' + (dPx <= 920 ? 'good' : 'error') + '">' + dPx + ' px</span> of about 920 px') : '';
+        }
+        // Twitter card: if the user never touched the card-type select and a
+        // Twitter image is given, a large-image card shows the image properly;
+        // an explicit user choice is never overridden.
+        let twitterCardTouched = false;
+        document.getElementById('twitterCard').addEventListener('change', () => { twitterCardTouched = true; });
+
         // Character counters
         const inputsWithCounters = [
             { input: titleInput, counter: titleCounter, maxLength: 65 },
@@ -1334,7 +1513,13 @@ gtag('config', 'G-0JHCW4E0ET');
                 const remaining = maxLength - currentLength;
                 counter.textContent = remaining;
                 counter.className = `counter ${remaining < 10 ? 'warning' : 'safe'}`;
+                updateMtgPxNotes();
+                updateMtgPreview();
             });
+        });
+
+        ['canonicalUrl', 'ogTitle', 'ogDescription', 'ogUrl', 'ogImage'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateMtgPreview);
         });
 
         // Form submission
@@ -1359,6 +1544,12 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             } else {
                 descError.style.display = 'none';
+            }
+
+            // If a Twitter image is given and the card type was never changed,
+            // use the large-image card so the image actually shows.
+            if (!twitterCardTouched && document.getElementById('twitterImage').value.trim()) {
+                document.getElementById('twitterCard').value = 'summary_large_image';
             }
 
             // Collect form data
@@ -1453,6 +1644,7 @@ gtag('config', 'G-0JHCW4E0ET');
             advancedTags += `\n<!-- Note: Alt text is not a meta tag. Add alt attributes to images in your HTML, e.g., <img src="example.jpg" alt="Description of image"> -->\n`;
 
             // Update output sections
+            updateMtgPreview();
             basicOutput.textContent = basicTags;
             socialOutput.textContent = socialTags || 'No social media meta tags provided.';
             advancedOutput.textContent = advancedTags || 'No advanced meta tags or notes provided.';
@@ -1508,6 +1700,14 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>The Copy to Clipboard button copies the basic, social and advanced blocks together.</p>
         </div>
         <div class="sp-feature-item">
+            <h3><i class="fas fa-tags"></i> What each tag does</h3>
+            <p>The title tag is the clickable headline in Google's results and the text in the browser tab. The meta description often becomes the snippet under it. The canonical link names the main version of a page, the robots tag says index or noindex, and the viewport tag makes the page display properly on phones. FreeonTools' Meta Tags Generator writes all of them from one form.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-image"></i> The share image: 1200 &times; 630</h3>
+            <p>Without an Open Graph image, Facebook, LinkedIn and X show a link with no picture, or pick one themselves. FreeonTools' Meta Tags Generator takes your og:image address, and a 1200 &times; 630 pixel image in JPG or PNG, as a full public https address, gives a good-looking preview on Facebook, LinkedIn and X. Check the preview after publishing with Facebook's Sharing Debugger.</p>
+        </div>
+        <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> The honest limits of meta tags</h3>
             <p>Meta tags describe a page, they do not rank it. FreeonTools' Meta Tags Generator writes a meta keywords tag if you fill that field in, and Google has ignored meta keywords since 2009.</p>
         </div>
@@ -1522,6 +1722,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Fill in the social fields: Open Graph title, description, image and URL.</span></li>
                 <li><span class="sp-step-num">3</span><span>Set the robots, language and advanced options, then click Generate Meta Tags.</span></li>
                 <li><span class="sp-step-num">4</span><span>Copy the three blocks and paste them inside the head of your page.</span></li>
+                <li><span class="sp-step-num">5</span><span>On WordPress, Wix or Shopify, paste the values into the SEO fields instead of raw HTML, so you do not end up with two titles.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1714,7 +1915,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What are meta tags, and why do I need them?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Meta tags are lines of code in a page head describing the page to search engines, browsers and social networks. They do not show on the page itself, but they decide what Google shows as the title and snippet, and what a shared link shows on Facebook or X.</div>
+            <div class="sp-faq-ans">Meta tags are lines of code in a page head describing the page to search engines, browsers and social networks. FreeonTools' meta tag title generator writes those lines for you from the title and description you type. They do not show on the page itself, but they decide what Google shows as the title and snippet, and what a shared link shows on Facebook or X.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1744,7 +1945,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' Meta Tags Generator is free with no sign-up, and everything runs in your browser, so what you type is never uploaded anywhere.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long should a title tag be?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Aim for about 50 to 60 characters, or about 580 pixels, because Google cuts titles to fit the screen and publishes no fixed limit. Wide letters take more room than narrow ones, so FreeonTools' meta tag title generator shows the real pixel width next to the character count.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does Google use meta keywords?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. Google has ignored the meta keywords tag for ranking since 2009, and it shows competitors the words you target. FreeonTools' Meta Tags Generator only writes a meta keywords tag if you fill in the Keywords field; leave it blank and the tag is left out.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What size should my Open Graph image be?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Use a 1200 &times; 630 pixel image in JPG or PNG, at a full public https address, and keep important text away from the edges, because some platforms crop the preview. FreeonTools' Meta Tags Generator puts your image address into the og:image and twitter:image tags for you.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I add meta tags to my website?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste the generated code inside the head of your page, before the closing head tag, and remove any existing title and description first, so there is only one of each. On WordPress, use an SEO plugin such as Yoast SEO or Rank Math and fill in its title and description fields instead of pasting raw HTML. Then check the page source to confirm the tags are there.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="sp-sources-note">Sources: Google Search Central, &ldquo;Influencing title links in Google Search&rdquo; and &ldquo;How to write meta descriptions&rdquo;, and Google's 2009 note that meta keywords are not used in ranking. Google publishes no fixed title or description limit; the 580-pixel title and 920-pixel description figures are common estimates.</p>
+    <p class="sp-sources-note">Last Updated: 30 November 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
