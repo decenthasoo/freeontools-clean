@@ -1138,10 +1138,10 @@ gtag('config', 'G-0JHCW4E0ET');
             }
             result.innerHTML = html;
             result.classList.toggle('td-unified', !side);
-            var changes = result.querySelectorAll('.td-change');
-            if (changes.length > 0) {
+            var changeCount = cmp.rows.filter(function (r) { return r.kind !== 'equal'; }).length;
+            if (changeCount > 0) {
                 navEl.style.display = 'flex';
-                document.getElementById('tdNavLabel').textContent = changes.length + (changes.length === 1 ? ' change' : ' changes');
+                document.getElementById('tdNavLabel').textContent = changeCount + (changeCount === 1 ? ' change' : ' changes');
                 tdState.changeIndex = -1;
             } else {
                 navEl.style.display = 'none';
@@ -1186,14 +1186,25 @@ gtag('config', 'G-0JHCW4E0ET');
             compareTexts();
         }
         function stepChange(dir) {
-            var rows = document.querySelectorAll('#result .td-change');
-            if (!rows.length) return;
-            tdState.changeIndex = (tdState.changeIndex + dir + rows.length) % rows.length;
-            rows.forEach(function (r) { r.classList.remove('td-change-current'); });
-            var el = rows[tdState.changeIndex];
-            el.classList.add('td-change-current');
-            el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-            document.getElementById('tdNavLabel').textContent = 'Change ' + (tdState.changeIndex + 1) + ' of ' + rows.length;
+            if (!tdState.cmp) return;
+            var changes = tdState.cmp.rows.filter(function (r) { return r.kind !== 'equal'; });
+            if (!changes.length) return;
+            tdState.changeIndex = (tdState.changeIndex + dir + changes.length) % changes.length;
+            var els = document.querySelectorAll('#result .td-change');
+            els.forEach(function (r) { r.classList.remove('td-change-current'); });
+            var unified = tdState.view !== 'side';
+            var domIdx = 0, target = [];
+            for (var i = 0; i < changes.length; i++) {
+                var span = (unified && changes[i].kind === 'change') ? 2 : 1;
+                if (i === tdState.changeIndex) {
+                    for (var k = 0; k < span && (domIdx + k) < els.length; k++) { target.push(els[domIdx + k]); }
+                    break;
+                }
+                domIdx += span;
+            }
+            target.forEach(function (el) { el.classList.add('td-change-current'); });
+            if (target.length) { target[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+            document.getElementById('tdNavLabel').textContent = 'Change ' + (tdState.changeIndex + 1) + ' of ' + changes.length;
         }
         function tdUnifiedText() {
             if (!tdState.cmp) return '';
@@ -1605,7 +1616,6 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes. Copy Diff copies a standard unified patch — the --- / +++ format with @@ hunks — and Download .diff saves the same text as a file. It applies with git apply or patch. Note that a change hidden by an ignore option is not in the patch either, because the comparison itself skips it.</div>
-        </div>
         </div>
     </section>
 
