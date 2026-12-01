@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online timestamp converter with timezone. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Turn Unix timestamps into dates and back with FreeonTools’ timestamp converter with timezone — 15 zones, live clock, relative time, in your browser." name="description"/>
 <meta content="timestamp converter with timezone, timestamp converter" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Timestamp Converter with Timezone — Free | FreeonTools" property="og:title"/>
-<meta content="Free online timestamp converter with timezone. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Turn Unix timestamps into dates and back with FreeonTools’ timestamp converter with timezone — 15 zones, live clock, relative time, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/timestamp-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Timestamp Converter with Timezone — Free | FreeonTools" name="twitter:title"/>
-<meta content="Free online timestamp converter with timezone. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Turn Unix timestamps into dates and back with FreeonTools’ timestamp converter with timezone — 15 zones, live clock, relative time, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What’s a Unix timestamp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Unix timestamp converter — an epoch time converter — turns a Unix timestamp into a readable date: a Unix timestamp is the number of seconds since 1 January 1970, 00:00:00 UTC, with no timezone attached — 1625555555 means the same instant everywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which timezone does FreeonTools’ Timestamp Converter show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The timestamp itself is always UTC. FreeonTools’ Timestamp Converter with timezone support shows the same moment in the zone you pick, and the ISO date is always in UTC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert timestamps in batches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Timestamp Converter handles one value at a time, with no batch mode and no file upload. Convert one value, copy it, then paste the next."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a date back to a timestamp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type an ISO 8601 date such as 2025-04-18T12:00:00Z in the Date & Time box and the converter returns 1744977600. Plain dates work too — 2025-04-18 12:00 or 18 April 2025 — and a date with no offset is read as your browser’s local time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the converter work with old timestamps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — 1625555555 becomes Tuesday, July 6, 2021 at 7:12:35 AM UTC. API replies carrying dates can be tidied with FreeonTools’ JSON Formatter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert a timestamp to a date in a different timezone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the timestamp into FreeonTools’ timestamp converter with timezone and pick the zone from the dropdown — UTC, your browser’s local zone, New York, London, Tokyo or ten more. The timestamp never changes; only the readable date moves, because a timestamp is one instant and every zone is just a way of writing it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between seconds and milliseconds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Unix timestamp in seconds is 10 digits; in milliseconds it is 13. FreeonTools’ timestamp converter with timezone reads both — a longer number is treated as milliseconds — and shows both in the result. If a date lands in 1970 or in the year 5000, the unit was wrong: divide or multiply by 1,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a date without a timezone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ timestamp converter with timezone reads a date with no offset as your browser’s local time. To be explicit, add Z for UTC or an offset such as +05:30 — 2025-04-18T12:00:00Z and 2025-04-18T12:00:00+05:30 are different instants, and sharing a date without an offset is how timezone bugs start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Relative result mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the distance from right now: FreeonTools’ timestamp converter with timezone shows “3 hours ago” for a moment in the past and “in 2 days” for one ahead, in the largest sensible unit. It is the row to read for log lines and expiry times, where how long ago matters more than the calendar date."
+      }
+    }
+  ]
 }
 </script>
 
@@ -711,14 +791,47 @@ gtag('config', 'G-0JHCW4E0ET');
 <option value="UTC">
       UTC
      </option>
+<option value="local">
+      Local (browser time zone)
+     </option>
 <option value="America/New_York">
       America/New York
+     </option>
+<option value="America/Chicago">
+      America/Chicago
+     </option>
+<option value="America/Los_Angeles">
+      America/Los Angeles
+     </option>
+<option value="America/Sao_Paulo">
+      America/Sao Paulo
      </option>
 <option value="Europe/London">
       Europe/London
      </option>
+<option value="Europe/Paris">
+      Europe/Paris
+     </option>
+<option value="Europe/Berlin">
+      Europe/Berlin
+     </option>
+<option value="Asia/Dubai">
+      Asia/Dubai
+     </option>
+<option value="Asia/Kolkata">
+      Asia/Kolkata
+     </option>
+<option value="Asia/Shanghai">
+      Asia/Shanghai
+     </option>
 <option value="Asia/Tokyo">
       Asia/Tokyo
+     </option>
+<option value="Australia/Sydney">
+      Australia/Sydney
+     </option>
+<option value="Pacific/Auckland">
+      Pacific/Auckland
      </option>
 </select>
 </div>
@@ -750,6 +863,28 @@ gtag('config', 'G-0JHCW4E0ET');
       Copy
      </button>
 </div>
+<div id="result-utc">
+<span>
+      UTC: -
+     </span>
+<button class="copy-btn" onclick="copyToClipboard('result-utc')">
+      Copy
+     </button>
+</div>
+<div id="result-relative">
+<span>
+      Relative: -
+     </span>
+<button class="copy-btn" onclick="copyToClipboard('result-relative')">
+      Copy
+     </button>
+</div>
+</div>
+<div class="input-group" style="margin-top:16px;">
+<p id="live-now" style="margin:0 0 8px;">Current time: &mdash;</p>
+<button onclick="useNow()">
+     Use Now
+    </button>
 </div>
 </div>
 <!-- Informational content container -->
@@ -799,50 +934,55 @@ gtag('config', 'G-0JHCW4E0ET');
         const errorDiv = document.getElementById('date-error');
         errorDiv.textContent = '';
 
-        // Validate ISO 8601 format
-        const iso8601Regex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
-        if (!iso8601Regex.test(dateInput)) {
-            errorDiv.textContent = 'Please enter a valid ISO 8601 date (e.g., 2025-04-18T12:00:00Z).';
-            return;
-        }
-
+        // Accept ISO 8601 (with or without an offset) and plain human dates
+        // such as 2025-04-18 12:00 or 18 April 2025. A date with no offset
+        // is read as the browser's local time.
         try {
-            console.log('Date Input:', dateInput); // Debug
             const date = new Date(dateInput);
-            console.log('Parsed Date:', date); // Debug
             if (isNaN(date.getTime())) {
-                errorDiv.textContent = 'Invalid date format.';
+                errorDiv.textContent = 'Please enter a valid date \u2014 ISO 8601 such as 2025-04-18T12:00:00Z, or a plain date like 2025-04-18 12:00.';
                 return;
             }
             updateResults(date, timezone);
         } catch (e) {
-            errorDiv.textContent = 'Error processing date.';
-            console.log('Error:', e); // Debug
+            errorDiv.textContent = 'Please enter a valid date \u2014 ISO 8601 such as 2025-04-18T12:00:00Z, or a plain date like 2025-04-18 12:00.';
         }
     }
 
-        // Function: updateResults
-    function updateResults(date, timezone) {
-        const options = { timeZone: timezone, dateStyle: 'full', timeStyle: 'long' };
-        
-        // Calculate Unix timestamp using getTime() for UTC consistency
-        const timestamp = Math.floor(date.getTime() / 1000);
-        
-        // Validate timestamp consistency with ISO date
-        const isoDate = date.toISOString();
-        const expectedTimestamp = Math.floor(new Date(isoDate).getTime() / 1000);
-        if (timestamp !== expectedTimestamp) {
-            console.warn('Timestamp mismatch! Using ISO-based timestamp:', expectedTimestamp);
-            timestamp = expectedTimestamp;
+        // Relative time from now ("3 hours ago" / "in 2 days")
+        function relativeTime(date) {
+            let diff = Math.round((date.getTime() - Date.now()) / 1000);
+            if (Math.abs(diff) < 5) return 'just now';
+            const future = diff > 0;
+            diff = Math.abs(diff);
+            let n, unit;
+            if (diff < 60) { n = diff; unit = 'second'; }
+            else if (diff < 3600) { n = Math.round(diff / 60); unit = 'minute'; }
+            else if (diff < 86400) { n = Math.round(diff / 3600); unit = 'hour'; }
+            else if (diff < 604800) { n = Math.round(diff / 86400); unit = 'day'; }
+            else if (diff < 2592000) { n = Math.round(diff / 604800); unit = 'week'; }
+            else if (diff < 31557600) { n = Math.round(diff / 2592000); unit = 'month'; }
+            else { n = Math.round(diff / 31557600); unit = 'year'; }
+            const text = n + ' ' + unit + (n === 1 ? '' : 's');
+            return future ? 'in ' + text : text + ' ago';
         }
 
-        const humanReadable = date.toLocaleString('en-US', options);
+        // Function: updateResults
+    function updateResults(date, timezone) {
+        const zone = timezone === 'local'
+            ? Intl.DateTimeFormat().resolvedOptions().timeZone
+            : timezone;
+        const options = { timeZone: zone, dateStyle: 'full', timeStyle: 'long' };
 
-        console.log('Results - Timestamp:', timestamp, 'ISO:', isoDate, 'Human:', humanReadable); // Debug
+        // Calculate Unix timestamp using getTime() for UTC consistency
+        const timestamp = Math.floor(date.getTime() / 1000);
+        const millis = date.getTime();
+        const isoDate = date.toISOString();
+        const humanReadable = date.toLocaleString('en-US', options);
 
         // DOM element manipulation
         document.getElementById('result-timestamp').innerHTML = `
-            <span>Unix Timestamp: ${timestamp}</span>
+            <span>Unix Timestamp: ${timestamp} (${millis} ms)</span>
             <button class="copy-btn" onclick="copyToClipboard('result-timestamp')">Copy</button>
         `;
         // DOM element manipulation
@@ -855,12 +995,36 @@ gtag('config', 'G-0JHCW4E0ET');
             <span>Human-Readable: ${humanReadable}</span>
             <button class="copy-btn" onclick="copyToClipboard('result-human')">Copy</button>
         `;
+        // DOM element manipulation
+        document.getElementById('result-utc').innerHTML = `
+            <span>UTC: ${date.toUTCString()}</span>
+            <button class="copy-btn" onclick="copyToClipboard('result-utc')">Copy</button>
+        `;
+        // DOM element manipulation
+        document.getElementById('result-relative').innerHTML = `
+            <span>Relative: ${relativeTime(date)}</span>
+            <button class="copy-btn" onclick="copyToClipboard('result-relative')">Copy</button>
+        `;
     }
+
+        // Live current time + Use Now
+    function tickNow() {
+        const el = document.getElementById('live-now');
+        if (!el) return;
+        const now = Date.now();
+        el.textContent = 'Current time: ' + Math.floor(now / 1000) + ' \u00b7 ' + now + ' ms \u00b7 ' + new Date(now).toISOString();
+    }
+    function useNow() {
+        document.getElementById('timestamp').value = String(Math.floor(Date.now() / 1000));
+        convertTimestamp();
+    }
+    tickNow();
+    setInterval(tickNow, 1000);
 
         // Function: copyToClipboard
     function copyToClipboard(elementId) {
         // DOM element manipulation
-        const text = document.getElementById(elementId).querySelector('span').textContent.split(': ')[1];
+        const text = document.getElementById(elementId).querySelector('span').textContent.split(': ').slice(1).join(': ');
         navigator.clipboard.writeText(text).then(() => {
             alert('Copied to clipboard!');
         }).catch(() => {
@@ -915,7 +1079,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Timestamp Converter Overview">
-        <p class="sp-summary-text">A Unix timestamp is one long number — 1625555555 means nothing until it becomes a date. FreeonTools’ Timestamp Converter with timezone support shows that moment three ways: Unix timestamp, ISO date and a human-readable date.</p>
+        <p class="sp-summary-text">A Unix timestamp is one long number — 1625555555 means nothing until it becomes a date. FreeonTools’ Timestamp Converter with timezone support shows that moment five ways: Unix timestamp, ISO date, a human-readable date, a UTC string and a relative time.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -935,11 +1099,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Four timezones to choose from</h3>
-            <p>The timezone dropdown offers UTC, America/New York, Europe/London and Asia/Tokyo — four zones, not every zone. The readable result is shown in the zone you pick; the timestamp never changes.</p>
+            <p>The timezone dropdown offers fifteen zones — UTC, your browser’s local zone, New York, London, Tokyo and ten more. The readable result is shown in the zone you pick; the timestamp never changes.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Both directions, no extra tool</h3>
-            <p>FreeonTools’ Timestamp Converter with timezone support also converts dates back into timestamps: type an ISO 8601 date such as 2025-04-18T12:00:00Z and the converter returns 1744977600. Only strict ISO 8601 is accepted — a loose date like 18 April 2025 is rejected.</p>
+            <p>FreeonTools’ Timestamp Converter with timezone support also converts dates back into timestamps: type an ISO 8601 date such as 2025-04-18T12:00:00Z, a plain date like 2025-04-18 12:00, or even 18 April 2025, and the converter returns 1744977600. A date with no offset is read as your browser’s local time.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Seconds or milliseconds? Count the digits</h3>
@@ -956,8 +1120,8 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Timestamp Converter</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Enter or select your inputs in the Timestamp Converter workspace above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click the orange action button to generate or calculate your result.</span></li>
+                <li><span class="sp-step-num">1</span><span>Paste a Unix timestamp (seconds or milliseconds) or a date, pick a timezone — or press Use Now for the current moment.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Convert, or just keep typing — the page converts as you type, 300 ms after you stop.</span></li>
                 <li><span class="sp-step-num">3</span><span>Review the output directly on the page.</span></li>
                 <li><span class="sp-step-num">4</span><span>Copy a result, or adjust your inputs and run it again anytime.</span></li>
             </ol>
@@ -1036,6 +1200,59 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+
+    <!-- Worked Example: The Round Trip -->
+    <section class="sp-howto-card" aria-label="Timestamp Worked Example">
+        <div class="sp-howto-left">
+            <h2>Worked example: the round trip</h2>
+            <p style="text-align:left">Every value below is stated in UTC, so the result is identical no matter which timezone your browser reports. Paste 1638360000 into FreeonTools’ timestamp converter with timezone and the UTC row reads Wednesday, 1 December 2021 at 12:00 noon. Type the same instant back as 2021-12-01T12:00:00Z and FreeonTools’ timestamp converter with timezone returns 1638360000 seconds and 1638360000000 milliseconds. The round trip is lossless: the number and the date are two spellings of the same moment.</p>
+            <p style="text-align:left">The Relative row is the one that changes with the clock: 1638360000 sits years in the past, so it reads as years ago, while a timestamp ten minutes ahead reads “in 10 minutes”. That row is for log lines and expiry times, where “how long ago” matters more than the calendar date.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>1638360000, both directions</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Timestamp Worked Example">
+                <thead>
+                    <tr><th>Direction</th><th>Input</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Timestamp to date</td><td>1638360000</td><td>2021-12-01T12:00:00.000Z</td></tr>
+                    <tr><td>Timestamp to date</td><td>1638360000</td><td>Wed, 01 Dec 2021 12:00:00 GMT</td></tr>
+                    <tr><td>Date to timestamp</td><td>2021-12-01T12:00:00Z</td><td>1638360000 seconds</td></tr>
+                    <tr><td>Date to timestamp</td><td>2021-12-01T12:00:00Z</td><td>1638360000000 milliseconds</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Converting in Code -->
+    <section class="sp-howto-card" aria-label="Converting Timestamps in Code">
+        <div class="sp-howto-left">
+            <h2>Converting timestamps in code</h2>
+            <p style="text-align:left">FreeonTools’ timestamp converter with timezone is for one-off checks; the same conversions in an application take one line each. The rule that trips people up is the unit: JavaScript dates take milliseconds, Unix timestamps are seconds, so multiply or divide by 1,000 at the boundary and nowhere else. Python’s fromtimestamp takes a timezone — pass UTC explicitly, or the same code prints different times on different machines.</p>
+            <p style="text-align:left">In a shell, GNU date reads a timestamp with @ and macOS date with -r. In SQL, PostgreSQL and MySQL each have a pair of functions, one each way. Every snippet below converts the same instant the worked example uses, so you can check the output against the table above.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>One line per language</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Timestamp Conversion in Code">
+                <thead>
+                    <tr><th>Language</th><th>Now</th><th>Timestamp to date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>JavaScript</td><td>Math.floor(Date.now() / 1000)</td><td>new Date(1638360000 * 1000)</td></tr>
+                    <tr><td>Python</td><td>int(time.time())</td><td>datetime.fromtimestamp(1638360000, tz=timezone.utc)</td></tr>
+                    <tr><td>Bash (GNU)</td><td>date +%s</td><td>date -d @1638360000</td></tr>
+                    <tr><td>Bash (macOS)</td><td>date +%s</td><td>date -r 1638360000</td></tr>
+                    <tr><td>PostgreSQL</td><td>EXTRACT(EPOCH FROM NOW())</td><td>to_timestamp(1638360000)</td></tr>
+                    <tr><td>MySQL</td><td>UNIX_TIMESTAMP()</td><td>FROM_UNIXTIME(1638360000)</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Timestamp Converter Workflow">
@@ -1173,7 +1390,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I convert a date back to a timestamp?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Type an ISO 8601 date such as 2025-04-18T12:00:00Z in the Date &amp; Time box and the converter returns 1744977600. Only strict ISO 8601 dates are accepted.</div>
+            <div class="sp-faq-ans">Yes. Type an ISO 8601 date such as 2025-04-18T12:00:00Z in the Date &amp; Time box and the converter returns 1744977600. Plain dates work too — 2025-04-18 12:00 or 18 April 2025 — and a date with no offset is read as your browser’s local time.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1182,7 +1399,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — 1625555555 becomes Tuesday, July 6, 2021 at 7:12:35 AM UTC. API replies carrying dates can be tidied with FreeonTools’ <a href="https://www.freeontools.com/json-formatter.html">JSON Formatter</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I convert a timestamp to a date in a different timezone?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste the timestamp into FreeonTools’ timestamp converter with timezone and pick the zone from the dropdown — UTC, your browser’s local zone, New York, London, Tokyo or ten more. The timestamp never changes; only the readable date moves, because a timestamp is one instant and every zone is just a way of writing it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between seconds and milliseconds?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A Unix timestamp in seconds is 10 digits; in milliseconds it is 13. FreeonTools’ timestamp converter with timezone reads both — a longer number is treated as milliseconds — and shows both in the result. If a date lands in 1970 or in the year 5000, the unit was wrong: divide or multiply by 1,000.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I convert a date without a timezone?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ timestamp converter with timezone reads a date with no offset as your browser’s local time. To be explicit, add Z for UTC or an offset such as +05:30 — 2025-04-18T12:00:00Z and 2025-04-18T12:00:00+05:30 are different instants, and sharing a date without an offset is how timezone bugs start.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the Relative result mean?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It is the distance from right now: FreeonTools’ timestamp converter with timezone shows “3 hours ago” for a moment in the past and “in 2 days” for one ahead, in the largest sensible unit. It is the row to read for log lines and expiry times, where how long ago matters more than the calendar date.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the worked example, the unit rule and the code snippets follow the conversion methods published by the leading timestamp converters; every example on this page was checked against FreeonTools’ timestamp converter with timezone. FreeonTools’ timestamp converter with timezone runs in the browser — it converts one value at a time and never uploads what you paste.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

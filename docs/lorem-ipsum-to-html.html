@@ -11,18 +11,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online lorem ipsum html generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Generate lorem ipsum and wrap it in clean HTML with FreeonTools’ lorem ipsum html generator — paragraphs, headings or lists, with a live preview." name="description"/>
 <meta content="lorem ipsum html generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Lorem Ipsum HTML Generator — Free | FreeonTools" property="og:title"/>
-<meta content="Free online lorem ipsum html generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Generate lorem ipsum and wrap it in clean HTML with FreeonTools’ lorem ipsum html generator — paragraphs, headings or lists, with a live preview." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/lorem-ipsum-to-html" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Lorem Ipsum HTML Generator — Free | FreeonTools" name="twitter:title"/>
-<meta content="Free online lorem ipsum html generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Generate lorem ipsum and wrap it in clean HTML with FreeonTools’ lorem ipsum html generator — paragraphs, headings or lists, with a live preview." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -63,6 +63,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Lorem Ipsum to HTML Converter write the Lorem Ipsum text for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — click Generate Lorem Ipsum and FreeonTools’ Lorem Ipsum to HTML Converter writes the filler for you, starting with the classic “Lorem ipsum dolor sit amet…” passage when the box is ticked. Or paste your own text and the tool wraps that in tags instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a lorem ipsum html generator output look like?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three sentences in paragraph mode come back as three lines: <p>Lorem ipsum dolor sit amet.</p> and one <p> per sentence after it. List mode returns the same sentences inside a <ul>, one <li> each; heading mode returns <h2> lines when H2 is picked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I paste the HTML into WordPress or another CMS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — paste the copied code into your editor’s HTML view and it renders as normal content. FreeonTools’ Lorem Ipsum to HTML Converter outputs plain tags with no scripts, so nothing needs a plugin — or open it in FreeonTools’ HTML previewer first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does Lorem Ipsum come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The words are scrambled Latin from Cicero’s De finibus bonorum et malorum, written in 45 BC. Printers mangled the passage into filler text that looks like prose but means nothing, so reviewers judge spacing, not words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Lorem Ipsum to HTML Converter runs entirely in your browser, so the text you paste never leaves your device. Use the word counter to check the length of the passage before you convert it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many paragraphs does FreeonTools’ lorem ipsum html generator make?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three by default. Set the Paragraphs box to any number from 1 to 5 and click Generate Lorem Ipsum; the first paragraph is the classic “Lorem ipsum dolor sit amet…” passage when the classic-opening box is ticked, and the rest are fresh sentences from the same filler vocabulary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is the classic lorem ipsum paragraph?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The classic passage has 69 words and 445 characters with spaces, in 4 sentences. FreeonTools’ lorem ipsum html generator uses that exact passage as its opening paragraph, and the stats line under the output shows the word and character count of whatever you generate or paste."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ lorem ipsum html generator make a list or headings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Unordered List and each sentence becomes an <li> inside a <ul>; pick Headings and each sentence becomes a heading from H1 to H6, or Auto to cycle the levels. The paragraph count and word limit still apply, so a 5-item list or a 3-heading block takes one click."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the output in Word or Google Docs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a document, copy the plain text from the input box instead of the HTML — Word and Docs do not need tags. The HTML output is for pages and templates; if you only need filler inside Word, type =lorem() on an empty line and press Enter."
+      }
+    }
+  ]
 }
 </script>
 
@@ -835,6 +915,12 @@ gtag('config', 'G-0JHCW4E0ET');
 </select>
 <input id="headingPrefix" placeholder="Heading Prefix (e.g., Section: )" type="text"/>
 </div>
+<div class="generate-row" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:12px 0;">
+<button onclick="generateLorem()" style="padding:10px 16px;border-radius:8px;cursor:pointer;">Generate Lorem Ipsum</button>
+<label for="genCount" style="font-weight:600;">Paragraphs:</label>
+<input id="genCount" type="number" min="1" max="5" value="3" style="width:70px;padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;">
+<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="classicOpener" checked style="width:auto;accent-color:#f28c38;"> Start with the classic opening</label>
+</div>
 <div class="buttons">
 <button onclick="convertText()">Convert to HTML</button>
 <button onclick="copyToClipboard()">Copy HTML</button>
@@ -845,6 +931,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="output-section">
 <pre id="outputCode"><!-- Your HTML output will appear here --></pre>
+<div id="outputStats" style="margin:8px 0;font-size:14px;"></div>
 </div>
 <div class="preview-section" id="preview">
 <!-- Live preview will appear here -->
@@ -978,7 +1065,41 @@ gtag('config', 'G-0JHCW4E0ET');
 
         document.getElementById('outputCode').textContent = output;
         document.getElementById('preview').innerHTML = output;
+        const statsEl = document.getElementById('outputStats');
+        if (statsEl && inputText) {
+            const sentences = inputText.split(/[.?!]+/).filter(function (t) { return t.trim(); });
+            const words = inputText.split(/\s+/).filter(function (t) { return t; }).length;
+            statsEl.textContent = sentences.length + ' sentences \u00b7 ' + words + ' words \u00b7 ' + inputText.length + ' characters';
+        } else if (statsEl) {
+            statsEl.textContent = '';
+        }
         saveHistory(inputText);
+    }
+
+    // Lorem ipsum word bank (classic filler vocabulary)
+    const LOREM_WORDS = ('lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum perspiciatis unde omnis iste natus error voluptatem accusantium doloremque laudantium totam rem aperiam eaque ab illo inventore veritatis quasi architecto beatae vitae dicta sunt explicabo nemo enim ipsam quia voluptas sit aspernatur aut odit fugit sed quia consequuntur magni dolores eos ratione sequi nesciunt neque porro quisquam numquam eius modi tempora incidunt magnam quaerat').split(' ');
+    const CLASSIC_OPENING = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+    function loremSentence() {
+        const n = 5 + Math.floor(Math.random() * 8);
+        const words = [];
+        for (let i = 0; i < n; i++) words.push(LOREM_WORDS[Math.floor(Math.random() * LOREM_WORDS.length)]);
+        words[0] = words[0].charAt(0).toUpperCase() + words[0].slice(1);
+        return words.join(' ') + '.';
+    }
+    function loremParagraph() {
+        const n = 3 + Math.floor(Math.random() * 3);
+        const out = [];
+        for (let i = 0; i < n; i++) out.push(loremSentence());
+        return out.join(' ');
+    }
+    function generateLorem() {
+        const count = Math.min(5, Math.max(1, parseInt(document.getElementById('genCount').value) || 3));
+        const classic = document.getElementById('classicOpener').checked;
+        const paras = [];
+        if (classic) paras.push(CLASSIC_OPENING);
+        while (paras.length < count) paras.push(loremParagraph());
+        document.getElementById('inputText').value = paras.slice(0, count).join('\n\n');
+        convertText();
     }
 
 function copyToClipboard() {
@@ -1157,7 +1278,7 @@ ${outputCode}
         <div class="sp-howto-left">
             <h2>How to Use Advanced Lorem Ipsum to HTML Converter</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Paste your text into the box above — classic Lorem Ipsum or plain English.</span></li>
+                <li><span class="sp-step-num">1</span><span>Click Generate Lorem Ipsum for fresh filler text, or paste your own text into the box above — classic Lorem Ipsum or plain English.</span></li>
                 <li><span class="sp-step-num">2</span><span>Choose paragraphs, headings, or a list, then set the count (1 to 10).</span></li>
                 <li><span class="sp-step-num">3</span><span>Add a class, alignment, word limit, or heading level, ID, and case.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Convert to HTML and check the code and the live preview underneath.</span></li>
@@ -1238,6 +1359,59 @@ ${outputCode}
         </div>
     </section>
 
+
+
+    <!-- How Much Text Do I Need -->
+    <section class="sp-howto-card" aria-label="How Much Lorem Ipsum Text Do I Need">
+        <div class="sp-howto-left">
+            <h2>How much text do I need?</h2>
+            <p style="text-align:left">Filler text is for judging space, not for reading, so the right amount is the amount that fills the slot it stands in. FreeonTools’ lorem ipsum html generator makes three paragraphs by default, which covers a normal article body; the table below shows the usual length for the other places a mockup needs filling. Set the paragraph count, generate, and convert — the stats line under the output tells you how many words and characters you got.</p>
+            <p style="text-align:left">Short slots need short text. A button label or a navigation item with a full sentence looks broken, and a hero heading with three paragraphs looks empty. Match the length to the slot and the layout reads honestly, even though the words mean nothing.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Usual lengths for common slots</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="How Much Lorem Ipsum Text Each Slot Needs">
+                <thead>
+                    <tr><th>Slot</th><th>Usual length</th><th>Generator setting</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Button label</td><td>2–4 words</td><td>Word limit 4, 1 sentence</td></tr>
+                    <tr><td>Navigation item</td><td>1–2 words</td><td>Word limit 2, 1 sentence</td></tr>
+                    <tr><td>Hero heading</td><td>5–8 words</td><td>Heading mode, word limit 8</td></tr>
+                    <tr><td>Card body</td><td>30–50 words</td><td>1 paragraph, word limit 50</td></tr>
+                    <tr><td>Table cell</td><td>3–6 words</td><td>Word limit 6, 1 sentence</td></tr>
+                    <tr><td>Article body</td><td>3 paragraphs</td><td>Generate 3 paragraphs</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lorem Ipsum in Word, VS Code and Code -->
+    <section class="sp-howto-card" aria-label="Lorem Ipsum in Word VS Code and Code">
+        <div class="sp-howto-left">
+            <h2>Lorem ipsum in Word, VS Code and code</h2>
+            <p style="text-align:left">Most editors can drop filler text in place without opening a browser at all. FreeonTools’ lorem ipsum html generator is for the moment you need that text as HTML — paragraphs, headings or a list, with classes and a live preview — rather than as plain words in a document.</p>
+            <p style="text-align:left">The shortcuts below all produce the same classic passage. Use them when the text stays inside the editor, and use FreeonTools’ lorem ipsum html generator when the text has to land in a page, a template or a CMS as markup.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Built-in shortcuts</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Lorem Ipsum Shortcuts in Editors and Code">
+                <thead>
+                    <tr><th>Where</th><th>How</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Microsoft Word</td><td>Type =lorem() and press Enter for 3 paragraphs; =lorem(5,3) gives 5 paragraphs of 3 sentences</td></tr>
+                    <tr><td>VS Code (Emmet)</td><td>In an HTML file type lorem and press Tab for 30 words; lorem10 gives 10 words</td></tr>
+                    <tr><td>JavaScript</td><td>faker.lorem.paragraphs(3) with the @faker-js/faker package</td></tr>
+                    <tr><td>Python</td><td>Faker().paragraph() with the faker package</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Advanced Lorem Ipsum to HTML Converter Workflow">
@@ -1354,7 +1528,7 @@ ${outputCode}
                 <span>Does FreeonTools’ Lorem Ipsum to HTML Converter write the Lorem Ipsum text for me?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — FreeonTools’ Lorem Ipsum to HTML Converter converts text you paste; it does not generate the filler itself. Paste the classic passage from any lorem ipsum generator and the tool wraps it in tags.</div>
+            <div class="sp-faq-ans">Yes — click Generate Lorem Ipsum and FreeonTools’ Lorem Ipsum to HTML Converter writes the filler for you, starting with the classic “Lorem ipsum dolor sit amet…” passage when the box is ticked. Or paste your own text and the tool wraps that in tags instead.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1384,7 +1558,39 @@ ${outputCode}
             </button>
             <div class="sp-faq-ans">No. FreeonTools’ Lorem Ipsum to HTML Converter runs entirely in your browser, so the text you paste never leaves your device. Use the <a href="https://www.freeontools.com/word-counter">word counter</a> to check the length of the passage before you convert it.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many paragraphs does FreeonTools’ lorem ipsum html generator make?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Three by default. Set the Paragraphs box to any number from 1 to 5 and click Generate Lorem Ipsum; the first paragraph is the classic “Lorem ipsum dolor sit amet…” passage when the classic-opening box is ticked, and the rest are fresh sentences from the same filler vocabulary.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long is the classic lorem ipsum paragraph?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The classic passage has 69 words and 445 characters with spaces, in 4 sentences. FreeonTools’ lorem ipsum html generator uses that exact passage as its opening paragraph, and the stats line under the output shows the word and character count of whatever you generate or paste.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can FreeonTools’ lorem ipsum html generator make a list or headings?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick Unordered List and each sentence becomes an &lt;li&gt; inside a &lt;ul&gt;; pick Headings and each sentence becomes a heading from H1 to H6, or Auto to cycle the levels. The paragraph count and word limit still apply, so a 5-item list or a 3-heading block takes one click.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use the output in Word or Google Docs?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">For a document, copy the plain text from the input box instead of the HTML — Word and Docs do not need tags. The HTML output is for pages and templates; if you only need filler inside Word, type =lorem() on an empty line and press Enter.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the classic passage, its 69-word / 445-character count and the editor shortcuts follow the lorem ipsum references published by the leading lorem ipsum generators; every example on this page was checked against FreeonTools’ lorem ipsum html generator. FreeonTools’ lorem ipsum html generator runs in the browser — the filler it writes means nothing by design, and it never uploads what you paste.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

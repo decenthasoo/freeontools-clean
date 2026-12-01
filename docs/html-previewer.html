@@ -13,7 +13,7 @@
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Free online html previewer. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Preview HTML live in your browser with FreeonTools’ HTML Previewer — phone, tablet and desktop widths, safe sandboxed frame, copy or download the code." name="description"/>
 <meta content="html previewer" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
@@ -686,14 +686,30 @@ gtag('config', 'G-0JHCW4E0ET');
 <h2>
        HTML Editor
       </h2>
+<div class="pv-toolbar" role="group" aria-label="Editor actions">
+<button type="button" class="pv-btn" onclick="loadSample()">Load sample</button>
+<button type="button" class="pv-btn" onclick="clearEditor()">Clear</button>
+<button type="button" class="pv-btn" onclick="copyHtml()">Copy HTML</button>
+<button type="button" class="pv-btn" onclick="downloadHtml()">Download .html</button>
+</div>
 <textarea id="htmlInput" placeholder="Enter your HTML code here..."></textarea>
 </div>
 <div class="preview-section">
 <h2>
        Live Preview
       </h2>
-<iframe id="previewOutput">
+<div class="pv-toolbar" role="group" aria-label="Preview width">
+<span class="pv-label">Width:</span>
+<button type="button" class="pv-btn pv-vp active" data-width="100%" onclick="setViewport(this)">Full</button>
+<button type="button" class="pv-btn pv-vp" data-width="375px" onclick="setViewport(this)">Mobile 375</button>
+<button type="button" class="pv-btn pv-vp" data-width="768px" onclick="setViewport(this)">Tablet 768</button>
+<button type="button" class="pv-btn pv-vp" data-width="1280px" onclick="setViewport(this)">Desktop 1280</button>
+<label class="pv-js-toggle"><input type="checkbox" id="runJs"> Run JavaScript</label>
+</div>
+<div class="pv-frame-wrap">
+<iframe id="previewOutput" sandbox="">
 </iframe>
+</div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -765,12 +781,31 @@ document.addEventListener('DOMContentLoaded', () => {
     // Set the demo HTML code in the textarea on page load
     htmlInput.value = demoHtml;
 
+    // Toolbar styles (gap fill, 1 Dec 2026)
+    (function () {
+        var css = '.pv-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}'
+        + '.pv-btn{background:#f28c38;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer;font-size:14px}'
+        + '.pv-btn:hover{background:#e07d2b}'
+        + '.pv-btn.active{background:#9a3412}'
+        + '.pv-label{font-weight:600;font-size:14px}'
+        + '.pv-js-toggle{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-left:4px;cursor:pointer}'
+        + '.pv-js-toggle input{accent-color:#f28c38;width:16px;height:16px}'
+        + '#previewOutput{display:block;margin:0 auto;transition:width .2s ease}'
+        + '.pv-frame-wrap{overflow-x:auto;min-width:0;max-width:100%}'
+        + '.preview-section,.editor-section{min-width:0}'
+        + '@media (max-width: 768px){.preview-section,.editor-section{width:100%;max-width:100%}}';
+        var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    })();
+
     // Function to update preview
     const updatePreview = () => {
         const htmlContent = htmlInput.value;
-        const doc = previewOutput.contentDocument || previewOutput.contentWindow.document;
-        doc.open();
-        doc.write(`
+        const isFullDoc = /<!doctype|<html[\s>]/i.test(htmlContent);
+        let doc;
+        if (isFullDoc) {
+            doc = htmlContent;
+        } else {
+            doc = `
             <!DOCTYPE html>
             <html lang="en">
             <head>
@@ -778,7 +813,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <style>
                     body {
-                        font-family: 'Inter', Arial, sans-serif;
+                        font-family: Inter, Arial, sans-serif;
                         padding: 1rem;
                         color: #333;
                         background-color: #f5f5f5;
@@ -789,9 +824,64 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${htmlContent}
             </body>
             </html>
-        `);
-        doc.close();
+        `;
+        }
+        previewOutput.setAttribute('sandbox', runJsCheckbox.checked ? 'allow-scripts allow-modals' : '');
+        previewOutput.srcdoc = doc;
     };
+
+    function buildDoc() {
+        const htmlContent = htmlInput.value;
+        if (/<!doctype|<html[\s>]/i.test(htmlContent)) { return htmlContent; }
+        return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<style>\nbody { font-family: Inter, Arial, sans-serif; padding: 1rem; color: #333; background-color: #f5f5f5; }\n</style>\n</head>\n<body>\n' + htmlContent + '\n</body>\n</html>';
+    }
+
+    function loadSample() {
+        htmlInput.value = demoHtml;
+        updatePreview();
+    }
+
+    function clearEditor() {
+        htmlInput.value = '';
+        updatePreview();
+    }
+
+    function copyHtml() {
+        const text = htmlInput.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text);
+        } else {
+            htmlInput.select();
+            document.execCommand('copy');
+        }
+    }
+
+    function downloadHtml() {
+        const blob = new Blob([buildDoc()], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'preview.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    }
+
+    function setViewport(btn) {
+        document.querySelectorAll('.pv-vp').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        previewOutput.style.width = btn.dataset.width;
+    }
+
+    // Inline onclick handlers need these on window (they live inside DOMContentLoaded)
+    window.loadSample = loadSample;
+    window.clearEditor = clearEditor;
+    window.copyHtml = copyHtml;
+    window.downloadHtml = downloadHtml;
+    window.setViewport = setViewport;
+
+    const runJsCheckbox = document.getElementById('runJs');
+    runJsCheckbox.addEventListener('change', updatePreview);
 
     // Real-time preview on input
     htmlInput.addEventListener('input', updatePreview);
@@ -807,7 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="HTML Previewer Overview">
-        <p class="sp-summary-text">FreeonTools' HTML Previewer answers one question fast: what does this code look like as a page? Paste a snippet or a full document and the preview updates as you type, so a broken layout shows up in seconds.</p>
+        <p class="sp-summary-text">FreeonTools' HTML Previewer answers one question fast: what does this code look like as a page? Paste a snippet or a full document and the preview updates as you type, so a broken layout shows up in seconds. Check it at phone, tablet and desktop widths, in a sandboxed frame that keeps scripts off until you allow them — then copy the code or download it as an .html file.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -823,7 +913,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> HTML, CSS and JavaScript together</h3>
-            <p>Paste a fragment — a heading, a red paragraph, a two-item list — or a whole page with a style block and a script. FreeonTools' previewer renders the markup, applies the styles and runs the scripts.</p>
+            <p>Paste a fragment — a heading, a red paragraph, a two-item list — or a whole page with a style block and a script. FreeonTools' previewer renders the markup and applies the styles; scripts stay off until you tick Run JavaScript, so code from a stranger cannot run before you have looked at it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> A working demo, ready to edit</h3>
@@ -831,7 +921,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Private by design</h3>
-            <p>Everything FreeonTools' previewer does happens in your own browser. Pasted code is written into a preview frame on your device and never uploaded, so client work and half-finished pages stay yours.</p>
+            <p>Everything FreeonTools' previewer does happens in your own browser. Pasted code renders in a sandboxed frame on your device — scripts, forms, pop-ups and same-origin access are all blocked — and is never uploaded, so client work and half-finished pages stay yours.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Check code before it ships</h3>
@@ -849,9 +939,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <h2>How to Use HTML Previewer</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your HTML into the editor on the left — a snippet, or a full page with style block and script.</span></li>
-                <li><span class="sp-step-num">2</span><span>Watch the preview on the right update as you type; there is no preview button to press.</span></li>
+                <li><span class="sp-step-num">2</span><span>Watch the preview on the right update as you type; there is no preview button to press. Pick Mobile 375, Tablet 768 or Desktop 1280 to check the layout at that width.</span></li>
                 <li><span class="sp-step-num">3</span><span>Edit the code until the layout, colours and behaviour look right.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy the finished code back into your project or page.</span></li>
+                <li><span class="sp-step-num">4</span><span>Tick Run JavaScript only if you trust the code, then press Copy HTML or Download .html to take the finished code back into your project.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1036,6 +1126,98 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     </section>
 
+
+    <!-- Viewport presets + sandbox explainer (gap fill, 1 Dec 2026) -->
+    <section class="sp-info-section" aria-label="Check a layout at phone, tablet and desktop widths">
+        <h2>Check a Layout at Phone, Tablet and Desktop Widths</h2>
+        <p>A page that looks right on a laptop can break on a phone, so FreeonTools’ HTML Previewer lets you check the same code at three real widths without resizing your browser. Press Mobile 375 to see the page as a phone sees it, Tablet 768 for a tablet, or Desktop 1280 for a laptop — the preview frame takes that exact width, so media queries respond the way they would on the device. Full width returns the preview to the whole panel. A fragment pasted into FreeonTools’ HTML Previewer is wrapped in a plain page with a 16px padding, and a full document pasted in is rendered exactly as written, with its own styles in charge.</p>
+    </section>
+
+    <section class="sp-info-section" aria-label="Safe by default: scripts stay off until you allow them">
+        <h2>Safe by Default: Scripts Stay Off Until You Allow Them</h2>
+        <p>FreeonTools’ HTML Previewer renders pasted code inside a sandboxed frame with no permissions at all: no scripts run, no form submits, no pop-ups open, and the preview cannot reach FreeonTools’ own page, its cookies or its storage. That is what makes it safe to paste HTML from an email, a forum or an AI assistant and look at it first. If the code is yours and you need its scripts — a button that changes text on click, for example — tick Run JavaScript and FreeonTools’ HTML Previewer reloads the preview with scripts allowed, still cut off from the rest of the page. Images, stylesheets and fonts from absolute web addresses still load, because the sandbox blocks code, not resources.</p>
+    </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' previewer show HTML and CSS together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste markup with a style block — a red heading on a grey page, for example — and FreeonTools' previewer applies the styles at once, so you can check colours and spacing before the code goes live."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' previewer run JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not unless you allow it. FreeonTools' HTML Previewer keeps scripts off by default, so a button that changes text on click does nothing at first. Tick Run JavaScript above the preview and FreeonTools' HTML Previewer reloads it with scripts allowed — still sandboxed, so the code cannot reach this page. Tidy messy scripts first with FreeonTools' JavaScript Beautifier, then paste the clean version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open an HTML file in FreeonTools' previewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly — there is no file upload here. Open the saved file in your browser, copy it, and paste it into FreeonTools' previewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the preview match a real browser exactly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost always. FreeonTools' previewer renders code with your browser's own engine, so the layout matches a normal tab. Check a finished page in a full tab before publishing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I preview a complete web page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste the whole document, style and script blocks included, and FreeonTools' previewer shows the full page. Outside files, such as an external stylesheet, still load from the web."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I preview only a fragment, not a whole page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste just the fragment — a heading, a card or a form — and FreeonTools’ HTML Previewer wraps it in a plain page with system fonts and a 16px padding, so the styles render predictably. A paste that already has a DOCTYPE or an html tag is rendered exactly as written instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check my page on a phone width?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Mobile 375 above the preview in FreeonTools’ HTML Previewer. The frame takes a 375-pixel width, so media queries respond as they would on a phone; Tablet 768 and Desktop 1280 check the same code at those widths."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save the HTML I previewed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Download .html above the editor in FreeonTools’ HTML Previewer to save the code as preview.html, or Copy HTML to put the exact code on your clipboard and paste it into your project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my button or script not working in FreeonTools’ HTML Previewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ HTML Previewer blocks scripts by default, so a button with an onclick handler does nothing until you tick Run JavaScript above the preview. Tick it and the preview reloads with scripts allowed; untick it to block them again."
+      }
+    }
+  ]
+}
+</script>
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="HTML Previewer FAQs">
         <h2>HTML Previewer FAQs</h2>
@@ -1051,7 +1233,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span>Does FreeonTools' previewer run JavaScript?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Scripts in pasted code run inside the preview frame, so a button that changes text on click works here too. Only paste code you trust — a script here can do anything a normal page script can. Tidy messy scripts first with FreeonTools' <a href="https://www.freeontools.com/javascript-beautifier">JavaScript Beautifier</a>, then paste the clean version.</div>
+            <div class="sp-faq-ans">Not unless you allow it. FreeonTools' HTML Previewer keeps scripts off by default, so a button that changes text on click does nothing at first. Tick Run JavaScript above the preview and FreeonTools' HTML Previewer reloads it with scripts allowed — still sandboxed, so the code cannot reach this page. Tidy messy scripts first with FreeonTools' <a href="https://www.freeontools.com/javascript-beautifier">JavaScript Beautifier</a>, then paste the clean version.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1074,7 +1256,38 @@ document.addEventListener('DOMContentLoaded', () => {
             </button>
             <div class="sp-faq-ans">Yes. Paste the whole document, style and script blocks included, and FreeonTools' previewer shows the full page. Outside files, such as an external stylesheet, still load from the web.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I preview only a fragment, not a whole page?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Paste just the fragment — a heading, a card or a form — and FreeonTools’ HTML Previewer wraps it in a plain page with system fonts and a 16px padding, so the styles render predictably. A paste that already has a DOCTYPE or an html tag is rendered exactly as written instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I check my page on a phone width?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press Mobile 375 above the preview in FreeonTools’ HTML Previewer. The frame takes a 375-pixel width, so media queries respond as they would on a phone; Tablet 768 and Desktop 1280 check the same code at those widths.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I save the HTML I previewed?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press Download .html above the editor in FreeonTools’ HTML Previewer to save the code as preview.html, or Copy HTML to put the exact code on your clipboard and paste it into your project.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is my button or script not working in FreeonTools’ HTML Previewer?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ HTML Previewer blocks scripts by default, so a button with an onclick handler does nothing until you tick Run JavaScript above the preview. Tick it and the preview reloads with scripts allowed; untick it to block them again.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the viewport presets, the sandboxed frame with scripts off by default, the copy and download buttons and the full-document handling follow the feature set of the leading online HTML previewers compared for this page. Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

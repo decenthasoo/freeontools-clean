@@ -14,7 +14,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online uuid generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Generate up to 100 UUIDs at once — version 4 or time-ordered version 7, uppercase, no hyphens or braces. Free, private, no signup." name="description"/>
 <meta content="online uuid generator, random uuid generator, python uuid generator, uuid generator v4, uuid v4 generator, sql server uuid generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
@@ -710,12 +710,23 @@ gtag('config', 'G-0JHCW4E0ET');
     UUID Generator
    </h1>
 <p>
-    FreeonTools’ Online UUID Generator is a UUID v4 generator — one click, one random version 4 UUID, 36 characters, ready to copy.
+    FreeonTools’ Online UUID Generator makes version 4 or version 7 UUIDs — one at a time or up to 100 in a batch, in the format your database expects, ready to copy.
    </p>
 </header>
 <!-- Main content container -->
 <div class="container">
-<div class="uuid-output" id="uuidOutput">
+<div class="uuid-options">
+<select id="uuidVersion" aria-label="UUID version">
+<option value="v4">Version 4 — random</option>
+<option value="v7">Version 7 — time-ordered</option>
+</select>
+<label for="uuidCount" style="margin-left:8px;">How many (1–100):</label>
+<input id="uuidCount" type="number" min="1" max="100" value="1" style="width:70px;">
+<label style="margin-left:8px;"><input type="checkbox" id="optUpper"> Uppercase</label>
+<label style="margin-left:8px;"><input type="checkbox" id="optNoHyph"> No hyphens</label>
+<label style="margin-left:8px;"><input type="checkbox" id="optBraces"> Braces { }</label>
+</div>
+<div class="uuid-output" id="uuidOutput" style="white-space: pre-line;">
     Click "Generate UUID" to create a new UUID
    </div>
 <div class="button-group">
@@ -724,6 +735,9 @@ gtag('config', 'G-0JHCW4E0ET');
     </button>
 <button onclick="copyUUID()">
      Copy UUID
+    </button>
+<button onclick="downloadUUIDs()">
+     Download .txt
     </button>
 <button onclick="clearHistory()">
      Clear History
@@ -753,20 +767,75 @@ gtag('config', 'G-0JHCW4E0ET');
         // Load history from localStorage
         let uuidHistory = JSON.parse(localStorage.getItem('uuidHistory')) || [];
 
-        // Generate UUID v4
+        // Random bytes from the browser's cryptographic generator
+        function cryptoBytes(n) {
+            const a = new Uint8Array(n);
+            crypto.getRandomValues(a);
+            return a;
+        }
+        function formatUUID(bytes, version) {
+            bytes[6] = (bytes[6] & 0x0f) | (version << 4);
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            const hex = Array.from(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+            return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+        }
+        function makeUUIDv4() { return formatUUID(cryptoBytes(16), 4); }
+        function makeUUIDv7() {
+            // Version 7: 48-bit millisecond timestamp first, then random bits
+            const ms = Date.now();
+            const bytes = cryptoBytes(16);
+            bytes[0] = Math.floor(ms / 1099511627776) & 0xff;
+            bytes[1] = Math.floor(ms / 4294967296) & 0xff;
+            bytes[2] = Math.floor(ms / 16777216) & 0xff;
+            bytes[3] = Math.floor(ms / 65536) & 0xff;
+            bytes[4] = Math.floor(ms / 256) & 0xff;
+            bytes[5] = ms & 0xff;
+            return formatUUID(bytes, 7);
+        }
+
+        // Generate UUIDs (v4 or v7, bulk, formatted)
         // Function: generateUUID
         function generateUUID() {
-            const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-                const r = Math.random() * 16 | 0;
-                return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
-            });
-            uuidOutput.textContent = uuid;
+            const version = document.getElementById('uuidVersion').value;
+            let count = parseInt(document.getElementById('uuidCount').value, 10);
+            if (isNaN(count) || count < 1) count = 1;
+            if (count > 100) count = 100;
+            document.getElementById('uuidCount').value = count;
+            const upper = document.getElementById('optUpper').checked;
+            const noHyph = document.getElementById('optNoHyph').checked;
+            const braces = document.getElementById('optBraces').checked;
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                let u = version === 'v7' ? makeUUIDv7() : makeUUIDv4();
+                if (upper) u = u.toUpperCase();
+                if (noHyph) u = u.replace(/-/g, '');
+                if (braces) u = '{' + u + '}';
+                list.push(u);
+            }
+            uuidOutput.textContent = list.join('\n');
 
-            // Add to history
-            uuidHistory.unshift(uuid);
-            uuidHistory = uuidHistory.slice(0, 10); // Limit history to 10 items
+            // Add to history (newest first, last 10)
+            uuidHistory = list.concat(uuidHistory).slice(0, 10);
             localStorage.setItem('uuidHistory', JSON.stringify(uuidHistory));
             renderHistory();
+        }
+
+        // Download the current batch as a text file
+        // Function: downloadUUIDs
+        function downloadUUIDs() {
+            const text = uuidOutput.textContent;
+            if (!text || text === 'Click "Generate UUID" to create a new UUID') {
+                alert('No UUID to download. Please generate one first.');
+                return;
+            }
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'uuids.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
         }
 
         // Copy UUID to clipboard
@@ -806,6 +875,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Initial render
         renderHistory();
+
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -814,7 +884,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="UUID Generator Overview">
-        <p class="sp-summary-text">Databases, APIs and distributed systems all need IDs that never collide, and a 128-bit UUID is the standard way to make one without a central counter. FreeonTools’ Online UUID Generator creates a fresh version 4 UUID on every click and keeps the last 10.</p>
+        <p class="sp-summary-text">Databases, APIs and distributed systems all need IDs that never collide, and a 128-bit UUID is the standard way to make one without a central counter. FreeonTools’ Online UUID Generator creates fresh version 4 or version 7 UUIDs, one at a time or up to 100 per click, and keeps the last 10.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -825,8 +895,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="UUID Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Random version 4, every click</h3>
-            <p>Each UUID is a version 4 value: 122 random bits plus fixed version and variant marks, written as 32 hex characters in five groups — for example 550e8400-e29b-41d4-a716-446655440000.</p>
+            <h3><i class="fas fa-bolt"></i> Version 4 or version 7, your pick</h3>
+            <p>Each version 4 UUID is 122 random bits plus fixed version and variant marks, written as 32 hex characters in five groups — for example 550e8400-e29b-41d4-a716-446655440000. Version 7 starts with a 48-bit millisecond timestamp instead, so the IDs sort in the order they were made — the better choice for database primary keys. Both come from your browser’s cryptographic random generator, never from Math.random.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Built for databases and APIs</h3>
@@ -837,16 +907,32 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>FreeonTools’ Online UUID Generator stores the last 10 UUIDs in your browser, newest first, so a value from a minute ago is still there. Clear History wipes the list, and the stored list survives closing the tab.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> One at a time, by design</h3>
-            <p>The generator makes one UUID per click — no bulk mode, no quantity box, no download. Click again for another, and each new UUID goes to the top of the history.</p>
+            <h3><i class="fas fa-shield-alt"></i> Bulk mode, in the format you need</h3>
+            <p>Set the count up to 100 and FreeonTools’ Online UUID Generator makes the whole batch in one click. Tick Uppercase, No hyphens or Braces to match the system the IDs are going into — {550E8400-E29B-41D4-A716-446655440000} is the classic Windows registry style — then Copy UUID takes the batch or Download .txt saves it as a file.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> A UUID is an ID, not a secret</h3>
-            <p>Never use a UUID as a password or as the only protection for private data: anyone who learns the ID knows it in full. For secrets, use FreeonTools’ <a href="https://www.freeontools.com/random-password-generator.html">Random Password Generator</a> instead.</p>
+            <p>Never use a UUID as a password or as the only protection for private data: anyone who learns the ID knows it in full. For secrets, use FreeonTools’ <a href="https://www.freeontools.com/random-password-generator">Random Password Generator</a> instead.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> No signup, nothing uploaded</h3>
-            <p>The generator runs entirely in your browser — no account, no download, no usage limit, and no UUID is ever sent to a server. For other random values, FreeonTools’ <a href="https://www.freeontools.com/random-hash-generator.html">Random Hash Generator</a> makes hashes and the <a href="https://www.freeontools.com/random-ip-generator.html">Random IP Generator</a> makes test addresses.</p>
+            <p>The generator runs entirely in your browser — no account, no download, no usage limit, and no UUID is ever sent to a server. For other random values, FreeonTools’ <a href="https://www.freeontools.com/random-hash-generator">Random Hash Generator</a> makes hashes and the <a href="https://www.freeontools.com/random-ip-generator">Random IP Generator</a> makes test addresses.</p>
+        </div>
+    </section>
+
+    <!-- Which UUID version to use -->
+    <section class="sp-features-grid" aria-label="Which UUID version to use">
+        <div class="sp-feature-item" style="grid-column: 1 / -1;">
+            <h3><i class="fas fa-table"></i> Which UUID version should you use?</h3>
+            <p>A UUID is a 128-bit identifier written as 32 hex characters in five groups, for example 550e8400-e29b-41d4-a716-446655440000. The version is the digit after the second hyphen. FreeonTools’ Online UUID Generator makes version 4 and version 7; versions 1 and 5 are listed here so you can tell them apart, but this page does not generate them.</p>
+            <table class="sp-ref-table" aria-label="UUID version comparison">
+                <tr><th>Version</th><th>How it is made</th><th>Best for</th><th>Made here?</th></tr>
+                <tr><td>Version 4</td><td>122 random bits from the browser’s cryptographic generator</td><td>Record IDs, session IDs, request IDs, file names</td><td>Yes</td></tr>
+                <tr><td>Version 7</td><td>48-bit millisecond timestamp, then random bits</td><td>Database primary keys that sort by creation time</td><td>Yes</td></tr>
+                <tr><td>Version 1</td><td>Timestamp, clock sequence and a node ID</td><td>Systems that explicitly require time-based v1 IDs</td><td>No</td></tr>
+                <tr><td>Version 5</td><td>SHA-1 hash of a namespace and a name — the same inputs always give the same ID</td><td>Repeatable IDs from a name, such as a domain</td><td>No</td></tr>
+            </table>
+            <p>A UUID is also called a GUID — Microsoft’s name for exactly the same thing — so FreeonTools’ Online UUID Generator works as a GUID generator too: tick Braces and Uppercase for the classic Windows style.</p>
         </div>
     </section>
 
@@ -855,10 +941,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use UUID Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Open the page — no downloads, no sign-ups.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Generate UUID for a fresh value.</span></li>
-                <li><span class="sp-step-num">3</span><span>Copy the UUID to your clipboard.</span></li>
-                <li><span class="sp-step-num">4</span><span>Paste it into your code, database or wherever you need it.</span></li>
+                <li><span class="sp-step-num">1</span><span>Choose the version — v4 for random IDs, v7 for database keys that sort by time — and set how many you need, up to 100.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a format if you need one: uppercase, no hyphens, or braces for the Windows registry style.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Generate UUID for a fresh batch.</span></li>
+                <li><span class="sp-step-num">4</span><span>Copy the batch to your clipboard, or download it as uuids.txt — then paste it into your code or database.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1058,7 +1144,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I generate multiple UUIDs at once?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. The generator creates one UUID per click, with no bulk mode. Click Generate UUID as many times as you need — every value joins the history list.</div>
+            <div class="sp-faq-ans">Yes. Set the count next to the version dropdown — up to 100 per click — and FreeonTools’ Online UUID Generator makes the whole batch at once, one per line. Every value still joins the history list.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1080,8 +1166,119 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes. UUIDs work as API request IDs, session IDs, file names, order numbers and message IDs — anywhere a unique label is needed. A UUID is also called a GUID — Microsoft’s name for the same 128-bit standard, so this page doubles as a GUID generator.</div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between UUID v4 and v7?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Version 4 is fully random — 122 random bits — so new IDs arrive in no particular order. Version 7 starts with a 48-bit millisecond timestamp, so IDs sort in the order they were created, which keeps a database index in insert order. FreeonTools’ Online UUID Generator makes both; pick v4 unless you need sorting.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a GUID — is it the same as a UUID?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. GUID is Microsoft’s name for exactly the same 128-bit identifier, so FreeonTools’ Online UUID Generator works as a GUID generator too. Tick Braces and Uppercase to get the classic Windows registry style, such as {550E8400-E29B-41D4-A716-446655440000}.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I generate UUIDs without hyphens or in uppercase?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Tick No hyphens in FreeonTools’ Online UUID Generator for the 32-character form some databases store, Uppercase for A–F in capitals, or Braces for the {…} style. The options combine, and they reformat the batch without changing the underlying IDs.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I generate a UUID v5 from a name with FreeonTools’ Online UUID Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — FreeonTools’ Online UUID Generator makes version 4 and version 7 only. A v5 is a SHA-1 hash of a namespace and a name, so the same inputs always give the same ID; this page has no namespace field. For a repeatable ID from a name, use a v5 generator that takes a namespace and a name.</div>
         </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What’s the difference between UUID v1, v4, v5 and v7?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "v1 is built from a timestamp and a machine ID, v4 is fully random, and v5 is a hash of a namespace and a name, so the same inputs always give the same v5. FreeonTools’ Online UUID Generator makes version 4 only — not v7, the time-ordered version for database keys that sort by creation time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate multiple UUIDs at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set the count next to the version dropdown — up to 100 per click — and FreeonTools’ Online UUID Generator makes the whole batch at once, one per line. Every value still joins the history list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these UUIDs guaranteed to be unique?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not guaranteed — no random generator can promise that — but a collision is not a practical concern. With 122 random bits, two matching v4 UUIDs are so unlikely that databases rely on them as unique keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page runs in your browser with nothing to install and no signup. Click Generate UUID and copy the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for things other than databases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. UUIDs work as API request IDs, session IDs, file names, order numbers and message IDs — anywhere a unique label is needed. A UUID is also called a GUID — Microsoft’s name for the same 128-bit standard, so this page doubles as a GUID generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between UUID v4 and v7?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Version 4 is fully random — 122 random bits — so new IDs arrive in no particular order. Version 7 starts with a 48-bit millisecond timestamp, so IDs sort in the order they were created, which keeps a database index in insert order. FreeonTools’ Online UUID Generator makes both; pick v4 unless you need sorting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a GUID — is it the same as a UUID?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GUID is Microsoft’s name for exactly the same 128-bit identifier, so FreeonTools’ Online UUID Generator works as a GUID generator too. Tick Braces and Uppercase to get the classic Windows registry style, such as {550E8400-E29B-41D4-A716-446655440000}."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate UUIDs without hyphens or in uppercase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick No hyphens in FreeonTools’ Online UUID Generator for the 32-character form some databases store, Uppercase for A–F in capitals, or Braces for the {…} style. The options combine, and they reformat the batch without changing the underlying IDs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate a UUID v5 from a name with FreeonTools’ Online UUID Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools’ Online UUID Generator makes version 4 and version 7 only. A v5 is a SHA-1 hash of a namespace and a name, so the same inputs always give the same ID; this page has no namespace field. For a repeatable ID from a name, use a v5 generator that takes a namespace and a name."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the version table and the bulk and format options follow RFC 9562 and the leading UUID generators; every version on this page was checked against FreeonTools’ online UUID generator. FreeonTools’ online UUID generator makes version 4 and version 7 only — it does not make deterministic v5 IDs and does not decode an existing UUID.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

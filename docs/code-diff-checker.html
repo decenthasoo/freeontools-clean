@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online code diff checker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Compare two versions of code online with FreeonTools’ Code Diff Checker — line-by-line diff with added, removed and unchanged counts and a similarity score." name="description"/>
 <meta content="code diff checker" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Code Diff Checker — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online code diff checker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Compare two versions of code online with FreeonTools’ Code Diff Checker — line-by-line diff with added, removed and unchanged counts and a similarity score." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/code-diff-checker" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Code Diff Checker — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online code diff checker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Compare two versions of code online with FreeonTools’ Code Diff Checker — line-by-line diff with added, removed and unchanged counts and a similarity score." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I compare two code snippets online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the first version into the first box of FreeonTools’ Code Diff Checker and the second into the second box, then click Compare Code. Lines show as unchanged, removed (-) or added (+). If spacing differs, tidy it first with FreeonTools’ Code Indenter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ Code Diff Checker the same as git diff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Git diff finds the smallest set of added and removed lines. FreeonTools’ Code Diff Checker compares line 1 with line 1 and line 2 with line 2 — an inserted line makes everything below it look changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare two files instead of pasting code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly — FreeonTools’ Code Diff Checker has no file upload, so open each file, copy its contents and paste them into the two boxes. On your computer, git diff --no-index old.txt new.txt compares files without pasting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Code Diff Checker support all programming languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — it compares text, not code, so JavaScript, Python, HTML, CSS, SQL and plain text all work the same way. There is no syntax highlighting: the diff is about lines, not language features."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the two code snippets are huge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Code Diff Checker handles long snippets, but very large pastes take a few moments. For thousands of lines, split the comparison or use git diff."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the similarity percentage mean in FreeonTools’ Code Diff Checker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Code Diff Checker divides the unchanged lines by the longer of the two versions and turns it into a percentage. Change one line in seven and the result reads 86% similar; paste two identical snippets and it reads 100% similar with 0 added and 0 removed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Ignore whitespace work in FreeonTools’ Code Diff Checker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tick Ignore whitespace and FreeonTools’ Code Diff Checker compares each line after trimming the spaces and tabs at its ends, so a line that was only re-indented counts as unchanged. It does not ignore spaces inside a line, and it does not change the lines shown — only whether they count as the same."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Code Diff Checker highlight the changed words inside a line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Code Diff Checker works line by line: a changed line shows as one removed line and one added line, with no word-level highlight inside it. For word-level highlighting, compare the same two texts with FreeonTools’ Text Diff Checker, which marks the exact words that changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between FreeonTools’ Code Diff Checker and its Text Diff Checker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Code Diff Checker compares code line by line in the same position, which is the fastest way to review a small edit. FreeonTools’ Text Diff Checker tracks lines that moved and highlights changed words, so it is the better pick when a paragraph was reordered or heavily rewritten."
+      }
+    }
+  ]
 }
 </script>
 
@@ -715,7 +795,14 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="clearInputs()">
      Clear
     </button>
+<button onclick="loadSample()">
+     Load Sample
+    </button>
 </div>
+<div class="diff-options">
+<label><input type="checkbox" id="ignoreWS"> Ignore whitespace</label>
+</div>
+<div id="diff-summary"></div>
 <div id="diff-output">
 </div>
 </div>
@@ -746,10 +833,12 @@ gtag('config', 'G-0JHCW4E0ET');
                     return;
                 }
 
+                const ignoreWS = document.getElementById('ignoreWS').checked;
                 const lines1 = code1.split('\n');
                 const lines2 = code2.split('\n');
                 let htmlOutput = '';
                 let textOutput = '';
+                let added = 0, removed = 0, unchanged = 0;
 
                 // Function to escape HTML characters
         // Function: escapeHTML
@@ -766,27 +855,43 @@ gtag('config', 'G-0JHCW4E0ET');
                 for (let i = 0; i < maxLength; i++) {
                     const line1 = lines1[i] || '';
                     const line2 = lines2[i] || '';
+                    const same = ignoreWS ? line1.trim() === line2.trim() : line1 === line2;
 
-                    if (line1 === line2 && line1 !== '') {
+                    if (same && line1 !== '') {
+                        unchanged++;
                         htmlOutput += `<div class="diff-unchanged">${escapeHTML(line1)}</div>`;
                         textOutput += `  ${line1}\n`;
                     } else {
                         if (line1) {
+                            removed++;
                             htmlOutput += `<div class="diff-removed">${escapeHTML(line1)}</div>`;
                             textOutput += `- ${line1}\n`;
                         }
                         if (line2) {
+                            added++;
                             htmlOutput += `<div class="diff-added">${escapeHTML(line2)}</div>`;
                             textOutput += `+ ${line2}\n`;
                         }
                     }
                 }
 
+                const total = Math.max(maxLength, 1);
+                const similarity = Math.round((unchanged / total) * 100);
+                const summary = document.getElementById('diff-summary');
+                summary.textContent = `${added} added \u00b7 ${removed} removed \u00b7 ${unchanged} unchanged \u00b7 ${similarity}% similar`;
                 diffOutput.innerHTML = htmlOutput || '<div class="error">No differences found.</div>';
                 diffOutput.dataset.textOutput = textOutput || 'No differences found.';
             } catch (error) {
                 logError('Compare Code failed: ' + error.message);
             }
+        }
+
+        // Function: loadSample
+        function loadSample() {
+            document.getElementById('code1').value = 'function total(items) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.qty;\n  }\n  return sum;\n}';
+            document.getElementById('code2').value = 'function total(items) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.qty * (1 - item.discount);\n  }\n  return sum;\n}';
+            document.getElementById('diff-summary').textContent = '';
+            compareCode();
         }
 
         // Function: copyDiff
@@ -849,6 +954,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 const diffOutput = document.getElementById('diff-output');
                 diffOutput.innerHTML = '';
                 diffOutput.dataset.textOutput = '';
+                document.getElementById('diff-summary').textContent = '';
             } catch (error) {
                 logError('Clear Inputs failed: ' + error.message);
             }
@@ -877,7 +983,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Added and removed lines, marked clearly</h3>
-            <p>In FreeonTools’ Code Diff Checker, a new-only line shows as added (+), an old-only line as removed (-), and an identical line as unchanged.</p>
+            <p>In FreeonTools’ Code Diff Checker, a new-only line shows as added (+), an old-only line as removed (-), and an identical line as unchanged. Compare Code also totals them at the top of the result — added, removed and unchanged lines, plus a similarity percentage.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Works with any language</h3>
@@ -889,12 +995,28 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Honest about how it compares</h3>
-            <p>FreeonTools’ Code Diff Checker compares lines in the same position — it does not track lines that moved. Insert a line near the top and everything below it looks changed.</p>
+            <p>FreeonTools’ Code Diff Checker compares lines in the same position — it does not track lines that moved. Insert a line near the top and everything below it looks changed. Tick Ignore whitespace and lines that differ only in spaces or indentation count as unchanged.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Private and instant</h3>
             <p>FreeonTools’ Code Diff Checker runs entirely in your browser. Nothing you paste is uploaded or stored — never paste passwords or API keys into any web page.</p>
         </div>
+    </section>
+
+    <!-- Worked example -->
+    <section class="sp-showcase" aria-label="Code Diff Checker worked example">
+        <h2>A worked example: one changed line</h2>
+        <p>FreeonTools’ Code Diff Checker counts every line it compares, so a small edit is easy to read. Take a seven-line function and change one line inside it — the price line gains a discount factor:</p>
+        <table class="sp-ref-table" aria-label="Code Diff Checker worked example counts">
+            <thead><tr><th>What changed</th><th>Count</th></tr></thead>
+            <tbody>
+                <tr><td>Lines that stayed exactly the same</td><td>6 unchanged</td></tr>
+                <tr><td>The old price line, shown as removed (-)</td><td>1 removed</td></tr>
+                <tr><td>The new price line, shown as added (+)</td><td>1 added</td></tr>
+                <tr><td>Similarity: 6 unchanged out of 7 lines</td><td>86% similar</td></tr>
+            </tbody>
+        </table>
+        <p>Load the same example with the Load Sample button above and FreeonTools’ Code Diff Checker reports exactly those numbers. Re-indented code only? Tick Ignore whitespace and the same comparison reports 7 unchanged and 100% similar, because only the spacing moved.</p>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -1128,7 +1250,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">FreeonTools’ Code Diff Checker handles long snippets, but very large pastes take a few moments. For thousands of lines, split the comparison or use git diff.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the similarity percentage mean in FreeonTools’ Code Diff Checker?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Code Diff Checker divides the unchanged lines by the longer of the two versions and turns it into a percentage. Change one line in seven and the result reads 86% similar; paste two identical snippets and it reads 100% similar with 0 added and 0 removed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does Ignore whitespace work in FreeonTools’ Code Diff Checker?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Tick Ignore whitespace and FreeonTools’ Code Diff Checker compares each line after trimming the spaces and tabs at its ends, so a line that was only re-indented counts as unchanged. It does not ignore spaces inside a line, and it does not change the lines shown — only whether they count as the same.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ Code Diff Checker highlight the changed words inside a line?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ Code Diff Checker works line by line: a changed line shows as one removed line and one added line, with no word-level highlight inside it. For word-level highlighting, compare the same two texts with FreeonTools’ Text Diff Checker, which marks the exact words that changed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between FreeonTools’ Code Diff Checker and its Text Diff Checker?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Code Diff Checker compares code line by line in the same position, which is the fastest way to review a small edit. FreeonTools’ Text Diff Checker tracks lines that moved and highlights changed words, so it is the better pick when a paragraph was reordered or heavily rewritten.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the added, removed and unchanged counts, the similarity percentage and the ignore-whitespace option follow the leading code diff checkers from FixTools, Coffe2Code and AllEasySEO; the worked-example counts on this page were checked against FreeonTools’ Code Diff Checker. FreeonTools’ Code Diff Checker compares lines in the same position and does not track moved lines or highlight changed words inside a line.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

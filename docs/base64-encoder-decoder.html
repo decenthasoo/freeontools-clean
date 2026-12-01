@@ -14,7 +14,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online base64 encoder decoder. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Encode text or files to Base64 or decode Base64 back to text — standard or URL-safe, live as you type. Free, private, no signup." name="description"/>
 <meta content="base64 encoder decoder, url encoder decoder, url encoder and decoder, html encoder decoder, 64 bit encoder decoder, 64 encoder decoder" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Base64 Encoder Decoder — Free Online Tool | FreeonTools" property="og:title"/>
@@ -646,12 +646,21 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Base64 Encoder &amp; Decoder
    </h1>
-<p>FreeonTools’ Base64 Encoder Decoder converts text to Base64 and Base64 back to text in one click, free and in your browser.</p>
+<p>FreeonTools’ Base64 Encoder Decoder converts text or files to Base64 and Base64 back to text — standard or URL-safe alphabet, live as you type — free and in your browser.</p>
 </header>
 <!-- Main content container -->
 <div class="container">
 <div class="input-section">
 <textarea id="input" placeholder="Enter text or Base64 string..."></textarea>
+<div class="b64-options">
+<label><input type="checkbox" id="optUrlSafe"> URL-safe Base64 (- and _ instead of + and /, no = padding)</label>
+<label><input type="checkbox" id="optLive" checked> Update live as I type</label>
+<label><input type="checkbox" id="optDataUrl"> Output as data: URL</label>
+</div>
+<div class="b64-file">
+<label for="fileInput">Or encode a file (up to 10 MB):</label>
+<input type="file" id="fileInput">
+</div>
 <div class="button-group">
 <button onclick="encode()">
       Encode
@@ -689,14 +698,23 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
         const outputSection = document.getElementById('output-section');
 
+        // Last direction, for live updates: 'encode' or 'decode'
+        let lastMode = 'encode';
+
+        function toUrlSafe(s) { return s.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+        function fromUrlSafe(s) { return s.replace(/-/g, '+').replace(/_/g, '/'); }
+
         // Function: encode
         function encode() {
+            lastMode = 'encode';
             try {
                 const text = input.value;
                 const bytes = new TextEncoder().encode(text);
                 let binary = '';
                 bytes.forEach(function (b) { binary += String.fromCharCode(b); });
-                const encoded = btoa(binary);
+                let encoded = btoa(binary);
+                if (document.getElementById('optUrlSafe').checked) encoded = toUrlSafe(encoded);
+                if (document.getElementById('optDataUrl').checked) encoded = 'data:text/plain;base64,' + encoded;
                 output.textContent = encoded;
                 error.textContent = '';
                 outputSection.classList.add('active');
@@ -708,8 +726,15 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: decode
         function decode() {
+            lastMode = 'decode';
             try {
-                const encoded = input.value;
+                let encoded = input.value.trim();
+                // Accept a full data: URL and ignore line breaks and spaces
+                encoded = encoded.replace(/^data:[^;]+;base64,/, '');
+                encoded = encoded.replace(/\s+/g, '');
+                // Accept standard or URL-safe alphabets, with or without padding
+                encoded = fromUrlSafe(encoded);
+                while (encoded.length % 4 !== 0) encoded += '=';
                 const binary = atob(encoded);
                 let decoded;
                 try {
@@ -729,11 +754,52 @@ gtag('config', 'G-0JHCW4E0ET');
             }
         }
 
+        // Live results: re-run the last direction as you type
+        input.addEventListener('input', function () {
+            if (!document.getElementById('optLive').checked) return;
+            if (!input.value) { output.textContent = ''; error.textContent = ''; outputSection.classList.remove('active'); return; }
+            if (lastMode === 'encode') { encode(); } else { decode(); }
+        });
+        ['optUrlSafe', 'optDataUrl'].forEach(function (id) {
+            document.getElementById(id).addEventListener('change', function () {
+                if (input.value) { if (lastMode === 'encode') { encode(); } else { decode(); } }
+            });
+        });
+
+        // File -> Base64 (up to 10 MB), read locally, never uploaded
+        document.getElementById('fileInput').addEventListener('change', function (ev) {
+            const file = ev.target.files[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) {
+                error.textContent = 'File is too large. FreeonTools’ Base64 Encoder Decoder accepts files up to 10 MB.';
+                outputSection.classList.remove('active');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function () {
+                const dataUrl = reader.result;
+                const payload = dataUrl.split(',')[1] || '';
+                let out = payload;
+                if (document.getElementById('optUrlSafe').checked) out = toUrlSafe(out);
+                if (document.getElementById('optDataUrl').checked) out = dataUrl;
+                lastMode = 'encode';
+                output.textContent = out;
+                error.textContent = '';
+                outputSection.classList.add('active');
+            };
+            reader.onerror = function () {
+                error.textContent = 'Could not read that file. Please try another file.';
+                outputSection.classList.remove('active');
+            };
+            reader.readAsDataURL(file);
+        });
+
         // Function: clearText
         function clearText() {
             input.value = '';
             output.textContent = '';
             error.textContent = '';
+            document.getElementById('fileInput').value = '';
             outputSection.classList.remove('active');
         }
 
@@ -749,6 +815,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 error.textContent = 'Nothing to copy!';
             }
         }
+
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -789,7 +856,34 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> About a third larger, by design</h3>
-            <p>Base64 output is 33% larger than the input — every 3 bytes become 4 characters. FreeonTools’ Base64 Encoder Decoder is best for short strings, not files.</p>
+            <p>Base64 output is 33% larger than the input — every 3 bytes become 4 characters. FreeonTools’ Base64 Encoder Decoder is best for short strings and small files: use the file upload above for a document or an image up to 10 MB.</p>
+        </div>
+    </section>
+
+    <!-- Base64 examples and alphabets -->
+    <section class="sp-features-grid" aria-label="Base64 examples and URL-safe Base64">
+        <div class="sp-feature-item" style="grid-column: 1 / -1;">
+            <h3><i class="fas fa-table"></i> Base64 examples — try them in FreeonTools’ Base64 Encoder Decoder</h3>
+            <p>Base64 turns any data into plain text made of 64 safe characters: A–Z, a–z, 0–9, + and /, with = as padding. It reads the input three bytes (24 bits) at a time and re-slices those bits into four 6-bit groups. The worked example: the 3-byte word <em>Cat</em> is bytes 67 97 116, which regroup into 16 54 5 52 — and those index into the alphabet as Q 2 F 0.</p>
+            <table class="sp-ref-table" aria-label="Base64 encoding examples">
+                <tr><th>Input</th><th>Base64 output</th><th>Notes</th></tr>
+                <tr><td>Hello</td><td>SGVsbG8=</td><td>Plain UTF-8 text</td></tr>
+                <tr><td>Hello, World!</td><td>SGVsbG8sIFdvcmxkIQ==</td><td>Spaces are encoded too</td></tr>
+                <tr><td>Cat</td><td>Q2F0</td><td>3 bytes become exactly 4 characters, no padding</td></tr>
+                <tr><td>café</td><td>Y2Fmw6k=</td><td>é is two bytes in UTF-8</td></tr>
+            </table>
+        </div>
+        <div class="sp-feature-item" style="grid-column: 1 / -1;">
+            <h3><i class="fas fa-table"></i> Standard Base64 or URL-safe Base64?</h3>
+            <p>Standard Base64’s + and / cause trouble in URLs and filenames, where they are reserved or need percent-encoding. The URL-safe alphabet (RFC 4648 section 5) swaps two characters and usually drops the padding, so the string drops cleanly into a query parameter, a path segment or a JWT. FreeonTools’ Base64 Encoder Decoder reads both alphabets when decoding, with or without padding.</p>
+            <table class="sp-ref-table" aria-label="Standard versus URL-safe Base64">
+                <tr><th></th><th>Standard (RFC 4648 §4)</th><th>URL-safe (RFC 4648 §5)</th></tr>
+                <tr><td>Character 62</td><td>+</td><td>-</td></tr>
+                <tr><td>Character 63</td><td>/</td><td>_</td></tr>
+                <tr><td>Padding</td><td>Usually uses =</td><td>Often omits =</td></tr>
+                <tr><td>Use it for</td><td>Email, JSON, XML, data URLs</td><td>JWTs, URLs, filenames</td></tr>
+            </table>
+            <p>Base64 in code: JavaScript uses btoa and atob for plain text (use TextEncoder first for UTF-8); Node.js uses Buffer.from(text).toString('base64'); Python uses base64.b64encode(text.encode()).decode(). For percent-encoding instead of Base64, use FreeonTools’ <a href="https://www.freeontools.com/url-encoder-decoder">URL Encoder Decoder</a>.</p>
         </div>
     </section>
 
@@ -798,11 +892,11 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Base64 Encoder &amp; Decoder</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Paste your text, or a Base64 string, into the input box above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Encode to turn text into Base64, or Decode to turn Base64 back into text.</span></li>
+                <li><span class="sp-step-num">1</span><span>Paste your text, or a Base64 string, into the input box above — or pick a file to encode (up to 10 MB).</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Encode to turn text into Base64, or Decode to turn Base64 back into text. Tick URL-safe for JWTs and web addresses, and leave Live on to watch the result update as you type.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read the result in the output box below the buttons.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Copy Output to copy the result, or Clear to start over.</span></li>
-                <li><span class="sp-step-num">5</span><span>For images, use FreeonTools’ <a href="https://www.freeontools.com/image-to-base64-converter.html">Image to Base64 Converter</a> instead.</span></li>
+                <li><span class="sp-step-num">5</span><span>For images, use FreeonTools’ <a href="https://www.freeontools.com/image-to-base64-converter">Image to Base64 Converter</a> instead.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1009,7 +1103,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I encode files with FreeonTools’ Base64 Encoder Decoder?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — this page encodes text you paste, and it has no file upload. For a picture or a document, use FreeonTools’ <a href="https://www.freeontools.com/image-to-base64-converter.html">Image to Base64 Converter</a>.</div>
+            <div class="sp-faq-ans">Yes, for encoding: pick a file with the file picker above the buttons and FreeonTools’ Base64 Encoder Decoder turns it into Base64, up to 10 MB, entirely in your browser. Decoding a Base64 string back into a downloadable file is not supported here — for pictures, use FreeonTools’ <a href="https://www.freeontools.com/image-to-base64-converter">Image to Base64 Converter</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1024,8 +1118,119 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">No. Base64 is encoding, not encryption — there is no key and no secret, so anyone can decode a Base64 string. Never encode a password or an API token.</div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is URL-safe Base64?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">URL-safe Base64 (RFC 4648 section 5) is the same encoding with two characters swapped: - instead of + and _ instead of /, and the = padding is usually dropped. Tick URL-safe in FreeonTools’ Base64 Encoder Decoder when the result goes into a JWT, a URL or a filename, where + and / would break the address.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is my Base64 output longer than my text?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">By design: every 3 bytes of input become 4 Base64 characters, so the output is about 33% larger than the input, plus any = padding. FreeonTools’ Base64 Encoder Decoder shows that trade-off plainly — Base64 is about transport and compatibility, never about making data smaller.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I decode Base64 without the = padding?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Base64 Encoder Decoder re-pads automatically when decoding, so unpadded input works fine, and it accepts both the standard and the URL-safe alphabets. Line breaks and spaces in the pasted string are ignored.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ Base64 Encoder Decoder accept a data: URL as input?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Paste a full data: URL such as data:image/png;base64,iVBORw0… and FreeonTools’ Base64 Encoder Decoder strips the data:…;base64, prefix and decodes the payload that follows. Tick “Output as data: URL” when encoding if you want the full data: URL back.</div>
         </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What exactly is Base64 encoding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Base64 encoding turns data into plain text using 64 safe characters — A–Z, a–z, 0–9, + and / — with = as padding. It lets binary data travel through systems built for text. For text in a web address, use FreeonTools’ URL Encoder Decoder instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I decode Base64 to text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the Base64 string into FreeonTools’ Base64 Encoder Decoder, click Decode, and the original text appears in the output box. For example, SGVsbG8gV29ybGQ= decodes to “Hello World”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I encode files with FreeonTools’ Base64 Encoder Decoder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for encoding: pick a file with the file picker above the buttons and FreeonTools’ Base64 Encoder Decoder turns it into Base64, up to 10 MB, entirely in your browser. Decoding a Base64 string back into a downloadable file is not supported here — for pictures, use FreeonTools’ Image to Base64 Converter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Base64 Encoder Decoder handle emoji or accented letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Base64 Encoder Decoder encodes text as UTF-8 first, so accented letters and emoji work. “café” encodes to Y2Fmw6k= and an emoji encodes and decodes back exactly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Base64 encoding secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Base64 is encoding, not encryption — there is no key and no secret, so anyone can decode a Base64 string. Never encode a password or an API token."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is URL-safe Base64?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "URL-safe Base64 (RFC 4648 section 5) is the same encoding with two characters swapped: - instead of + and _ instead of /, and the = padding is usually dropped. Tick URL-safe in FreeonTools’ Base64 Encoder Decoder when the result goes into a JWT, a URL or a filename, where + and / would break the address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my Base64 output longer than my text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By design: every 3 bytes of input become 4 Base64 characters, so the output is about 33% larger than the input, plus any = padding. FreeonTools’ Base64 Encoder Decoder shows that trade-off plainly — Base64 is about transport and compatibility, never about making data smaller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I decode Base64 without the = padding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Base64 Encoder Decoder re-pads automatically when decoding, so unpadded input works fine, and it accepts both the standard and the URL-safe alphabets. Line breaks and spaces in the pasted string are ignored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Base64 Encoder Decoder accept a data: URL as input?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste a full data: URL such as data:image/png;base64,iVBORw0… and FreeonTools’ Base64 Encoder Decoder strips the data:…;base64, prefix and decodes the payload that follows. Tick “Output as data: URL” when encoding if you want the full data: URL back."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the URL-safe alphabet, the worked Cat example and the code snippets follow RFC 4648 and the leading Base64 tools; every example on this page was checked against FreeonTools’ Base64 encoder decoder. FreeonTools’ Base64 encoder decoder does not decode Base64 back into a downloadable file and accepts files up to 10 MB only.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

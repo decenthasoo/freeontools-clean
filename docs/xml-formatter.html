@@ -14,7 +14,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online xml formatter online. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Format XML online free with FreeonTools’ XML Formatter — indent, minify, line-and-column errors, upload, sample and download. No signup, nothing uploaded." name="description"/>
 <meta content="xml formatter online, xml file formatter, xml validator and formatter, best xml formatter, free xml formatter, free online xml formatter" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
@@ -161,9 +161,18 @@
 
         .button-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-top: 15px;
         }
+        .xml-options { margin-top: 12px; font-size: 15px; color: #334155; }
+        .xml-options select { padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; background: #fff; }
+        .xml-stats { margin-top: 10px; font-size: 14px; color: #475569; }
+        .xml-goto-btn { margin-left: 8px; padding: 4px 10px; font-size: 13px; background: #fff; color: #f28c38; border: 1px solid #f28c38; border-radius: 6px; cursor: pointer; }
+        .api-try-table{width:100%;border-collapse:collapse;margin:12px 0}
+        .api-try-table th,.api-try-table td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;font-size:14px;vertical-align:top}
+        .api-try-table th{background:#f28c38;color:#fff}
+        .api-try-table code{word-break:break-all}
 
         button {
             padding: 10px 20px;
@@ -723,9 +732,30 @@ gtag('config', 'G-0JHCW4E0ET');
      Input XML
     </h2>
 <textarea id="xmlInput" placeholder="Paste your XML here..." spellcheck="false"></textarea>
+<div class="xml-options">
+<label for="indentSelect">Indent
+<select id="indentSelect">
+<option value="2" selected>2 spaces</option>
+<option value="4">4 spaces</option>
+<option value="tab">Tab</option>
+</select>
+</label>
+</div>
 <div class="button-group">
 <button id="formatBtn">
       Format XML
+     </button>
+<button id="minifyBtn">
+      Minify XML
+     </button>
+<button id="sampleBtn">
+      Sample
+     </button>
+<button id="uploadBtn">
+      Upload .xml
+     </button>
+<button id="downloadBtn">
+      Download .xml
      </button>
 <button id="clearBtn">
       Clear
@@ -734,12 +764,14 @@ gtag('config', 'G-0JHCW4E0ET');
       Copy Output
      </button>
 </div>
+<input type="file" id="xmlFile" accept=".xml,.svg,.rss,.atom,.xsd,.xsl,.plist,.config,.kml,.gpx,text/xml,application/xml" hidden>
 </div>
 <div class="output-section">
 <h2>
      Formatted XML
     </h2>
 <pre class="output" id="xmlOutput"></pre>
+<div class="xml-stats" id="xmlStats" aria-live="polite"></div>
 <div class="error hidden" id="errorMessage">
 </div>
 </div>
@@ -761,30 +793,57 @@ gtag('config', 'G-0JHCW4E0ET');
             const clearBtn = document.getElementById('clearBtn');
         // DOM element manipulation
             const copyBtn = document.getElementById('copyBtn');
+            const indentSelect = document.getElementById('indentSelect');
+            const minifyBtn = document.getElementById('minifyBtn');
+            const sampleBtn = document.getElementById('sampleBtn');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const xmlFile = document.getElementById('xmlFile');
+            const xmlStats = document.getElementById('xmlStats');
+            let lastOutput = '';
+            let lastMode = 'formatted';
 
             // Format XML
         // Event listener for user interactions
-            formatBtn.addEventListener('click', () => {
+            const indentUnit = () => indentSelect.value === 'tab' ? '\t' : ' '.repeat(+indentSelect.value);
+            const showStats = (r) => {
+                xmlStats.textContent = 'Root: <' + r.root + '> \u00b7 ' + r.elements + ' elements \u00b7 ' + r.attributes + ' attributes \u00b7 depth ' + r.depth + ' \u00b7 ' + new Blob([r.text]).size + ' bytes';
+            };
+            function runFormat() {
                 const input = xmlInput.value.trim();
-                if (!input) {
-                    showError('Please enter XML content.');
-                    return;
-                }
-
+                if (!input) { showError('Please enter XML content.'); return; }
                 try {
-                    const formatted = formatXML(input);
-                    xmlOutput.innerHTML = syntaxHighlight(formatted);
+                    const r = formatXML(input, indentUnit());
+                    lastOutput = r.text; lastMode = 'formatted';
+                    xmlOutput.innerHTML = syntaxHighlight(r.text);
+                    showStats(r);
                     errorMessage.classList.add('hidden');
                 } catch (error) {
-                    showError('Invalid XML: ' + error.message);
+                    showError('Invalid XML' + (error.line ? ' (line ' + error.line + ', column ' + error.column + ')' : '') + ': ' + error.message, error.line);
                 }
-            });
+            }
+            function runMinify() {
+                const input = xmlInput.value.trim();
+                if (!input) { showError('Please enter XML content.'); return; }
+                try {
+                    const min = minifyXML(input);
+                    lastOutput = min; lastMode = 'minified';
+                    xmlOutput.innerHTML = syntaxHighlight(min);
+                    xmlStats.textContent = 'Minified \u00b7 ' + new Blob([min]).size + ' bytes (was ' + new Blob([input]).size + ' bytes)';
+                    errorMessage.classList.add('hidden');
+                } catch (error) {
+                    showError('Invalid XML' + (error.line ? ' (line ' + error.line + ', column ' + error.column + ')' : '') + ': ' + error.message, error.line);
+                }
+            }
+            formatBtn.addEventListener('click', runFormat);
 
             // Clear input and output
         // Event listener for user interactions
             clearBtn.addEventListener('click', () => {
                 xmlInput.value = '';
                 xmlOutput.textContent = '';
+                xmlStats.textContent = '';
+                lastOutput = ''; lastMode = 'formatted';
                 errorMessage.classList.add('hidden');
             });
 
@@ -799,42 +858,137 @@ gtag('config', 'G-0JHCW4E0ET');
                 }
             });
 
+            minifyBtn.addEventListener('click', runMinify);
+            sampleBtn.addEventListener('click', () => {
+                xmlInput.value = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- A sample order: the declaration, this comment, CDATA and mixed content all survive formatting -->\n<order id="1042">\n  <customer>Ada Park</customer>\n  <items>\n    <item sku="KB-01" qty="1">Mechanical keyboard</item>\n    <item sku="MS-07" qty="2">Wireless mouse</item>\n  </items>\n  <note>Leave it at the <b>side</b> door.</note>\n  <tracking><![CDATA[TRK-20931 & fragile]]></tracking>\n  <gift/>\n</order>';
+                runFormat();
+            });
+            uploadBtn.addEventListener('click', () => xmlFile.click());
+            xmlFile.addEventListener('change', () => {
+                const f = xmlFile.files[0];
+                if (!f) return;
+                if (f.size > 2 * 1024 * 1024) {
+                    showError('That file is over 2 MB. Open it in a text editor and paste the part you need instead.');
+                    xmlFile.value = '';
+                    return;
+                }
+                const r = new FileReader();
+                r.onload = () => { xmlInput.value = r.result; errorMessage.classList.add('hidden'); runFormat(); };
+                r.readAsText(f);
+                xmlFile.value = '';
+            });
+            downloadBtn.addEventListener('click', () => {
+                if (!lastOutput) { showError('Format or minify some XML first.'); return; }
+                const blob = new Blob([lastOutput], { type: 'application/xml' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = lastMode === 'minified' ? 'minified.xml' : 'formatted.xml';
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            });
+            xmlInput.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runFormat(); }
+                else if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'M' || e.key === 'm')) { e.preventDefault(); runMinify(); }
+            });
+
             // Format XML with indentation
         // Function: formatXML
-            function formatXML(xml) {
+                        // Parse XML and surface the parser's line/column (Chrome: "error on
+            // line 2 at column 15"; Firefox: "Line Number 2, Column 15").
+            function parseXML(xml) {
                 const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xml, 'application/xml');
-                if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
-                    throw new Error('Invalid XML structure');
+                const doc = parser.parseFromString(xml, 'application/xml');
+                const err = doc.getElementsByTagName('parsererror')[0];
+                if (err) {
+                    const text = (err.textContent || '').replace(/\s+/g, ' ').trim();
+                    const m = text.match(/line\s*(?:number\s*)?(\d+)[^0-9]*column\s*(\d+)/i);
+                    let msg = text.replace(/^This page contains the following errors:\s*/i, '')
+                                  .replace(/\s*Below is a rendering of the page up to the first error\.?$/i, '')
+                                  .replace(/^error on line \d+ at column \d+:\s*/i, '')
+                                  .replace(/^XML Parsing Error:\s*/i, '')
+                                  .replace(/\s*Location:[^]*/i, '')
+                                  .replace(/\s*Line Number \d+, Column \d+:.*$/i, '').trim();
+                    if (msg.length > 220) msg = msg.slice(0, 220) + '\u2026';
+                    const e = new Error(msg || 'Invalid XML structure');
+                    if (m) { e.line = +m[1]; e.column = +m[2]; }
+                    throw e;
                 }
+                return doc;
+            }
 
-                let formatted = '';
-                let indentLevel = 0;
-                const indent = '  ';
-
-                const serializeNode = (node, level) => {
-                    if (node.nodeType === Node.ELEMENT_NODE) {
-                        const indentStr = indent.repeat(level);
-                        formatted += `${indentStr}<${node.nodeName}`;
-
-                        for (let attr of node.attributes) {
-                            formatted += ` ${attr.name}="${attr.value}"`;
-                        }
-
-                        formatted += '>\n';
-
-                        for (let child of node.childNodes) {
-                            serializeNode(child, level + 1);
-                        }
-
-                        formatted += `${indentStr}</${node.nodeName}>\n`;
-                    } else if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim()) {
-                        formatted += `${indent.repeat(level)}${node.nodeValue.trim()}\n`;
+            const escAttr = v => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+            const escText = v => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const attrsOf = node => {
+                let s = '';
+                for (let a of node.attributes) s += ' ' + a.name + '="' + escAttr(a.value) + '"';
+                return s;
+            };
+            // Single-line rendering of an element. trimText=true only for a
+            // text-only element; mixed content keeps every space exactly.
+            function elementInline(node, trimText) {
+                let s = '<' + node.nodeName + attrsOf(node) + '>';
+                for (let c of node.childNodes) {
+                    if (c.nodeType === Node.TEXT_NODE) s += escText(trimText ? c.nodeValue.trim() : c.nodeValue);
+                    else if (c.nodeType === Node.CDATA_SECTION_NODE) s += '<![CDATA[' + c.nodeValue + ']]>';
+                    else if (c.nodeType === Node.ELEMENT_NODE) s += elementInline(c, false);
+                    else if (c.nodeType === Node.COMMENT_NODE) s += '<!--' + c.nodeValue + '-->';
+                    else if (c.nodeType === Node.PROCESSING_INSTRUCTION_NODE) s += '<?' + c.target + (c.nodeValue ? ' ' + c.nodeValue : '') + '?>';
+                }
+                return s + '</' + node.nodeName + '>';
+            }
+            function renderElement(node, level, indentUnit, out) {
+                const pad = indentUnit.repeat(level);
+                const kids = Array.from(node.childNodes);
+                const hasElements = kids.some(k => k.nodeType === Node.ELEMENT_NODE);
+                const hasText = kids.some(k => (k.nodeType === Node.TEXT_NODE || k.nodeType === Node.CDATA_SECTION_NODE) && k.nodeValue.trim() !== '');
+                if (!kids.length) { out.push(pad + '<' + node.nodeName + attrsOf(node) + '/>'); return; }
+                if (!hasElements) { out.push(pad + elementInline(node, true)); return; }
+                if (!hasText) {
+                    out.push(pad + '<' + node.nodeName + attrsOf(node) + '>');
+                    for (let k of kids) {
+                        if (k.nodeType === Node.ELEMENT_NODE) renderElement(k, level + 1, indentUnit, out);
+                        else if (k.nodeType === Node.COMMENT_NODE) out.push(pad + indentUnit + '<!--' + k.nodeValue + '-->');
+                        else if (k.nodeType === Node.PROCESSING_INSTRUCTION_NODE) out.push(pad + indentUnit + '<?' + k.target + (k.nodeValue ? ' ' + k.nodeValue : '') + '?>');
+                        else if (k.nodeType === Node.CDATA_SECTION_NODE) out.push(pad + indentUnit + '<![CDATA[' + k.nodeValue + ']]>');
                     }
+                    out.push(pad + '</' + node.nodeName + '>');
+                    return;
+                }
+                out.push(pad + elementInline(node, false));
+            }
+            // Format XML. Returns { text, root, elements, attributes, depth }.
+            // The XML declaration, DOCTYPE, comments, processing instructions
+            // and CDATA sections are kept; short text stays on one line.
+            function formatXML(xml, indentUnit) {
+                const doc = parseXML(xml);
+                const stats = { elements: 0, attributes: 0, depth: 0 };
+                const walk = (n, d) => {
+                    if (n.nodeType === Node.ELEMENT_NODE) {
+                        stats.elements++;
+                        stats.attributes += n.attributes.length;
+                        if (d > stats.depth) stats.depth = d;
+                    }
+                    for (let c of n.childNodes) walk(c, d + 1);
                 };
-
-                serializeNode(xmlDoc.documentElement, indentLevel);
-                return formatted.trim();
+                walk(doc.documentElement, 1);
+                const out = [];
+                const decl = xml.match(/^<\?xml[^?]*\?>/);
+                if (decl) out.push(decl[0]);
+                for (let n of doc.childNodes) {
+                    if (n.nodeType === Node.DOCUMENT_TYPE_NODE) out.push(new XMLSerializer().serializeToString(n));
+                    else if (n.nodeType === Node.COMMENT_NODE) out.push('<!--' + n.nodeValue + '-->');
+                    else if (n.nodeType === Node.PROCESSING_INSTRUCTION_NODE) out.push('<?' + n.target + (n.nodeValue ? ' ' + n.nodeValue : '') + '?>');
+                    else if (n.nodeType === Node.ELEMENT_NODE) renderElement(n, 0, indentUnit, out);
+                }
+                return { text: out.join('\n'), root: doc.documentElement.nodeName, elements: stats.elements, attributes: stats.attributes, depth: stats.depth };
+            }
+            // Minify XML: one line, whitespace between tags removed, text kept.
+            function minifyXML(xml) {
+                const doc = parseXML(xml);
+                let s = new XMLSerializer().serializeToString(doc).replace(/>\s+</g, '><');
+                const decl = xml.match(/^<\?xml[^?]*\?>/);
+                if (decl && !s.startsWith('<?xml')) s = decl[0] + s;
+                return s;
             }
 
             // Syntax highlighting
@@ -852,9 +1006,27 @@ gtag('config', 'G-0JHCW4E0ET');
 
             // Show error message
         // Function: showError
-            function showError(message) {
-                errorMessage.textContent = message;
+            function showError(message, line) {
+                errorMessage.textContent = '';
+                errorMessage.appendChild(document.createTextNode(message));
+                if (line) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = 'Go to line ' + line;
+                    btn.className = 'xml-goto-btn';
+                    btn.addEventListener('click', () => goToLine(line));
+                    errorMessage.appendChild(document.createTextNode(' '));
+                    errorMessage.appendChild(btn);
+                }
                 errorMessage.classList.remove('hidden');
+            }
+            function goToLine(line) {
+                xmlInput.focus();
+                const lines = xmlInput.value.split('\n');
+                let pos = 0;
+                for (let i = 0; i < Math.min(line - 1, lines.length); i++) pos += lines[i].length + 1;
+                const len = (lines[line - 1] || '').length;
+                xmlInput.setSelectionRange(pos, pos + len);
             }
         });
   </script>
@@ -865,7 +1037,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="XML Formatter Overview">
-        <p class="sp-summary-text">API responses, RSS feeds, sitemaps and config files often arrive as one long line of XML that no human can read. FreeonTools’ XML Formatter Online — also called an XML beautifier — puts every element on its own line with two spaces of indentation per level.</p>
+        <p class="sp-summary-text">API responses, RSS feeds, sitemaps and config files often arrive as one long line of XML that no human can read. FreeonTools’ XML Formatter Online — also called an XML beautifier — puts every element on its own line with your chosen indentation per level.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -877,11 +1049,11 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="XML Formatter Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> From one line to readable</h3>
-            <p>Paste minified or single-line XML, click Format XML, and FreeonTools’ XML Formatter Online pretty-prints the document with one element per line and two spaces of indentation per nesting level.</p>
+            <p>Paste minified or single-line XML, click Format XML, and FreeonTools’ XML Formatter Online pretty-prints the document with one element per line and your chosen indentation per nesting level. Minify XML does the reverse — one line, ready to send.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> XML validator: checks well-formedness</h3>
-            <p>Before formatting anything, the page parses the document with the browser’s built-in XML parser. Unclosed tags and mismatched elements stop the formatter, which reports “Invalid XML: Invalid XML structure” instead.</p>
+            <p>Before formatting anything, the page parses the document with the browser’s built-in XML parser. An unclosed tag or a mismatched element stops the formatter, which names the problem with its line and column — and a Go to line button jumps the cursor straight to it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Built for APIs, feeds and sitemaps</h3>
@@ -889,11 +1061,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Paste only — no file upload</h3>
-            <p>FreeonTools’ XML Formatter has no Upload button and no file picker: the only way in is pasting text into the input box. Nothing is ever uploaded — every check runs in your browser.</p>
+            <p>Paste XML, open a .xml file with Upload .xml (under 2 MB), or press Sample to try a ready-made order document. Nothing is ever uploaded — every check runs in your browser.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Text values get their own line</h3>
-            <p>The formatter writes text values on their own indented line, so &lt;name&gt;Asha&lt;/name&gt; becomes three lines: the opening tag, Asha, and the closing tag. That makes values easy to spot.</p>
+            <p>An element that holds only a short piece of text stays on one line, so &lt;name&gt;Asha&lt;/name&gt; is not split over three lines. Elements that mix text with tags stay on one line too, so no space inside a sentence is lost.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> No signup, nothing stored</h3>
@@ -906,10 +1078,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use XML Formatter</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Enter or select your inputs in the XML Formatter workspace above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click the orange action button to generate or calculate your result.</span></li>
-                <li><span class="sp-step-num">3</span><span>Review the output directly on the page.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy the output, or adjust your input and run it again anytime.</span></li>
+                <li><span class="sp-step-num">1</span><span>Paste XML into the box above, open a .xml file with Upload .xml, or press Sample to load an example.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick an indent — 2 spaces, 4 spaces or a tab — then click Format XML, or Minify XML for a one-line version.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the formatted XML and the status line (root tag, element and attribute counts, depth). If the XML is broken, the error names its line and column.</span></li>
+                <li><span class="sp-step-num">4</span><span>Copy the output or Download .xml to save it, then adjust the input and run it again anytime.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1094,6 +1266,21 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- XML Mistakes + What Formatting Keeps -->
+    <section class="sp-info-section" aria-label="Common XML mistakes and what formatting keeps">
+        <h2>Common XML mistakes — and what formatting keeps</h2>
+        <p>FreeonTools’ XML Formatter Online checks that a document is well-formed before it formats anything. These are the mistakes the error message names most often:</p>
+        <table class="api-try-table">
+            <tr><th>Mistake</th><th>Example</th><th>Fix</th></tr>
+            <tr><td>A bare ampersand</td><td><code>&lt;co&gt;Smith &amp; Sons&lt;/co&gt;</code></td><td>Write <code>&amp;amp;</code> instead of <code>&amp;</code> — every <code>&amp;</code> starts a reference in XML.</td></tr>
+            <tr><td>Mismatched or wrong-case tags</td><td><code>&lt;name&gt;Ann&lt;/Name&gt;</code></td><td>XML tag names are case sensitive — make the closing tag exactly match the opening one.</td></tr>
+            <tr><td>Unquoted attribute value</td><td><code>&lt;book id=1&gt;</code></td><td>Quote it: <code>id="1"</code>. Unlike HTML, XML never allows bare values.</td></tr>
+            <tr><td>Two root elements</td><td><code>&lt;a/&gt;&lt;b/&gt;</code></td><td>Wrap everything in one outer element — an XML document has exactly one root.</td></tr>
+            <tr><td>Space before the declaration</td><td>A blank line before <code>&lt;?xml</code></td><td>Delete it — the declaration must be the very first thing in the file.</td></tr>
+        </table>
+        <p><strong>What formatting keeps, and what it changes.</strong> Comments, CDATA sections, processing instructions, the DOCTYPE and the XML declaration stay exactly where they were, and elements that mix text with tags — like <code>&lt;note&gt;Leave it at the &lt;b&gt;side&lt;/b&gt; door.&lt;/note&gt;</code> — stay on one line so no space inside the sentence is lost. What changes is layout only: line breaks and indentation between tags, and the spaces at the start and end of an element that holds only text. Attribute values keep their order and are always written with double quotes. To compare two versions of a file after formatting, paste both into FreeonTools’ <a href="https://www.freeontools.com/code-diff-checker">code diff checker</a>; for JSON from the same APIs, use the <a href="https://www.freeontools.com/json-formatter">JSON Formatter</a>.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="XML Formatter FAQs">
         <h2>XML Formatter FAQs</h2>
@@ -1109,14 +1296,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does FreeonTools’ XML Formatter fix errors in my XML?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. The formatter does not repair broken XML — the formatter refuses to format it and reports “Invalid XML: Invalid XML structure” instead. Fix the unclosed or mismatched tag yourself, then format again. The formatter does not check XML against an XSD schema or DTD.</div>
+            <div class="sp-faq-ans">No. FreeonTools’ XML Formatter Online does not repair broken XML — it stops and names the problem with its line and column, and a Go to line button jumps the cursor to it. Fix the tag yourself, then format again. The formatter checks well-formedness only — it does not validate against an XSD schema or DTD.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I format large XML files?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">There is no stated size limit — paste what you need and the formatter parses it in the browser. For multi-megabyte files, a command-line tool such as xmllint --format is a better choice.</div>
+            <div class="sp-faq-ans">Paste has no stated size limit — the formatter parses it in the browser. A file you open with Upload .xml has to be under 2 MB. For multi-megabyte files, a command-line tool such as xmllint --format is a better choice.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1130,9 +1317,121 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I format XML files I upload?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. There is no file upload on this page — paste the XML text into the input box instead. For a file on your disk, open it in a text editor and copy the contents here.</div>
+            <div class="sp-faq-ans">Yes. Click Upload .xml and pick a .xml file (under 2 MB) — it is read in your browser and never uploaded. SVG, RSS, Atom, XSD, XSL, plist, config, KML and GPX files are all XML, so they open here too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I minify XML as well as format it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Minify XML strips the line breaks and indentation between tags so the document becomes one line, ready to send or store. Text inside elements is kept exactly as written, and comments, CDATA and the declaration stay in place. Format it again any time to read it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I change the indentation?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick 2 spaces, 4 spaces or a tab from the Indent menu above the buttons — the choice applies the next time you format. Minify ignores it, because a minified document has no indentation at all.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does formatting change my data?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Only the layout. Comments, CDATA sections, processing instructions, the DOCTYPE and the XML declaration are kept, and elements that mix text with tags stay on one line so no space inside a sentence is lost. What changes is the whitespace between tags and the spaces at the ends of text-only elements.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Are there keyboard shortcuts?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Ctrl+Enter (Cmd+Enter on a Mac) formats, and Ctrl+Shift+M (Cmd+Shift+M) minifies, while the cursor is in the input box. Copy Output and Download .xml save the result.</div>
         </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What’s the difference between raw and formatted XML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Raw XML is usually one long line with no line breaks or indentation — fine for machines, unreadable for people. Formatted XML puts each element on its own line with consistent indentation, so nesting and values are easy to follow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ XML Formatter fix errors in my XML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ XML Formatter Online does not repair broken XML — it stops and names the problem with its line and column, and a Go to line button jumps the cursor to it. Fix the tag yourself, then format again. The formatter checks well-formedness only — it does not validate against an XSD schema or DTD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I format large XML files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste has no stated size limit — the formatter parses it in the browser. A file you open with Upload .xml has to be under 2 MB. For multi-megabyte files, a command-line tool such as xmllint --format is a better choice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to format XML online with this formatter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Everything runs in your browser with JavaScript, so the XML you paste is never uploaded or stored anywhere. You can safely format API responses and config files with private data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I format XML files I upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Upload .xml and pick a .xml file (under 2 MB) — it is read in your browser and never uploaded. SVG, RSS, Atom, XSD, XSL, plist, config, KML and GPX files are all XML, so they open here too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I minify XML as well as format it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Minify XML strips the line breaks and indentation between tags so the document becomes one line, ready to send or store. Text inside elements is kept exactly as written, and comments, CDATA and the declaration stay in place. Format it again any time to read it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the indentation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick 2 spaces, 4 spaces or a tab from the Indent menu above the buttons — the choice applies the next time you format. Minify ignores it, because a minified document has no indentation at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does formatting change my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the layout. Comments, CDATA sections, processing instructions, the DOCTYPE and the XML declaration are kept, and elements that mix text with tags stay on one line so no space inside a sentence is lost. What changes is the whitespace between tags and the spaces at the ends of text-only elements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there keyboard shortcuts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Ctrl+Enter (Cmd+Enter on a Mac) formats, and Ctrl+Shift+M (Cmd+Shift+M) minifies, while the cursor is in the input box. Copy Output and Download .xml save the result."
+      }
+    }
+  ]
+}
+</script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the indent choice, minify, line-and-column errors with Go to line, upload, sample, download, document stats and the kept-versus-changed rules follow the feature set of the leading online XML formatters compared for this page. Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

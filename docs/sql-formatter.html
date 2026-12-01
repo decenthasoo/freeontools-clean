@@ -12,18 +12,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online poor man sql formatter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' SQL Formatter tidies messy queries — clause breaks, 2/4/tab indent, keyword case, minify, and comma lists that never split inside functions." name="description"/>
 <meta content="poor man sql formatter, poor sql formatter, postgresql sql formatter, sql formatter online, sql query formatter online, sql formatter online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Poor Man SQL Formatter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online poor man sql formatter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="FreeonTools' SQL Formatter tidies messy queries — clause breaks, 2/4/tab indent, keyword case, minify, and comma lists that never split inside functions." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/sql-formatter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Poor Man SQL Formatter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online poor man sql formatter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' SQL Formatter tidies messy queries — clause breaks, 2/4/tab indent, keyword case, minify, and comma lists that never split inside functions." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -64,6 +64,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this the poor man sql formatter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — the poor man sql formatter most people mean is Poor Man’s T-SQL Formatter, a free open-source formatter for SQL Server. FreeonTools’ SQL Formatter is far simpler: it tidies any query by breaking lines, with no dialect settings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I format SQL queries from different database systems?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools’ SQL Formatter accepts any SQL text and breaks it into lines the same way. But it has no dialect mode, so dialect-specific syntax is not recognised."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this SQL Formatter check for errors in my code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ SQL Formatter changes only whitespace: paste nonsense and it comes back as the same nonsense, with no error shown. The error appears only when the box is empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I customize how the SQL code is formatted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ SQL Formatter has four settings: a 2-space, 4-space or tab indent, UPPERCASE, lowercase or as-typed keywords, minify to one line, and whether comma lists expand — so every query comes out in the same house style. There is no dialect setting: FreeonTools’ SQL Formatter formats any SQL text the same way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work with really long SQL queries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — any length, including joins and subqueries. HAVING, LIMIT and OFFSET each start their own line, just like SELECT, FROM, WHERE and GROUP BY. Building from scratch? Try FreeonTools’ SQL query builder, or turn a result set into a spreadsheet with the JSON to CSV converter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' SQL Formatter split commas inside COUNT(*) or CONCAT(...)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' SQL Formatter splits only top-level commas: a comma inside parentheses stays on the same line, so COUNT(*) and CONCAT(first, last) never break apart. Turn off Expand comma lists and even top-level commas stay on one line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Minify do in FreeonTools' SQL Formatter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minify collapses the whole query to a single line — one space between words, no line breaks — which is what you want when a query has to fit in a log line or a one-line config value. Turn it off and click Format SQL again to get the readable layout back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make keywords uppercase in FreeonTools' SQL Formatter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set Keyword case to UPPERCASE before you click Format SQL. FreeonTools' SQL Formatter re-cases SQL keywords only — SELECT, FROM, WHERE, GROUP BY and the rest — while strings, comments and your table and column names keep the case you typed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What indent does FreeonTools' SQL Formatter use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two spaces by default. FreeonTools' SQL Formatter also offers four spaces or a tab in the Indent setting, so the output matches the house style of the editor or codebase you paste it into."
+      }
+    }
+  ]
 }
 </script>
 
@@ -297,7 +377,14 @@
             text-align: center;
             box-sizing: border-box;
         }
-    </style>
+    
+        .settings-row { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-end; justify-content: center; margin-top: 1.25rem; }
+        .setting { display: flex; flex-direction: column; gap: 4px; }
+        .setting label { font-size: 0.9rem; font-weight: 600; color: #333; }
+        .setting select { padding: 8px 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 0.95rem; background: #fff; }
+        .setting-check { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; padding-bottom: 8px; cursor: pointer; }
+        .setting-check input { width: auto; margin: 0; }
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -645,7 +732,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Page header section -->
 <header>
 <h1>SQL Formatter</h1>
-<p class="intro">Paste a messy SQL query and get it back indented and readable — clauses on their own lines, free, in your browser.</p>
+<p class="intro">Paste a messy SQL query and get it back indented and readable — clauses on their own lines, your indent and keyword case, free, in your browser.</p>
 </header>
 <!-- Main content container -->
 <div class="container">
@@ -656,6 +743,26 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="output-section">
 <textarea id="sqlOutput" placeholder="Formatted SQL will appear here..." readonly=""></textarea>
 </div>
+</div>
+<div class="settings-row">
+<div class="setting">
+<label for="sql-indent">Indent</label>
+<select id="sql-indent">
+<option selected="" value="  ">2 spaces</option>
+<option value="    ">4 spaces</option>
+<option value="&#9;">Tab</option>
+</select>
+</div>
+<div class="setting">
+<label for="sql-case">Keyword case</label>
+<select id="sql-case">
+<option selected="" value="as-is">As typed</option>
+<option value="upper">UPPERCASE</option>
+<option value="lower">lowercase</option>
+</select>
+</div>
+<label class="setting-check"><input checked="" id="sql-expand" type="checkbox"/> Expand comma lists</label>
+<label class="setting-check"><input id="sql-minify" type="checkbox"/> Minify (one line)</label>
 </div>
 <div class="controls">
 <button onclick="formatSQL()">Format SQL</button>
@@ -679,29 +786,65 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             try {
-                // Basic SQL formatting logic (can be enhanced with a library like sql-formatter)
-                let formatted = input
-                    .replace(/\s+/g, ' ') // Normalize spaces
-                    .replace(/(\b(SELECT|FROM|WHERE|JOIN|ON|GROUP BY|ORDER BY)\b)/gi, '\n$1') // New line for keywords
-                    .replace(/,/g, ',\n  ') // New line for commas
-                    .replace(/;+/g, ';\n') // Normalize semicolons
-                    .trim();
-
-                // Indentation logic
-                let lines = formatted.split('\n');
-                let indentLevel = 0;
-                formatted = lines.map(line => {
-                    line = line.trim();
-                    if (line.match(/^(FROM|JOIN|WHERE|GROUP BY|ORDER BY)/i)) indentLevel = 1;
-                    else if (line.match(/^SELECT/i)) indentLevel = 0;
-                    return '  '.repeat(indentLevel) + line;
-                }).join('\n');
-
-                output.value = formatted;
+                const indent = document.getElementById('sql-indent').value;
+                const kwCase = document.getElementById('sql-case').value;
+                const expand = document.getElementById('sql-expand').checked;
+                const minify = document.getElementById('sql-minify').checked;
+                output.value = formatSqlText(input, indent, kwCase, expand, minify);
                 error.style.display = 'none';
             } catch (e) {
                 error.style.display = 'block';
             }
+        }
+
+        // Function: formatSqlText — line-break formatter with settings.
+        // Strings and comments are protected with placeholders first, so a
+        // comma, keyword or parenthesis inside them is never touched.
+        function formatSqlText(sql, indent, kwCase, expand, minify) {
+            const protectedParts = [];
+            let s = sql.replace(/'(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|--[^\n]*|\/\*[\s\S]*?\*\//g, function (m) {
+                protectedParts.push(m);
+                return '\u0000' + (protectedParts.length - 1) + '\u0000';
+            });
+            function restore(t) {
+                return t.replace(/\u0000(\d+)\u0000/g, function (m, n) { return protectedParts[+n]; });
+            }
+            // Keyword case: whole words only, outside strings and comments.
+            if (kwCase !== 'as-is') {
+                const KW = /\b(SELECT|FROM|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT|OFFSET|LEFT|RIGHT|INNER|FULL|CROSS|JOIN|ON|AND|OR|AS|DISTINCT|INSERT|INTO|UPDATE|DELETE|VALUES|SET|UNION|ALL|IN|IS|NULL|NOT|BETWEEN|LIKE|EXISTS|CASE|WHEN|THEN|ELSE|END|CREATE|TABLE|PRIMARY|KEY|INDEX|DROP|ALTER|ADD|CONSTRAINT|FOREIGN|REFERENCES|DEFAULT|CHECK|VIEW|PROCEDURE|BEGIN|COMMIT|ROLLBACK|GRANT|REVOKE)\b/gi;
+                s = s.replace(KW, function (m) { return kwCase === 'upper' ? m.toUpperCase() : m.toLowerCase(); });
+            }
+            // Minify: collapse to one line, tidy spaces around punctuation.
+            if (minify) {
+                s = s.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').replace(/\s*;\s*/g, '; ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
+                return restore(s);
+            }
+            s = s.replace(/\s+/g, ' ');
+            // Clause breaks: each clause starts its own line.
+            s = s.replace(/\b(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|LIMIT|OFFSET|LEFT JOIN|RIGHT JOIN|INNER JOIN|FULL JOIN|CROSS JOIN|JOIN|ON|UNION)\b/gi, '\n$1');
+            s = s.replace(/;+/g, ';\n');
+            // Comma lists: split only at parenthesis depth 0, so commas inside
+            // function calls (COUNT(*), CONCAT(a, b)) stay on the same line.
+            if (expand) {
+                let out = '', depth = 0;
+                for (let i = 0; i < s.length; i++) {
+                    const ch = s[i];
+                    if (ch === '(') depth++;
+                    else if (ch === ')') depth = Math.max(0, depth - 1);
+                    out += ch;
+                    if (ch === ',' && depth === 0) out += '\n';
+                }
+                s = out;
+            }
+            // Indent: clause lines and continuation lines get one indent unit.
+            const lines = s.split('\n');
+            const formatted = lines.map(function (line) {
+                line = line.trim();
+                if (!line) return '';
+                if (/^SELECT/i.test(line)) return line;
+                return indent + line;
+            }).join('\n').replace(/\n{2,}/g, '\n').trim();
+            return restore(formatted);
         }
 
         // Function: clearFields
@@ -726,7 +869,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="SQL Formatter Overview">
-        <p class="sp-summary-text">FreeonTools’ SQL Formatter takes a query pasted as one long line and returns it with each clause on its own line. Paste select id, name from users where age &gt; 21 order by name; and FreeonTools’ SQL Formatter returns it broken into five readable lines. It is a small, fast formatter, a poor man sql formatter rather than a full parser: it changes only spacing and line breaks.</p>
+        <p class="sp-summary-text">FreeonTools’ SQL Formatter takes a query pasted as one long line and returns it with each clause on its own line. Paste select id, name from users where age &gt; 21 order by name; and FreeonTools’ SQL Formatter returns it broken into five readable lines. Pick your indent, keyword case and minify in the settings, and FreeonTools’ SQL Formatter keeps commas inside function calls on the same line. It is a small, fast formatter, a poor man sql formatter rather than a full parser: it changes only spacing and line breaks.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -742,15 +885,15 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Columns get their own lines too</h3>
-            <p>Every comma starts a new line, so a long select list becomes one column per line — and commas inside function calls split too.</p>
+            <p>Every top-level comma starts a new line, so a long select list becomes one column per line — but commas inside function calls stay put, so COUNT(*) and CONCAT(a, b) never split across lines.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Only spacing changes</h3>
-            <p>FreeonTools’ SQL Formatter rewrites whitespace and line breaks and nothing else: keywords keep the case you typed, and no semicolon is added or removed.</p>
+            <p>FreeonTools’ SQL Formatter rewrites whitespace and line breaks and nothing else: keywords keep the case you typed unless you pick UPPERCASE or lowercase in the settings, and no semicolon is added or removed.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> No dialect settings</h3>
-            <p>No dialect dropdown, no indentation setting: every query is treated the same way. For dialect-aware formatting, use a full formatter such as the open-source sql-formatter library.</p>
+            <h3><i class="fas fa-cog"></i> Your house style, your settings</h3>
+            <p>Pick a 2-space, 4-space or tab indent, UPPERCASE, lowercase or as-typed keywords, minify to one line, and whether comma lists expand — every query comes out in the same house style. There is no dialect dropdown, so for dialect-aware formatting use a full formatter such as the open-source sql-formatter library.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Catches nothing, hides nothing</h3>
@@ -762,16 +905,42 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Settings reference -->
+    <section class="sp-howto-card" aria-label="SQL Formatter settings reference">
+        <div class="sp-howto-left">
+            <h2>Four Settings, One House Style</h2>
+            <p style="text-align:left">FreeonTools' SQL Formatter keeps the same four settings for every query, so a file formatted today looks like a file formatted next month. The settings change only spacing and keyword case — never the query itself: no column is reordered, no condition is rewritten, and strings and comments are left exactly as typed.</p>
+            <p style="text-align:left">Minify is the one exception to the line breaks: it collapses the whole query to a single line, which is what you want when a query has to fit in a log line or a one-line config value. Turn it off again to get the readable layout back.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>What each setting does</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="SQL Formatter settings">
+                <thead>
+                    <tr><th>Setting</th><th>Options</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Indent</td><td>2 spaces / 4 spaces / Tab</td><td>Width of one indent level</td></tr>
+                    <tr><td>Keyword case</td><td>As typed / UPPERCASE / lowercase</td><td>Re-cases SQL keywords only</td></tr>
+                    <tr><td>Expand comma lists</td><td>On / Off</td><td>One column per line (top level only)</td></tr>
+                    <tr><td>Minify</td><td>On / Off</td><td>Collapse the query to one line</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- How-To + Quick Reference Split Card -->
     <section class="sp-howto-card" aria-label="How to Use SQL Formatter">
         <div class="sp-howto-left">
             <h2>How to Use SQL Formatter</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Paste your SQL into the input box above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Format SQL and read the formatted version in the output box.</span></li>
-                <li><span class="sp-step-num">3</span><span>Check the breaks: each clause starts its own line.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy the result with Copy Output, or clear both boxes and start again.</span></li>
-                <li><span class="sp-step-num">5</span><span>Run the query against your database before you ship it.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick your settings above: indent, keyword case, whether comma lists expand, and minify if you want one line.</span></li>
+                <li><span class="sp-step-num">2</span><span>Paste your SQL into the input box above.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Format SQL and read the formatted version in the output box.</span></li>
+                <li><span class="sp-step-num">4</span><span>Check the breaks: each clause starts its own line, and commas inside function calls stay on one line.</span></li>
+                <li><span class="sp-step-num">5</span><span>Copy the result with Copy Output, or clear both boxes and start again.</span></li>
+                <li><span class="sp-step-num">6</span><span>Run the query against your database before you ship it.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -985,16 +1154,48 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I customize how the SQL code is formatted?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — there are no settings. FreeonTools’ SQL Formatter always uses two-space indents and the same clause breaks, so every query comes out in the same house style. If you need tabs or uppercase keywords, re-case them in your editor.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools’ SQL Formatter has four settings: a 2-space, 4-space or tab indent, UPPERCASE, lowercase or as-typed keywords, minify to one line, and whether comma lists expand — so every query comes out in the same house style. There is no dialect setting: FreeonTools’ SQL Formatter formats any SQL text the same way.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does this work with really long SQL queries?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — any length, including joins and subqueries. One quirk: HAVING does not start its own line — in the live test it stayed on the last GROUP BY line. Building from scratch? Try FreeonTools’ <a href="https://www.freeontools.com/sql-query-builder-simple">SQL query builder</a>, or turn a result set into a spreadsheet with the <a href="https://www.freeontools.com/json-to-csv-converter">JSON to CSV converter</a>.</div>
+            <div class="sp-faq-ans">Yes — any length, including joins and subqueries. HAVING, LIMIT and OFFSET each start their own line, just like SELECT, FROM, WHERE and GROUP BY. Building from scratch? Try FreeonTools’ <a href="https://www.freeontools.com/sql-query-builder-simple">SQL query builder</a>, or turn a result set into a spreadsheet with the <a href="https://www.freeontools.com/json-to-csv-converter">JSON to CSV converter</a>.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools&#x27; SQL Formatter split commas inside COUNT(*) or CONCAT(...)?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools&#x27; SQL Formatter splits only top-level commas: a comma inside parentheses stays on the same line, so COUNT(*) and CONCAT(first, last) never break apart. Turn off Expand comma lists and even top-level commas stay on one line.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does Minify do in FreeonTools&#x27; SQL Formatter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Minify collapses the whole query to a single line — one space between words, no line breaks — which is what you want when a query has to fit in a log line or a one-line config value. Turn it off and click Format SQL again to get the readable layout back.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I make keywords uppercase in FreeonTools&#x27; SQL Formatter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Set Keyword case to UPPERCASE before you click Format SQL. FreeonTools&#x27; SQL Formatter re-cases SQL keywords only — SELECT, FROM, WHERE, GROUP BY and the rest — while strings, comments and your table and column names keep the case you typed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What indent does FreeonTools&#x27; SQL Formatter use?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Two spaces by default. FreeonTools&#x27; SQL Formatter also offers four spaces or a tab in the Indent setting, so the output matches the house style of the editor or codebase you paste it into.</div>
         </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the four settings, the minify mode and the comma-list behaviour follow the options of Poor Man's T-SQL Formatter; every formatted example on this page was produced by FreeonTools' SQL Formatter. FreeonTools' SQL Formatter changes only spacing and keyword case — it does not parse, validate or run your query.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

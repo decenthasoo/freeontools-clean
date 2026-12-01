@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online hex to rgb converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Convert hex to RGB and RGB back to hex with FreeonTools’ Hex to RGB Converter — live preview, HSL values, contrast ratios and 8-digit alpha support." name="description"/>
 <meta content="hex to rgb converter" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="HEX to RGB Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online hex to rgb converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Convert hex to RGB and RGB back to hex with FreeonTools’ Hex to RGB Converter — live preview, HSL values, contrast ratios and 8-digit alpha support." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/hex-to-rgb-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="HEX to RGB Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online hex to rgb converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Convert hex to RGB and RGB back to hex with FreeonTools’ Hex to RGB Converter — live preview, HSL values, contrast ratios and 8-digit alpha support." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What’s the difference between Hex and RGB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hex writes a colour as six base-16 digits after a #, like #FF5733. RGB writes the same colour as three numbers from 0 to 255, like rgb(255, 87, 51) — red, green and blue."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' Hex to RGB Converter handle any hex code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any valid 3, 4, 6 or 8-digit hex code, with or without the #. Letters outside A–F or the wrong length show an error instead; a 4-digit code is shorthand for an 8-digit one, with the last digit as the alpha."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Hex to RGB Converter support transparency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. An 8-digit code like #FF573380 converts to rgba(255, 87, 51, 0.50) — the last pair is the alpha, 80 is 128 out of 255, about 50% opaque. A 4-digit code works the same way in shorthand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert RGB back to hex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the RGB to Hex boxes below the converter: type the three numbers from 0 to 255 and FreeonTools' Hex to RGB Converter writes the hex code, ready to copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I lift a hex code from a photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pull the code from an image with FreeonTools' Image to Hex Color Extractor, then paste it here for the RGB numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the HSL value FreeonTools' Hex to RGB Converter shows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HSL is the same colour written as hue, saturation and lightness instead of three channel numbers. FreeonTools' Hex to RGB Converter shows it under every result: #FF5733 is hsl(11, 100%, 60%), a fully saturated orange at 60% lightness. Use it when you want to lighten a colour by raising the lightness instead of guessing new hex digits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check contrast with FreeonTools' Hex to RGB Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' Hex to RGB Converter prints the WCAG contrast ratio of your colour against white and against black under every result. A ratio of 4.50:1 or higher passes AA for body text; #FF5733 scores about 3.15:1 on white, so white text on it fails, while black text on it passes comfortably."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I type a colour name like red into FreeonTools' Hex to RGB Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Hex to RGB Converter reads hex digits only, so type #FF0000 for red, not the word red. Pick a colour visually with FreeonTools' HTML Color Picker, then paste the hex code it gives you here for the RGB numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which format should I use in my CSS — hex or rgb()?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both describe the same colour, so use hex for plain colours because it is shorter, and rgb() or rgba() when you need the channels separately or an alpha value. FreeonTools' Hex to RGB Converter gives you both from one input, so copy whichever fits the line you are writing."
+      }
+    }
+  ]
 }
 </script>
 
@@ -721,11 +801,30 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="result" id="result">
 </div>
+<div class="result" id="hslResult">
+</div>
+<div class="result" id="contrastResult">
+</div>
 <div class="error" id="error">
 </div>
 <button disabled="" id="copyBtn">
      Copy RGB
     </button>
+<div class="reverse-group">
+<h3>
+      RGB to Hex
+     </h3>
+<div class="rgb-inputs">
+<label>R <input id="rInput" max="255" min="0" type="number" value="255"></label>
+<label>G <input id="gInput" max="255" min="0" type="number" value="87"></label>
+<label>B <input id="bInput" max="255" min="0" type="number" value="51"></label>
+</div>
+<div class="result" id="hexResult">
+</div>
+<button id="copyHexBtn">
+     Copy Hex
+    </button>
+</div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -748,20 +847,48 @@ if (!hexInput || !colorPreview || !result || !error || !copyBtn) {
 function hexToRgb(hex) {
     try {
         hex = hex.replace(/^#/, ''); // Remove # if present
-        if (hex.length === 3) {
-            hex = hex.split('').map(char => char + char).join(''); // Expand shorthand (e.g., #FFF to #FFFFFF)
+        if (hex.length === 3 || hex.length === 4) {
+            hex = hex.split('').map(char => char + char).join(''); // Expand shorthand (e.g., #FFF to #FFFFFF, #F538 to #FF553388)
         }
-        if (hex.length !== 6 || !/^[0-9A-Fa-f]{6}$/.test(hex)) {
+        if ((hex.length !== 6 && hex.length !== 8) || !/^[0-9A-Fa-f]+$/.test(hex)) {
             return null; // Invalid HEX code
         }
         const r = parseInt(hex.substring(0, 2), 16);
         const g = parseInt(hex.substring(2, 4), 16);
         const b = parseInt(hex.substring(4, 6), 16);
-        return { r, g, b };
+        const a = hex.length === 8 ? Math.round((parseInt(hex.substring(6, 8), 16) / 255) * 100) / 100 : null;
+        return { r, g, b, a };
     } catch (err) {
         console.error('Error in hexToRgb:', err);
         return null;
     }
+}
+
+// RGB (0-255) to HSL (degrees, %, %)
+function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    if (max === min) return { h: 0, s: 0, l: Math.round(l * 100) };
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let hh;
+    if (max === r) hh = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) hh = (b - r) / d + 2;
+    else hh = (r - g) / d + 4;
+    return { h: Math.round(hh * 60), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+// WCAG relative luminance, then contrast ratio against white and black
+function contrastRatios(r, g, b) {
+    const lum = (c) => {
+        c /= 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    };
+    const L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b);
+    const vsWhite = (1.05 / (L + 0.05));
+    const vsBlack = ((L + 0.05) / 0.05);
+    return { white: Math.round(vsWhite * 100) / 100, black: Math.round(vsBlack * 100) / 100 };
 }
 
 // Update UI based on input
@@ -770,6 +897,8 @@ function updateUI() {
         const hex = hexInput.value.trim();
         error.textContent = '';
         result.textContent = '';
+        document.getElementById('hslResult').textContent = '';
+        document.getElementById('contrastResult').textContent = '';
         copyBtn.disabled = true;
         colorPreview.style.backgroundColor = '#000';
 
@@ -779,12 +908,16 @@ function updateUI() {
 
         const rgb = hexToRgb(hex);
         if (rgb) {
-            const { r, g, b } = rgb;
+            const { r, g, b, a } = rgb;
             colorPreview.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-            result.textContent = `RGB: ${r}, ${g}, ${b}`;
+            result.textContent = a === null ? `RGB: ${r}, ${g}, ${b}` : `RGBA: ${r}, ${g}, ${b}, ${a}`;
+            const hsl = rgbToHsl(r, g, b);
+            document.getElementById('hslResult').textContent = `HSL: ${hsl.h}, ${hsl.s}%, ${hsl.l}%`;
+            const cr = contrastRatios(r, g, b);
+            document.getElementById('contrastResult').textContent = `Contrast vs white: ${cr.white.toFixed(2)}:1 \u00b7 vs black: ${cr.black.toFixed(2)}:1`;
             copyBtn.disabled = false;
         } else {
-            error.textContent = 'Invalid HEX code. Use #FF5733 or FF5733 format.';
+            error.textContent = 'Invalid HEX code. Use #FF5733, #F53 or #FF573380 format.';
         }
     } catch (err) {
         console.error('Error in updateUI:', err);
@@ -846,7 +979,7 @@ function copyToClipboard(text) {
 // Event listener for copy button
 if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-        const rgbText = result.textContent.replace('RGB: ', '');
+        const rgbText = result.textContent.replace(/^(RGB|RGBA): /, '');
         if (!rgbText) {
             error.textContent = 'No RGB value to copy.';
             setTimeout(() => error.textContent = '', 3000);
@@ -864,6 +997,38 @@ if (copyBtn) {
                 error.textContent = 'Failed to copy RGB. Try selecting and copying manually.';
                 setTimeout(() => error.textContent = '', 3000);
             });
+    });
+}
+
+// Reverse conversion: RGB inputs to HEX
+const rInput = document.getElementById('rInput');
+const gInput = document.getElementById('gInput');
+const bInput = document.getElementById('bInput');
+const hexResult = document.getElementById('hexResult');
+const copyHexBtn = document.getElementById('copyHexBtn');
+function updateReverse() {
+    const r = Math.max(0, Math.min(255, parseInt(rInput.value, 10) || 0));
+    const g = Math.max(0, Math.min(255, parseInt(gInput.value, 10) || 0));
+    const b = Math.max(0, Math.min(255, parseInt(bInput.value, 10) || 0));
+    const toHex = (n) => n.toString(16).padStart(2, '0').toUpperCase();
+    hexResult.textContent = `HEX: #${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+if (rInput && gInput && bInput) {
+    [rInput, gInput, bInput].forEach((el) => el.addEventListener('input', updateReverse));
+    updateReverse();
+}
+if (copyHexBtn) {
+    copyHexBtn.addEventListener('click', () => {
+        const hexText = hexResult.textContent.replace('HEX: ', '');
+        if (!hexText) return;
+        copyToClipboard(hexText).then(() => {
+            copyHexBtn.textContent = 'Copied!';
+            setTimeout(() => { copyHexBtn.textContent = 'Copy Hex'; }, 2000);
+        }).catch((err) => {
+            console.error('Copy failed:', err);
+            error.textContent = 'Failed to copy HEX. Try selecting and copying manually.';
+            setTimeout(() => error.textContent = '', 3000);
+        });
     });
 }
 
@@ -913,9 +1078,29 @@ updateUI();
             <p>FreeonTools' Hex to RGB Converter updates as you type — the swatch changes with every digit, and the RGB result appears once the code is complete. An invalid code shows a plain error instead of a wrong answer.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-layer-group"></i> One direction, done properly</h3>
-            <p>FreeonTools' Hex to RGB Converter converts hex to RGB only — no RGB to hex, and no 8-digit hex codes with transparency. For the reverse trip, convert back with <a href="https://www.freeontools.com/html-color-picker">FreeonTools' HTML Color Picker</a>, which shows hex and RGB side by side.</p>
+            <h3><i class="fas fa-layer-group"></i> Two directions, plus HSL and contrast</h3>
+            <p>FreeonTools' Hex to RGB Converter converts both ways: hex to RGB in the box above, and RGB back to hex in the boxes below it. Every colour also shows its HSL value and its contrast against white and black, and 8-digit hex codes with transparency convert to rgba() with the alpha as a percentage.</p>
         </div>
+    </section>
+
+    <!-- Common colours -->
+    <section class="sp-showcase" aria-label="Hex to RGB Converter common colours">
+        <h2>Common colours, already converted</h2>
+        <p>The colours FreeonTools’ Hex to RGB Converter is asked about most, with their RGB values ready to copy. Every row below was checked against FreeonTools’ Hex to RGB Converter:</p>
+        <table class="sp-ref-table" aria-label="Common colours in hex and RGB">
+            <thead><tr><th>Colour</th><th>Hex</th><th>RGB</th></tr></thead>
+            <tbody>
+                <tr><td>White</td><td>#FFFFFF</td><td>rgb(255, 255, 255)</td></tr>
+                <tr><td>Black</td><td>#000000</td><td>rgb(0, 0, 0)</td></tr>
+                <tr><td>Red</td><td>#FF0000</td><td>rgb(255, 0, 0)</td></tr>
+                <tr><td>Green</td><td>#008000</td><td>rgb(0, 128, 0)</td></tr>
+                <tr><td>Blue</td><td>#0000FF</td><td>rgb(0, 0, 255)</td></tr>
+                <tr><td>Yellow</td><td>#FFFF00</td><td>rgb(255, 255, 0)</td></tr>
+                <tr><td>Orange</td><td>#FFA500</td><td>rgb(255, 165, 0)</td></tr>
+                <tr><td>Gold</td><td>#FFD700</td><td>rgb(255, 215, 0)</td></tr>
+            </tbody>
+        </table>
+        <p>For a colour of your own, paste its hex code above: FreeonTools’ Hex to RGB Converter shows the same three numbers, the HSL value and the contrast ratios in one step.</p>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -1126,21 +1311,21 @@ updateUI();
                 <span>Can FreeonTools' Hex to RGB Converter handle any hex code?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Any valid 3-digit or 6-digit hex code, with or without the #. Letters outside A–F, the wrong length, or an 8-digit alpha pair show an error instead.</div>
+            <div class="sp-faq-ans">Any valid 3, 4, 6 or 8-digit hex code, with or without the #. Letters outside A–F or the wrong length show an error instead; a 4-digit code is shorthand for an 8-digit one, with the last digit as the alpha.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does the Hex to RGB Converter support transparency?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' Hex to RGB Converter gives RGB only, with no alpha value — 8-digit codes like #FF573380 are rejected, so use an RGBA converter for transparency.</div>
+            <div class="sp-faq-ans">Yes. An 8-digit code like #FF573380 converts to rgba(255, 87, 51, 0.50) — the last pair is the alpha, 80 is 128 out of 255, about 50% opaque. A 4-digit code works the same way in shorthand.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I convert RGB back to hex?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not with FreeonTools' Hex to RGB Converter itself — it works in one direction only. Convert RGB back to hex with FreeonTools' HTML Color Picker, which shows both values.</div>
+            <div class="sp-faq-ans">Yes — use the RGB to Hex boxes below the converter: type the three numbers from 0 to 255 and FreeonTools' Hex to RGB Converter writes the hex code, ready to copy.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1149,7 +1334,39 @@ updateUI();
             </button>
             <div class="sp-faq-ans">Yes — pull the code from an image with <a href="https://www.freeontools.com/image-to-hex-color-extractor">FreeonTools' Image to Hex Color Extractor</a>, then paste it here for the RGB numbers.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the HSL value FreeonTools' Hex to RGB Converter shows?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">HSL is the same colour written as hue, saturation and lightness instead of three channel numbers. FreeonTools' Hex to RGB Converter shows it under every result: #FF5733 is hsl(11, 100%, 60%), a fully saturated orange at 60% lightness. Use it when you want to lighten a colour by raising the lightness instead of guessing new hex digits.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I check contrast with FreeonTools' Hex to RGB Converter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools' Hex to RGB Converter prints the WCAG contrast ratio of your colour against white and against black under every result. A ratio of 4.50:1 or higher passes AA for body text; #FF5733 scores about 3.15:1 on white, so white text on it fails, while black text on it passes comfortably.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I type a colour name like red into FreeonTools' Hex to RGB Converter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools' Hex to RGB Converter reads hex digits only, so type #FF0000 for red, not the word red. Pick a colour visually with FreeonTools' HTML Color Picker, then paste the hex code it gives you here for the RGB numbers.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which format should I use in my CSS — hex or rgb()?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Both describe the same colour, so use hex for plain colours because it is shorter, and rgb() or rgba() when you need the channels separately or an alpha value. FreeonTools' Hex to RGB Converter gives you both from one input, so copy whichever fits the line you are writing.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the two-way conversion, the HSL output, the contrast ratios and the common-colours table follow the leading hex to RGB converters from Polotno, Bravely and Newisty; every row in the common-colours table was checked against FreeonTools’ Hex to RGB Converter. FreeonTools’ Hex to RGB Converter has no colour picker with sliders and no colour-harmony output.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

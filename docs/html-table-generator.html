@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online html table generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build HTML tables online with FreeonTools’ HTML Table Generator — editable cells, spreadsheet import, captions, striped rows and copy-ready code." name="description"/>
 <meta content="html table generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="HTML Table Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online html table generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build HTML tables online with FreeonTools’ HTML Table Generator — editable cells, spreadsheet import, captions, striped rows and copy-ready code." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/html-table-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="HTML Table Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online html table generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build HTML tables online with FreeonTools’ HTML Table Generator — editable cells, spreadsheet import, captions, striped rows and copy-ready code." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I add a table header with FreeonTools' table generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick Table Header before you click Generate Table and the first row becomes header cells with an orange background. Untick it and the table has data rows only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I style the table's colours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The border width — 1px, 2px or none — plus a striped-rows option that shades every second data row. Header cells get an orange background and data cells a light grey one, so change the colours by editing the inline styles in the copied code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I build a table from a CSV file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste cells copied from Excel or Google Sheets, or comma-separated values, into the spreadsheet box and click Import Table — FreeonTools' table generator sizes the grid to your data and fills the cells. The first pasted row becomes the header while Table Header is ticked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the generated table responsive on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Partly. FreeonTools' table generator sets the table width to 100%, so it fills its container, but wide tables still scroll sideways on a phone. Wrap the table in a container with overflow-x: auto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the table code on any website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The output is plain HTML with inline styles, so it works in any page, blog or email template. Paste it into FreeonTools' HTML Previewer first to see the finished table before it goes live."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit a cell after FreeonTools' table generator builds the table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click any cell in the preview of FreeonTools' table generator and type — the code underneath updates as you type, and resizing the table keeps the text you entered. Only brand-new cells get placeholder text again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' table generator use thead and tbody?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When Table Header is ticked, FreeonTools' table generator puts the header row in a thead with th cells and the data rows in a tbody. Untick it and every row goes into the tbody as td cells, which suits a simple table without column labels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the table as a file with FreeonTools' table generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — click Download HTML and FreeonTools' table generator saves the finished markup as table.html, the same code shown in the Generated HTML Code box. Copy HTML Code puts the same markup on your clipboard instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a caption and when should I add one in FreeonTools' table generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A caption is the table's title, shown above it: type one in the Caption box and FreeonTools' table generator writes a caption element as the first child of the table. Add one whenever the table needs a name — Monthly sales, for example — because screen readers announce it before the data."
+      }
+    }
+  ]
 }
 </script>
 
@@ -793,11 +873,35 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <input checked="" id="header" type="checkbox"/>
 </div>
+<div class="input-group">
+<label for="caption">
+      Caption (optional):
+     </label>
+<input id="caption" placeholder="e.g. Monthly sales" type="text"/>
+</div>
+<div class="input-group">
+<label for="striped">
+      Striped rows:
+     </label>
+<input id="striped" type="checkbox"/>
+</div>
+<div class="input-group">
+<label for="csvInput">
+      Paste a spreadsheet (CSV or tab-separated):
+     </label>
+<textarea id="csvInput" placeholder="Name, Role, City" rows="3"></textarea>
+</div>
+<button onclick="importCSV()">
+     Import Table
+    </button>
 <button onclick="generateTable()">
      Generate Table
     </button>
 <button onclick="copyCode()">
      Copy HTML Code
+    </button>
+<button onclick="downloadHTML()">
+     Download HTML
     </button>
 </div>
 <div class="preview">
@@ -819,56 +923,141 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
+        // Cell text, kept across regenerations so edits survive a resize
+        let cellData = [];
+        let lastTableHTML = '';
+
+        // Function: escapeHTML
+        function escapeHTML(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Function: defaultCell
+        function defaultCell(i, j, header) {
+            if (header && i === 0) return 'Header ' + (j + 1);
+            return 'Cell ' + (i + 1) + '-' + (j + 1);
+        }
+
+        // Function: buildTableHTML
+        function buildTableHTML(rows, cols, border, header, caption, striped, editable) {
+            const b = border + 'px solid #ddd';
+            let t = `<table style="width: 100%; border-collapse: collapse; border: ${b};">`;
+            if (caption) t += `<caption style="caption-side: top; text-align: left; font-weight: bold; padding: 8px 0;">${escapeHTML(caption)}</caption>`;
+            const cellAttr = (i, j) => editable ? ` contenteditable="true" data-row="${i}" data-col="${j}"` : '';
+            const headRow = (i) => {
+                let r = '<tr>';
+                for (let j = 0; j < cols; j++) {
+                    r += `<th${cellAttr(i, j)} style="border: ${b}; padding: 10px; background-color: #f28c38; color: #fff;">${escapeHTML(cellData[i][j])}</th>`;
+                }
+                return r + '</tr>';
+            };
+            const dataRow = (i, di) => {
+                const bg = (striped && di % 2 === 1) ? '#ffffff' : '#fafafa';
+                let r = '<tr>';
+                for (let j = 0; j < cols; j++) {
+                    r += `<td${cellAttr(i, j)} style="border: ${b}; padding: 10px; background-color: ${bg};">${escapeHTML(cellData[i][j])}</td>`;
+                }
+                return r + '</tr>';
+            };
+            if (header) {
+                t += '<thead>' + headRow(0) + '</thead><tbody>';
+                for (let i = 1; i < rows; i++) t += dataRow(i, i - 1);
+                t += '</tbody>';
+            } else {
+                t += '<tbody>';
+                for (let i = 0; i < rows; i++) t += dataRow(i, i);
+                t += '</tbody>';
+            }
+            return t + '</table>';
+        }
+
+        // Function: syncCellData
+        function syncCellData(rows, cols, header) {
+            const next = [];
+            for (let i = 0; i < rows; i++) {
+                next.push([]);
+                for (let j = 0; j < cols; j++) {
+                    next[i].push((cellData[i] && cellData[i][j] !== undefined && cellData[i][j] !== null) ? cellData[i][j] : defaultCell(i, j, header));
+                }
+            }
+            cellData = next;
+        }
+
+        // Function: renderCodeOnly
+        function renderCodeOnly() {
+            const rows = parseInt(document.getElementById('rows').value) || 3;
+            const cols = parseInt(document.getElementById('cols').value) || 3;
+            const border = document.getElementById('border').value;
+            const header = document.getElementById('header').checked;
+            const caption = document.getElementById('caption').value.trim();
+            const striped = document.getElementById('striped').checked;
+            lastTableHTML = buildTableHTML(rows, cols, border, header, caption, striped, false);
+            document.getElementById('html-code').textContent = lastTableHTML;
+        }
+
         // Function: generateTable
    function generateTable() {
         // DOM element manipulation
-            const rows = parseInt(document.getElementById('rows').value) || 3;
+            const rows = Math.max(1, Math.min(50, parseInt(document.getElementById('rows').value) || 3));
         // DOM element manipulation
-            const cols = parseInt(document.getElementById('cols').value) || 3;
+            const cols = Math.max(1, Math.min(15, parseInt(document.getElementById('cols').value) || 3));
         // DOM element manipulation
             const border = document.getElementById('border').value;
         // DOM element manipulation
             const header = document.getElementById('header').checked;
-
-            let tableHTML = `<table style="width: 100%; border-collapse: collapse; border: ${border}px solid #ddd;">`;
-
-            if (header) {
-                tableHTML += '<tr>';
-                for (let j = 1; j <= cols; j++) {
-                    tableHTML += `<th style="border: ${border}px solid #ddd; padding: 10px; background-color: #f28c38; color: #fff;">Header ${j}</th>`;
-                }
-                tableHTML += '</tr>';
-            }
-
-            for (let i = 1; i <= rows; i++) {
-                tableHTML += '<tr>';
-                for (let j = 1; j <= cols; j++) {
-                    tableHTML += `<td style="border: ${border}px solid #ddd; padding: 10px; background-color: #fafafa;">Cell ${i}-${j}</td>`;
-                }
-                tableHTML += '</tr>';
-            }
-
-            tableHTML += '</table>';
-
+            const caption = document.getElementById('caption').value.trim();
+            const striped = document.getElementById('striped').checked;
+            syncCellData(rows, cols, header);
         // DOM element manipulation
-            document.getElementById('table-preview').innerHTML = tableHTML;
+            document.getElementById('table-preview').innerHTML = buildTableHTML(rows, cols, border, header, caption, striped, true);
+            renderCodeOnly();
+        }
 
-            const escapedHTML = tableHTML.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        // DOM element manipulation
-            document.getElementById('html-code').innerHTML = escapedHTML;
+        // Function: importCSV
+        function importCSV() {
+            const text = document.getElementById('csvInput').value.trim();
+            if (!text) { alert('Paste spreadsheet data first.'); return; }
+            const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+            const parsed = lines.map(l => (l.includes('\t') ? l.split('\t') : l.split(',')).map(c => c.trim().replace(/^"|"$/g, '')));
+            const cols = Math.max.apply(null, parsed.map(r => r.length));
+            const rows = parsed.length;
+            document.getElementById('rows').value = rows;
+            document.getElementById('cols').value = cols;
+            cellData = parsed.map(r => { while (r.length < cols) r.push(''); return r; });
+            generateTable();
         }
 
         // Function: copyCode
         function copyCode() {
-        // DOM element manipulation
-            const code = document.getElementById('table-preview').innerHTML;
+            const code = lastTableHTML || document.getElementById('table-preview').innerHTML;
             navigator.clipboard.writeText(code).then(() => {
                 alert('HTML code copied to clipboard!');
             });
         }
 
+        // Function: downloadHTML
+        function downloadHTML() {
+            if (!lastTableHTML) generateTable();
+            const blob = new Blob([lastTableHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'table.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Cell edits in the preview update the code without rebuilding the preview
+        document.getElementById('table-preview').addEventListener('input', (e) => {
+            const cell = e.target.closest('[data-row]');
+            if (!cell) return;
+            const i = parseInt(cell.dataset.row, 10), j = parseInt(cell.dataset.col, 10);
+            if (cellData[i]) cellData[i][j] = cell.textContent;
+            renderCodeOnly();
+        });
+
         window.onload = generateTable;
-  </script>
+    </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
     
@@ -876,7 +1065,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="HTML Table Generator Overview">
-        <p class="sp-summary-text">FreeonTools' HTML Table Generator turns a size into a finished table. Pick the rows and columns, choose a border, switch the header row on or off, and FreeonTools' table generator builds the markup with a live preview beside it.</p>
+        <p class="sp-summary-text">FreeonTools' HTML Table Generator turns a size into a finished table. Pick the rows and columns, choose a border, switch the header row on or off, type into the cells or paste a spreadsheet, and FreeonTools' table generator builds the markup with a live preview beside it.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -904,12 +1093,20 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Copy-ready HTML</h3>
-            <p>Click Copy HTML Code and the finished markup lands on your clipboard — a table tag with inline styles, ready to paste anywhere. Then check how it renders with FreeonTools' <a href="https://www.freeontools.com/html-previewer">HTML Previewer</a> before you publish.</p>
+            <p>Click Copy HTML Code and the finished markup lands on your clipboard — a table tag with inline styles, ready to paste anywhere. Download HTML saves the same markup as table.html. Then check how it renders with FreeonTools' <a href="https://www.freeontools.com/html-previewer">HTML Previewer</a> before you publish.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Know what it does not do</h3>
-            <p>FreeonTools' table generator fills cells with placeholders such as Cell 1-1, and it has no cell editing, no CSV import and no merged cells. Type your own text into the copied code.</p>
+            <p>FreeonTools' table generator fills cells with placeholders such as Cell 1-1 — click any cell in the preview and type your own text, or paste a spreadsheet and import it. It has no merged cells: every cell stays its own rectangle.</p>
         </div>
+    </section>
+
+    <!-- Editable cells and spreadsheet import -->
+    <section class="sp-showcase" aria-label="HTML Table Generator editable cells and import">
+        <h2>Type straight into the cells, or paste a spreadsheet</h2>
+        <p>Every cell in the preview of FreeonTools’ HTML Table Generator is editable: click a cell, type your text, and the code underneath updates at once — there is no need to edit the copied markup by hand. Resize the table afterwards and FreeonTools’ HTML Table Generator keeps the text you typed, filling only the new cells with placeholders.</p>
+        <p>For a table that already exists, copy the cells from Excel or Google Sheets and paste them into the spreadsheet box, then click Import Table. FreeonTools’ HTML Table Generator reads tab-separated and comma-separated values, sizes the grid to your data, and makes the first pasted row the header while Table Header is ticked. Imports are capped at 50 rows by 15 columns. Characters like &lt; and &gt; in your cells are escaped automatically, so text such as 5 &lt; 6 cannot break the markup — to encode a whole block by hand, use FreeonTools’ <a href="https://www.freeontools.com/html-encoder-decoder">HTML Encoder Decoder</a>.</p>
+        <p>The markup FreeonTools’ HTML Table Generator writes is semantic: the header row sits in a &lt;thead&gt; with &lt;th&gt; cells and the data rows in a &lt;tbody&gt;, so screen readers announce the column names. Add a caption to give the table a title, tick Striped rows to shade every second data row, and the styling stays inline, so the table looks the same wherever you paste it.</p>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -1120,14 +1317,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I style the table's colours?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Only the border width — 1px, 2px or none. Header cells get an orange background and data cells a light grey one, so change the colours by editing the inline styles in the copied code.</div>
+            <div class="sp-faq-ans">The border width — 1px, 2px or none — plus a striped-rows option that shades every second data row. Header cells get an orange background and data cells a light grey one, so change the colours by editing the inline styles in the copied code.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I build a table from a CSV file?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' table generator has no file upload or CSV import — you set the size and FreeonTools' table generator builds an empty table. Paste spreadsheet values into the copied code as cell text instead.</div>
+            <div class="sp-faq-ans">Yes. Paste cells copied from Excel or Google Sheets, or comma-separated values, into the spreadsheet box and click Import Table — FreeonTools' table generator sizes the grid to your data and fills the cells. The first pasted row becomes the header while Table Header is ticked.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1143,7 +1340,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. The output is plain HTML with inline styles, so it works in any page, blog or email template. Paste it into FreeonTools' <a href="https://www.freeontools.com/html-previewer">HTML Previewer</a> first to see the finished table before it goes live.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I edit a cell after FreeonTools' table generator builds the table?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click any cell in the preview of FreeonTools' table generator and type — the code underneath updates as you type, and resizing the table keeps the text you entered. Only brand-new cells get placeholder text again.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools' table generator use thead and tbody?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. When Table Header is ticked, FreeonTools' table generator puts the header row in a thead with th cells and the data rows in a tbody. Untick it and every row goes into the tbody as td cells, which suits a simple table without column labels.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the table as a file with FreeonTools' table generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — click Download HTML and FreeonTools' table generator saves the finished markup as table.html, the same code shown in the Generated HTML Code box. Copy HTML Code puts the same markup on your clipboard instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a caption and when should I add one in FreeonTools' table generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A caption is the table's title, shown above it: type one in the Caption box and FreeonTools' table generator writes a caption element as the first child of the table. Add one whenever the table needs a name — Monthly sales, for example — because screen readers announce it before the data.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the editable cells, the spreadsheet import, the striped-rows option, the caption field and the thead/tbody markup follow the leading table generators from html-css-js.com, ToolDeon and MadeGoodDesigns; the import and editing behaviour on this page was checked against FreeonTools’ HTML Table Generator. FreeonTools’ HTML Table Generator has no merged cells, no first-column headers and no ready-made visual styles.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

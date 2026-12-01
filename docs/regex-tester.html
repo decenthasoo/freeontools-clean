@@ -14,7 +14,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online regex expression tester. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Test regular expressions online free with FreeonTools’ Regex Tester — live highlighting, groups, flags, common patterns and find and replace, no signup." name="description"/>
 <meta content="regex expression tester, online regex tester, java regex tester, perl regex tester, regex pattern tester, regex tester for java" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Regex Expression Tester — Free Online Tool | FreeonTools" property="og:title"/>
@@ -734,6 +734,24 @@ gtag('config', 'G-0JHCW4E0ET');
 <input id="flag-m" type="checkbox"/>
       Multiline (m)
      </label>
+<label>
+<input id="flag-s" type="checkbox"/>
+      Dot matches newlines (s)
+     </label>
+<label>
+<input id="flag-u" type="checkbox"/>
+      Unicode (u)
+     </label>
+</div>
+<div class="common-patterns">
+<span class="cp-label">Common patterns:</span>
+<button type="button" onclick="loadPattern('email')">Email</button>
+<button type="button" onclick="loadPattern('url')">URL</button>
+<button type="button" onclick="loadPattern('ipv4')">IPv4</button>
+<button type="button" onclick="loadPattern('phone')">Phone</button>
+<button type="button" onclick="loadPattern('date')">Date</button>
+<button type="button" onclick="loadPattern('username')">Username</button>
+<button type="button" onclick="loadSampleText()">Load sample text</button>
 </div>
 <button onclick="testRegex()">
      Test Regex
@@ -741,55 +759,177 @@ gtag('config', 'G-0JHCW4E0ET');
 <button class="copy-button" onclick="copyResults()">
      Copy Results
     </button>
+<div class="highlight-box" aria-label="Matches highlighted in the test text">
+<div class="highlight-label">Matches highlighted</div>
+<div class="highlight-preview" id="highlightPreview">Type a pattern and paste test text to see matches highlighted here.</div>
+</div>
 <div class="results" id="results">
+</div>
+<div class="replace-box">
+<div class="input-group">
+<label for="replacement">
+      Replacement (use $1, $&lt;name&gt; or $&amp; for the whole match)
+     </label>
+<input autocomplete="off" id="replacement" placeholder="Replacement text, e.g. [$1]" type="text"/>
+</div>
+<div class="highlight-label">Replaced text</div>
+<div class="highlight-preview" id="replacePreview">The replaced text appears here as you type.</div>
+<button type="button" class="copy-button" onclick="copyReplace()">Copy Replaced Text</button>
 </div>
 </div>
 </div>
 <!-- Informational content container -->
 
 <script>
+        // Gap-fill styles (1 Dec 2026)
+        (function () {
+            var css = '.common-patterns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}'
+            + '.common-patterns button{background:#fff7ed;border:1px solid #f28c38;color:#9a3412;border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer;font-size:14px}'
+            + '.common-patterns button:hover{background:#f28c38;color:#fff}'
+            + '.cp-label{font-weight:600;font-size:14px}'
+            + '.highlight-box{margin-top:16px}'
+            + '.highlight-label{font-weight:600;margin-bottom:6px}'
+            + '.highlight-preview{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px;min-height:60px;font-size:15px;line-height:1.6}'
+            + '.highlight-preview mark{background:#fde68a;color:#111;padding:0 1px;border-radius:3px}'
+            + '.replace-box{margin-top:16px}'
+            + '.replace-box input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}'
+            + '.results table{width:100%;border-collapse:collapse}'
+            + '.results th,.results td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word}'
+            + '.results .error{color:#d32f2f;font-weight:600}'
+            + '.api-try-table{width:100%;border-collapse:collapse;margin:12px 0}'
+            + '.api-try-table th,.api-try-table td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;font-size:14px;vertical-align:top}'
+            + '.api-try-table code{word-break:break-all}';
+            var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+        })();
+
         // Function: testRegex
+   function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        const COMMON_PATTERNS = {
+            email: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}',
+            url: 'https?://[^\\s/$.?#].[^\\s]*',
+            ipv4: '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b',
+            phone: '(\\+\\d{1,2}\\s)?\\(?\\d{3}\\)?[\\s.-]\\d{3}[\\s.-]\\d{4}',
+            date: '\\d{4}-\\d{2}-\\d{2}',
+            username: '@[A-Za-z0-9_]+'
+        };
+
+        const SAMPLE_TEXT = 'Hi alice@example.com, see https://docs.example.com/api/v1/users?id=42 for the details.\nOur office moved to 203.0.113.10 on 2026-08-15. Call +1 (415) 555-0123 anytime.\nFollow @dev_alice on the platform for updates.';
+
+        function loadPattern(name) {
+            document.getElementById('regex').value = COMMON_PATTERNS[name];
+            const g = document.getElementById('flag-g');
+            if (!g.checked) { g.checked = true; }
+            if (!document.getElementById('test-string').value) {
+                document.getElementById('test-string').value = SAMPLE_TEXT;
+            }
+            testRegex();
+        }
+
+        function loadSampleText() {
+            document.getElementById('test-string').value = SAMPLE_TEXT;
+            testRegex();
+        }
+
    function testRegex() {
-        // DOM element manipulation
             const regexInput = document.getElementById('regex').value;
-        // DOM element manipulation
             const testString = document.getElementById('test-string').value;
-        // DOM element manipulation
             const flagI = document.getElementById('flag-i').checked;
-        // DOM element manipulation
             const flagG = document.getElementById('flag-g').checked;
-        // DOM element manipulation
             const flagM = document.getElementById('flag-m').checked;
-        // DOM element manipulation
+            const flagS = document.getElementById('flag-s').checked;
+            const flagU = document.getElementById('flag-u').checked;
             const resultsDiv = document.getElementById('results');
+            const highlightDiv = document.getElementById('highlightPreview');
+            const replaceDiv = document.getElementById('replacePreview');
+            const replacement = document.getElementById('replacement').value;
 
             let flags = '';
             if (flagI) flags += 'i';
             if (flagG) flags += 'g';
             if (flagM) flags += 'm';
+            if (flagS) flags += 's';
+            if (flagU) flags += 'u';
+
+            if (!regexInput) {
+                resultsDiv.innerHTML = '<p>Type a pattern above to see matches.</p>';
+                highlightDiv.textContent = 'Type a pattern and paste test text to see matches highlighted here.';
+                replaceDiv.textContent = 'The replaced text appears here as you type.';
+                return;
+            }
+            if (!testString) {
+                resultsDiv.innerHTML = '<p>Paste test text above to see matches.</p>';
+                highlightDiv.textContent = 'Paste test text to see matches highlighted here.';
+                replaceDiv.textContent = 'The replaced text appears here as you type.';
+                return;
+            }
 
             try {
                 const regex = new RegExp(regexInput, flags);
-                const matches = testString.match(regex);
-                let output = '';
+                const matches = [];
+                let m;
+                regex.lastIndex = 0;
+                let guard = 0;
+                while ((m = regex.exec(testString)) !== null && guard < 1000) {
+                    guard++;
+                    matches.push({ text: m[0], index: m.index, groups: m.slice(1), named: m.groups || null });
+                    if (m[0] === '') { regex.lastIndex++; }
+                    if (!flagG) { break; }
+                }
+                const capped = guard >= 1000;
 
-                if (matches) {
-                    output += '<h3>Matches Found</h3>';
+                // Highlighted preview
+                let html = '';
+                let last = 0;
+                matches.forEach(function (mm) {
+                    if (mm.text === '') { return; }
+                    html += escapeHtml(testString.slice(last, mm.index));
+                    html += '<mark>' + escapeHtml(mm.text) + '</mark>';
+                    last = mm.index + mm.text.length;
+                });
+                html += escapeHtml(testString.slice(last));
+                highlightDiv.innerHTML = html || escapeHtml(testString);
+
+                // Replacement preview (same flags: without g only the first is replaced)
+                try {
+                    const repRe = new RegExp(regexInput, flags);
+                    replaceDiv.textContent = testString.replace(repRe, replacement);
+                } catch (e2) {
+                    replaceDiv.textContent = 'Replacement failed: ' + e2.message;
+                }
+
+                let output = '';
+                if (matches.length) {
+                    output += '<h3>' + matches.length + (matches.length === 1 ? ' Match Found' : ' Matches Found') + (capped ? ' (first 1,000 shown)' : '') + '</h3>';
                     output += '<table>';
-                    output += '<tr><th>Match</th><th>Groups</th></tr>';
-                    matches.forEach((match, index) => {
-                        const groups = testString.match(regex)?.groups || [];
-                        output += `<tr><td>${match}</td><td>${JSON.stringify(groups)}</td></tr>`;
+                    output += '<tr><th>#</th><th>Match</th><th>Position</th><th>Groups</th></tr>';
+                    matches.forEach(function (mm, idx) {
+                        const numbered = mm.groups.length ? JSON.stringify(mm.groups) : '\u2014';
+                        const named = mm.named ? JSON.stringify(mm.named) : '';
+                        const groupsCell = named ? numbered + '<br>' + named : numbered;
+                        output += '<tr><td>' + (idx + 1) + '</td><td>' + escapeHtml(mm.text) + '</td><td>' + mm.index + '\u2013' + (mm.index + mm.text.length) + '</td><td>' + groupsCell + '</td></tr>';
                     });
                     output += '</table>';
                 } else {
                     output = '<p>No matches found.</p>';
                 }
-
                 resultsDiv.innerHTML = output;
             } catch (e) {
-                resultsDiv.innerHTML = `<p class="error">Error: ${e.message}</p>`;
+                resultsDiv.innerHTML = '<p class="error">Error: ' + escapeHtml(e.message) + '</p>';
+                highlightDiv.textContent = 'Fix the pattern to see matches highlighted here.';
+                replaceDiv.textContent = 'The replaced text appears here as you type.';
             }
+        }
+
+        function copyReplace() {
+            const text = document.getElementById('replacePreview').innerText;
+            navigator.clipboard.writeText(text).then(function () {
+                alert('Replaced text copied to clipboard!');
+            }).catch(function () {
+                alert('Failed to copy replaced text.');
+            });
         }
 
         // Function: copyResults
@@ -814,6 +954,12 @@ gtag('config', 'G-0JHCW4E0ET');
         document.getElementById('flag-g').addEventListener('change', testRegex);
         // Event listener for user interactions
         document.getElementById('flag-m').addEventListener('change', testRegex);
+        // Event listener for user interactions
+        document.getElementById('flag-s').addEventListener('change', testRegex);
+        // Event listener for user interactions
+        document.getElementById('flag-u').addEventListener('change', testRegex);
+        // Event listener for user interactions
+        document.getElementById('replacement').addEventListener('input', testRegex);
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -822,7 +968,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Regex Tester Overview">
-        <p class="sp-summary-text">FreeonTools’ Regex Tester runs your pattern against the text you paste and lists every match in a table, live, as you type. Type a pattern such as [a-z]+, paste a paragraph, and FreeonTools’ Regex Tester shows what the browser’s own JavaScript regex engine finds — the same engine your code runs in. It is a regex expression tester for the moment before you commit.</p>
+        <p class="sp-summary-text">FreeonTools’ Regex Tester runs your pattern against the text you paste and highlights every match in place, live, as you type. Type a pattern such as [a-z]+, paste a paragraph, and FreeonTools’ Regex Tester shows what the browser’s own JavaScript regex engine finds — the same engine your code runs in — with each match’s position and capture groups in a table, common patterns to start from, and a replacement box to test find-and-replace.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -834,15 +980,15 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Regex Tester Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Live matches as you type</h3>
-            <p>FreeonTools’ Regex Tester tests on every keystroke — no run button. Change one character and the table updates at once.</p>
+            <p>FreeonTools’ Regex Tester tests on every keystroke — no run button. Change one character and the highlights, the table and the replacement preview update at once. Short on time? Load a common pattern — Email, URL, IPv4, Phone, Date or Username — with one click.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A match table with groups</h3>
-            <p>Every match appears in a table with a Groups column. Named groups such as (?&lt;year&gt;\d{4}) show their captures as JSON when the g flag is off — the live test read 2026-11-26 as {&quot;year&quot;:&quot;2026&quot;,&quot;month&quot;:&quot;11&quot;,&quot;day&quot;:&quot;26&quot;}.</p>
+            <p>Every match appears in a table with its position and a Groups column. Named groups such as (?&lt;year&gt;\d{4}) show their captures as JSON, with the g flag on or off — the live test read 2026-11-26 as {&quot;year&quot;:&quot;2026&quot;,&quot;month&quot;:&quot;11&quot;,&quot;day&quot;:&quot;26&quot;}. Matches are also highlighted in the text itself, so you see exactly where each one sits.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Three flags: i, g, and m</h3>
-            <p>Tick i to ignore case, g to find every match, and m to make ^ and $ match each line start and end. There is no s, u, or y flag.</p>
+            <p>Tick i to ignore case, g to find every match, m to make ^ and $ match each line start and end, s to let . match newlines, and u for full Unicode matching. There is no y (sticky) flag.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Real JavaScript regex</h3>
@@ -865,8 +1011,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type your pattern into the Regular Expression box — no slashes around it.</span></li>
                 <li><span class="sp-step-num">2</span><span>Paste the text to test into the Test String box.</span></li>
-                <li><span class="sp-step-num">3</span><span>Tick i, g, or m, and watch the table update live.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy the results, then paste the finished pattern into your code.</span></li>
+                <li><span class="sp-step-num">3</span><span>Tick i, g, m, s or u, or load a common pattern with one click, and watch the highlights and the table update live.</span></li>
+                <li><span class="sp-step-num">4</span><span>Type a replacement to test find-and-replace with $1, $&lt;name&gt; or $&amp;, then copy the results and paste the finished pattern into your code.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1051,6 +1197,111 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Regex cheatsheet (gap fill, 1 Dec 2026) -->
+    <section class="sp-info-section" aria-label="Regex cheatsheet">
+        <h2>Regex Cheatsheet for FreeonTools’ Regex Tester</h2>
+        <p>FreeonTools’ Regex Tester runs the JavaScript regex engine, so these tokens work exactly as they do in your browser or Node.js code. Test each one here before it goes into production.</p>
+        <table class="api-try-table">
+            <tr><th>Token</th><th>What FreeonTools’ Regex Tester matches with it</th></tr>
+            <tr><td><code>.</code></td><td>Any one character except a newline (any character with the s flag on).</td></tr>
+            <tr><td><code>\d</code> / <code>\D</code></td><td>Any digit / any character that is not a digit.</td></tr>
+            <tr><td><code>\w</code> / <code>\W</code></td><td>Any word character (letter, digit, underscore) / anything else.</td></tr>
+            <tr><td><code>\s</code> / <code>\S</code></td><td>Any whitespace / any character that is not whitespace.</td></tr>
+            <tr><td><code>[abc]</code> / <code>[^abc]</code></td><td>Any one of a, b or c / any one character except a, b or c.</td></tr>
+            <tr><td><code>^</code> / <code>$</code></td><td>Start / end of the text (of each line with the m flag on).</td></tr>
+            <tr><td><code>\b</code></td><td>A word boundary — the edge between a word character and anything else.</td></tr>
+            <tr><td><code>*</code> / <code>+</code> / <code>?</code></td><td>Zero or more / one or more / zero or one of the thing before it.</td></tr>
+            <tr><td><code>{n}</code> / <code>{n,}</code> / <code>{n,m}</code></td><td>Exactly n / n or more / between n and m of the thing before it.</td></tr>
+            <tr><td><code>( )</code> / <code>(?: )</code></td><td>A capturing group / a group that does not capture.</td></tr>
+            <tr><td><code>(?&lt;name&gt; )</code></td><td>A named group — its capture shows under its name in the Groups column.</td></tr>
+            <tr><td><code>(?= )</code> / <code>(?! )</code></td><td>A lookahead that must match / must not match, without consuming text.</td></tr>
+            <tr><td><code>|</code></td><td>Either the pattern on the left or the one on the right.</td></tr>
+            <tr><td><code>$1</code> / <code>$&lt;name&gt;</code> / <code>$&amp;</code></td><td>In the replacement box: group 1 / the named group / the whole match.</td></tr>
+        </table>
+        <p>FreeonTools’ Regex Tester has no per-line mode: to check lines one by one, use the m flag so ^ and $ work on each line. A pattern that never finishes, usually nested quantifiers such as (a+)+ on a long string, can freeze the page — keep test text short while you build it. To check the JSON your pattern extracts, use FreeonTools’ <a href="https://www.freeontools.com/json-validator">JSON Validator</a>; to compare two versions of a pattern, use FreeonTools’ <a href="https://www.freeontools.com/code-diff-checker">Code Diff Checker</a>.</p>
+    </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is regex, exactly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A regular expression defines a search pattern: \\d matches a digit, [a-z]+ matches lowercase letters, and ^ and $ anchor a match to a line start and end. Try a pattern here before it goes into code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this regex expression tester to replace text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type the replacement in the box under the results in FreeonTools’ Regex Tester — $1 inserts the first group, $<name> inserts a named group, and $& inserts the whole match — and the replaced text updates live. Without the g flag only the first match is replaced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What regex flavor does this support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript (ECMAScript), the engine built into every browser and Node.js — so this regex expression tester is a true preview for JavaScript code. Other languages share most of the syntax, but lookaheads and flags can differ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are regex flags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flags change how the engine runs: g finds all matches instead of the first, i ignores case, m makes ^ and $ match each line start and end, s lets . match newlines, and u turns on full Unicode matching. Turn g on for the full list of matches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it help me learn regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — seeing matches change as you edit is the fastest way to learn. Test long patterns against real data here — and check the JSON with FreeonTools’ JSON validator, or compare two versions with the code diff checker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test an email pattern in FreeonTools’ Regex Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Email above the results in FreeonTools’ Regex Tester. It loads the usual email pattern and the sample text, so you can see it match alice@example.com at once, then adapt the pattern to your own addresses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Regex Tester support named groups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Write a group as (?<year>\\d{4}) and FreeonTools’ Regex Tester shows its capture under the name year in the Groups column, with the g flag on or off. In the replacement box, $<year> inserts that capture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my pattern match nothing in FreeonTools’ Regex Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check three things in FreeonTools’ Regex Tester: the pattern has no slashes around it, the test text holds what you expect, and the flags fit — without g only the first match shows, and without m, ^ and $ match the whole text, not each line. An invalid pattern reports the engine’s own error above the table."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test a pattern against each line separately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Regex Tester has no per-line mode. Turn on the m flag so ^ and $ match each line start and end, and read the Position column to see which line each match sits on."
+      }
+    }
+  ]
+}
+</script>
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Regex Tester FAQs">
         <h2>Regex Tester FAQs</h2>
@@ -1066,7 +1317,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I use this regex expression tester to replace text?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not directly — FreeonTools’ Regex Tester tests and matches only, with no find-and-replace box. The table shows exactly what your pattern captures, so you know what would be replaced in your editor.</div>
+            <div class="sp-faq-ans">Yes. Type the replacement in the box under the results in FreeonTools’ Regex Tester — $1 inserts the first group, $&lt;name&gt; inserts a named group, and $&amp; inserts the whole match — and the replaced text updates live. Without the g flag only the first match is replaced.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1080,7 +1331,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What are regex flags?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Flags change how the engine runs: g finds all matches instead of the first, i ignores case, and m makes ^ and $ match each line start and end. Turn g on for the full list of matches.</div>
+            <div class="sp-faq-ans">Flags change how the engine runs: g finds all matches instead of the first, i ignores case, m makes ^ and $ match each line start and end, s lets . match newlines, and u turns on full Unicode matching. Turn g on for the full list of matches.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1089,7 +1340,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — seeing matches change as you edit is the fastest way to learn. Test long patterns against real data here — and check the JSON with FreeonTools’ <a href="https://www.freeontools.com/json-validator">JSON validator</a>, or compare two versions with the <a href="https://www.freeontools.com/code-diff-checker">code diff checker</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I test an email pattern in FreeonTools’ Regex Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press Email above the results in FreeonTools’ Regex Tester. It loads the usual email pattern and the sample text, so you can see it match alice@example.com at once, then adapt the pattern to your own addresses.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ Regex Tester support named groups?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Write a group as (?&lt;year&gt;\d{4}) and FreeonTools’ Regex Tester shows its capture under the name year in the Groups column, with the g flag on or off. In the replacement box, $&lt;year&gt; inserts that capture.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does my pattern match nothing in FreeonTools’ Regex Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Check three things in FreeonTools’ Regex Tester: the pattern has no slashes around it, the test text holds what you expect, and the flags fit — without g only the first match shows, and without m, ^ and $ match the whole text, not each line. An invalid pattern reports the engine’s own error above the table.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I test a pattern against each line separately?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Regex Tester has no per-line mode. Turn on the m flag so ^ and $ match each line start and end, and read the Position column to see which line each match sits on.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the highlighted matches, match positions, capture-group table, s and u flags, common-pattern library, substitution box and cheatsheet follow the feature set of the leading online regex testers compared for this page. Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online css shadow generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' CSS Shadow Generator builds box and text shadows with sliders — stack layers, try presets, then copy the CSS or a Tailwind class." name="description"/>
 <meta content="css shadow generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="CSS Shadow Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online css shadow generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' CSS Shadow Generator builds box and text shadows with sliders — stack layers, try presets, then copy the CSS or a Tailwind class." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/css-shadow-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="CSS Shadow Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online css shadow generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' CSS Shadow Generator builds box and text shadows with sliders — stack layers, try presets, then copy the CSS or a Tailwind class." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' CSS Shadow Generator free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free, with no signup, no login and no usage limit. FreeonTools' CSS Shadow Generator runs entirely in your browser, so nothing you enter is uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between box-shadow and text-shadow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Box-shadow draws around a box and takes offset, blur, spread, colour and inset. Text-shadow draws behind letters and takes offset, blur and colour only — no spread, no inset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' CSS Shadow Generator work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The sliders and preview work in mobile browsers, so you can build a shadow on a phone and copy the CSS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there any usage limits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Use FreeonTools' CSS Shadow Generator as often as you like, for personal or work projects, at no cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stack more than one shadow in FreeonTools' CSS Shadow Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Add Layer under Shadow Layers. FreeonTools' CSS Shadow Generator adds a copy of the selected layer — shape it with the sliders, click any layer to edit it again, and remove or duplicate layers with the buttons beside it. The finished CSS joins every layer with a comma in a single box-shadow or text-shadow line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the presets in FreeonTools' CSS Shadow Generator do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each preset loads a finished set of layers: Soft is one faint shadow, Material and Floating stack two, Glow and Neon use a bright colour, Hard has no blur, Inner draws the shadow inside the box, and Neumorphism pairs a dark shadow with a light one. Every value stays editable after you pick a preset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' CSS Shadow Generator output with Tailwind CSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Choose Tailwind class in the Output format box and FreeonTools' CSS Shadow Generator writes the shadow as an arbitrary value such as shadow-[0px_10px_20px_0px_rgba(0,0,0,0.25)], which works in Tailwind v3 and v4. The Full CSS rule option writes a .shadow class instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between blur and spread in FreeonTools' CSS Shadow Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blur softens the edge of the shadow — 0 gives a hard edge and larger values fade it out. Spread grows or shrinks the shadow before the blur is applied, so a positive spread makes the whole shadow bigger. Text shadows have no spread, so FreeonTools' CSS Shadow Generator leaves it out of text-shadow output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my shadow look too dark in FreeonTools' CSS Shadow Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pure black at high opacity looks harsh on most pages. Lower the opacity to 0.10–0.20 for cards, or pick a dark blue-grey instead of black — FreeonTools' CSS Shadow Generator lets you set the exact colour and opacity for each layer, so the shadow reads as depth rather than dirt."
+      }
+    }
+  ]
 }
 </script>
 
@@ -622,6 +702,19 @@ button { background-color: #f28c38; }
     text-align: center;
     box-sizing: border-box;
 }
+
+        .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+        .preset-btn { background: #fff; color: #333; border: 1px solid #e2e8f0; padding: 6px 12px; font-size: 0.9rem; border-radius: 20px; cursor: pointer; font-family: 'Inter', Arial, sans-serif; }
+        .preset-btn:hover { border-color: #f28c38; color: #f28c38; }
+        .layer-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+        .layer-btn { padding: 6px 12px; font-size: 0.9rem; font-family: 'Inter', Arial, sans-serif; }
+        .layer-btn.active { outline: 3px solid #7c2d12; outline-offset: 2px; }
+        .layer-action { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; padding: 6px 12px; font-size: 0.9rem; border-radius: 5px; cursor: pointer; font-family: 'Inter', Arial, sans-serif; }
+        .layer-action:disabled { opacity: 0.5; cursor: not-allowed; }
+        .output-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+        .output-actions label { font-size: 0.9rem; color: #555; }
+        .output-actions select { padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 5px; font-family: 'Inter', Arial, sans-serif; font-size: 0.95rem; background: #fff; }
+        .download-btn { margin-top: 0; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -990,6 +1083,33 @@ gtag('config', 'G-0JHCW4E0ET');
       Text Shadow
      </label>
 </div>
+<div class="presets">
+<h3>
+      One-Click Presets
+     </h3>
+<div class="preset-row">
+<button class="preset-btn" data-preset="soft" type="button">Soft</button>
+<button class="preset-btn" data-preset="material" type="button">Material</button>
+<button class="preset-btn" data-preset="floating" type="button">Floating</button>
+<button class="preset-btn" data-preset="glow" type="button">Glow</button>
+<button class="preset-btn" data-preset="neon" type="button">Neon</button>
+<button class="preset-btn" data-preset="hard" type="button">Hard</button>
+<button class="preset-btn" data-preset="inner" type="button">Inner</button>
+<button class="preset-btn" data-preset="neumorphism" type="button">Neumorphism</button>
+</div>
+</div>
+<div class="layers">
+<h3>
+      Shadow Layers
+     </h3>
+<div class="layer-row" id="layerList"></div>
+<div class="layer-row">
+<button class="layer-action" id="addLayerBtn" type="button">+ Add Layer</button>
+<button class="layer-action" id="duplicateLayerBtn" type="button">Duplicate Layer</button>
+<button class="layer-action" id="removeLayerBtn" type="button">Remove Layer</button>
+</div>
+<div class="layer-note" style="text-align:left;max-width:none;font-size:0.9rem;color:#555;margin-top:8px;">The sliders below edit the selected layer. FreeonTools' CSS Shadow Generator joins every layer with a comma in one box-shadow or text-shadow line.</div>
+</div>
 <div class="shadow-options">
 <h3>
       Shadow Properties
@@ -1071,6 +1191,15 @@ gtag('config', 'G-0JHCW4E0ET');
       Generated CSS
      </h3>
 <pre id="cssOutput"></pre>
+<div class="output-actions">
+<label for="outputFormat">Output format</label>
+<select id="outputFormat">
+<option value="declaration">CSS declaration</option>
+<option value="rule">Full CSS rule</option>
+<option value="tailwind">Tailwind class</option>
+</select>
+<button class="btn download-btn" id="downloadBtn" type="button">Download CSS</button>
+</div>
 </div>
 </div>
 </div>
@@ -1078,7 +1207,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <script>
         // DOM element manipulation
-   const hOffset = document.getElementById('hOffset');
+        const hOffset = document.getElementById('hOffset');
         // DOM element manipulation
         const vOffset = document.getElementById('vOffset');
         // DOM element manipulation
@@ -1101,46 +1230,28 @@ gtag('config', 'G-0JHCW4E0ET');
         const copyBtn = document.querySelector('.copy-btn');
         // DOM element manipulation
         const shadowTypeInputs = document.querySelectorAll('input[name="shadowType"]');
+        // DOM element manipulation
+        const layerList = document.getElementById('layerList');
+        // DOM element manipulation
+        const outputFormat = document.getElementById('outputFormat');
+        // DOM element manipulation
+        const downloadBtn = document.getElementById('downloadBtn');
 
-        // Function: updateShadow
-        function updateShadow() {
-            const hOffsetValue = hOffset.value;
-            const vOffsetValue = vOffset.value;
-            const blurValue = blur.value;
-            const spreadValue = spread.value;
-            const opacityValue = opacity.value;
-            const colorValue = hexToRgba(shadowColor.value, opacityValue);
-            const isInset = inset.checked;
-        // DOM element manipulation
-            const shadowType = document.querySelector('input[name="shadowType"]:checked').value;
+        // Shadow layers: every layer holds its own slider values.
+        let layers = [{ h: 10, v: 10, blur: 20, spread: 0, opacity: 0.5, color: '#000000', inset: false }];
+        let selectedLayer = 0;
 
-        // DOM element manipulation
-            document.getElementById('hOffsetValue').textContent = `${hOffsetValue}px`;
-        // DOM element manipulation
-            document.getElementById('vOffsetValue').textContent = `${vOffsetValue}px`;
-        // DOM element manipulation
-            document.getElementById('blurValue').textContent = `${blurValue}px`;
-        // DOM element manipulation
-            document.getElementById('spreadValue').textContent = `${spreadValue}px`;
-        // DOM element manipulation
-            document.getElementById('opacityValue').textContent = opacityValue;
-
-            if (shadowType === 'box') {
-                previewBox.style.display = 'flex';
-                previewText.style.display = 'none';
-                const shadow = isInset
-                    ? `inset ${hOffsetValue}px ${vOffsetValue}px ${blurValue}px ${spreadValue}px ${colorValue}`
-                    : `${hOffsetValue}px ${vOffsetValue}px ${blurValue}px ${spreadValue}px ${colorValue}`;
-                previewBox.style.boxShadow = shadow;
-                cssOutput.textContent = `box-shadow: ${shadow};`;
-            } else {
-                previewBox.style.display = 'none';
-                previewText.style.display = 'flex';
-                const shadow = `${hOffsetValue}px ${vOffsetValue}px ${blurValue}px ${colorValue}`;
-                previewText.style.textShadow = shadow;
-                cssOutput.textContent = `text-shadow: ${shadow};`;
-            }
-        }
+        // One-click presets: each preset is a list of layers.
+        const PRESETS = {
+            soft: [{ h: 0, v: 4, blur: 12, spread: 0, opacity: 0.15, color: '#000000', inset: false }],
+            material: [{ h: 0, v: 2, blur: 4, spread: 0, opacity: 0.14, color: '#000000', inset: false }, { h: 0, v: 8, blur: 16, spread: 0, opacity: 0.12, color: '#000000', inset: false }],
+            floating: [{ h: 0, v: 16, blur: 32, spread: 0, opacity: 0.18, color: '#000000', inset: false }, { h: 0, v: 4, blur: 8, spread: 0, opacity: 0.10, color: '#000000', inset: false }],
+            glow: [{ h: 0, v: 0, blur: 24, spread: 0, opacity: 0.6, color: '#f28c38', inset: false }],
+            neon: [{ h: 0, v: 0, blur: 12, spread: 0, opacity: 0.9, color: '#22d3ee', inset: false }, { h: 0, v: 0, blur: 32, spread: 0, opacity: 0.5, color: '#22d3ee', inset: false }],
+            hard: [{ h: 6, v: 6, blur: 0, spread: 0, opacity: 1, color: '#000000', inset: false }],
+            inner: [{ h: 0, v: 2, blur: 4, spread: 0, opacity: 0.25, color: '#000000', inset: true }],
+            neumorphism: [{ h: 8, v: 8, blur: 16, spread: 0, opacity: 0.18, color: '#000000', inset: false }, { h: -8, v: -8, blur: 16, spread: 0, opacity: 0.9, color: '#ffffff', inset: false }]
+        };
 
         // Function: hexToRgba
         function hexToRgba(hex, opacity) {
@@ -1153,6 +1264,105 @@ gtag('config', 'G-0JHCW4E0ET');
             return `rgba(${r}, ${g}, ${b}, ${opacity})`;
         }
 
+        // Function: layerToString — one layer as a single shadow value.
+        function layerToString(layer, shadowType) {
+            const colorValue = hexToRgba(layer.color, layer.opacity);
+            if (shadowType === 'text') {
+                return `${layer.h}px ${layer.v}px ${layer.blur}px ${colorValue}`;
+            }
+            const insetPart = layer.inset ? 'inset ' : '';
+            return `${insetPart}${layer.h}px ${layer.v}px ${layer.blur}px ${layer.spread}px ${colorValue}`;
+        }
+
+        // Function: formatOutput — declaration, full rule or Tailwind class.
+        function formatOutput(property, value) {
+            const format = outputFormat.value;
+            if (format === 'rule') {
+                return `.shadow {\n    ${property}: ${value};\n}`;
+            }
+            if (format === 'tailwind') {
+                const tw = value.replace(/, /g, ',').replace(/ /g, '_');
+                return property === 'box-shadow' ? `shadow-[${tw}]` : `[text-shadow:${tw}]`;
+            }
+            return `${property}: ${value};`;
+        }
+
+        // Function: renderLayers — rebuild the layer buttons.
+        function renderLayers() {
+            layerList.innerHTML = '';
+            layers.forEach((layer, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'layer-btn' + (i === selectedLayer ? ' active' : '');
+                btn.textContent = 'Layer ' + (i + 1) + (i === selectedLayer ? ' \u2713' : '') + (layer.inset ? ' (inset)' : '');
+                btn.addEventListener('click', () => { selectedLayer = i; loadLayerIntoControls(); renderLayers(); });
+                layerList.appendChild(btn);
+            });
+            document.getElementById('removeLayerBtn').disabled = layers.length <= 1;
+        }
+
+        // Function: loadLayerIntoControls — push the selected layer into the sliders.
+        function loadLayerIntoControls() {
+            const layer = layers[selectedLayer];
+            hOffset.value = layer.h;
+            vOffset.value = layer.v;
+            blur.value = layer.blur;
+            spread.value = layer.spread;
+            opacity.value = layer.opacity;
+            shadowColor.value = layer.color;
+            inset.checked = layer.inset;
+            document.getElementById('hOffsetValue').textContent = `${layer.h}px`;
+            document.getElementById('vOffsetValue').textContent = `${layer.v}px`;
+            document.getElementById('blurValue').textContent = `${layer.blur}px`;
+            document.getElementById('spreadValue').textContent = `${layer.spread}px`;
+            document.getElementById('opacityValue').textContent = layer.opacity;
+        }
+
+        // Function: updateShadow
+        function updateShadow() {
+            const layer = layers[selectedLayer];
+            layer.h = parseInt(hOffset.value, 10);
+            layer.v = parseInt(vOffset.value, 10);
+            layer.blur = parseInt(blur.value, 10);
+            layer.spread = parseInt(spread.value, 10);
+            layer.opacity = parseFloat(opacity.value);
+            layer.color = shadowColor.value;
+            layer.inset = inset.checked;
+
+            document.getElementById('hOffsetValue').textContent = `${layer.h}px`;
+            document.getElementById('vOffsetValue').textContent = `${layer.v}px`;
+            document.getElementById('blurValue').textContent = `${layer.blur}px`;
+            document.getElementById('spreadValue').textContent = `${layer.spread}px`;
+            document.getElementById('opacityValue').textContent = layer.opacity;
+
+            const shadowType = document.querySelector('input[name="shadowType"]:checked').value;
+            const joined = layers.map(l => layerToString(l, shadowType)).join(', ');
+
+            if (shadowType === 'box') {
+                previewBox.style.display = 'flex';
+                previewText.style.display = 'none';
+                previewBox.style.boxShadow = joined;
+                previewText.style.textShadow = '';
+                cssOutput.textContent = formatOutput('box-shadow', joined);
+            } else {
+                previewBox.style.display = 'none';
+                previewText.style.display = 'flex';
+                previewText.style.textShadow = joined;
+                previewBox.style.boxShadow = '';
+                cssOutput.textContent = formatOutput('text-shadow', joined);
+            }
+            renderLayers();
+        }
+
+        // Function: applyPreset
+        function applyPreset(name) {
+            document.querySelector('input[name="shadowType"][value="box"]').checked = true;
+            layers = PRESETS[name].map(l => ({ ...l }));
+            selectedLayer = 0;
+            loadLayerIntoControls();
+            updateShadow();
+        }
+
         // Function: copyToClipboard
         function copyToClipboard() {
             const text = cssOutput.textContent;
@@ -1162,6 +1372,21 @@ gtag('config', 'G-0JHCW4E0ET');
                     copyBtn.textContent = 'Copy CSS';
                 }, 2000);
             });
+        }
+
+        // Function: downloadCss — save the full rule as shadow.css.
+        function downloadCss() {
+            const shadowType = document.querySelector('input[name="shadowType"]:checked').value;
+            const joined = layers.map(l => layerToString(l, shadowType)).join(', ');
+            const property = shadowType === 'box' ? 'box-shadow' : 'text-shadow';
+            const text = `.shadow {\n    ${property}: ${joined};\n}\n`;
+            const blob = new Blob([text], { type: 'text/css' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'shadow.css';
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         // Event listener for user interactions
@@ -1182,7 +1407,32 @@ gtag('config', 'G-0JHCW4E0ET');
         shadowTypeInputs.forEach(input => input.addEventListener('change', updateShadow));
         // Event listener for user interactions
         copyBtn.addEventListener('click', copyToClipboard);
+        // Event listener for user interactions
+        outputFormat.addEventListener('change', updateShadow);
+        // Event listener for user interactions
+        downloadBtn.addEventListener('click', downloadCss);
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+        document.getElementById('addLayerBtn').addEventListener('click', () => {
+            layers.push({ ...layers[selectedLayer] });
+            selectedLayer = layers.length - 1;
+            loadLayerIntoControls();
+            updateShadow();
+        });
+        document.getElementById('duplicateLayerBtn').addEventListener('click', () => {
+            layers.splice(selectedLayer + 1, 0, { ...layers[selectedLayer] });
+            selectedLayer = selectedLayer + 1;
+            loadLayerIntoControls();
+            updateShadow();
+        });
+        document.getElementById('removeLayerBtn').addEventListener('click', () => {
+            if (layers.length <= 1) return;
+            layers.splice(selectedLayer, 1);
+            selectedLayer = Math.min(selectedLayer, layers.length - 1);
+            loadLayerIntoControls();
+            updateShadow();
+        });
 
+        loadLayerIntoControls();
         updateShadow();
   </script>
 <!-- Placeholder for dynamic content -->
@@ -1226,6 +1476,42 @@ gtag('config', 'G-0JHCW4E0ET');
             <h3><i class="fas fa-layer-group"></i> Pair shadows with gradients and triangles</h3>
             <p>A shadowed card over a gradient built with <a href="https://www.freeontools.com/css-gradient-generator">FreeonTools' CSS Gradient Generator</a>, or a tooltip arrow from <a href="https://www.freeontools.com/css-triangle-generator">FreeonTools' CSS Triangle Generator</a> with a matching shadow underneath. Build each piece, then copy the CSS.</p>
         </div>
+        <div class="sp-feature-item">
+            <h3>Stack shadows in layers</h3>
+            <p>One shadow rarely gives a natural falloff. FreeonTools' CSS Shadow Generator stacks several faint shadows in one declaration — click Add Layer, shape each layer with the sliders, and click a layer to edit it again. The preview and the CSS join every layer with a comma.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3>One-click presets</h3>
+            <p>Start from Soft, Material, Floating, Glow, Neon, Hard, Inner or Neumorphism instead of dragging sliders from zero. FreeonTools' CSS Shadow Generator loads the preset into the layers, and every value stays editable afterwards.</p>
+        </div>
+    </section>
+
+    <!-- Box-shadow syntax reference -->
+    <section class="sp-howto-card" aria-label="Box-shadow syntax reference">
+        <div class="sp-howto-left">
+            <h2>Box-Shadow Syntax, Part by Part</h2>
+            <p style="text-align:left">FreeonTools' CSS Shadow Generator writes every shadow in the same order — offset, offset, blur, spread, colour — with inset first when it is set. The table reads the finished line from left to right.</p>
+            <p style="text-align:left">Text shadows take the same first three values — offset, offset, blur — and then the colour. FreeonTools' CSS Shadow Generator leaves spread and inset out of text-shadow output because the property does not accept them.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>One shadow, read left to right</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Box-shadow syntax reference">
+                <thead>
+                    <tr><th>Part</th><th>Example</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Horizontal offset</td><td>10px</td><td>Moves the shadow right; a negative value moves it left.</td></tr>
+                    <tr><td>Vertical offset</td><td>10px</td><td>Moves the shadow down; a negative value moves it up.</td></tr>
+                    <tr><td>Blur radius</td><td>20px</td><td>Softens the edge; 0 gives a hard edge and it cannot be negative.</td></tr>
+                    <tr><td>Spread radius</td><td>0px</td><td>Grows or shrinks the shadow before the blur; box shadows only.</td></tr>
+                    <tr><td>Colour</td><td>rgba(0, 0, 0, 0.5)</td><td>Any CSS colour; a low opacity usually looks most natural.</td></tr>
+                    <tr><td>inset</td><td>inset 0 2px 4px rgba(0, 0, 0, 0.25)</td><td>Draws the shadow inside the box instead of outside it.</td></tr>
+                    <tr><td>Layers</td><td>0 2px 4px rgba(0, 0, 0, 0.14), 0 8px 16px rgba(0, 0, 0, 0.12)</td><td>Two or more shadows in one line, separated by commas.</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -1234,11 +1520,13 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use CSS Shadow Generator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Pick Box Shadow or Text Shadow at the top — box for cards and buttons, text for headings.</span></li>
-                <li><span class="sp-step-num">2</span><span>Drag the offset sliders to place the shadow; positive values move it right and down.</span></li>
-                <li><span class="sp-step-num">3</span><span>Set the blur radius for softness and the spread radius for size — spread works on box shadows only.</span></li>
-                <li><span class="sp-step-num">4</span><span>Choose a shadow colour and set the opacity; 0.15 makes a soft grey shadow, 0.5 makes a bold one.</span></li>
-                <li><span class="sp-step-num">5</span><span>Tick Inset for an inner shadow, or leave it off for a normal outer shadow.</span></li>
-                <li><span class="sp-step-num">6</span><span>Click Copy CSS and paste the declaration into your stylesheet.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click a preset — Soft, Material, Floating, Glow, Neon, Hard, Inner or Neumorphism — or keep the default single layer.</span></li>
+                <li><span class="sp-step-num">3</span><span>Drag the offset sliders to place the shadow; positive values move it right and down.</span></li>
+                <li><span class="sp-step-num">4</span><span>Set the blur radius for softness and the spread radius for size — spread works on box shadows only.</span></li>
+                <li><span class="sp-step-num">5</span><span>Choose a shadow colour and set the opacity; 0.15 makes a soft grey shadow, 0.5 makes a bold one.</span></li>
+                <li><span class="sp-step-num">6</span><span>Tick Inset for an inner shadow, or leave it off for a normal outer shadow.</span></li>
+                <li><span class="sp-step-num">7</span><span>Click Add Layer to stack another shadow, then click a layer to edit it — FreeonTools' CSS Shadow Generator joins the layers with commas.</span></li>
+                <li><span class="sp-step-num">8</span><span>Pick the output format — CSS declaration, full rule or Tailwind class — then click Copy CSS or Download CSS and paste it into your stylesheet.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1454,7 +1742,46 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. Use FreeonTools' CSS Shadow Generator as often as you like, for personal or work projects, at no cost.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I stack more than one shadow in FreeonTools&#x27; CSS Shadow Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click Add Layer under Shadow Layers. FreeonTools&#x27; CSS Shadow Generator adds a copy of the selected layer — shape it with the sliders, click any layer to edit it again, and remove or duplicate layers with the buttons beside it. The finished CSS joins every layer with a comma in a single box-shadow or text-shadow line.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the presets in FreeonTools&#x27; CSS Shadow Generator do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Each preset loads a finished set of layers: Soft is one faint shadow, Material and Floating stack two, Glow and Neon use a bright colour, Hard has no blur, Inner draws the shadow inside the box, and Neumorphism pairs a dark shadow with a light one. Every value stays editable after you pick a preset.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use FreeonTools&#x27; CSS Shadow Generator output with Tailwind CSS?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Choose Tailwind class in the Output format box and FreeonTools&#x27; CSS Shadow Generator writes the shadow as an arbitrary value such as shadow-[0px_10px_20px_0px_rgba(0,0,0,0.25)], which works in Tailwind v3 and v4. The Full CSS rule option writes a .shadow class instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between blur and spread in FreeonTools&#x27; CSS Shadow Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Blur softens the edge of the shadow — 0 gives a hard edge and larger values fade it out. Spread grows or shrinks the shadow before the blur is applied, so a positive spread makes the whole shadow bigger. Text shadows have no spread, so FreeonTools&#x27; CSS Shadow Generator leaves it out of text-shadow output.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does my shadow look too dark in FreeonTools&#x27; CSS Shadow Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pure black at high opacity looks harsh on most pages. Lower the opacity to 0.10–0.20 for cards, or pick a dark blue-grey instead of black — FreeonTools&#x27; CSS Shadow Generator lets you set the exact colour and opacity for each layer, so the shadow reads as depth rather than dirt.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the layered-shadow presets, the syntax table and the Tailwind output follow the features of the leading box-shadow generators; every preset value on this page was checked against FreeonTools' CSS Shadow Generator. FreeonTools' CSS Shadow Generator stacks layers and writes Tailwind classes — it does not build drop-shadow filters or shareable links.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

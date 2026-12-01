@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online html encoder decoder. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Encode HTML entities or decode them back with FreeonTools’ HTML encoder decoder — named, decimal or hex output, non-ASCII support, in your browser." name="description"/>
 <meta content="html encoder decoder, url encoder decoder, url encoder and decoder, html decoder online, 64 bit encoder decoder, 64 encoder decoder" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="HTML Encoder Decoder — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online html encoder decoder. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Encode HTML entities or decode them back with FreeonTools’ HTML encoder decoder — named, decimal or hex output, non-ASCII support, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/html-encoder-decoder" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="HTML Encoder Decoder — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online html encoder decoder. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Encode HTML entities or decode them back with FreeonTools’ HTML encoder decoder — named, decimal or hex output, non-ASCII support, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -50,6 +50,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What’s the difference between encoding and decoding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Encoding turns <, >, &, \" and ' into safe entities like &lt; and &amp;, so the browser shows them as text. Decoding turns those entities back into the plain characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I need to encode HTML at all?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because < starts a tag and & starts an entity — unencoded, they can break a layout or run a script you did not write. Encoding makes the text display exactly as typed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' HTML Encoder/Decoder handle JSON or XML?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only for display. Encoding the same five characters helps show JSON or XML as text, but it does not validate, format or make either one safe to run."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' HTML Encoder/Decoder secure for sensitive text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for privacy: FreeonTools' HTML Encoder/Decoder runs entirely in your browser, so pasted text never leaves your computer. But encoding is not encryption."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What characters get encoded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exactly five: &, <, >, \" and '. FreeonTools’ HTML encoder decoder leaves every other character alone when it encodes — but its decoder now reads the full named set, so &copy; decodes to © and &#169; decodes to © as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between named, decimal and hex entities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A named entity like &eacute; is easy to read, a decimal one like &#233; and a hex one like &#xE9; are numbers. All three mean the same character to a browser, and FreeonTools’ HTML Encoder/Decoder lets you pick the style before you encode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my text show &amp;amp; instead of &?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It was encoded twice: & became &amp;, then the & inside &amp; was encoded again. Decode it once with FreeonTools’ HTML Encoder/Decoder and the doubled entities collapse back to single characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ HTML Encoder/Decoder remove HTML tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — click Strip Tags and FreeonTools’ HTML Encoder/Decoder returns plain text, with scripts and styles dropped and paragraph breaks kept, so the result is ready to paste into an email or a word count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to encode accented letters like é?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on a modern UTF-8 page — é displays fine as it is. Tick “Also encode non-ASCII characters” in FreeonTools’ HTML Encoder/Decoder only when the destination cannot handle UTF-8, such as an old email template or a system that only accepts ASCII."
+      }
+    }
+  ]
 }
 </script>
 
@@ -687,6 +767,15 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Main content container -->
 <div class="container">
 <textarea id="input" placeholder="Enter HTML code here..."></textarea>
+<div class="encoder-options" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:12px 0;">
+<label for="entityStyle" style="font-weight:600;">Entity style:</label>
+<select id="entityStyle" style="padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;">
+<option value="named" selected>Named (&amp;lt; &amp;amp;)</option>
+<option value="decimal">Decimal (&amp;#60; &amp;#38;)</option>
+<option value="hex">Hex (&amp;#x3C; &amp;#x26;)</option>
+</select>
+<label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="nonAscii" style="width:auto;accent-color:#f28c38;"> Also encode non-ASCII characters (&eacute;, &pound;, emoji&hellip;)</label>
+</div>
 <div class="button-group">
 <button onclick="encodeHTML()">
      Encode
@@ -694,38 +783,97 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="decodeHTML()">
      Decode
     </button>
+<button onclick="stripTags()">
+     Strip Tags
+    </button>
+<button onclick="copyOutput()">
+     Copy
+    </button>
 </div>
 <textarea id="output" placeholder="Output will appear here..." readonly=""></textarea>
 </div>
 <!-- Informational content container -->
 
 <script>
+        // Named entities for the characters FreeonTools' HTML Encoder/Decoder
+        // can write by name (code point -> entity name, without & and ;).
+        const NAMED_ENTITIES = {38:'amp',60:'lt',62:'gt',34:'quot',
+            160:'nbsp',169:'copy',174:'reg',8482:'trade',8364:'euro',163:'pound',
+            165:'yen',162:'cent',164:'curren',176:'deg',177:'plusmn',215:'times',
+            247:'divide',189:'frac12',188:'frac14',190:'frac34',8212:'mdash',
+            8211:'ndash',8216:'lsquo',8217:'rsquo',8220:'ldquo',8221:'rdquo',
+            8230:'hellip',8226:'bull',167:'sect',182:'para',181:'micro',
+            185:'sup1',178:'sup2',179:'sup3',223:'szlig',224:'agrave',
+            225:'aacute',226:'acirc',227:'atilde',228:'auml',229:'aring',
+            230:'aelig',231:'ccedil',232:'egrave',233:'eacute',234:'ecirc',
+            235:'euml',236:'igrave',237:'iacute',238:'icirc',239:'iuml',
+            241:'ntilde',242:'ograve',243:'oacute',244:'ocirc',245:'otilde',
+            246:'ouml',249:'ugrave',250:'uacute',251:'ucirc',252:'uuml',
+            253:'yacute',255:'yuml',339:'oelig'};
+        function entityFor(ch, style) {
+            const cp = ch.codePointAt(0);
+            if (cp === 39) return style === 'hex' ? '&#x27;' : '&#39;';
+            if (style === 'decimal') return '&#' + cp + ';';
+            if (style === 'hex') return '&#x' + cp.toString(16).toUpperCase() + ';';
+            return NAMED_ENTITIES[cp] ? '&' + NAMED_ENTITIES[cp] + ';' : '&#' + cp + ';';
+        }
         // Function: encodeHTML
    function encodeHTML() {
         // DOM element manipulation
             const input = document.getElementById('input').value;
+            const style = document.getElementById('entityStyle').value;
+            const nonAscii = document.getElementById('nonAscii').checked;
         // DOM element manipulation
             const output = document.getElementById('output');
-            output.value = input
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+            let out = '';
+            for (const ch of input) {
+                const cp = ch.codePointAt(0);
+                if (cp === 38 || cp === 60 || cp === 62 || cp === 34 || cp === 39) {
+                    out += entityFor(ch, style);
+                } else if (nonAscii && cp > 127) {
+                    out += entityFor(ch, style);
+                } else {
+                    out += ch;
+                }
+            }
+            output.value = out;
         }
 
-        // Function: decodeHTML
+        // Function: decodeHTML (browser parser: all named + numeric entities)
         function decodeHTML() {
         // DOM element manipulation
             const input = document.getElementById('input').value;
         // DOM element manipulation
             const output = document.getElementById('output');
-            output.value = input
-                .replace(/&amp;/g, '&')
-                .replace(/&lt;/g, '<')
-                .replace(/&gt;/g, '>')
-                .replace(/&quot;/g, '"')
-                .replace(/&#39;/g, "'");
+            const ta = document.createElement('textarea');
+            ta.innerHTML = input;
+            output.value = ta.value;
+        }
+
+        // Function: stripTags (plain text, scripts/styles dropped, breaks kept)
+        function stripTags() {
+            const input = document.getElementById('input').value;
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            div.innerHTML = input;
+            div.querySelectorAll('script, style').forEach(function (el) { el.remove(); });
+            div.querySelectorAll('br').forEach(function (el) { el.replaceWith('\n'); });
+            div.querySelectorAll('p, div, li, h1, h2, h3, h4, h5, h6, tr').forEach(function (el) {
+                el.insertAdjacentText('afterend', '\n');
+            });
+            output.value = div.textContent.replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '');
+        }
+
+        // Function: copyOutput
+        function copyOutput() {
+            const out = document.getElementById('output');
+            if (!out.value) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(out.value);
+            } else {
+                out.select();
+                document.execCommand('copy');
+            }
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -755,7 +903,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Decoding: read the entities back</h3>
-            <p>Decoding reverses the job: &amp;lt;strong&amp;gt; becomes &lt;strong&gt; again. That is all it does — named entities like &amp;copy; are left untouched, because FreeonTools' HTML Encoder/Decoder only knows the five characters it encodes.</p>
+            <p>Decoding reverses the job: &amp;lt;strong&amp;gt; becomes &lt;strong&gt; again — and now the full named set too, so &amp;copy; becomes © and &amp;#169; becomes © as well. Encoding still only touches the five characters; decoding reads everything a browser would.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Where encoding saves the day</h3>
@@ -777,7 +925,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use HTML Encoder/Decoder</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your text or HTML into the input box above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Encode to turn the five special characters into entities, or Decode to turn entities back.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick an entity style — Named, Decimal or Hex — then click Encode to turn the five special characters into entities, Decode to turn entities back, or Strip Tags for plain text.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read the result in the output box — encoded code shows as text, decoded text reads normally.</span></li>
                 <li><span class="sp-step-num">4</span><span>Copy the output and paste it where it belongs: a post, a template or a code example.</span></li>
             </ol>
@@ -856,6 +1004,65 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+
+    <!-- Common HTML Entities Reference -->
+    <section class="sp-howto-card" aria-label="Common HTML Entities">
+        <div class="sp-howto-left">
+            <h2>Common HTML entities, at a glance</h2>
+            <p style="text-align:left">Every character below has three spellings that mean the same thing to a browser: a named entity, a decimal number and a hexadecimal number. FreeonTools’ HTML encoder decoder writes the named spelling by default, and the Entity style menu above switches the output to decimal or hex. The five characters at the top of the table are the ones that must be encoded; the rest are handy whenever a symbol needs to appear as text.</p>
+            <p style="text-align:left">Named entities are the easiest to read in source code, so they are the usual choice for blog posts and templates. Decimal and hex numbers work for every Unicode character, including ones with no name at all, which is why FreeonTools’ HTML encoder decoder falls back to a number for any character the named list does not cover.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>The entities you will actually use</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Common HTML Entities Reference">
+                <thead>
+                    <tr><th>Character</th><th>Named entity</th><th>Decimal</th><th>Hex</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>&amp;</td><td>&amp;amp;</td><td>&amp;#38;</td><td>&amp;#x26;</td></tr>
+                    <tr><td>&lt;</td><td>&amp;lt;</td><td>&amp;#60;</td><td>&amp;#x3C;</td></tr>
+                    <tr><td>&gt;</td><td>&amp;gt;</td><td>&amp;#62;</td><td>&amp;#x3E;</td></tr>
+                    <tr><td>&quot;</td><td>&amp;quot;</td><td>&amp;#34;</td><td>&amp;#x22;</td></tr>
+                    <tr><td>&apos;</td><td>&amp;#39;</td><td>&amp;#39;</td><td>&amp;#x27;</td></tr>
+                    <tr><td>Non-breaking space</td><td>&amp;nbsp;</td><td>&amp;#160;</td><td>&amp;#xA0;</td></tr>
+                    <tr><td>©</td><td>&amp;copy;</td><td>&amp;#169;</td><td>&amp;#xA9;</td></tr>
+                    <tr><td>®</td><td>&amp;reg;</td><td>&amp;#174;</td><td>&amp;#xAE;</td></tr>
+                    <tr><td>™</td><td>&amp;trade;</td><td>&amp;#8482;</td><td>&amp;#x2122;</td></tr>
+                    <tr><td>€</td><td>&amp;euro;</td><td>&amp;#8364;</td><td>&amp;#x20AC;</td></tr>
+                    <tr><td>£</td><td>&amp;pound;</td><td>&amp;#163;</td><td>&amp;#xA3;</td></tr>
+                    <tr><td>×</td><td>&amp;times;</td><td>&amp;#215;</td><td>&amp;#xD7;</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Encoding Options & Worked Examples -->
+    <section class="sp-howto-card" aria-label="HTML Encoding Options and Examples">
+        <div class="sp-howto-left">
+            <h2>Encoding options in FreeonTools’ HTML Encoder/Decoder</h2>
+            <p style="text-align:left">Two choices sit above the buttons. Entity style picks how the output is written: Named for readable source, Decimal or Hex when every character must be a number. The “Also encode non-ASCII characters” box is off by default, because a modern UTF-8 page shows é, £ and emoji as they are — tick it only when the destination cannot handle UTF-8, such as an old email template or a system that only accepts plain ASCII.</p>
+            <p style="text-align:left">Strip Tags is the third way out: it drops every tag and hands back plain text, with scripts and styles removed and paragraph breaks kept, ready to paste into an email or a word count. And when the text you are converting is binary data rather than words, <a href="https://www.freeontools.com/base64-encoder-decoder">FreeonTools’ Base64 Encoder/Decoder</a> is the right conversion instead.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Worked examples, checked in the tool</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="HTML Encoding Worked Examples">
+                <thead>
+                    <tr><th>Input</th><th>Settings</th><th>Output</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>&lt;p&gt;Fish &amp; chips cost £5 &quot;today&quot;&lt;/p&gt;</td><td>Named, five characters only</td><td>&amp;lt;p&amp;gt;Fish &amp;amp; chips cost £5 &amp;quot;today&amp;quot;&amp;lt;/p&amp;gt;</td></tr>
+                    <tr><td>&lt;p&gt;Fish &amp; chips cost £5 &quot;today&quot;&lt;/p&gt;</td><td>Named, non-ASCII on</td><td>&amp;lt;p&amp;gt;Fish &amp;amp; chips cost &amp;pound;5 &amp;quot;today&amp;quot;&amp;lt;/p&amp;gt;</td></tr>
+                    <tr><td>&lt;p&gt;Fish &amp; chips cost £5 &quot;today&quot;&lt;/p&gt;</td><td>Decimal, five characters only</td><td>&amp;#60;p&amp;#62;Fish &amp;#38; chips cost £5 &amp;#34;today&amp;#34;&amp;#60;/p&amp;#62;</td></tr>
+                    <tr><td>Rock &amp;amp; Roll &amp;#8211; It&amp;#8217;s back</td><td>Decode</td><td>Rock &amp; Roll – It’s back</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="HTML Encoder/Decoder Workflow">
@@ -1000,9 +1207,41 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What characters get encoded?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Exactly five: &amp;, &lt;, &gt;, &quot; and '. FreeonTools' HTML encoder decoder leaves every other character alone — including named entities like &amp;copy;, which are not decoded either.</div>
+            <div class="sp-faq-ans">Exactly five: &amp;, &lt;, &gt;, &quot; and '. FreeonTools’ HTML encoder decoder leaves every other character alone when it encodes — but its decoder now reads the full named set, so &amp;copy; decodes to © and &amp;#169; decodes to © as well.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between named, decimal and hex entities?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A named entity like &amp;eacute; is easy to read, a decimal one like &amp;#233; and a hex one like &amp;#xE9; are numbers. All three mean the same character to a browser, and FreeonTools’ HTML Encoder/Decoder lets you pick the style before you encode.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does my text show &amp;amp;amp; instead of &amp;?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It was encoded twice: &amp; became &amp;amp;, then the &amp; inside &amp;amp; was encoded again. Decode it once with FreeonTools’ HTML Encoder/Decoder and the doubled entities collapse back to single characters.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can FreeonTools’ HTML Encoder/Decoder remove HTML tags?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — click Strip Tags and FreeonTools’ HTML Encoder/Decoder returns plain text, with scripts and styles dropped and paragraph breaks kept, so the result is ready to paste into an email or a word count.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do I need to encode accented letters like é?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not on a modern UTF-8 page — é displays fine as it is. Tick “Also encode non-ASCII characters” in FreeonTools’ HTML Encoder/Decoder only when the destination cannot handle UTF-8, such as an old email template or a system that only accepts ASCII.</div>
         </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the named, decimal and hex entity forms and the worked examples follow the entity references published by the leading HTML encoder pages; every example row on this page was checked against FreeonTools’ HTML Encoder/Decoder. FreeonTools’ HTML Encoder/Decoder runs in the browser — it encodes text for display, it does not sanitise HTML or encode URLs.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

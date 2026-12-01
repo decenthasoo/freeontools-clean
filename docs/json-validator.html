@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our json validator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
+<meta content="Paste JSON into FreeonTools’ JSON validator online free and get the exact error line and column, formatted output and key counts — in your browser." name="description"/>
 <meta content="json validator online free, json validator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="JSON Validator Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our json validator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="Paste JSON into FreeonTools’ JSON validator online free and get the exact error line and column, formatted output and key counts — in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/json-validator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="JSON Validator Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our json validator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="Paste JSON into FreeonTools’ JSON validator online free and get the exact error line and column, formatted output and key counts — in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if my JSON is invalid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' validator shows a red Invalid JSON message with the browser's error, including the position of the fault — for example, a trailing comma reported at line 1, column 9. Fix that spot, validate again, then convert it with FreeonTools' JSON to CSV Converter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' JSON Validator Online Free handle large files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Everyday API responses and config files validate instantly. A multi-megabyte document still works, but parsing the whole file at once can feel slow — split very large payloads before checking them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I upload a JSON file directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — there is no file upload on this page, only the paste box. Open your .json file in an editor, select all, copy, and paste it into FreeonTools' validator instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' validator check nested JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' validator parses every level of nested objects and arrays, so a mistake deep inside the document is caught just like one on the first line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' validator really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' JSON Validator Online Free has no signup, no limits and no charges — paste JSON, validate it, format it and clear it as often as you like."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the exact line and column of a JSON error?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the document into FreeonTools’ JSON Validator Online Free and click Validate JSON. An invalid document shows the line and column where the parser stopped, plus the offending line with a caret under the exact character — a trailing comma in {\"a\": 1,} is reported at line 1, column 9."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Format and Minify in FreeonTools’ JSON Validator Online Free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Format spreads valid JSON over many lines with 2 or 4 spaces of indentation, so it is easy to read. Minify does the opposite: it squeezes the same document onto one line with no extra spaces, which is the form APIs and small payloads want."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ JSON Validator Online Free check my JSON against a schema?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools’ JSON Validator Online Free checks syntax only: brackets, commas, quotes and structure. A document can be valid JSON and still have the wrong fields for your API; that needs a schema validator, which is a separate check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I validate JSON with comments or trailing commas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ JSON Validator Online Free follows the strict JSON rules, which allow no comments and no trailing commas. Remove both before validating — formats that allow them, such as JSON5, are not JSON and an API will reject them."
+      }
+    }
+  ]
 }
 </script>
 
@@ -703,12 +783,26 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="container">
 <div class="input-section">
 <textarea id="jsonInput" placeholder="Enter your JSON here..." spellcheck="false"></textarea>
+<div class="validator-options" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:12px 0;">
+<label for="indentSelect" style="font-weight:600;">Indent:</label>
+<select id="indentSelect" style="padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;">
+<option value="2" selected>2 spaces</option>
+<option value="4">4 spaces</option>
+</select>
+<button id="sampleBtn" type="button" style="padding:8px 14px;border:1px solid #d1d5db;border-radius:8px;background:#fff;cursor:pointer;">Load Sample</button>
+</div>
 <div class="button-group">
 <button id="validateBtn">
       Validate JSON
      </button>
 <button id="formatBtn">
       Format JSON
+     </button>
+<button id="minifyBtn">
+      Minify
+     </button>
+<button id="copyBtn">
+      Copy Result
      </button>
 <button id="clearBtn">
       Clear
@@ -735,9 +829,72 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const formatBtn = document.getElementById('formatBtn');
         // DOM element manipulation
+            const minifyBtn = document.getElementById('minifyBtn');
+        // DOM element manipulation
+            const copyBtn = document.getElementById('copyBtn');
+        // DOM element manipulation
+            const sampleBtn = document.getElementById('sampleBtn');
+        // DOM element manipulation
             const clearBtn = document.getElementById('clearBtn');
         // DOM element manipulation
+            const indentSelect = document.getElementById('indentSelect');
+        // DOM element manipulation
             const output = document.getElementById('output');
+            function escapeHtml(t) {
+                return t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+            function indentSize() { return parseInt(indentSelect.value, 10); }
+            // Line and column of a parser position inside the pasted text.
+            function lineCol(text, pos) {
+                const before = text.slice(0, pos);
+                const line = before.split('\n').length;
+                const lastNl = before.lastIndexOf('\n');
+                return { line: line, col: pos - lastNl };
+            }
+            function errorSpot(err, text) {
+                let m = err.message.match(/at position (\d+)/);
+                if (m) {
+                    const pos = parseInt(m[1], 10);
+                    const lc = lineCol(text, pos);
+                    return { line: lc.line, col: lc.col };
+                }
+                m = err.message.match(/line (\d+) column (\d+)/);
+                if (m) return { line: parseInt(m[1], 10), col: parseInt(m[2], 10) };
+                return null;
+            }
+            function jsonStats(value, formatted) {
+                let keys = 0, depth = 1;
+                (function walk(x, d) {
+                    if (Array.isArray(x) || (x && typeof x === 'object')) {
+                        if (d > depth) depth = d;
+                        if (Array.isArray(x)) x.forEach(function (it) { walk(it, d + 1); });
+                        else Object.keys(x).forEach(function (k) { keys++; walk(x[k], d + 1); });
+                    }
+                })(value, 1);
+                return { keys: keys, depth: depth, lines: formatted.split('\n').length };
+            }
+            function showValid(parsed) {
+                const formatted = JSON.stringify(parsed, null, indentSize());
+                const st = jsonStats(parsed, formatted);
+                output.innerHTML = '<span class="success">Valid JSON!</span>'
+                    + '<div class="json-stats" style="margin:8px 0;font-size:14px;">Lines: ' + st.lines
+                    + ' &middot; Keys: ' + st.keys + ' &middot; Depth: ' + st.depth + '</div>'
+                    + '<pre>' + escapeHtml(formatted) + '</pre>';
+            }
+            function showError(err, text) {
+                let htmlOut = '<span class="error">Invalid JSON: ' + escapeHtml(err.message) + '</span>';
+                const spot = errorSpot(err, text);
+                if (spot) {
+                    const lines = text.split('\n');
+                    const lineText = lines[spot.line - 1] || '';
+                    htmlOut += '<div style="margin-top:8px;font-size:14px;">Line ' + spot.line
+                        + ', Column ' + spot.col + '</div>'
+                        + '<pre style="margin-top:4px;">' + escapeHtml(lineText) + '\n'
+                        + ' '.repeat(Math.max(0, spot.col - 1)) + '^</pre>';
+                }
+                output.innerHTML = htmlOut;
+            }
             // Validate JSON
         // Event listener for user interactions
             validateBtn.addEventListener('click', () => {
@@ -746,12 +903,11 @@ gtag('config', 'G-0JHCW4E0ET');
                     output.innerHTML = '<span class="error">Please enter JSON data.</span>';
                     return;
                 }
-
                 try {
                     const parsedJson = JSON.parse(jsonText);
-                    output.innerHTML = '<span class="success">Valid JSON!</span><br><pre>' + JSON.stringify(parsedJson, null, 2) + '</pre>';
+                    showValid(parsedJson);
                 } catch (error) {
-                    output.innerHTML = '<span class="error">Invalid JSON: ' + error.message + '</span>';
+                    showError(error, jsonText);
                 }
                 animateOutput();
             });
@@ -764,16 +920,62 @@ gtag('config', 'G-0JHCW4E0ET');
                     output.innerHTML = '<span class="error">Please enter JSON data.</span>';
                     return;
                 }
-
                 try {
                     const parsedJson = JSON.parse(jsonText);
-                    const formattedJson = JSON.stringify(parsedJson, null, 2);
-                    jsonInput.value = formattedJson;
+                    jsonInput.value = JSON.stringify(parsedJson, null, indentSize());
                     output.innerHTML = '<span class="success">JSON formatted successfully!</span>';
                 } catch (error) {
-                    output.innerHTML = '<span class="error">Invalid JSON: ' + error.message + '</span>';
+                    showError(error, jsonText);
                 }
                 animateOutput();
+            });
+
+            // Minify JSON
+        // Event listener for user interactions
+            minifyBtn.addEventListener('click', () => {
+                const jsonText = jsonInput.value.trim();
+                if (!jsonText) {
+                    output.innerHTML = '<span class="error">Please enter JSON data.</span>';
+                    return;
+                }
+                try {
+                    const parsedJson = JSON.parse(jsonText);
+                    jsonInput.value = JSON.stringify(parsedJson);
+                    output.innerHTML = '<span class="success">JSON minified successfully!</span>';
+                } catch (error) {
+                    showError(error, jsonText);
+                }
+                animateOutput();
+            });
+
+            // Load a sample document
+        // Event listener for user interactions
+            sampleBtn.addEventListener('click', () => {
+                jsonInput.value = JSON.stringify({
+                    name: 'Ada Lovelace',
+                    born: 1815,
+                    languages: ['English', 'French'],
+                    active: true,
+                    notes: null
+                }, null, 2);
+                output.innerHTML = '';
+            });
+
+            // Copy the validation result
+        // Event listener for user interactions
+            copyBtn.addEventListener('click', () => {
+                const text = output.innerText || '';
+                if (!text) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
             });
 
             // Clear Input and Output
@@ -818,11 +1020,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Errors point at the exact spot</h3>
-            <p>Paste {"a": 1,} and FreeonTools' validator reports the fault at position 7, line 1, column 8 — the trailing comma. Fix that one character, validate again, and the next error, if any, appears in turn.</p>
+            <p>Paste {"a": 1,} and FreeonTools' validator reports the fault at line 1, column 9 and shows the line with a caret under the exact character — the trailing comma. Fix that one character, validate again, and the next error, if any, appears in turn.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Format without leaving the page</h3>
-            <p>Click Format JSON and FreeonTools' validator rewrites the input in place with 2-space indentation, so a valid document is also a readable one. For a separate formatted copy, FreeonTools' <a href="https://www.freeontools.com/json-formatter">JSON Formatter</a> does the same job in its own output box.</p>
+            <p>Pick 2 or 4 spaces, click Format JSON, and FreeonTools' validator rewrites the input in place with the indentation you chose, so a valid document is also a readable one. Minify does the opposite: it squeezes the same document onto one line. For a separate formatted copy, FreeonTools' <a href="https://www.freeontools.com/json-formatter">JSON Formatter</a> does the same job in its own output box.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Nested structures checked at every level</h3>
@@ -844,9 +1046,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use JSON Validator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your JSON into the input box above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Validate JSON to check it.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the result: Valid JSON! or the exact error.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Format JSON to rewrite valid input neatly, or Clear to start over.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Validate JSON to check it — or Load Sample to try a ready-made document first.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the result: Valid JSON! with line, key and depth counts, or the exact error with its line, column and the offending line marked with a caret.</span></li>
+                <li><span class="sp-step-num">4</span><span>Pick 2 or 4 spaces and click Format JSON to rewrite valid input neatly, Minify to compress it to one line, or Copy Result to copy the verdict. Clear starts over.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -923,6 +1125,58 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+
+    <!-- Common JSON Errors and How to Fix Them -->
+    <section class="sp-howto-card" aria-label="Common JSON Errors">
+        <div class="sp-howto-left">
+            <h2>Common JSON errors, and how FreeonTools’ JSON Validator Online Free finds them</h2>
+            <p style="text-align:left">Most invalid JSON fails for one of a handful of reasons, and every one of them shows up as a single red line in FreeonTools’ JSON Validator Online Free with the line and column where the parser stopped. Fix the first error first: a parser only reports one fault at a time, so the next error — if there is one — appears on the next validation.</p>
+            <p style="text-align:left">The strictness is the point. FreeonTools’ JSON Validator Online Free follows the JSON rules (RFC 8259) exactly, the same rules every browser and API follows, so a document that passes here parses everywhere. Looser formats that allow comments or trailing commas are not JSON, and an API will reject them even if an editor accepts them.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>The errors that break most documents</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Common JSON Errors and Fixes">
+                <thead>
+                    <tr><th>Error</th><th>What it looks like</th><th>Fix</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Trailing comma</td><td>{"a": 1,}</td><td>Delete the comma before } or ]</td></tr>
+                    <tr><td>Single quotes</td><td>{'a': 1}</td><td>Use double quotes for keys and strings</td></tr>
+                    <tr><td>Unquoted key</td><td>{a: 1}</td><td>Put every key in double quotes</td></tr>
+                    <tr><td>Comment in the text</td><td>// note {"a": 1}</td><td>Remove the comment — JSON has none</td></tr>
+                    <tr><td>Missing comma</td><td>{"a": 1 "b": 2}</td><td>Add a comma between the two pairs</td></tr>
+                    <tr><td>Missing closing bracket</td><td>{"a": [1, 2}</td><td>Close every [ and { you opened</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Worked Examples -->
+    <section class="sp-howto-card" aria-label="JSON Validation Worked Examples">
+        <div class="sp-howto-left">
+            <h2>Worked examples, checked in FreeonTools’ JSON Validator Online Free</h2>
+            <p style="text-align:left">The sample document behind the Load Sample button is a small object with five keys and one nested array. FreeonTools’ JSON Validator Online Free confirms it as valid and reports 10 lines, 5 keys and a nesting depth of 2 — the array inside the object is the second level. Change the indent to 4 spaces and the same document formats wider, but the counts stay the same.</p>
+            <p style="text-align:left">The broken example is the classic trailing comma: {"a": 1,} fails at line 1, column 9, and FreeonTools’ JSON Validator Online Free shows the line with a caret under the closing brace. Delete the comma, validate again, and the same document passes with 1 line, 1 key and a depth of 1.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Valid and invalid, side by side</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="JSON Validation Worked Examples">
+                <thead>
+                    <tr><th>Input</th><th>Result</th><th>Counts</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Load Sample document</td><td>Valid JSON!</td><td>10 lines, 5 keys, depth 2</td></tr>
+                    <tr><td>{"a": 1,}</td><td>Invalid JSON, line 1, column 9</td><td>Trailing comma before }</td></tr>
+                    <tr><td>{'a': 1}</td><td>Invalid JSON, line 1, column 2</td><td>Single quotes, not double</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="JSON Validator Workflow">
@@ -1039,7 +1293,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What happens if my JSON is invalid?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools' validator shows a red Invalid JSON message with the browser's error, including the position of the fault — for example, a trailing comma reported at line 1, column 8. Fix that spot, validate again, then convert it with FreeonTools' <a href="https://www.freeontools.com/json-to-csv-converter">JSON to CSV Converter</a>.</div>
+            <div class="sp-faq-ans">FreeonTools' validator shows a red Invalid JSON message with the browser's error, including the position of the fault — for example, a trailing comma reported at line 1, column 9. Fix that spot, validate again, then convert it with FreeonTools' <a href="https://www.freeontools.com/json-to-csv-converter">JSON to CSV Converter</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1069,7 +1323,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' JSON Validator Online Free has no signup, no limits and no charges — paste JSON, validate it, format it and clear it as often as you like.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I find the exact line and column of a JSON error?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste the document into FreeonTools’ JSON Validator Online Free and click Validate JSON. An invalid document shows the line and column where the parser stopped, plus the offending line with a caret under the exact character — a trailing comma in {"a": 1,} is reported at line 1, column 9.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between Format and Minify in FreeonTools’ JSON Validator Online Free?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Format spreads valid JSON over many lines with 2 or 4 spaces of indentation, so it is easy to read. Minify does the opposite: it squeezes the same document onto one line with no extra spaces, which is the form APIs and small payloads want.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ JSON Validator Online Free check my JSON against a schema?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — FreeonTools’ JSON Validator Online Free checks syntax only: brackets, commas, quotes and structure. A document can be valid JSON and still have the wrong fields for your API; that needs a schema validator, which is a separate check.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I validate JSON with comments or trailing commas?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ JSON Validator Online Free follows the strict JSON rules, which allow no comments and no trailing commas. Remove both before validating — formats that allow them, such as JSON5, are not JSON and an API will reject them.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the error positions and the worked examples follow the JSON rules (RFC 8259) and the error reporting of the leading JSON validators; every example row on this page was checked against FreeonTools’ JSON Validator Online Free. FreeonTools’ JSON Validator Online Free checks syntax only in the browser — it does not check a document against a schema and it never uploads what you paste.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -17,18 +17,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online css gradient generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build linear, radial and conic gradients online with FreeonTools’ CSS Gradient Generator — eight ready-made presets, repeating gradients and copy-ready CSS." name="description"/>
 <meta content="css gradient generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="CSS Gradient Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online css gradient generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="Build linear, radial and conic gradients online with FreeonTools’ CSS Gradient Generator — eight ready-made presets, repeating gradients and copy-ready CSS." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/css-gradient-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="CSS Gradient Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online css gradient generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build linear, radial and conic gradients online with FreeonTools’ CSS Gradient Generator — eight ready-made presets, repeating gradients and copy-ready CSS." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -69,6 +69,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use more than two colours in my gradient?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — up to four. FreeonTools’ CSS Gradient Generator starts with two colour stops, and Add Color Stop adds a third and a fourth. A fifth stop is not possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ CSS Gradient Generator support radial gradients too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch the type to Radial and FreeonTools’ CSS Gradient Generator draws the blend outward from a centre point — centre, top left, top right, bottom left or bottom right."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create multiple gradients at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools’ CSS Gradient Generator builds one gradient at a time. Make one, copy the CSS, then change the colours for the next."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the generated gradient code on any website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The CSS from FreeonTools’ CSS Gradient Generator is plain standard CSS — paste the background line into any stylesheet, a style tag or a CSS file. Use it behind a layout from FreeonTools’ CSS Flexbox Generator, or pair it with a soft shadow from FreeonTools’ CSS Shadow Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the gradient preview accurate to what it will look like on my site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the preview is painted by the browser with the exact value FreeonTools’ CSS Gradient Generator writes. Colours can still look slightly different on another screen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a conic gradient in FreeonTools’ CSS Gradient Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A conic gradient sweeps colours around a centre point instead of along a line or out from a point. In FreeonTools’ CSS Gradient Generator, pick Conic, set the starting angle and the centre, and the output reads conic-gradient(from 90deg at center, ...) — the shape behind colour wheels and light sweeps on cards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do repeating gradients work in FreeonTools’ CSS Gradient Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tick Repeat the gradient and FreeonTools’ CSS Gradient Generator writes repeating-linear-gradient, repeating-radial-gradient or repeating-conic-gradient instead. The stops repeat as a tile, so a linear gradient becomes stripes and a radial one becomes rings. Drag the last stop below 100% first: the span up to that stop becomes one tile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I start from a preset in FreeonTools’ CSS Gradient Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — eight presets sit in the controls: Sunset, Ocean, Forest, Candy, Royal, Fire, Mint and Lavender. Click one and FreeonTools’ CSS Gradient Generator loads its two colours and angle; change any colour, add a stop or switch the gradient type afterwards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a gradient fade to transparent with FreeonTools’ CSS Gradient Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly — FreeonTools’ CSS Gradient Generator has no opacity control per stop. The workaround is in the copied CSS: replace the last stop with transparent, for example linear-gradient(90deg, #ff6b6b 0%, transparent 100%), and the gradient fades out instead of ending on a colour."
+      }
+    }
+  ]
 }
 </script>
 
@@ -732,6 +812,9 @@ margin-top: 20px;
 <option value="radial">
        Radial
       </option>
+<option value="conic">
+       Conic
+      </option>
 </select>
 </div>
 <div class="control-group linear-controls">
@@ -780,6 +863,24 @@ margin-top: 20px;
       Add Color Stop
      </button>
 </div>
+<div class="control-group">
+<label><input type="checkbox" id="repeatGradient"> Repeat the gradient</label>
+</div>
+<div class="control-group">
+<label>
+      Ready-made gradients
+     </label>
+<div class="preset-row">
+<button type="button" onclick="applyPreset('sunset')">Sunset</button>
+<button type="button" onclick="applyPreset('ocean')">Ocean</button>
+<button type="button" onclick="applyPreset('forest')">Forest</button>
+<button type="button" onclick="applyPreset('candy')">Candy</button>
+<button type="button" onclick="applyPreset('royal')">Royal</button>
+<button type="button" onclick="applyPreset('fire')">Fire</button>
+<button type="button" onclick="applyPreset('mint')">Mint</button>
+<button type="button" onclick="applyPreset('lavender')">Lavender</button>
+</div>
+</div>
 <div class="css-output" id="css-output">
 </div>
 <button onclick="copyCSS()">
@@ -819,14 +920,19 @@ margin-top: 20px;
                 return `${color} ${position}%`;
             });
 
+            const repeat = document.getElementById('repeatGradient').checked ? 'repeating-' : '';
             let gradient;
             if (type === 'linear') {
-                gradient = `linear-gradient(${angle.value}deg, ${colors.join(', ')})`;
+                gradient = `${repeat}linear-gradient(${angle.value}deg, ${colors.join(', ')})`;
                 linearControls.style.display = 'block';
                 radialControls.classList.remove('active');
-            } else {
-                gradient = `radial-gradient(circle at ${radialPosition.value}, ${colors.join(', ')})`;
+            } else if (type === 'radial') {
+                gradient = `${repeat}radial-gradient(circle at ${radialPosition.value}, ${colors.join(', ')})`;
                 linearControls.style.display = 'none';
+                radialControls.classList.add('active');
+            } else {
+                gradient = `${repeat}conic-gradient(from ${angle.value}deg at ${radialPosition.value}, ${colors.join(', ')})`;
+                linearControls.style.display = 'block';
                 radialControls.classList.add('active');
             }
 
@@ -849,6 +955,35 @@ margin-top: 20px;
             updateGradient();
         }
 
+        // Preset gradients
+        const presets = {
+            sunset: { type: 'linear', angle: '135', pos: 'center', stops: [['#ff7e5f', '0'], ['#feb47b', '100']] },
+            ocean: { type: 'linear', angle: '135', pos: 'center', stops: [['#2b5876', '0'], ['#4e4376', '100']] },
+            forest: { type: 'linear', angle: '135', pos: 'center', stops: [['#134e5e', '0'], ['#71b280', '100']] },
+            candy: { type: 'linear', angle: '90', pos: 'center', stops: [['#ff9a9e', '0'], ['#fecfef', '100']] },
+            royal: { type: 'linear', angle: '135', pos: 'center', stops: [['#667eea', '0'], ['#764ba2', '100']] },
+            fire: { type: 'linear', angle: '180', pos: 'center', stops: [['#f83600', '0'], ['#f9d423', '100']] },
+            mint: { type: 'linear', angle: '90', pos: 'center', stops: [['#0ba360', '0'], ['#3cba92', '100']] },
+            lavender: { type: 'linear', angle: '135', pos: 'center', stops: [['#e0c3fc', '0'], ['#8ec5fc', '100']] }
+        };
+
+        // Function: applyPreset
+        function applyPreset(name) {
+            const p = presets[name];
+            if (!p) return;
+            gradientType.value = p.type;
+            angle.value = p.angle;
+            radialPosition.value = p.pos;
+            colorStopsContainer.innerHTML = '';
+            p.stops.forEach(([c, pos]) => {
+                const stop = document.createElement('div');
+                stop.className = 'color-stop';
+                stop.innerHTML = `<input type="color" value="${c}"><input type="range" min="0" max="100" value="${pos}">`;
+                colorStopsContainer.appendChild(stop);
+            });
+            updateGradient();
+        }
+
         // Function: copyCSS
         function copyCSS() {
             navigator.clipboard.writeText(cssOutput.textContent);
@@ -864,6 +999,7 @@ margin-top: 20px;
         radialPosition.addEventListener('change', updateGradient);
         // Event listener for user interactions
         colorStopsContainer.addEventListener('input', updateGradient);
+        document.getElementById('repeatGradient').addEventListener('change', updateGradient);
 
         // Initialize
         updateGradient();
@@ -875,7 +1011,7 @@ margin-top: 20px;
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="CSS Gradient Generator Overview">
-        <p class="sp-summary-text">FreeonTools’ CSS Gradient Generator is a free linear gradient generator and radial gradient generator in one page. Choose two to four colours, set their positions, pick an angle from 0 to 360 degrees, and FreeonTools’ CSS Gradient Generator shows the blend live and writes the background line for your stylesheet — no image file needed.</p>
+        <p class="sp-summary-text">FreeonTools’ CSS Gradient Generator is a free linear, radial and conic gradient generator in one page. Choose two to four colours, set their positions, pick an angle from 0 to 360 degrees, and FreeonTools’ CSS Gradient Generator shows the blend live and writes the background line for your stylesheet — no image file needed.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -899,7 +1035,7 @@ margin-top: 20px;
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Live preview, copy-ready CSS</h3>
-            <p>FreeonTools’ CSS Gradient Generator updates the preview as you drag, and writes one line — background: linear-gradient(...); — ready to paste into any stylesheet.</p>
+            <p>FreeonTools’ CSS Gradient Generator updates the preview as you drag, and writes one line — background: linear-gradient(...); — ready to paste into any stylesheet. Short on time? Start from one of the eight ready-made gradients in the controls and adjust the colours from there.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> No image files, no downloads</h3>
@@ -907,8 +1043,16 @@ margin-top: 20px;
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Honest about its limits</h3>
-            <p>FreeonTools’ CSS Gradient Generator makes linear and radial gradients only — no conic gradient, no repeating gradient, no opacity control, and four colour stops at most.</p>
+            <p>FreeonTools’ CSS Gradient Generator makes linear, radial and conic gradients, with an optional repeating tile — no opacity control per stop, and four colour stops at most.</p>
         </div>
+    </section>
+
+    <!-- Conic, repeating and presets -->
+    <section class="sp-showcase" aria-label="CSS Gradient Generator conic, repeating and presets">
+        <h2>Conic gradients, repeating tiles and eight presets</h2>
+        <p>A conic gradient sweeps colours around a centre point, the way a pie chart does — that is how FreeonTools’ CSS Gradient Generator builds colour wheels and the thin light sweeps on cards. Switch the type to Conic, set the starting angle with the angle slider and pick the centre with the position dropdown, and FreeonTools’ CSS Gradient Generator writes conic-gradient(from 90deg at center, ...) for you.</p>
+        <p>Tick Repeat the gradient and FreeonTools’ CSS Gradient Generator turns any of the three types into a repeating tile: repeating-linear-gradient makes stripes, repeating-radial-gradient makes rings. The tile ends where the last stop sits, so drag a stop below 100% first and that span becomes one tile. Use the finished gradient behind a layout from FreeonTools’ <a href="https://www.freeontools.com/css-flexbox-generator">CSS Flexbox Generator</a>, or behind a button or a hero heading.</p>
+        <p>The eight presets — Sunset, Ocean, Forest, Candy, Royal, Fire, Mint and Lavender — each load a two-colour linear gradient at a set angle. A preset only fills in the controls, so change a colour, add a stop or switch the type afterwards and the gradient stays yours.</p>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -1142,7 +1286,39 @@ margin-top: 20px;
             </button>
             <div class="sp-faq-ans">Yes — the preview is painted by the browser with the exact value FreeonTools’ CSS Gradient Generator writes. Colours can still look slightly different on another screen.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a conic gradient in FreeonTools’ CSS Gradient Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A conic gradient sweeps colours around a centre point instead of along a line or out from a point. In FreeonTools’ CSS Gradient Generator, pick Conic, set the starting angle and the centre, and the output reads conic-gradient(from 90deg at center, ...) — the shape behind colour wheels and light sweeps on cards.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do repeating gradients work in FreeonTools’ CSS Gradient Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Tick Repeat the gradient and FreeonTools’ CSS Gradient Generator writes repeating-linear-gradient, repeating-radial-gradient or repeating-conic-gradient instead. The stops repeat as a tile, so a linear gradient becomes stripes and a radial one becomes rings. Drag the last stop below 100% first: the span up to that stop becomes one tile.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I start from a preset in FreeonTools’ CSS Gradient Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — eight presets sit in the controls: Sunset, Ocean, Forest, Candy, Royal, Fire, Mint and Lavender. Click one and FreeonTools’ CSS Gradient Generator loads its two colours and angle; change any colour, add a stop or switch the gradient type afterwards.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I make a gradient fade to transparent with FreeonTools’ CSS Gradient Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not directly — FreeonTools’ CSS Gradient Generator has no opacity control per stop. The workaround is in the copied CSS: replace the last stop with transparent, for example linear-gradient(90deg, #ff6b6b 0%, transparent 100%), and the gradient fades out instead of ending on a colour.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the conic gradient type, the repeating option and the preset gallery follow the leading gradient generators from AlexTrosen, CodeShack and ZeroTool; every preset on this page was checked against FreeonTools’ CSS Gradient Generator. FreeonTools’ CSS Gradient Generator has no per-stop opacity control, no import of an existing gradient and no text-contrast check.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

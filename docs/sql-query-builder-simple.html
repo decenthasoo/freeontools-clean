@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online sql query builder. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' SQL Query Builder builds SELECT queries from dropdowns — DISTINCT, aggregates, FULL JOIN, LIMIT, custom tables and a plain-English summary." name="description"/>
 <meta content="sql query builder, sql query builder online free, beautify sql query online, sql query beautifier online, sql query formatter online, sql query beautifier" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="SQL Query Builder — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online sql query builder. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' SQL Query Builder builds SELECT queries from dropdowns — DISTINCT, aggregates, FULL JOIN, LIMIT, custom tables and a plain-English summary." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/sql-query-builder-simple" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="SQL Query Builder — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online sql query builder. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' SQL Query Builder builds SELECT queries from dropdowns — DISTINCT, aggregates, FULL JOIN, LIMIT, custom tables and a plain-English summary." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to know SQL to use the builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pick a table and columns from the dropdowns, type plain conditions such as age > 18, and the builder writes the SELECT statement for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I build complex queries with JOINs and GROUP BY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — up to a point. The builder handles SELECT queries with INNER, LEFT, RIGHT and FULL JOINs, DISTINCT, one aggregate, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT and OFFSET — and your own table if you pick Custom table. The builder does not build subqueries, UNIONs, INSERT, UPDATE or DELETE. Check patterns first with FreeonTools’ Regex Tester."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which databases does the generated SQL work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The output is plain standard SELECT syntax, so it pastes into MySQL, PostgreSQL, SQL Server or SQLite clients — but there is no database-type selector, and the builder never connects to a database. Test every query in your own client."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save my queries after generating them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ SQL Query Builder keeps the last 10 queries in a history list in your browser — click one to load it back. For anything permanent, copy the query or download it as a query.sql file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the builder free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free, with no signup, no download and no usage limit. API responses carrying the same rows as JSON can be tidied with FreeonTools’ JSON Formatter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use COUNT or SUM in FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick the function in the Aggregate row and the column next to it — COUNT with All rows (*) counts rows, SUM(amount) totals a column — and FreeonTools' SQL Query Builder adds it to the SELECT list with a readable alias, such as COUNT(*) AS total or SUM(amount) AS total_amount. Only one aggregate per query; GROUP BY still works alongside it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my own table instead of the demo tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Custom table in the Table dropdown, type the table name, then type the columns separated by commas — for example, id, full_name, city — and FreeonTools' SQL Query Builder builds the query from those instead of the demo schema. JOINs still use the demo tables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the plain-English summary say?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After you click Generate Query, FreeonTools' SQL Query Builder writes the query again in plain English under it — for example, 'Show id, name from users. First 10 rows.' — so you can check the builder understood you without reading SQL. The summary is built from the same values as the SQL, so the two can never disagree."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' SQL Query Builder support FULL JOIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FULL JOIN is in the JOIN type dropdown, and it returns all rows from both tables, with NULLs where either side has no match. One warning: MySQL does not support FULL JOIN, so a query using it will not run there — use a LEFT JOIN plus a UNION instead, or run it in PostgreSQL or SQL Server."
+      }
+    }
+  ]
 }
 </script>
 
@@ -387,6 +467,13 @@ margin-top: 20px;
     text-align: center;
     box-sizing: border-box;
 }
+
+        .check-label { display: flex; align-items: center; gap: 6px; font-size: 1rem; cursor: pointer; }
+        .check-label input { width: auto; margin: 0; }
+        .agg-row, .limit-row { display: flex; gap: 1rem; }
+        .agg-row select, .limit-row input { flex: 1; min-width: 0; }
+        #query-summary { background: #fff7ed; border: 1px solid #fde8d2; border-radius: 8px; padding: 1rem 1.2rem; font-size: 0.98rem; color: #333; display: none; }
+        @media (max-width: 600px) { .agg-row, .limit-row { flex-direction: column; } }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -737,7 +824,7 @@ gtag('config', 'G-0JHCW4E0ET');
    SQL Query Builder (Simple)
   </h1>
 <p class="intro">
-   Build SELECT queries visually with FreeonTools’ SQL Query Builder — a visual SQL query builder turning dropdown picks into copy-ready SQL.
+   Build SELECT queries visually with FreeonTools’ SQL Query Builder — a visual SQL query builder turning dropdown picks into copy-ready SQL, with DISTINCT, aggregates, LIMIT and a plain-English summary of the query.
   </p>
 <!-- Main content container -->
 <div class="container">
@@ -750,6 +837,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <option disabled="" selected="" value="">
        Select a table
       </option>
+<option value="__custom__">
+       Custom table…
+      </option>
 </select>
 </div>
 <div class="form-group">
@@ -761,6 +851,52 @@ gtag('config', 'G-0JHCW4E0ET');
        All Columns (*)
       </option>
 </select>
+<label class="check-label"><input id="distinct" type="checkbox"/> DISTINCT — no duplicate rows</label>
+</div>
+<div class="form-group" id="custom-table-row" style="display: none;">
+<label for="custom-table-name">
+      Custom table name
+     </label>
+<input id="custom-table-name" placeholder="e.g., customers" type="text"/>
+<label for="custom-table-columns">
+      Custom columns (comma-separated)
+     </label>
+<input id="custom-table-columns" placeholder="e.g., id, full_name, city" type="text"/>
+</div>
+<div class="form-group">
+<label>
+      Aggregate (Optional)
+     </label>
+<div class="agg-row">
+<select id="agg-fn">
+<option value="">
+       No aggregate
+      </option>
+<option value="COUNT">
+       COUNT
+      </option>
+<option value="SUM">
+       SUM
+      </option>
+<option value="AVG">
+       AVG
+      </option>
+<option value="MIN">
+       MIN
+      </option>
+<option value="MAX">
+       MAX
+      </option>
+</select>
+<select id="agg-col">
+<option value="">
+       Select a column
+      </option>
+<option value="*">
+       All rows (*)
+      </option>
+</select>
+</div>
 </div>
 <div class="form-group join-section">
 <label>
@@ -778,6 +914,9 @@ gtag('config', 'G-0JHCW4E0ET');
       </option>
 <option value="RIGHT JOIN">
        RIGHT JOIN
+      </option>
+<option value="FULL JOIN">
+       FULL JOIN
       </option>
 </select>
 <select id="join-table">
@@ -822,6 +961,15 @@ gtag('config', 'G-0JHCW4E0ET');
       </option>
 </select>
 </div>
+<div class="form-group">
+<label>
+      Limit &amp; Offset (Optional)
+     </label>
+<div class="limit-row">
+<input id="limit" min="1" placeholder="LIMIT, e.g., 10" type="number"/>
+<input id="offset" min="0" placeholder="OFFSET, e.g., 20 (needs LIMIT)" type="number"/>
+</div>
+</div>
 <div class="button-group">
 <button onclick="buildQuery()">
       Generate Query
@@ -845,6 +993,7 @@ gtag('config', 'G-0JHCW4E0ET');
      </div>
 <div id="query-error">
 </div>
+<div id="query-summary"></div>
 </div>
 <div id="query-history">
 <h3>
@@ -878,6 +1027,7 @@ gtag('config', 'G-0JHCW4E0ET');
             const groupBySelect = document.getElementById('group-by');
         // DOM element manipulation
             const orderBySelect = document.getElementById('order-by');
+            const aggColSelect = document.getElementById('agg-col');
 
             // Populate table dropdowns
             Object.keys(schema).forEach(table => {
@@ -895,6 +1045,8 @@ gtag('config', 'G-0JHCW4E0ET');
                 columnsSelect.innerHTML = '<option value="*">All Columns (*)</option>';
                 groupBySelect.innerHTML = '<option value="">Select columns to group by</option>';
                 orderBySelect.innerHTML = '<option value="">Select columns to order by</option>';
+                aggColSelect.innerHTML = '<option value="">Select a column</option><option value="*">All rows (*)</option>';
+                document.getElementById('custom-table-row').style.display = (table === '__custom__') ? 'flex' : 'none';
 
                 if (table && schema[table]) {
                     schema[table].forEach(col => {
@@ -904,6 +1056,7 @@ gtag('config', 'G-0JHCW4E0ET');
                         columnsSelect.appendChild(option);
                         groupBySelect.appendChild(option.cloneNode(true));
                         orderBySelect.appendChild(option.cloneNode(true));
+                        aggColSelect.appendChild(option.cloneNode(true));
                     });
                 }
             });
@@ -989,6 +1142,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
             errorDiv.style.display = 'none';
             errorDiv.textContent = '';
+            document.getElementById('query-summary').style.display = 'none';
 
             if (!table) {
                 errorDiv.textContent = 'Please select a table.';
@@ -997,8 +1151,46 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            const columnString = columns.length > 0 ? columns.join(', ') : '*';
-            let query = `SELECT ${columnString} FROM ${table}`;
+            // Custom table: name and columns come from the text inputs.
+            let tableName = table;
+            let customCols = [];
+            if (table === '__custom__') {
+                tableName = document.getElementById('custom-table-name').value.trim();
+                customCols = document.getElementById('custom-table-columns').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+                if (!tableName) {
+                    errorDiv.textContent = 'Please enter a custom table name.';
+                    errorDiv.style.display = 'block';
+                    output.textContent = 'Your SQL query will appear here...';
+                    return;
+                }
+            }
+
+            // Aggregate: one function of one column, with a readable alias.
+            const aggFn = document.getElementById('agg-fn').value;
+            const aggCol = document.getElementById('agg-col').value;
+            let aggExpr = '';
+            if (aggFn) {
+                if (!aggCol) {
+                    errorDiv.textContent = 'Please pick a column for the aggregate.';
+                    errorDiv.style.display = 'block';
+                    output.textContent = 'Your SQL query will appear here...';
+                    return;
+                }
+                if (aggCol === '*' && aggFn !== 'COUNT') {
+                    errorDiv.textContent = 'Only COUNT can use * — pick a column for SUM, AVG, MIN or MAX.';
+                    errorDiv.style.display = 'block';
+                    output.textContent = 'Your SQL query will appear here...';
+                    return;
+                }
+                const alias = aggCol === '*' ? 'total' : (aggFn === 'AVG' ? 'avg_' : aggFn === 'MIN' ? 'min_' : aggFn === 'MAX' ? 'max_' : 'total_') + aggCol;
+                aggExpr = aggFn + '(' + aggCol + ') AS ' + alias;
+            }
+            const selectedCols = (table === '__custom__') ? customCols : columns;
+            const parts = selectedCols.length > 0 ? selectedCols.slice() : [];
+            if (aggExpr) parts.push(aggExpr);
+            const columnString = parts.length > 0 ? parts.join(', ') : '*';
+            const distinct = document.getElementById('distinct').checked;
+            let query = `SELECT ${distinct ? 'DISTINCT ' : ''}${columnString} FROM ${tableName}`;
 
             if (joinType && joinTable && joinCondition) {
                 query += ` ${joinType} ${joinTable} ${joinCondition}`;
@@ -1020,6 +1212,13 @@ gtag('config', 'G-0JHCW4E0ET');
                 query += ` ORDER BY ${orderBy.join(', ')} ${orderDirection}`;
             }
 
+            const limitVal = parseInt(document.getElementById('limit').value, 10);
+            const offsetVal = parseInt(document.getElementById('offset').value, 10);
+            if (!isNaN(limitVal) && limitVal > 0) {
+                query += ` LIMIT ${limitVal}`;
+                if (!isNaN(offsetVal) && offsetVal >= 0) query += ` OFFSET ${offsetVal}`;
+            }
+
             query += ';';
 
             // Validate query
@@ -1030,6 +1229,20 @@ gtag('config', 'G-0JHCW4E0ET');
                 output.textContent = 'Your SQL query will appear here...';
                 return;
             }
+
+            // Plain-English summary of the query, in the same words as the form.
+            const showWhat = columnString === '*' ? 'all columns' : columnString;
+            const phrases = ['Show ' + showWhat + ' from ' + tableName + '.'];
+            if (distinct) phrases.push('Duplicate rows removed (DISTINCT).');
+            if (joinType && joinTable && joinCondition) phrases.push('Joined with ' + joinTable + ' using ' + joinType + ' ' + joinCondition + '.');
+            if (conditions) phrases.push('Only rows where ' + conditions + '.');
+            if (groupBy.length > 0) phrases.push('Grouped by ' + groupBy.join(', ') + '.');
+            if (having) phrases.push('Only groups where ' + having + '.');
+            if (orderBy.length > 0) phrases.push('Ordered by ' + orderBy.join(', ') + ' ' + (orderDirection === 'DESC' ? 'descending' : 'ascending') + '.');
+            if (!isNaN(limitVal) && limitVal > 0) phrases.push('First ' + limitVal + ' rows' + ((!isNaN(offsetVal) && offsetVal >= 0) ? ', skipping the first ' + offsetVal : '') + '.');
+            const summaryDiv = document.getElementById('query-summary');
+            summaryDiv.textContent = phrases.join(' ');
+            summaryDiv.style.display = 'block';
 
             output.textContent = query;
             animateOutput();
@@ -1092,10 +1305,19 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('order-by').selectedIndex = -1;
         // DOM element manipulation
             document.getElementById('order-direction').value = 'ASC';
+            document.getElementById('distinct').checked = false;
+            document.getElementById('agg-fn').value = '';
+            document.getElementById('agg-col').value = '';
+            document.getElementById('limit').value = '';
+            document.getElementById('offset').value = '';
+            document.getElementById('custom-table-name').value = '';
+            document.getElementById('custom-table-columns').value = '';
+            document.getElementById('custom-table-row').style.display = 'none';
         // DOM element manipulation
             document.getElementById('query-output').textContent = 'Your SQL query will appear here...';
         // DOM element manipulation
             document.getElementById('query-error').style.display = 'none';
+            document.getElementById('query-summary').style.display = 'none';
             animateOutput();
         }
 
@@ -1110,7 +1332,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="SQL Query Builder (Simple) Overview">
-        <p class="sp-summary-text">Writing SQL by hand means remembering clause order, commas and quote rules — and one misplaced comma breaks the whole query. FreeonTools’ SQL Query Builder builds it for you: pick a table and columns, add a JOIN and filters, and the finished SELECT appears below.</p>
+        <p class="sp-summary-text">Writing SQL by hand means remembering clause order, commas and quote rules — and one misplaced comma breaks the whole query. FreeonTools’ SQL Query Builder builds it for you: pick a table — or type your own — and columns, add a JOIN, an aggregate and filters, set a LIMIT, and the finished SELECT appears below with a plain-English summary of what it does.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1122,11 +1344,11 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="SQL Query Builder (Simple) Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Three demo tables, real columns</h3>
-            <p>FreeonTools’ SQL Query Builder works with a built-in demo schema — users (id, name, email, age, created_at), orders and products. Pick a table and the columns fill in.</p>
+            <p>FreeonTools’ SQL Query Builder works with a built-in demo schema — users (id, name, email, age, created_at), orders and products. Pick a table and the columns fill in — or pick Custom table and type your own table name and columns.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> INNER, LEFT and RIGHT JOINs</h3>
-            <p>Join a second table with INNER JOIN, LEFT JOIN or RIGHT JOIN, then type the ON condition — for example, ON users.id = orders.user_id. The join appears only when type, table and condition are all set.</p>
+            <p>Join a second table with INNER JOIN, LEFT JOIN, RIGHT JOIN or FULL JOIN, then type the ON condition — for example, ON users.id = orders.user_id. The join appears only when type, table and condition are all set.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> WHERE, GROUP BY and HAVING</h3>
@@ -1135,6 +1357,14 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Copy, download or replay</h3>
             <p>Every query the builder generates is saved to a history of the last 10, stored in your browser — click any entry to load it back. Copy the query or download it as a query.sql file.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-calculator"></i> Aggregates without typing functions</h3>
+            <p>Pick COUNT, SUM, AVG, MIN or MAX and a column, and FreeonTools’ SQL Query Builder adds it to the SELECT list with a readable alias — COUNT(*) AS total, SUM(amount) AS total_amount — no function syntax to remember.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-align-left"></i> DISTINCT, LIMIT, OFFSET — and a summary</h3>
+            <p>Tick DISTINCT to drop duplicate rows, set LIMIT and OFFSET to page through results, and read the plain-English summary under the query — "Show id, name from users. First 10 rows." — to check the builder understood you.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> A basic safety check</h3>
@@ -1146,15 +1376,44 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- New options reference -->
+    <section class="sp-howto-card" aria-label="SQL Query Builder new options reference">
+        <div class="sp-howto-left">
+            <h2>New: Aggregates, Custom Tables, LIMIT and More</h2>
+            <p style="text-align:left">The six new controls on FreeonTools' SQL Query Builder cover the options the leading builders offer without turning the page into a full IDE: one aggregate at a time, one custom table, and paging with LIMIT and OFFSET. Everything else stays the same — the builder still only writes SELECT statements, still never runs anything, and still keeps the last 10 queries in your browser.</p>
+            <p style="text-align:left">The plain-English summary is the check that the builder understood you: if the summary says something you did not mean, change the control it names and generate again. FreeonTools' SQL Query Builder writes the summary from the same values it writes the SQL from, so the two can never disagree.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>What each new control does</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="SQL Query Builder new options">
+                <thead>
+                    <tr><th>Control</th><th>Where</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>DISTINCT</td><td>Columns</td><td>Removes duplicate rows</td></tr>
+                    <tr><td>Aggregate</td><td>Aggregate row</td><td>COUNT / SUM / AVG / MIN / MAX of a column</td></tr>
+                    <tr><td>FULL JOIN</td><td>JOIN type</td><td>All rows from both tables</td></tr>
+                    <tr><td>Custom table</td><td>Table dropdown</td><td>Your own table name and columns</td></tr>
+                    <tr><td>LIMIT / OFFSET</td><td>Limit row</td><td>First N rows, skipping M</td></tr>
+                    <tr><td>Summary</td><td>Under the query</td><td>The query in plain English</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- How-To + Quick Reference Split Card -->
     <section class="sp-howto-card" aria-label="How to Use SQL Query Builder (Simple)">
         <div class="sp-howto-left">
             <h2>How to Use SQL Query Builder (Simple)</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Enter or select your inputs in the SQL Query Builder (Simple) workspace above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click the orange action button to generate or calculate your result.</span></li>
-                <li><span class="sp-step-num">3</span><span>Review the output directly on the page.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy, download, or adjust your inputs to run it again anytime.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a table above — users, orders or products — or Custom table and type your own table name and columns.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick the columns, tick DISTINCT if you want no duplicate rows, and add an aggregate such as COUNT(*) if you need a total.</span></li>
+                <li><span class="sp-step-num">3</span><span>Add a JOIN if you need a second table, then type the WHERE condition — no WHERE keyword — and GROUP BY and HAVING if you group.</span></li>
+                <li><span class="sp-step-num">4</span><span>Set ORDER BY and direction, then LIMIT and OFFSET if you only want the first few rows.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Generate Query and read the plain-English summary under the query to check it says what you meant.</span></li>
+                <li><span class="sp-step-num">6</span><span>Copy the query, download it as query.sql, or click an entry in Query History to load it back.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1354,7 +1613,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I build complex queries with JOINs and GROUP BY?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — up to a point. The builder handles SELECT queries with INNER, LEFT and RIGHT JOINs, WHERE, GROUP BY, HAVING and ORDER BY. The builder does not build subqueries, UNIONs, INSERT, UPDATE or DELETE, and it works only with the three demo tables. Check patterns first with FreeonTools’ <a href="https://www.freeontools.com/regex-tester.html">Regex Tester</a>.</div>
+            <div class="sp-faq-ans">Yes — up to a point. The builder handles SELECT queries with INNER, LEFT, RIGHT and FULL JOINs, DISTINCT, one aggregate, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT and OFFSET — and your own table if you pick Custom table. The builder does not build subqueries, UNIONs, INSERT, UPDATE or DELETE. Check patterns first with FreeonTools’ <a href="https://www.freeontools.com/regex-tester.html">Regex Tester</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1377,7 +1636,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — free, with no signup, no download and no usage limit. API responses carrying the same rows as JSON can be tidied with FreeonTools’ <a href="https://www.freeontools.com/json-formatter.html">JSON Formatter</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I use COUNT or SUM in FreeonTools&#x27; SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pick the function in the Aggregate row and the column next to it — COUNT with All rows (*) counts rows, SUM(amount) totals a column — and FreeonTools&#x27; SQL Query Builder adds it to the SELECT list with a readable alias, such as COUNT(*) AS total or SUM(amount) AS total_amount. Only one aggregate per query; GROUP BY still works alongside it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use my own table instead of the demo tables?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick Custom table in the Table dropdown, type the table name, then type the columns separated by commas — for example, id, full_name, city — and FreeonTools&#x27; SQL Query Builder builds the query from those instead of the demo schema. JOINs still use the demo tables.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the plain-English summary say?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">After you click Generate Query, FreeonTools&#x27; SQL Query Builder writes the query again in plain English under it — for example, &#x27;Show id, name from users. First 10 rows.&#x27; — so you can check the builder understood you without reading SQL. The summary is built from the same values as the SQL, so the two can never disagree.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools&#x27; SQL Query Builder support FULL JOIN?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — FULL JOIN is in the JOIN type dropdown, and it returns all rows from both tables, with NULLs where either side has no match. One warning: MySQL does not support FULL JOIN, so a query using it will not run there — use a LEFT JOIN plus a UNION instead, or run it in PostgreSQL or SQL Server.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the LIMIT, OFFSET, DISTINCT, FULL JOIN, aggregate and plain-English summary options follow the features of the leading visual SQL query builders; every query on this page was produced by FreeonTools' SQL Query Builder. FreeonTools' SQL Query Builder only writes SELECT statements — it does not build subqueries, UNIONs, INSERT, UPDATE or DELETE, and it never runs anything against a database.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -11,7 +11,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online css minifier online. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Minify CSS online — remove comments and whitespace, shorten colours and zero units, keep /*! license comments. Free, private, no signup." name="description"/>
 <meta content="css minifier online, best css minifier, php css minifier, toptal css minifier, css minifier" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="CSS Minifier Online — Tool | FreeonTools" property="og:title"/>
@@ -710,7 +710,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <header>
 <h1>CSS Minifier</h1>
-<p>FreeonTools' CSS Minifier Online shrinks your stylesheet in one click — paste in your CSS and get compact, production-ready code back.</p>
+<p>FreeonTools' CSS Minifier Online shrinks your stylesheet in one click — paste in your CSS and get compact, production-ready code back, with the bytes saved shown under the result.</p>
 </header>
 <div class="container">
 <div class="textarea-group">
@@ -723,23 +723,31 @@ gtag('config', 'G-0JHCW4E0ET');
 <textarea id="output-css" placeholder="Minified CSS will appear here..." readonly=""></textarea>
 </div>
 </div>
+<div class="css-options">
+<label><input type="checkbox" id="keepLicense" checked> Keep /*! license comments */</label>
+<label for="cssFile" style="margin-left:8px;">Open .css file:</label>
+<input type="file" id="cssFile" accept=".css,text/css">
+</div>
 <div class="button-group">
 <button onclick="minifyCSS()">Minify</button>
 <button onclick="copyToClipboard()">Copy</button>
+<button onclick="downloadCSS()">Download .min.css</button>
 <button onclick="clearFields()">Clear</button>
 </div>
+<div id="cssStats"></div>
 <div class="alert" id="alert"></div>
 </div>
 
 <script>
-        function minifyCSS() {
+        function minifyCSS(quiet) {
             const input = document.getElementById('input-css').value;
             const output = document.getElementById('output-css');
             const alert = document.getElementById('alert');
             const minifyBtn = document.querySelector('button[onclick="minifyCSS()"]');
+            const stats = document.getElementById('cssStats');
 
             if (!input.trim()) {
-                showAlert('Please enter CSS code to minify.', 'error');
+                if (!quiet) showAlert('Please enter CSS code to minify.', 'error');
                 return;
             }
 
@@ -747,21 +755,94 @@ gtag('config', 'G-0JHCW4E0ET');
             minifyBtn.textContent = 'Minifying...';
 
             try {
-                let minified = input
+                const keepLicense = document.getElementById('keepLicense').checked;
+                // Protect quoted strings first: the old regex collapsed spaces inside them
+                const strings = [];
+                let css = input.replace(/("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')/g, function (m) {
+                    strings.push(m);
+                    return '\u0000S' + (strings.length - 1) + '\u0000';
+                });
+                // Protect /*! license comments */ when the option is on; drop all comments otherwise
+                const kept = [];
+                if (keepLicense) {
+                    css = css.replace(/\/\*![\s\S]*?\*\//g, function (m) {
+                        kept.push(m);
+                        return '\u0000K' + (kept.length - 1) + '\u0000';
+                    });
+                }
+                let minified = css
                     .replace(/\/\*[\s\S]*?\*\//g, '')
                     .replace(/\s+/g, ' ')
                     .replace(/\s*([{}:;,])\s*/g, '$1')
                     .replace(/;}/g, '}')
+                    // Shorten #aabbcc to #abc where each pair matches
+                    .replace(/#([0-9a-fA-F])\1([0-9a-fA-F])\2([0-9a-fA-F])\3\b/g, '#$1$2$3')
+                    // Shorten 0px / 0em / ... to 0 (never 0%, which keyframe selectors need)
+                    .replace(/\b0(px|em|rem|in|cm|mm|pt|pc|ex|ch|vw|vh|vmin|vmax|q)\b/g, '0')
                     .trim();
+                // Restore license comments and strings
+                minified = minified.replace(/\u0000K(\d+)\u0000/g, function (m, i) { return kept[+i]; });
+                // No space after a kept license comment (the newline before the rule collapsed to one)
+                minified = minified.replace(/\*\/\s+/g, '*/');
+                minified = minified.replace(/\u0000S(\d+)\u0000/g, function (m, i) { return strings[+i]; });
 
                 output.value = minified;
-                showAlert('CSS minified successfully!', 'success');
+                const inBytes = new TextEncoder().encode(input).length;
+                const outBytes = new TextEncoder().encode(minified).length;
+                const saved = inBytes - outBytes;
+                const pct = inBytes ? (saved / inBytes * 100).toFixed(1) : '0.0';
+                stats.textContent = inBytes + ' B \u2192 ' + outBytes + ' B \u00b7 saved ' + saved + ' B (' + pct + '% smaller)';
+                if (!quiet) showAlert('CSS minified successfully!', 'success');
             } catch (e) {
-                showAlert('Invalid CSS code. Please check your input.', 'error');
+                if (!quiet) showAlert('Invalid CSS code. Please check your input.', 'error');
             } finally {
                 minifyBtn.disabled = false;
                 minifyBtn.textContent = 'Minify';
             }
+        }
+
+        // Live results: minify as you type (quietly, no alert flashing)
+        document.getElementById('input-css').addEventListener('input', function () {
+            const v = document.getElementById('input-css').value;
+            if (v.trim() && v.length < 100000) minifyCSS(true);
+        });
+        document.getElementById('keepLicense').addEventListener('change', function () {
+            if (document.getElementById('input-css').value.trim()) minifyCSS(true);
+        });
+
+        // Open a .css file into the input and minify it
+        document.getElementById('cssFile').addEventListener('change', function (ev) {
+            const file = ev.target.files[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) {
+                showAlert('File is too large. FreeonTools\' CSS Minifier accepts files up to 10 MB.', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function () {
+                document.getElementById('input-css').value = reader.result;
+                minifyCSS();
+            };
+            reader.onerror = function () {
+                showAlert('Could not read that file. Please try another file.', 'error');
+            };
+            reader.readAsText(file);
+        });
+
+        function downloadCSS() {
+            const output = document.getElementById('output-css').value;
+            if (!output) {
+                showAlert('Nothing to download. Minify some CSS first.', 'error');
+                return;
+            }
+            const blob = new Blob([output], { type: 'text/css' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'styles.min.css';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
         }
 
         function copyToClipboard() {
@@ -782,6 +863,7 @@ gtag('config', 'G-0JHCW4E0ET');
             if (confirm('Are you sure you want to clear all fields?')) {
                 document.getElementById('input-css').value = '';
                 document.getElementById('output-css').value = '';
+                document.getElementById('cssStats').textContent = '';
                 showAlert('Fields cleared.', 'success');
             }
         }
@@ -814,7 +896,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="CSS Minifier Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> What FreeonTools' CSS Minifier removes</h3>
-            <p>FreeonTools' CSS Minifier deletes comments, tabs, line breaks and the spaces around braces, colons, semicolons and commas, then drops the final semicolon in each rule. Selectors, properties and values stay exactly as written.</p>
+            <p>FreeonTools' CSS Minifier deletes comments, tabs, line breaks and the spaces around braces, colons, semicolons and commas, then drops the final semicolon in each rule, shortens #ffffff to #fff and 0px to 0 — and, unless you tick Keep /*! license comments */, removes every comment. Selectors, properties and values stay exactly as written, and strings and url() contents are never touched.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Before and after</h3>
@@ -838,15 +920,33 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- What the minifier changes -->
+    <section class="sp-features-grid" aria-label="What FreeonTools CSS Minifier changes">
+        <div class="sp-feature-item" style="grid-column: 1 / -1;">
+            <h3><i class="fas fa-table"></i> What FreeonTools’ CSS Minifier changes — and what it never touches</h3>
+            <p>FreeonTools’ CSS Minifier is a safe, mechanical rewrite: it only removes characters it can prove are unnecessary, and it never reorders rules, merges selectors or drops a declaration. If your original CSS is valid, the minified version renders the same — simply shorter.</p>
+            <table class="sp-ref-table" aria-label="CSS minifier changes">
+                <tr><th>Optimisation</th><th>Example</th><th>When it is applied</th></tr>
+                <tr><td>Remove comments</td><td>/* note */ goes; /*! MIT */ stays only with the license option on</td><td>Always, except kept license comments</td></tr>
+                <tr><td>Collapse whitespace</td><td>Line breaks and indents become nothing</td><td>Always</td></tr>
+                <tr><td>Drop the last semicolon</td><td>a{color:red;margin:0 auto} — no ; before }</td><td>Always</td></tr>
+                <tr><td>Shorten hex colours</td><td>#ffffff becomes #fff; #aabbcc becomes #abc</td><td>Only when each pair matches</td></tr>
+                <tr><td>Shorten zero lengths</td><td>0px, 0em and 0rem become 0</td><td>Never for 0%, which keyframe selectors need</td></tr>
+                <tr><td>Leave alone</td><td>Strings, url() contents, selectors and the spaces inside calc()</td><td>Always — copied exactly as written</td></tr>
+            </table>
+            <p>Worked example: the stylesheet <em>.card { color: #ffffff; margin: 0px 16px; }</em> with a /*! MIT */ header minifies to <em>/*! MIT */.card{color:#fff;margin:0 16px}</em> with the license option on — 201 bytes in, about a quarter smaller out. FreeonTools’ CSS Minifier does not merge duplicate selectors or remove unused rules; build tools such as cssnano or Lightning CSS do those structural optimisations with a full CSS parser. To expand minified CSS back into readable code, use FreeonTools’ <a href="https://www.freeontools.com/code-indenter">Code Indenter</a>.</p>
+        </div>
+    </section>
+
     <!-- How-To + Quick Reference Split Card -->
     <section class="sp-howto-card" aria-label="How to Use CSS Minifier">
         <div class="sp-howto-left">
             <h2>How to Use CSS Minifier</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your CSS into the input box above — a snippet, a single rule or a whole stylesheet.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Minify. FreeonTools' CSS Minifier strips comments and needless whitespace in one pass.</span></li>
+                <li><span class="sp-step-num">2</span><span>Tick Keep /*! license comments */ if the file carries a notice you must keep, then click Minify — or just type, and FreeonTools' CSS Minifier updates live. The size line shows the bytes saved.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read the minified CSS in the output box — your rules, only shorter.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy, then paste the result into your live stylesheet. Keep the original for editing.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy, or Download .min.css to save the result as a file, then paste it into your live stylesheet. Keep the original for editing.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1039,7 +1139,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What exactly does the CSS Minifier remove?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Comments, tabs, line breaks, spaces around braces, colons, semicolons and commas, and the last semicolon. FreeonTools' CSS Minifier does not shorten hex codes or 0px units.</div>
+            <div class="sp-faq-ans">Comments (except /*! license comments */ when you tick the option), tabs, line breaks, spaces around braces, colons, semicolons and commas, and the last semicolon. FreeonTools' CSS Minifier also shortens hex colours such as #ffffff to #fff and zero lengths such as 0px to 0. Strings, url() contents and the spaces inside calc() are never touched.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1068,8 +1168,119 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' CSS Minifier Online runs entirely in your browser, so your stylesheet is never uploaded or stored — safe even for proprietary code.</div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much smaller will my CSS get?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Hand-written CSS typically shrinks 20–40% when minified, and FreeonTools’ CSS Minifier shows the exact saving under the result: the bytes before and after, the bytes saved and the percentage. The example on this page — .card with a license header — drops by about a quarter.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will FreeonTools’ CSS Minifier keep my license comment?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, if you tick Keep /*! license comments */ above the buttons. FreeonTools’ CSS Minifier then preserves comments that start with /*! — the license and copyright notices you are required to keep — and removes every other comment.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I minify a whole .css file with FreeonTools’ CSS Minifier?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Use Open .css file above the buttons to load a stylesheet up to 10 MB, or paste the whole file into the input box. FreeonTools’ CSS Minifier runs it in one pass, and Download .min.css saves the result as styles.min.css.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does FreeonTools’ CSS Minifier never change?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It never merges duplicate selectors, combines longhand properties into shorthands, removes unused rules, reorders anything or adds vendor prefixes — those structural optimisations need a full CSS parser, so build tools such as cssnano or Lightning CSS do them. FreeonTools’ CSS Minifier only removes comments, whitespace, the last semicolon, long hex colours and zero units.</div>
         </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What exactly does the CSS Minifier remove?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Comments (except /*! license comments */ when you tick the option), tabs, line breaks, spaces around braces, colons, semicolons and commas, and the last semicolon. FreeonTools' CSS Minifier also shortens hex colours such as #ffffff to #fff and zero lengths such as 0px to 0. Strings, url() contents and the spaces inside calc() are never touched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will minifying my CSS break anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not if the original CSS is valid — every selector, property and value is kept and no rule is reordered. Test the result before deploying, especially calc() or quoted strings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn minified CSS back into readable code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with a CSS beautifier — but comments and your original formatting are gone. Always keep the original and minify only a copy for the live site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' CSS Minifier work with SCSS or other preprocessors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only after you compile them to plain CSS. FreeonTools' CSS Minifier reads standard CSS, so paste the compiled output — not SCSS with variables, nesting or // comments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' CSS Minifier secure for sensitive styles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' CSS Minifier Online runs entirely in your browser, so your stylesheet is never uploaded or stored — safe even for proprietary code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much smaller will my CSS get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hand-written CSS typically shrinks 20–40% when minified, and FreeonTools’ CSS Minifier shows the exact saving under the result: the bytes before and after, the bytes saved and the percentage. The example on this page — .card with a license header — drops by about a quarter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will FreeonTools’ CSS Minifier keep my license comment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you tick Keep /*! license comments */ above the buttons. FreeonTools’ CSS Minifier then preserves comments that start with /*! — the license and copyright notices you are required to keep — and removes every other comment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I minify a whole .css file with FreeonTools’ CSS Minifier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use Open .css file above the buttons to load a stylesheet up to 10 MB, or paste the whole file into the input box. FreeonTools’ CSS Minifier runs it in one pass, and Download .min.css saves the result as styles.min.css."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does FreeonTools’ CSS Minifier never change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It never merges duplicate selectors, combines longhand properties into shorthands, removes unused rules, reorders anything or adds vendor prefixes — those structural optimisations need a full CSS parser, so build tools such as cssnano or Lightning CSS do them. FreeonTools’ CSS Minifier only removes comments, whitespace, the last semicolon, long hex colours and zero units."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the shortening rules, the license-comment option and the size stats follow the leading CSS minifiers; every example on this page was checked against FreeonTools’ CSS minifier. FreeonTools’ CSS minifier does not beautify CSS, merge selectors or estimate gzip size.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

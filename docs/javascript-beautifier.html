@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online javascript beautifier. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Beautify JavaScript with FreeonTools’ JavaScript Beautifier — paste minified code, pick your indent and brace style, open a .js file and download the result." name="description"/>
 <meta content="javascript beautifier, javascript and css code beautifier" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Javascript Beautifier — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online javascript beautifier. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Beautify JavaScript with FreeonTools’ JavaScript Beautifier — paste minified code, pick your indent and brace style, open a .js file and download the result." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/javascript-beautifier" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Javascript Beautifier — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online javascript beautifier. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Beautify JavaScript with FreeonTools’ JavaScript Beautifier — paste minified code, pick your indent and brace style, open a .js file and download the result." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does beautify mean for JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beautifying means rebuilding the layout — indentation, line breaks and spacing — without changing what the code does. FreeonTools' beautifier turns one long line into a structured listing you can follow and debug."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' beautifier handle minified JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — that is its main job. Paste a minified file or a single-line snippet and click Beautify Code. The output puts one statement per line and indents every block, so a bundle you could not read becomes one you can."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I beautify other languages with FreeonTools' beautifier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' beautifier handles JavaScript only. For data, use FreeonTools' JSON Formatter; for stylesheets, FreeonTools' CSS Minifier shrinks CSS for production."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to use with sensitive code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your code is formatted in your browser and is never uploaded or stored by FreeonTools' beautifier. Even so, remove real passwords and API keys before pasting code into any online tool, including this one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' beautifier work with modern JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' beautifier handles let and const, arrow functions, classes, async and await, optional chaining and nullish coalescing. One real example: const v = obj?.x ?? 'dflt' formats with spaces around the operators and keeps the logic unchanged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I indent with tabs instead of spaces in FreeonTools' beautifier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' beautifier offers 2 spaces, 4 spaces or a tab per level in the Indent dropdown above the Beautify Code button. Two spaces is the style most JavaScript projects use; tabs suit projects that let each reader pick their own tab width."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the brace styles in FreeonTools' beautifier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Collapse puts the opening brace on the same line as the statement — if (x) { — which is the style most JavaScript projects use. Expand puts it on its own line, the style C# and older Java code favour. FreeonTools' beautifier applies the style you pick to every block, and the code behaves the same either way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I beautify a whole .js file with FreeonTools' beautifier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Open .js File and pick a .js, .mjs, .cjs or .txt file from your disk — FreeonTools' beautifier loads it into the input box, with no size limit set on the page. Click Beautify Code, then Download to save the formatted code as formatted.js."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will beautifying change what my code does?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' beautifier changes only whitespace — line breaks, indentation and spacing. It never renames variables, reorders statements or rewrites expressions, so the formatted code runs exactly like the code you pasted. If a statement was already broken, beautifying shows the break more clearly but does not fix it."
+      }
+    }
+  ]
 }
 </script>
 
@@ -729,6 +809,21 @@ gtag('config', 'G-0JHCW4E0ET');
 <textarea id="inputCode" placeholder="Paste your JavaScript code here..."></textarea>
 </div>
 <div class="controls">
+<div class="beautify-options">
+<label for="indentSelect">Indent
+<select id="indentSelect">
+<option value="2">2 spaces</option>
+<option value="4">4 spaces</option>
+<option value="tab">Tab</option>
+</select>
+</label>
+<label for="braceSelect">Braces
+<select id="braceSelect">
+<option value="collapse">Same line</option>
+<option value="expand">Own line</option>
+</select>
+</label>
+</div>
 <button id="beautifyBtn">
       Beautify Code
      </button>
@@ -738,6 +833,13 @@ gtag('config', 'G-0JHCW4E0ET');
 <button id="clearBtn">
       Clear
      </button>
+<button id="uploadBtn">
+      Open .js File
+     </button>
+<button id="downloadBtn">
+      Download
+     </button>
+<input accept=".js,.mjs,.cjs,.txt" hidden="" id="fileInput" type="file"/>
 </div>
 <div class="output-section">
 <textarea id="outputCode" placeholder="Beautified code will appear here..." readonly=""></textarea>
@@ -757,6 +859,11 @@ gtag('config', 'G-0JHCW4E0ET');
             const outputCode = document.getElementById('outputCode');
         // DOM element manipulation
             const beautifyBtn = document.getElementById('beautifyBtn');
+            const indentSelect = document.getElementById('indentSelect');
+            const braceSelect = document.getElementById('braceSelect');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const fileInput = document.getElementById('fileInput');
         // DOM element manipulation
             const copyBtn = document.getElementById('copyBtn');
         // DOM element manipulation
@@ -771,8 +878,12 @@ gtag('config', 'G-0JHCW4E0ET');
                 }
                 try {
                     const code = inputCode.value;
+                    const useTabs = indentSelect.value === 'tab';
                     const beautified = js_beautify(code, {
-                        indent_size: 2,
+                        indent_size: useTabs ? 4 : parseInt(indentSelect.value, 10),
+                        indent_char: ' ',
+                        indent_with_tabs: useTabs,
+                        brace_style: braceSelect.value,
                         space_in_empty_paren: true
                     });
                     outputCode.value = beautified;
@@ -794,6 +905,36 @@ gtag('config', 'G-0JHCW4E0ET');
                 } catch (error) {
                     alert('Failed to copy code');
                 }
+            });
+
+            // Open a .js file from disk
+            uploadBtn.addEventListener('click', () => {
+                fileInput.click();
+            });
+            fileInput.addEventListener('change', () => {
+                const file = fileInput.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    inputCode.value = e.target.result;
+                    outputCode.value = '';
+                };
+                reader.readAsText(file);
+            });
+
+            // Download the formatted code
+            downloadBtn.addEventListener('click', () => {
+                if (!outputCode.value) {
+                    alert('Beautify some code first.');
+                    return;
+                }
+                const blob = new Blob([outputCode.value], { type: 'text/javascript' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'formatted.js';
+                a.click();
+                URL.revokeObjectURL(url);
             });
 
             // Clear both textareas
@@ -825,7 +966,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="JavaScript Beautifier Overview">
-        <p class="sp-summary-text">FreeonTools' JavaScript Beautifier takes code that is squashed onto one line and rebuilds it with line breaks and 2-space indentation. A minified bundle becomes readable again, so you can find the bug instead of counting braces.</p>
+        <p class="sp-summary-text">FreeonTools' JavaScript Beautifier takes code that is squashed onto one line and rebuilds it with line breaks and the indentation you choose. A minified bundle becomes readable again, so you can find the bug instead of counting braces.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -840,8 +981,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>FreeonTools' beautifier is built for the one-line bundles that build tools produce. Paste the crushed code in, click Beautify Code, and every statement lands on its own line with its blocks indented.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i> 2-space indentation, fixed</h3>
-            <p>FreeonTools' beautifier formats with 2 spaces per level — the same style most JavaScript projects use. Nested blocks step in evenly, so the shape of the code shows the shape of the logic.</p>
+            <h3><i class="fas fa-check-double"></i> Indentation and braces, your way</h3>
+            <p>FreeonTools' beautifier formats with the indentation you pick — 2 spaces, 4 spaces or a tab per level — and the brace style you pick: collapse puts the opening brace on the same line, expand puts it on its own line. Nested blocks step in evenly, so the shape of the code shows the shape of the logic.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Modern JavaScript supported</h3>
@@ -859,6 +1000,13 @@ gtag('config', 'G-0JHCW4E0ET');
             <h3><i class="fas fa-layer-group"></i> What beautifying cannot do</h3>
             <p>FreeonTools' beautifier restores layout, not names: a minifier that renamed variables to a, b and c leaves those names as they are, and comments removed by minification cannot come back. Ugly logic stays ugly — just easier to read.</p>
         </div>
+    </section>
+
+    <!-- Open a file, download the result -->
+    <section class="sp-showcase" aria-label="JavaScript Beautifier file open and download">
+        <h2>Open a file, download the result</h2>
+        <p>FreeonTools’ JavaScript Beautifier is not paste-only: click Open .js File and pick a .js, .mjs, .cjs or .txt file from your disk, and FreeonTools’ JavaScript Beautifier loads it into the input box. Click Beautify Code and the formatted code lands in the output box — then Download saves it as formatted.js, ready to drop back into your project. The file is read in your browser and never uploaded.</p>
+        <p>Comparing the before and after? Paste both versions into FreeonTools’ <a href="https://www.freeontools.com/code-diff-checker">Code Diff Checker</a> and the diff shows exactly which lines moved. And remember that beautifying only repairs the layout: a minifier that renamed your variables to a, b and c leaves those names as they are.</p>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -1092,7 +1240,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' beautifier handles let and const, arrow functions, classes, async and await, optional chaining and nullish coalescing. One real example: const v = obj?.x ?? 'dflt' formats with spaces around the operators and keeps the logic unchanged.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I indent with tabs instead of spaces in FreeonTools' beautifier?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools' beautifier offers 2 spaces, 4 spaces or a tab per level in the Indent dropdown above the Beautify Code button. Two spaces is the style most JavaScript projects use; tabs suit projects that let each reader pick their own tab width.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between the brace styles in FreeonTools' beautifier?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Collapse puts the opening brace on the same line as the statement — if (x) { — which is the style most JavaScript projects use. Expand puts it on its own line, the style C# and older Java code favour. FreeonTools' beautifier applies the style you pick to every block, and the code behaves the same either way.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I beautify a whole .js file with FreeonTools' beautifier?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Open .js File and pick a .js, .mjs, .cjs or .txt file from your disk — FreeonTools' beautifier loads it into the input box, with no size limit set on the page. Click Beautify Code, then Download to save the formatted code as formatted.js.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will beautifying change what my code does?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools' beautifier changes only whitespace — line breaks, indentation and spacing. It never renames variables, reorders statements or rewrites expressions, so the formatted code runs exactly like the code you pasted. If a statement was already broken, beautifying shows the break more clearly but does not fix it.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the indent and brace-style choices, the file open and the download button follow the leading JavaScript beautifiers from MadeGoodDesigns, Teasoft and Utilier; the options on this page were checked against FreeonTools’ JavaScript Beautifier. FreeonTools’ JavaScript Beautifier has no minify mode and no auto-format on paste.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

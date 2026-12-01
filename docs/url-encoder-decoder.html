@@ -14,7 +14,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online url encoder decoder. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Encode or decode URL values or whole web addresses — component or full-URL mode, live results, swap and copy. Free, private, no signup." name="description"/>
 <meta content="url encoder decoder, url encoder and decoder, 64 bit encoder decoder, 64 encoder decoder, encoder url" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="URL Encoder Decoder — Free Online Tool | FreeonTools" property="og:title"/>
@@ -712,12 +712,16 @@ gtag('config', 'G-0JHCW4E0ET');
     URL Encoder/Decoder
    </h1>
 <p class="intro">
-    FreeonTools’ URL Encoder Decoder turns text into percent-encoded form — spaces become %20, &amp; becomes %26 — and decodes % codes back into readable text.
+    FreeonTools’ URL Encoder Decoder turns text into percent-encoded form — spaces become %20, &amp; becomes %26 — and decodes % codes back into readable text. Pick URL-component mode for one value or full-URL mode for a whole address, and the result updates as you type.
    </p>
 </header>
 <!-- Main content container -->
 <div class="container">
 <div class="input-group">
+<select id="encScope" aria-label="Encoding scope">
+<option value="component">URL component — one value</option>
+<option value="full">Full URL — keeps :// / ? &amp; = #</option>
+</select>
 <textarea id="input" placeholder="Enter URL to encode or decode..."></textarea>
 </div>
 <div class="button-group">
@@ -733,6 +737,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="copyOutput()">
      Copy Output
     </button>
+<button onclick="swapIO()">
+     Swap
+    </button>
 </div>
 <div class="output-group">
 <div contenteditable="false" id="output">
@@ -744,6 +751,15 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
+        // Which scope is selected: a single value, or a whole address.
+        let lastDirection = 'encode';
+        function encFn() {
+            return document.getElementById('encScope').value === 'full' ? encodeURI : encodeURIComponent;
+        }
+        function decFn() {
+            return document.getElementById('encScope').value === 'full' ? decodeURI : decodeURIComponent;
+        }
+
         // Function: encodeURL
    function encodeURL() {
         // DOM element manipulation
@@ -753,9 +769,10 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const error = document.getElementById('error');
             error.style.display = 'none';
+            lastDirection = 'encode';
 
             try {
-                output.textContent = encodeURIComponent(input);
+                output.textContent = encFn()(input);
             } catch (e) {
                 error.textContent = 'Error encoding URL. Please check your input.';
                 error.style.display = 'block';
@@ -772,15 +789,40 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const error = document.getElementById('error');
             error.style.display = 'none';
+            lastDirection = 'decode';
 
             try {
-                output.textContent = decodeURIComponent(input);
+                output.textContent = decFn()(input);
             } catch (e) {
                 error.textContent = 'Error decoding URL. Please check your input.';
                 error.style.display = 'block';
                 output.textContent = '';
             }
         }
+
+        // Function: swapIO — put the output back into the input and flip direction
+        function swapIO() {
+            const output = document.getElementById('output').textContent;
+            if (!output) return;
+            document.getElementById('input').value = output;
+            if (lastDirection === 'encode') { decodeURL(); } else { encodeURL(); }
+        }
+
+        // Live results: re-run the last direction as you type
+        document.getElementById('input').addEventListener('input', function () {
+            const input = document.getElementById('input');
+            if (!input.value) {
+                document.getElementById('output').textContent = '';
+                document.getElementById('error').style.display = 'none';
+                return;
+            }
+            if (lastDirection === 'encode') { encodeURL(); } else { decodeURL(); }
+        });
+        document.getElementById('encScope').addEventListener('change', function () {
+            if (document.getElementById('input').value) {
+                if (lastDirection === 'encode') { encodeURL(); } else { decodeURL(); }
+            }
+        });
 
         // Function: clearFields
         function clearFields() {
@@ -804,6 +846,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 });
             }
         }
+
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -828,11 +871,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Encode one value at a time</h3>
-            <p>FreeonTools’ URL Encoder Decoder runs JavaScript’s encodeURIComponent on everything you paste, so one value is encoded — a search term, a query parameter, a path segment. An &amp; inside a value becomes %26, so it can never split your query into a fake second parameter.</p>
+            <p>Pick URL component in FreeonTools’ URL Encoder Decoder and it runs JavaScript’s encodeURIComponent on what you paste, so one value is encoded — a search term, a query parameter, a path segment. An &amp; inside a value becomes %26, so it can never split your query into a fake second parameter.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Whole links need care</h3>
-            <p>Paste a complete address and the same Encode button encodes its :// and / too — https://example.com/search?q=hello world becomes https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world, which no longer works as a link. Use this page for values and text, not for fixing up whole URLs.</p>
+            <p>Pick Full URL in FreeonTools’ URL Encoder Decoder and it runs encodeURI instead: the ://, /, ? and &amp; of a complete address stay untouched and only the illegal characters are fixed — https://example.com/search?q=hello world becomes https://example.com/search?q=hello%20world, still a working link. Use component mode for values and full-URL mode for whole addresses.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Decode % codes back</h3>
@@ -844,7 +887,21 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Private, instant, no signup</h3>
-            <p>Everything runs in your browser — nothing you paste is uploaded, there is no account and no limit on how many strings you convert. Pair the encoder with FreeonTools’ <a href="https://www.freeontools.com/base64-encoder-decoder.html">Base64 Encoder Decoder</a> for a different encoding, or the <a href="https://www.freeontools.com/html-encoder-decoder.html">HTML Encoder Decoder</a> for text going into a page.</p>
+            <p>Everything runs in your browser — nothing you paste is uploaded, there is no account and no limit on how many strings you convert. Pair the encoder with FreeonTools’ <a href="https://www.freeontools.com/base64-encoder-decoder">Base64 Encoder Decoder</a> for a different encoding, or the <a href="https://www.freeontools.com/html-encoder-decoder">HTML Encoder Decoder</a> for text going into a page.</p>
+        </div>
+    </section>
+
+    <!-- Component vs full-URL encoding -->
+    <section class="sp-features-grid" aria-label="URL component versus full-URL encoding">
+        <div class="sp-feature-item" style="grid-column: 1 / -1;">
+            <h3><i class="fas fa-table"></i> URL component or full URL — which scope should you pick?</h3>
+            <p>Most encoding bugs come from using the right idea with the wrong scope. The rule is short: encoding a value, pick URL component; encoding a whole address, pick Full URL. When decoding, use the same scope the string was encoded with.</p>
+            <table class="sp-ref-table" aria-label="URL Encoder Decoder scope comparison">
+                <tr><th>Scope</th><th>What it escapes</th><th>What it keeps</th><th>Use it for</th><th>JavaScript function</th></tr>
+                <tr><td>URL component</td><td>/ ? &amp; = # + and every other special character</td><td>Letters, digits and - _ . ~ ! * &apos; ( )</td><td>One query value, one path segment, one search term</td><td>encodeURIComponent</td></tr>
+                <tr><td>Full URL</td><td>Only characters illegal in a URL, such as spaces and emoji</td><td>: / ? &amp; = # — the structure of the address</td><td>A complete address that just needs fixing up</td><td>encodeURI</td></tr>
+            </table>
+            <p>Worked example: the search term <em>magic codex &amp; friends?</em> in URL-component mode becomes <em>magic%20codex%20%26%20friends%3F</em> — the &amp; becomes %26 so it cannot split your query into a fake second parameter. Form encoding is different again: HTML forms write a space as + instead of %20, and FreeonTools’ URL Encoder Decoder does not do form encoding — it always writes %20.</p>
         </div>
     </section>
 
@@ -853,10 +910,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use URL Encoder/Decoder</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Enter or select your inputs in the URL Encoder/Decoder workspace above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click the orange action button to generate or calculate your result.</span></li>
-                <li><span class="sp-step-num">3</span><span>Review the output directly on the page.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy the output, or adjust your input and run it again anytime.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick Encode or Decode, then pick the scope — URL component for one value, Full URL for a whole address.</span></li>
+                <li><span class="sp-step-num">2</span><span>Paste or type your text. The result updates live with every keystroke — no button press needed.</span></li>
+                <li><span class="sp-step-num">3</span><span>Going back and forth? Swap puts the result into the input and flips the direction in one click.</span></li>
+                <li><span class="sp-step-num">4</span><span>Copy the output, or adjust your input and watch it update again anytime.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1063,7 +1120,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What is the difference between encodeURI and encodeURIComponent?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">encodeURIComponent, which this page uses, encodes a single value and escapes / ? &amp; = and # — right for query values, wrong for whole addresses. encodeURI leaves those characters alone — the right choice for complete URLs. This page has no whole-URL mode, so paste values, not full links.</div>
+            <div class="sp-faq-ans">Pick the scope above the input box. URL component runs encodeURIComponent: it encodes a single value and escapes / ? &amp; = and # — right for query values, wrong for whole addresses. Full URL runs encodeURI: it leaves those characters alone — the right choice for complete URLs.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1071,8 +1128,126 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">%20 is the percent code for a space — % followed by 20, the hex for byte 0x20. Every %XX pair is one byte: %26 is &amp;, %3F is ? and %C3%A9 is the two bytes of é. Decoding turns each %XX pair back.</div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can FreeonTools’ URL Encoder Decoder encode a whole URL without breaking it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — pick Full URL in the scope dropdown above the input box. FreeonTools’ URL Encoder Decoder then runs encodeURI, which keeps ://, /, ? and &amp; untouched and only fixes illegal characters such as spaces, so the address still opens as a link.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between %20 and + in a URL?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">%20 is the percent code for a space in a query value, and it works everywhere. A + means a space only inside HTML form data (application/x-www-form-urlencoded). FreeonTools’ URL Encoder Decoder always writes %20 — it does not do form encoding.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the Swap button in FreeonTools’ URL Encoder Decoder do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Swap puts the current output into the input box and flips the direction in one click — Encode becomes Decode and Decode becomes Encode. It is the quick way to check a result by running it back through FreeonTools’ URL Encoder Decoder.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ URL Encoder Decoder handle emoji and accented letters?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ URL Encoder Decoder encodes text as UTF-8 first, so é in café becomes %C3%A9 — two bytes — and an emoji becomes four % codes. Decoding turns the codes back into the same characters.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does decoding show an error in FreeonTools’ URL Encoder Decoder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A broken % code cannot be decoded — %ZZ is not a hex pair, and a lone % at the end of a string has no two digits after it. FreeonTools’ URL Encoder Decoder shows an error instead of guessing, so check the string for a damaged code and try again.</div>
         </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is URL Encoder/Decoder free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ URL Encoder/Decoder is free, with no signup, no login and no usage limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data kept private when using URL Encoder/Decoder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The encoder runs entirely in your browser with JavaScript, so nothing you paste is uploaded to a server or stored anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between encodeURI and encodeURIComponent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick the scope above the input box. URL component runs encodeURIComponent: it encodes a single value and escapes / ? & = and # — right for query values, wrong for whole addresses. Full URL runs encodeURI: it leaves those characters alone — the right choice for complete URLs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does %20 mean in a URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "%20 is the percent code for a space — % followed by 20, the hex for byte 0x20. Every %XX pair is one byte: %26 is &, %3F is ? and %C3%A9 is the two bytes of é. Decoding turns each %XX pair back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ URL Encoder Decoder encode a whole URL without breaking it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick Full URL in the scope dropdown above the input box. FreeonTools’ URL Encoder Decoder then runs encodeURI, which keeps ://, /, ? and & untouched and only fixes illegal characters such as spaces, so the address still opens as a link."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between %20 and + in a URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "%20 is the percent code for a space in a query value, and it works everywhere. A + means a space only inside HTML form data (application/x-www-form-urlencoded). FreeonTools’ URL Encoder Decoder always writes %20 — it does not do form encoding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Swap button in FreeonTools’ URL Encoder Decoder do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Swap puts the current output into the input box and flips the direction in one click — Encode becomes Decode and Decode becomes Encode. It is the quick way to check a result by running it back through FreeonTools’ URL Encoder Decoder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ URL Encoder Decoder handle emoji and accented letters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ URL Encoder Decoder encodes text as UTF-8 first, so é in café becomes %C3%A9 — two bytes — and an emoji becomes four % codes. Decoding turns the codes back into the same characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does decoding show an error in FreeonTools’ URL Encoder Decoder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A broken % code cannot be decoded — %ZZ is not a hex pair, and a lone % at the end of a string has no two digits after it. FreeonTools’ URL Encoder Decoder shows an error instead of guessing, so check the string for a damaged code and try again."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the component-versus-full-URL scope rules and the worked example follow the leading URL encoder tools; every encoding on this page was checked against FreeonTools’ URL encoder decoder. FreeonTools’ URL encoder decoder does not parse query strings into a table and does not do form encoding with + for spaces.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

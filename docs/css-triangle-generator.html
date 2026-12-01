@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online css triangle generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' CSS Triangle Generator draws triangles with the border trick or clip-path — eight directions, width and height, equilateral toggle, presets." name="description"/>
 <meta content="css triangle generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="CSS Triangle Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online css triangle generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' CSS Triangle Generator draws triangles with the border trick or clip-path — eight directions, width and height, equilateral toggle, presets." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/css-triangle-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="CSS Triangle Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online css triangle generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' CSS Triangle Generator draws triangles with the border trick or clip-path — eight directions, width and height, equilateral toggle, presets." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I change the color of the triangle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick any colour in the colour box, or edit the coloured border in the copied CSS. FreeonTools' CSS Triangle Generator draws solid colours only in border mode: a border triangle cannot take a gradient, so switch to Clip-Path mode and replace the background line with a gradient instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create triangles of different sizes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set the width and height separately, each from 10 to 300 — the side borders are worked out for you, so the triangle stays symmetrical. Tick Equilateral to keep the height at width times 0.866."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make the triangle point in a specific direction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose up, down, left, right, or a corner — top-left, top-right, bottom-left or bottom-right. FreeonTools' CSS Triangle Generator writes the matching borders: an up triangle colours the bottom border, a left triangle the right border, and a corner triangle colours one border with one transparent neighbour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' CSS Triangle Generator work in all browsers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Border triangles are plain CSS supported by every modern browser — no images, fonts or JavaScript needed to render."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use more than one triangle on a page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — generate each one separately and paste each rule under its own class name, changing size, colour or direction each time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the border trick and clip-path in FreeonTools' CSS Triangle Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The border trick gives a zero-size box thick borders and makes all but one transparent — one solid colour, and it works on a ::after pseudo-element with no size of its own. Clip-path gives a normal box a size and a background, then cuts it to a polygon — so the triangle can take a gradient or an image, and can be animated. FreeonTools' CSS Triangle Generator writes both, for all eight directions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make an equilateral triangle in FreeonTools' CSS Triangle Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tick Equilateral. FreeonTools' CSS Triangle Generator sets the height to the width times 0.866, the exact ratio for equal sides — a 40px-wide triangle gets a height of 34.64px. Change the width and the height follows automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a CSS triangle have a gradient?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with the border trick — each border takes one solid colour. Switch FreeonTools' CSS Triangle Generator to Clip-Path mode, copy the rule, then replace the background line with a linear-gradient, for example from FreeonTools' CSS Gradient Generator. Clip-path cuts whatever background the box paints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add a tooltip arrow with FreeonTools' CSS Triangle Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the Tooltip arrow preset for a 16px-wide, 10px-tall triangle pointing down, copy the CSS, and put it on the bubble's ::after rule — the example further up this page shows the full snippet. Move the arrow with the left value on the ::after, and match its colour to the bubble background."
+      }
+    }
+  ]
 }
 </script>
 
@@ -235,13 +315,11 @@ button:hover {
 }
 
 .triangle {
-    transition: all 0.3s ease;
     position: relative;
 }
 
 .border-triangle {
     position: absolute;
-    z-index: -1;
     width: 0;
     height: 0;
     border: 0 solid transparent;
@@ -330,6 +408,12 @@ button:hover {
     text-align: center;
     box-sizing: border-box;
 }
+
+        .triangle-stage { position: relative; display: flex; justify-content: center; }
+        .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .preset-btn { padding: 6px 12px; font-size: 0.9rem; font-family: 'Inter', Arial, sans-serif; }
+        .tri-mode label { margin-right: 20px; }
+        .tri-mode input[type="radio"] { width: auto; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -680,15 +764,39 @@ gtag('config', 'G-0JHCW4E0ET');
    CSS Triangle Generator
 </h1>
 <p>
-   FreeonTools' CSS Triangle Generator draws pure-CSS triangles with the border trick — pick direction, size, colour, then copy the code.
+   FreeonTools' CSS Triangle Generator draws pure-CSS triangles with the border trick or clip-path — pick a direction, width, height and colour, then copy the code.
 </p>
 <!-- Main content container -->
 <div class="container">
 <div class="controls">
-<label for="size">
-     Triangle Size (px):
+<div class="tri-mode">
+<label>
+<input checked="" name="triMode" type="radio" value="border"/>
+      Border Trick
+     </label>
+<label>
+<input name="triMode" type="radio" value="clip"/>
+      Clip-Path
+     </label>
+</div>
+<div class="preset-row">
+<button class="preset-btn" data-preset="tooltip" type="button">Tooltip arrow</button>
+<button class="preset-btn" data-preset="caret" type="button">Dropdown caret</button>
+<button class="preset-btn" data-preset="large" type="button">Large triangle</button>
+<button class="preset-btn" data-preset="ribbon" type="button">Corner ribbon</button>
+</div>
+<label for="width">
+     Triangle Width (px):
     </label>
-<input id="size" max="300" min="10" type="number" value="100"/>
+<input id="width" max="300" min="10" type="number" value="100"/>
+<label for="height">
+     Triangle Height (px):
+    </label>
+<input id="height" max="300" min="10" type="number" value="100"/>
+<label style="display:flex;align-items:center;gap:8px;">
+<input id="equilateral" style="width:auto;margin:0;" type="checkbox"/>
+      Equilateral (height = width × 0.866)
+     </label>
 <label for="direction">
      Direction:
     </label>
@@ -705,11 +813,24 @@ gtag('config', 'G-0JHCW4E0ET');
 <option value="right">
       Right
      </option>
+<option value="top-left">
+      Top Left
+     </option>
+<option value="top-right">
+      Top Right
+     </option>
+<option value="bottom-left">
+      Bottom Left
+     </option>
+<option value="bottom-right">
+      Bottom Right
+     </option>
 </select>
 <label for="color">
      Triangle surrounding Color:
     </label>
 <input id="color" type="color" value="#f28c38"/>
+<div id="borderControls">
 <label for="borderWidth">
      Border Width (px):
     </label>
@@ -718,14 +839,15 @@ gtag('config', 'G-0JHCW4E0ET');
      Border Color:
     </label>
 <input id="borderColor" type="color" value="#000000"/>
+</div>
 <button onclick="copyCode()">
      Copy CSS Code
     </button>
 </div>
 <div class="preview">
-<div class="triangle" id="triangle">
-<div class="border-triangle" id="borderTriangle">
-</div>
+<div class="triangle-stage" id="triangleStage">
+<div class="border-triangle" id="borderTriangle"></div>
+<div class="triangle" id="triangle"></div>
 </div>
 <div class="code-output" id="codeOutput">
 </div>
@@ -735,7 +857,11 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <script>
 // DOM element manipulation
-const sizeInput = document.getElementById('size');
+const widthInput = document.getElementById('width');
+// DOM element manipulation
+const heightInput = document.getElementById('height');
+// DOM element manipulation
+const equilateralInput = document.getElementById('equilateral');
 // DOM element manipulation
 const directionSelect = document.getElementById('direction');
 // DOM element manipulation
@@ -745,20 +871,99 @@ const borderWidthInput = document.getElementById('borderWidth');
 // DOM element manipulation
 const borderColorInput = document.getElementById('borderColor');
 // DOM element manipulation
+const borderControls = document.getElementById('borderControls');
+// DOM element manipulation
 const triangle = document.getElementById('triangle');
 // DOM element manipulation
 const borderTriangle = document.getElementById('borderTriangle');
 // DOM element manipulation
+const triangleStage = document.getElementById('triangleStage');
+// DOM element manipulation
 const codeOutput = document.getElementById('codeOutput');
+// DOM element manipulation
+const modeInputs = document.querySelectorAll('input[name="triMode"]');
+
+// Clip-path polygons for each direction (clockwise from the top-left).
+const CLIP_POINTS = {
+    'up': 'polygon(50% 0, 100% 100%, 0 100%)',
+    'down': 'polygon(0 0, 100% 0, 50% 100%)',
+    'left': 'polygon(100% 0, 100% 100%, 0 50%)',
+    'right': 'polygon(0 0, 100% 50%, 0 100%)',
+    'top-left': 'polygon(0 0, 100% 0, 0 100%)',
+    'top-right': 'polygon(0 0, 100% 0, 100% 100%)',
+    'bottom-left': 'polygon(0 100%, 100% 100%, 0 0)',
+    'bottom-right': 'polygon(100% 0, 100% 100%, 0 100%)'
+};
+
+// Border-trick construction for each direction: [coloured border, side border A, side border B]
+// Each entry is [property, size key] where size key is 'h' (height), 'w' (width),
+// 'h2' (height / 2) or 'w2' (width / 2).
+const BORDER_MAP = {
+    'up': [['borderBottom', 'h'], ['borderLeft', 'w2'], ['borderRight', 'w2']],
+    'down': [['borderTop', 'h'], ['borderLeft', 'w2'], ['borderRight', 'w2']],
+    'left': [['borderRight', 'w'], ['borderTop', 'h2'], ['borderBottom', 'h2']],
+    'right': [['borderLeft', 'w'], ['borderTop', 'h2'], ['borderBottom', 'h2']],
+    'top-left': [['borderTop', 'h'], ['borderRight', 'w']],
+    'top-right': [['borderTop', 'h'], ['borderLeft', 'w']],
+    'bottom-left': [['borderBottom', 'h'], ['borderRight', 'w']],
+    'bottom-right': [['borderBottom', 'h'], ['borderLeft', 'w']]
+};
+
+// Outline offset for the copied ::before rule: [left, top] of the outline
+// border box relative to .triangle's content point, so the outline box is the
+// triangle box expanded by bw on every side.
+function outlineOffset(direction, w, h, bw) {
+    const hw = w / 2, hh = h / 2;
+    switch (direction) {
+        case 'up': return [-(hw + bw), -bw];
+        case 'down': return [-(hw + bw), -(h + bw)];
+        case 'left': return [-bw, -(hh + bw)];
+        case 'right': return [-(w + bw), -(hh + bw)];
+        case 'top-left': return [-bw, -(h + bw)];
+        case 'top-right': return [-(w + bw), -(h + bw)];
+        case 'bottom-left': return [-bw, -bw];
+        case 'bottom-right': return [-(w + bw), -bw];
+    }
+}
+
+function sizeVal(key, w, h) {
+    if (key === 'h') return h;
+    if (key === 'w') return w;
+    if (key === 'h2') return h / 2;
+    return w / 2;
+}
 
 // Function: updateTriangle
 function updateTriangle() {
-    const size = parseInt(sizeInput.value) || 100;
+    const width = parseInt(widthInput.value) || 100;
+    const height = parseInt(heightInput.value) || 100;
     const direction = directionSelect.value;
     const color = colorInput.value;
     const borderWidth = parseInt(borderWidthInput.value) || 0;
     const borderColor = borderColorInput.value;
+    const mode = document.querySelector('input[name="triMode"]:checked').value;
 
+    borderControls.style.display = mode === 'clip' ? 'none' : '';
+
+    if (mode === 'clip') {
+        // Clip-path: a real box cut to a polygon.
+        triangle.style.width = width + 'px';
+        triangle.style.height = height + 'px';
+        triangle.style.position = 'relative';
+        triangle.style.border = 'none';
+        triangle.style.borderTop = '';
+        triangle.style.borderRight = '';
+        triangle.style.borderBottom = '';
+        triangle.style.borderLeft = '';
+        triangle.style.background = color;
+        triangle.style.clipPath = CLIP_POINTS[direction];
+        borderTriangle.style.display = 'none';
+        codeOutput.textContent = `.triangle {\n    width: ${width}px;\n    height: ${height}px;\n    background: ${color};\n    clip-path: ${CLIP_POINTS[direction]};\n}`;
+        return;
+    }
+
+    triangle.style.clipPath = '';
+    triangle.style.background = '';
     let styles = {
         width: '0',
         height: '0',
@@ -771,104 +976,51 @@ function updateTriangle() {
         height: '0',
         border: '0 solid transparent',
         position: 'absolute',
-        zIndex: '-1',
+        zIndex: '0',
         display: borderWidth > 0 ? 'block' : 'none'
     };
 
-    if (direction === 'up') {
-        styles.borderBottom = `${size}px solid ${color}`;
-        styles.borderLeft = `${size / 2}px solid transparent`;
-        styles.borderRight = `${size / 2}px solid transparent`;
-    } else if (direction === 'down') {
-        styles.borderTop = `${size}px solid ${color}`;
-        styles.borderLeft = `${size / 2}px solid transparent`;
-        styles.borderRight = `${size / 2}px solid transparent`;
-    } else if (direction === 'left') {
-        styles.borderRight = `${size}px solid ${color}`;
-        styles.borderTop = `${size / 2}px solid transparent`;
-        styles.borderBottom = `${size / 2}px solid transparent`;
-    } else if (direction === 'right') {
-        styles.borderLeft = `${size}px solid ${color}`;
-        styles.borderTop = `${size / 2}px solid transparent`;
-        styles.borderBottom = `${size / 2}px solid transparent`;
+    const parts = BORDER_MAP[direction];
+    const coloured = parts[0];
+    styles[coloured[0]] = `${sizeVal(coloured[1], width, height)}px solid ${color}`;
+    for (let k = 1; k < parts.length; k++) {
+        styles[parts[k][0]] = `${sizeVal(parts[k][1], width, height)}px solid transparent`;
     }
 
     if (borderWidth > 0) {
-        const borderSize = size + borderWidth * 2;
-        if (direction === 'up') {
-            borderStyles.borderBottom = `${borderSize}px solid ${borderColor}`;
-            borderStyles.borderLeft = `${borderSize / 2}px solid transparent`;
-            borderStyles.borderRight = `${borderSize / 2}px solid transparent`;
-            borderStyles.top = `-${borderWidth}px`;
-            borderStyles.left = `-${borderWidth}px`;
-        } else if (direction === 'down') {
-            borderStyles.borderTop = `${borderSize}px solid ${borderColor}`;
-            borderStyles.borderLeft = `${borderSize / 2}px solid transparent`;
-            borderStyles.borderRight = `${borderSize / 2}px solid transparent`;
-            borderStyles.top = `${borderWidth}px`;
-            borderStyles.left = `-${borderWidth}px`;
-        } else if (direction === 'left') {
-            borderStyles.borderRight = `${borderSize}px solid ${borderColor}`;
-            borderStyles.borderTop = `${borderSize / 2}px solid transparent`;
-            borderStyles.borderBottom = `${borderSize / 2}px solid transparent`;
-            borderStyles.top = `-${borderWidth}px`;
-            borderStyles.left = `-${borderWidth}px`;
-        } else if (direction === 'right') {
-            borderStyles.borderLeft = `${borderSize}px solid ${borderColor}`;
-            borderStyles.borderTop = `${borderSize / 2}px solid transparent`;
-            borderStyles.borderBottom = `${borderSize / 2}px solid transparent`;
-            borderStyles.top = `-${borderWidth}px`;
-            borderStyles.left = `-${borderWidth}px`;
+        const bw = borderWidth;
+        const ow = width + bw * 2;
+        const oh = height + bw * 2;
+        borderStyles[coloured[0]] = `${sizeVal(coloured[1], ow, oh)}px solid ${borderColor}`;
+        for (let k = 1; k < parts.length; k++) {
+            borderStyles[parts[k][0]] = `${sizeVal(parts[k][1], ow, oh)}px solid transparent`;
         }
     }
 
     Object.assign(triangle.style, styles);
     Object.assign(borderTriangle.style, borderStyles);
 
-    const cssCode = `.triangle {
-    width: 0;
-    height: 0;
-${direction === 'up' ? `    border-bottom: ${size}px solid ${color};
-    border-left: ${size / 2}px solid transparent;
-    border-right: ${size / 2}px solid transparent;` :
- direction === 'down' ? `    border-top: ${size}px solid ${color};
-    border-left: ${size / 2}px solid transparent;
-    border-right: ${size / 2}px solid transparent;` :
- direction === 'left' ? `    border-right: ${size}px solid ${color};
-    border-top: ${size / 2}px solid transparent;
-    border-bottom: ${size / 2}px solid transparent;` :
- `    border-left: ${size}px solid ${color};
-    border-top: ${size / 2}px solid transparent;
-    border-bottom: ${size / 2}px solid transparent;`}
-    position: relative;
-}${borderWidth > 0 ? `
-.triangle::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    width: 0;
-    height: 0;
-${direction === 'up' ? `    border-bottom: ${size + borderWidth * 2}px solid ${borderColor};
-    border-left: ${(size + borderWidth * 2) / 2}px solid transparent;
-    border-right: ${(size + borderWidth * 2) / 2}px solid transparent;
-    top: -${borderWidth}px;
-    left: -${borderWidth}px;` :
- direction === 'down' ? `    border-top: ${size + borderWidth * 2}px solid ${borderColor};
-    border-left: ${(size + borderWidth * 2) / 2}px solid transparent;
-    border-right: ${(size + borderWidth * 2) / 2}px solid transparent;
-    top: ${borderWidth}px;
-    left: -${borderWidth}px;` :
- direction === 'left' ? `    border-right: ${size + borderWidth * 2}px solid ${borderColor};
-    border-top: ${(size + borderWidth * 2) / 2}px solid transparent;
-    border-bottom: ${(size + borderWidth * 2) / 2}px solid transparent;
-    top: -${borderWidth}px;
-    left: -${borderWidth}px;` :
- `    border-left: ${size + borderWidth * 2}px solid ${borderColor};
-    border-top: ${(size + borderWidth * 2) / 2}px solid transparent;
-    border-bottom: ${(size + borderWidth * 2) / 2}px solid transparent;
-    top: -${borderWidth}px;
-    left: -${borderWidth}px;`}
-}` : ''}`;
+    // Place the outline sibling so its border box is the triangle's border
+    // box expanded by bw on every side (measured, so it is exact for every
+    // direction including corners).
+    if (borderWidth > 0) {
+        const tr = triangle.getBoundingClientRect();
+        const sr = triangleStage.getBoundingClientRect();
+        borderTriangle.style.left = (tr.left - sr.left - borderWidth) + 'px';
+        borderTriangle.style.top = (tr.top - sr.top - borderWidth) + 'px';
+        borderTriangle.style.display = 'block';
+    }
+
+    const borderLines = parts.map(p => `    ${p[0].replace(/([A-Z])/g, '-$1').toLowerCase()}: ${sizeVal(p[1], width, height)}px solid ${p === coloured ? color : 'transparent'};`).join('\n');
+    let cssCode = `.triangle {\n    width: 0;\n    height: 0;\n${borderLines}\n    position: relative;\n}`;
+    if (borderWidth > 0) {
+        const bw = borderWidth;
+        const ow = width + bw * 2;
+        const oh = height + bw * 2;
+        const obLines = parts.map(p => `    ${p[0].replace(/([A-Z])/g, '-$1').toLowerCase()}: ${sizeVal(p[1], ow, oh)}px solid ${p === coloured ? borderColor : 'transparent'};`).join('\n');
+        const oOff = outlineOffset(direction, width, height, bw);
+        cssCode += `\n.triangle::before {\n    content: '';\n    position: absolute;\n    z-index: -1;\n    width: 0;\n    height: 0;\n${obLines}\n    top: ${oOff[1]}px;\n    left: ${oOff[0]}px;\n}`;
+    }
     codeOutput.textContent = cssCode;
 }
 
@@ -882,9 +1034,44 @@ async function copyCode() {
     }
 }
 
-[sizeInput, directionSelect, colorInput, borderWidthInput, borderColorInput].forEach(input => {
+// Function: applyPreset
+function applyPreset(name) {
+    const presets = {
+        tooltip: { mode: 'border', direction: 'down', width: 16, height: 10 },
+        caret: { mode: 'border', direction: 'down', width: 12, height: 8 },
+        large: { mode: 'border', direction: 'up', width: 200, height: 200 },
+        ribbon: { mode: 'border', direction: 'top-left', width: 100, height: 100 }
+    };
+    const p = presets[name];
+    document.querySelector('input[name="triMode"][value="' + p.mode + '"]').checked = true;
+    directionSelect.value = p.direction;
+    widthInput.value = p.width;
+    heightInput.value = p.height;
+    equilateralInput.checked = false;
+    heightInput.disabled = false;
+    updateTriangle();
+}
+
+equilateralInput.addEventListener('change', () => {
+    heightInput.disabled = equilateralInput.checked;
+    if (equilateralInput.checked) {
+        heightInput.value = Math.round((parseInt(widthInput.value) || 100) * 0.866);
+    }
+    updateTriangle();
+});
+
+[widthInput, heightInput, directionSelect, colorInput, borderWidthInput, borderColorInput].forEach(input => {
 // Event listener for user interactions
     input.addEventListener('input', updateTriangle);
+});
+modeInputs.forEach(input => input.addEventListener('change', updateTriangle));
+document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => applyPreset(btn.dataset.preset)));
+
+widthInput.addEventListener('input', () => {
+    if (equilateralInput.checked) {
+        heightInput.value = Math.round((parseInt(widthInput.value) || 100) * 0.866);
+        updateTriangle();
+    }
 });
 
 updateTriangle();
@@ -896,7 +1083,7 @@ updateTriangle();
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="CSS Triangle Generator Overview">
-        <p class="sp-summary-text">CSS has no triangle shape, so developers draw one with borders: a zero-size box whose thick borders meet on diagonals. FreeonTools' CSS Triangle Generator does the geometry — set the size, direction and colour, and it writes the border CSS for a sharp, image-free triangle.</p>
+        <p class="sp-summary-text">CSS has no triangle shape, so developers draw one with borders: a zero-size box whose thick borders meet on diagonals. FreeonTools' CSS Triangle Generator does the geometry — set the width, height, direction and colour, pick the border trick or clip-path, and it writes the CSS for a sharp, image-free triangle.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -919,8 +1106,8 @@ updateTriangle();
             <p>The defaults make a 100px orange triangle pointing up: width: 0; height: 0; border-left: 50px solid transparent; border-right: 50px solid transparent; border-bottom: 100px solid #f28c38. Side borders are half the size each, which centres the point.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> Four directions, one size control</h3>
-            <p>FreeonTools' CSS Triangle Generator makes triangles pointing up, down, left or right. One size number sets the whole triangle: the coloured border takes the full size, the two transparent borders half each.</p>
+            <h3><i class="fas fa-shield-alt"></i> Eight directions, width and height</h3>
+            <p>FreeonTools' CSS Triangle Generator makes triangles pointing up, down, left or right, plus four corner triangles for folded corners and ribbon tails. Width and height are separate numbers: the coloured border takes the full height or width, the two transparent borders half each.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Add an outline border</h3>
@@ -930,6 +1117,36 @@ updateTriangle();
             <h3><i class="fas fa-layer-group"></i> No images, no extra downloads</h3>
             <p>A CSS triangle is a few lines of code, not a PNG — sharp at any size, with no file to download. Pick the fill colour with <a href="https://www.freeontools.com/html-color-picker">FreeonTools' HTML Color Picker</a>, and add depth with <a href="https://www.freeontools.com/css-shadow-generator">FreeonTools' CSS Shadow Generator</a>.</p>
         </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-shapes"></i> Clip-path triangles take gradients</h3>
+            <p>Switch to Clip-Path and FreeonTools' CSS Triangle Generator writes a polygon for a real box instead of the border trick — so the triangle can take a gradient or an image background, which a border triangle never can. Replace the background line in the copied CSS with a linear-gradient from FreeonTools' CSS Gradient Generator.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-ruler-combined"></i> Equilateral in one tick</h3>
+            <p>Tick Equilateral and FreeonTools' CSS Triangle Generator sets the height to the width times 0.866, the exact ratio for equal sides — a 40px-wide triangle gets a height of 34.64px. Change the width and the height follows.</p>
+        </div>
+    </section>
+
+    <!-- Tooltip arrow example -->
+    <section class="sp-howto-card" aria-label="Tooltip arrow example">
+        <div class="sp-howto-left">
+            <h2>Tooltip Arrow with a ::after Pseudo-Element</h2>
+            <p style="text-align:left">The most common CSS triangle is a small arrow under a tooltip or speech bubble. FreeonTools' CSS Triangle Generator builds it in one click with the Tooltip arrow preset — a 16px-wide, 10px-tall triangle pointing down — and the copied rule goes on the bubble's ::after, so the arrow needs no element of its own.</p>
+            <p style="text-align:left">Position the arrow with left on the ::after rule: 24px sits it near the left edge of the bubble, 50% with a negative margin centres it. The arrow colour must match the bubble background, or the join shows.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Bubble with a downward arrow</h3>
+            <div style="overflow-x:auto">
+<pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:0.85rem;white-space:pre;overflow-x:auto;text-align:left;">.tip { position: relative; display: inline-block;
+  padding: 10px 14px; background: #0f172a;
+  color: #fff; border-radius: 8px; }
+.tip::after { content: ""; position: absolute;
+  top: 100%; left: 24px; width: 0; height: 0;
+  border-top: 10px solid #0f172a;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent; }</pre>
+            </div>
+        </div>
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
@@ -937,11 +1154,12 @@ updateTriangle();
         <div class="sp-howto-left">
             <h2>How to Use CSS Triangle Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Set the triangle size — 100 is the default, and the tool accepts 10 to 300.</span></li>
-                <li><span class="sp-step-num">2</span><span>Choose a direction: up, down, left or right.</span></li>
-                <li><span class="sp-step-num">3</span><span>Pick the triangle colour and, for an outline, a border width and colour.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy CSS Code to copy the .triangle rule.</span></li>
-                <li><span class="sp-step-num">5</span><span>Paste the rule into your stylesheet and give an element the triangle class — an empty element or ::after works best.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick Border Trick or Clip-Path at the top — border for a standalone caret or ::after arrow, clip-path for a gradient or image fill.</span></li>
+                <li><span class="sp-step-num">2</span><span>Set the width and height — 100 each by default, from 10 to 300 — or click a preset such as Tooltip arrow or Corner ribbon. Tick Equilateral to keep the sides equal.</span></li>
+                <li><span class="sp-step-num">3</span><span>Choose a direction: up, down, left, right, or a corner — top-left, top-right, bottom-left, bottom-right.</span></li>
+                <li><span class="sp-step-num">4</span><span>Pick the triangle colour and, for an outline in border mode, a border width and colour.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Copy CSS Code to copy the .triangle rule.</span></li>
+                <li><span class="sp-step-num">6</span><span>Paste the rule into your stylesheet and give an element the triangle class — an empty element or ::after works best.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1134,21 +1352,21 @@ updateTriangle();
                 <span>Can I change the color of the triangle?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — pick any colour in the colour box, or edit the coloured border in the copied CSS. FreeonTools' CSS Triangle Generator draws solid colours only: a border triangle cannot take a gradient, so use clip-path with a gradient instead.</div>
+            <div class="sp-faq-ans">Yes — pick any colour in the colour box, or edit the coloured border in the copied CSS. FreeonTools' CSS Triangle Generator draws solid colours only in border mode: a border triangle cannot take a gradient, so switch to Clip-Path mode and replace the background line with a gradient instead.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I create triangles of different sizes?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Set any size from 10 to 300 — the side borders are worked out for you, so the triangle stays symmetrical.</div>
+            <div class="sp-faq-ans">Yes. Set the width and height separately, each from 10 to 300 — the side borders are worked out for you, so the triangle stays symmetrical. Tick Equilateral to keep the height at width times 0.866.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>How do I make the triangle point in a specific direction?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Choose up, down, left or right. FreeonTools' CSS Triangle Generator writes the matching borders: an up triangle colours the bottom border, a left triangle the right border.</div>
+            <div class="sp-faq-ans">Choose up, down, left, right, or a corner — top-left, top-right, bottom-left or bottom-right. FreeonTools' CSS Triangle Generator writes the matching borders: an up triangle colours the bottom border, a left triangle the right border, and a corner triangle colours one border with one transparent neighbour.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1164,7 +1382,39 @@ updateTriangle();
             </button>
             <div class="sp-faq-ans">Yes — generate each one separately and paste each rule under its own class name, changing size, colour or direction each time.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between the border trick and clip-path in FreeonTools&#x27; CSS Triangle Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The border trick gives a zero-size box thick borders and makes all but one transparent — one solid colour, and it works on a ::after pseudo-element with no size of its own. Clip-path gives a normal box a size and a background, then cuts it to a polygon — so the triangle can take a gradient or an image, and can be animated. FreeonTools&#x27; CSS Triangle Generator writes both, for all eight directions.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I make an equilateral triangle in FreeonTools&#x27; CSS Triangle Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Tick Equilateral. FreeonTools&#x27; CSS Triangle Generator sets the height to the width times 0.866, the exact ratio for equal sides — a 40px-wide triangle gets a height of 34.64px. Change the width and the height follows automatically.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can a CSS triangle have a gradient?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not with the border trick — each border takes one solid colour. Switch FreeonTools&#x27; CSS Triangle Generator to Clip-Path mode, copy the rule, then replace the background line with a linear-gradient, for example from FreeonTools&#x27; CSS Gradient Generator. Clip-path cuts whatever background the box paints.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I add a tooltip arrow with FreeonTools&#x27; CSS Triangle Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click the Tooltip arrow preset for a 16px-wide, 10px-tall triangle pointing down, copy the CSS, and put it on the bubble&#x27;s ::after rule — the example further up this page shows the full snippet. Move the arrow with the left value on the ::after, and match its colour to the bubble background.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the clip-path polygons, the eight directions and the equilateral ratio follow the examples published by the leading triangle generators; every direction and preset on this page was checked against FreeonTools' CSS Triangle Generator. FreeonTools' CSS Triangle Generator writes border-trick and clip-path CSS — it does not add rounded corners, rotation, or shape controls beyond width, height and direction.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

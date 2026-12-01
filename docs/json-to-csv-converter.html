@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online json to csv converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' JSON to CSV Converter turns JSON arrays into spreadsheet CSV — nested flattening, union headers, comma, semicolon, tab or pipe, file upload." name="description"/>
 <meta content="online json to csv converter, json to csv converter, json to csv converter download, convert json to csv, json to csv excel" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Online JSON to CSV Converter — Tool | FreeonTools" property="og:title"/>
-<meta content="Free online json to csv converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' JSON to CSV Converter turns JSON arrays into spreadsheet CSV — nested flattening, union headers, comma, semicolon, tab or pipe, file upload." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/json-to-csv-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Online JSON to CSV Converter — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online json to csv converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' JSON to CSV Converter turns JSON arrays into spreadsheet CSV — nested flattening, union headers, comma, semicolon, tab or pipe, file upload." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "I wanted an online csv to json converter — is this the right page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. An online csv to json converter turns spreadsheet rows into JSON; this page does the reverse, turning JSON into CSV. If you pasted CSV here by mistake, FreeonTools' JSON to CSV Converter reports an error — paste JSON instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my JSON has nested structures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are flattened. A nested object becomes dot-notation columns — {\"addr\": {\"city\": \"X\"}} becomes an addr.city column — and a list becomes one cell with its items joined by \"; \". Untick Flatten nested objects in FreeonTools' JSON to CSV Converter to keep nested values as JSON text instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the CSV file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Once the conversion succeeds, click Download CSV and FreeonTools' JSON to CSV Converter saves the result as converted_data.csv, ready to open in any spreadsheet app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' JSON to CSV Converter work with any JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' JSON to CSV Converter works with any valid JSON array of objects, or a single object. Arrays of plain numbers or strings are rejected with an error, and empty input asks you to enter JSON data first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert large JSON files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fairly large ones, yes — the conversion runs in your browser, so the limit is your device rather than an upload cap. Very large files take longer to convert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What delimiter should I choose in FreeonTools' JSON to CSV Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Comma is the standard and opens everywhere. Choose semicolon if you open the file in Excel in a country that uses a comma as the decimal mark, such as Germany, France, Spain or Brazil. Tab is handy for pasting straight into a spreadsheet, and pipe helps when your values already contain commas and semicolons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when later rows have extra fields?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' JSON to CSV Converter builds its headers from every object, not just the first, so the extra field gets its own column and the earlier rows show empty cells there. No data is dropped — the success message tells you how many rows and columns the result has."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert NDJSON with FreeonTools' JSON to CSV Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste JSON Lines — one JSON object per line — and FreeonTools' JSON to CSV Converter reads each line as a row. It also accepts a normal JSON array and a single object."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Excel show strange characters at the start of my file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Excel on Windows needs a UTF-8 byte-order mark to read accented letters correctly. Tick UTF-8 BOM in download (for Excel) in FreeonTools' JSON to CSV Converter before you click Download CSV, and the file opens cleanly."
+      }
+    }
+  ]
 }
 </script>
 
@@ -329,6 +409,14 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        .options-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 16px; font-size: 0.95rem; color: #333; }
+        .options-row select { padding: 8px 10px; border: 1px solid #ddd; border-radius: 5px; font-family: 'Inter', Arial, sans-serif; font-size: 0.95rem; background: #fff; }
+        .options-row .check-label { display: flex; align-items: center; gap: 6px; margin: 0; }
+        .options-row .check-label input { width: auto; margin: 0; }
+        .file-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; font-size: 0.95rem; color: #333; }
+        .file-row input[type="file"] { font-family: 'Inter', Arial, sans-serif; font-size: 0.9rem; }
+        .sample-btn { padding: 8px 16px; font-size: 0.95rem; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -691,6 +779,23 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <textarea id="jsonInput" placeholder='[{"name": "John", "age": 30}]'></textarea>
 </div>
+<div class="options-row">
+<label for="delimiter">Delimiter:</label>
+<select id="delimiter">
+<option value="comma">Comma (,)</option>
+<option value="semicolon">Semicolon (;)</option>
+<option value="tab">Tab</option>
+<option value="pipe">Pipe (|)</option>
+</select>
+<label class="check-label"><input id="flatten" type="checkbox" checked=""/> Flatten nested objects</label>
+<label class="check-label"><input id="includeHeader" type="checkbox" checked=""/> Include header row</label>
+<label class="check-label"><input id="addBom" type="checkbox"/> UTF-8 BOM in download (for Excel)</label>
+</div>
+<div class="file-row">
+<label for="jsonFile">Upload a .json file:</label>
+<input accept=".json,.txt,application/json" id="jsonFile" type="file"/>
+<button class="sample-btn" onclick="loadSample()" type="button">Load sample</button>
+</div>
 <button onclick="convertJsonToCsv()">
      Convert to CSV
     </button>
@@ -717,6 +822,39 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
+        // Delimiter map for the delimiter select.
+        const DELIMITERS = { comma: ',', semicolon: ';', tab: '\t', pipe: '|' };
+
+        // Function: flattenObject — nested objects become dot-notation keys.
+        function flattenObject(obj, prefix, out) {
+            out = out || {};
+            for (const key of Object.keys(obj)) {
+                const val = obj[key];
+                const full = prefix ? prefix + '.' + key : key;
+                if (val !== null && typeof val === 'object' && !Array.isArray(val)) {
+                    flattenObject(val, full, out);
+                } else if (Array.isArray(val)) {
+                    out[full] = val.join('; ');
+                } else {
+                    out[full] = val;
+                }
+            }
+            return out;
+        }
+
+        // Function: parseInput — plain JSON, or NDJSON (one object per line).
+        function parseInput(text) {
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+                if (lines.length > 1) {
+                    return lines.map(l => JSON.parse(l));
+                }
+                throw e;
+            }
+        }
+
         // Function: convertJsonToCsv
    function convertJsonToCsv() {
         // DOM element manipulation
@@ -741,8 +879,8 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             try {
-                // Parse JSON
-                let jsonData = JSON.parse(jsonInput);
+                // Parse JSON (or NDJSON)
+                let jsonData = parseInput(jsonInput);
 
                 // Handle single object by converting to array
                 if (!Array.isArray(jsonData) && typeof jsonData === 'object' && jsonData !== null) {
@@ -750,32 +888,72 @@ gtag('config', 'G-0JHCW4E0ET');
                 }
 
                 // Validate: must be an array of objects
-                if (!Array.isArray(jsonData) || jsonData.length === 0 || !jsonData.every(item => typeof item === 'object' && item !== null)) {
+                if (!Array.isArray(jsonData) || jsonData.length === 0 || !jsonData.every(item => typeof item === 'object' && item !== null && !Array.isArray(item))) {
                     throw new Error('JSON must be an array of objects or a single object.');
                 }
 
-                // Get headers from the first object
-                const headers = Object.keys(jsonData[0]);
+                // Flatten nested objects (unless the toggle is off)
+                const doFlatten = document.getElementById('flatten').checked;
+                const rows = jsonData.map(row => doFlatten ? flattenObject(row) : row);
+
+                // Headers are the union of every key, in first-appearance order,
+                // so a key that appears only in a later object is never dropped.
+                const headers = [];
+                const seen = new Set();
+                rows.forEach(row => Object.keys(row).forEach(k => {
+                    if (!seen.has(k)) { seen.add(k); headers.push(k); }
+                }));
+
+                const delim = DELIMITERS[document.getElementById('delimiter').value];
+                const includeHeader = document.getElementById('includeHeader').checked;
+
+                // RFC 4180: quote only when the value contains the delimiter,
+                // a quote, or a line break.
+                function esc(value) {
+                    if (value === null || value === undefined) value = '';
+                    else if (typeof value === 'object') value = JSON.stringify(value);
+                    else value = String(value);
+                    if (value.includes(delim) || value.includes('"') || value.includes('\n') || value.includes('\r')) {
+                        return '"' + value.replace(/"/g, '""') + '"';
+                    }
+                    return value;
+                }
 
                 // Generate CSV rows
-                const csvRows = [
-                    headers.join(','), // Header row
-                    ...jsonData.map(row =>
-                        headers.map(header => {
-                            const value = row[header] ?? '';
-                            return `"${value.toString().replace(/"/g, '""')}"`;
-                        }).join(',')
-                    )
-                ];
+                const csvRows = [];
+                if (includeHeader) csvRows.push(headers.map(esc).join(delim));
+                rows.forEach(row => {
+                    csvRows.push(headers.map(header => esc(row[header])).join(delim));
+                });
 
                 // Set output
                 csvOutput.value = csvRows.join('\n');
+                successMsg.textContent = 'Conversion successful! ' + rows.length + ' row(s), ' + headers.length + ' column(s). Copy the CSV output above.';
                 successMsg.style.display = 'block';
             } catch (e) {
                 errorMsg.textContent = `Error: ${e.message}`;
                 errorMsg.style.display = 'block';
             }
         }
+
+        // Function: loadSample — fills the input with nested data + an extra key.
+        function loadSample() {
+            document.getElementById('jsonInput').value = '[\n  {"name": "Alice", "age": 30, "city": "London", "address": {"city": "London", "postcode": "E1 6AN"}, "tags": ["admin", "beta"]},\n  {"name": "Bob", "age": 25, "email": "bob@example.com", "address": {"city": "Paris"}}\n]';
+            convertJsonToCsv();
+        }
+
+        // Function: loadFile — read a .json file into the input and convert it.
+        document.getElementById('jsonFile').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('jsonInput').value = e.target.result;
+                convertJsonToCsv();
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        });
 
         // Function: copyToClipboard
         function copyToClipboard() {
@@ -810,7 +988,8 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            const blob = new Blob([csvOutput], { type: 'text/csv' });
+            const bom = document.getElementById('addBom').checked ? '\uFEFF' : '';
+            const blob = new Blob([bom + csvOutput], { type: 'text/csv' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -818,7 +997,7 @@ gtag('config', 'G-0JHCW4E0ET');
             a.click();
             URL.revokeObjectURL(url);
         }
-  </script>
+</script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
     
@@ -826,7 +1005,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="JSON to CSV Converter Overview">
-        <p class="sp-summary-text">If you searched for an online csv to json converter, check the direction first: this page converts JSON to CSV, not the other way round. Paste a JSON array of objects and FreeonTools' JSON to CSV Converter turns each object into one CSV row.</p>
+        <p class="sp-summary-text">If you searched for an online csv to json converter, check the direction first: this page converts JSON to CSV, not the other way round. Paste a JSON array of objects — or upload a .json file — and FreeonTools' JSON to CSV Converter turns each object into one CSV row, with nested fields flattened into dot-notation columns.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -838,7 +1017,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="JSON to CSV Converter Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> From JSON rows to spreadsheet rows</h3>
-            <p>FreeonTools' JSON to CSV Converter takes an array such as [{"name": "John", "age": 30}] and returns a header row plus one CSV row per object. Every value is quoted, so a comma inside a name cannot split a cell.</p>
+            <p>FreeonTools' JSON to CSV Converter takes an array such as [{"name": "John", "age": 30}] and returns a header row plus one CSV row per object. Values are quoted only when they contain the delimiter, a quote or a line break, so a comma inside a name cannot split a cell.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Copy it, or download the file</h3>
@@ -849,16 +1028,20 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>You do not need an array. Paste a single object such as {"name": "Solo", "age": 1} and FreeonTools' JSON to CSV Converter wraps it into a one-row CSV.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> Headers come from the first row</h3>
-            <p>FreeonTools' JSON to CSV Converter reads its column names from the first object only. If a later object adds a new key, that column is dropped.</p>
+            <h3><i class="fas fa-shield-alt"></i> No column is ever dropped</h3>
+            <p>FreeonTools' JSON to CSV Converter reads its column names from every object, not just the first — if a later object adds a new key, that column appears, with empty cells in the earlier rows.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> Nested data stays nested</h3>
-            <p>A value that is itself an object is not flattened: {"addr": {"city": "X"}} comes out as the text [object Object]. Flatten nested fields before you convert.</p>
+            <h3><i class="fas fa-mobile-alt"></i> Nested objects flatten to columns</h3>
+            <p>A nested object becomes dot-notation columns: {"addr": {"city": "X"}} becomes an addr.city column, and a list becomes one cell with its items joined by "; ". Untick Flatten nested objects to keep nested values as JSON text instead.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Start clean, convert clean</h3>
             <p>FreeonTools' JSON to CSV Converter only accepts valid JSON. Format it first with FreeonTools' <a href="https://www.freeontools.com/json-formatter">JSON Formatter</a>, or check it with FreeonTools' <a href="https://www.freeontools.com/json-validator">JSON Validator</a>, and the conversion succeeds the first time.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-upload"></i> Your delimiter, your file</h3>
+            <p>Pick comma, semicolon, tab or pipe — semicolon suits Excel in countries that use a comma as the decimal mark. Upload a .json file instead of pasting, or click Load sample to see nested flattening and an extra column in action.</p>
         </div>
     </section>
 
@@ -867,11 +1050,12 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use JSON to CSV Converter</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Open FreeonTools' JSON to CSV Converter.</span></li>
-                <li><span class="sp-step-num">2</span><span>Paste your JSON array — or a single object — into the input box.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Convert to CSV.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy the CSV, or click Download CSV to save it.</span></li>
-                <li><span class="sp-step-num">5</span><span>Open the file in Excel or Google Sheets.</span></li>
+                <li><span class="sp-step-num">1</span><span>Paste your JSON array — or a single object — into the input box, upload a .json file, or click Load sample to try it.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a delimiter: comma is standard, semicolon suits Excel where a comma is the decimal mark, tab pastes straight into a sheet.</span></li>
+                <li><span class="sp-step-num">3</span><span>Leave Flatten nested objects ticked to turn nested fields into dot-notation columns, and the header row ticked to keep the column names.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Convert to CSV and read the row and column counts in the success message.</span></li>
+                <li><span class="sp-step-num">5</span><span>Copy the CSV, or click Download CSV to save it — tick UTF-8 BOM first if Excel on Windows shows strange characters.</span></li>
+                <li><span class="sp-step-num">6</span><span>Open the file in Excel or Google Sheets.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1071,7 +1255,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What if my JSON has nested structures?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">They are not flattened. A nested object becomes the literal text [object Object] in the CSV, so flatten nested fields into top-level keys first — for example, turn {"addr": {"city": "X"}} into {"city": "X"}.</div>
+            <div class="sp-faq-ans">They are flattened. A nested object becomes dot-notation columns — {"addr": {"city": "X"}} becomes an addr.city column — and a list becomes one cell with its items joined by "; ". Untick Flatten nested objects in FreeonTools' JSON to CSV Converter to keep nested values as JSON text instead.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1094,7 +1278,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Fairly large ones, yes — the conversion runs in your browser, so the limit is your device rather than an upload cap. Very large files take longer to convert.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What delimiter should I choose in FreeonTools&#x27; JSON to CSV Converter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Comma is the standard and opens everywhere. Choose semicolon if you open the file in Excel in a country that uses a comma as the decimal mark, such as Germany, France, Spain or Brazil. Tab is handy for pasting straight into a spreadsheet, and pipe helps when your values already contain commas and semicolons.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens when later rows have extra fields?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools&#x27; JSON to CSV Converter builds its headers from every object, not just the first, so the extra field gets its own column and the earlier rows show empty cells there. No data is dropped — the success message tells you how many rows and columns the result has.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I convert NDJSON with FreeonTools&#x27; JSON to CSV Converter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Paste JSON Lines — one JSON object per line — and FreeonTools&#x27; JSON to CSV Converter reads each line as a row. It also accepts a normal JSON array and a single object.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does Excel show strange characters at the start of my file?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Excel on Windows needs a UTF-8 byte-order mark to read accented letters correctly. Tick UTF-8 BOM in download (for Excel) in FreeonTools&#x27; JSON to CSV Converter before you click Download CSV, and the file opens cleanly.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the union-of-keys headers, the dot-notation flattening, the delimiter choices and the UTF-8 BOM option follow the features of the leading JSON to CSV converters; every conversion on this page was checked against FreeonTools' JSON to CSV Converter. FreeonTools' JSON to CSV Converter turns JSON into CSV only — it does not convert CSV back to JSON or convert several files at once.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -14,7 +14,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online api tester. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Test any REST API online free with FreeonTools’ API Tester — GET, POST, PUT, DELETE, status code, timing and headers shown, no signup needed." name="description"/>
 <meta content="api tester, api tester online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
@@ -345,6 +345,86 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an API tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ API Tester sends HTTP requests to an endpoint and shows the response: pick a method, enter a URL, read the JSON. Wrong-looking response? Check it with FreeonTools’ JSON Validator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test a REST API online without Postman?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ API Tester is a free online tester, a lightweight Postman in the browser — no download, no account — covering the four REST methods, custom headers and a JSON body."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my request fail with “Failed to fetch”?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That message means the browser could not reach the API. Many APIs block requests from other websites, a rule called CORS, so an API that refuses cross-origin calls fails here even though it works in Postman — try JSONPlaceholder first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ API Tester show the status code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools’ API Tester now shows the HTTP status code, the response time in milliseconds, the body size and the readable response headers above the formatted response body, and lets you copy the response or the request as a cURL command."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my API key safe in FreeonTools’ API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your data is never stored — the request goes straight from your browser to the API. Even so, only use test keys here, never a production key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test an API on localhost with FreeonTools’ API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Point FreeonTools’ API Tester at http://localhost:3000/api/users or your own local address and it sends the request from this page to your machine. Your local server must allow cross-origin requests from this site, and some browsers ask once for permission to reach devices on your local network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ API Tester support PATCH or HEAD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ API Tester offers GET, POST, PUT and DELETE, the four methods behind most REST APIs. PATCH and HEAD are not in the method list, so for a PATCH endpoint send the same change as a PUT, or test the endpoint in Postman or curl."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I copy my request as a cURL command?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send the request in FreeonTools’ API Tester first, then press Copy as cURL under the response. FreeonTools’ API Tester builds a curl command with the method, the URL, every header and the body, so you can paste it into a terminal and run the same request outside the browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the response time in FreeonTools’ API Tester different from Postman?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ API Tester measures from sending the request until the whole body has arrived, which includes DNS, the connection, any preflight check and the download. Postman reports a similar total, but the two runs happen at different moments over different connections, so small differences are normal."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -723,6 +803,12 @@ gtag('config', 'G-0JHCW4E0ET');
 <textarea id="headers" placeholder='{"Content-Type": "application/json"}'></textarea>
 </div>
 <div class="form-group">
+<label for="bearer">
+     Bearer Token (optional)
+    </label>
+<input id="bearer" placeholder="Paste a test token — sent as Authorization: Bearer …" type="text"/>
+</div>
+<div class="form-group">
 <label for="body">
      Request Body (JSON)
     </label>
@@ -740,25 +826,46 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="spinner">
 </div>
 </div>
+<div id="response-meta" class="api-meta-row" style="display:none"></div>
 <div id="response">
 </div>
+<div id="response-actions" class="api-actions-row" style="display:none">
+<button type="button" onclick="copyResponse()">Copy Response</button>
+<button type="button" onclick="copyAsCurl()">Copy as cURL</button>
+</div>
+<div id="response-headers" class="api-headers-box" style="display:none"></div>
 </div>
 <!-- Informational content container -->
 
+<style>
+.api-meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.api-meta-badge{display:inline-block;background:#fff7ed;border:1px solid #f28c38;color:#9a3412;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.api-meta-badge.ok{background:#f0fdf4;border-color:#16a34a;color:#166534}
+.api-meta-badge.err{background:#fef2f2;border-color:#dc2626;color:#991b1b}
+.api-actions-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.api-actions-row button{background:#f28c38;color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer}
+.api-actions-row button:hover{background:#e07d2b}
+.api-headers-box{margin:12px 0;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.api-try-table{width:100%;border-collapse:collapse;margin:12px 0}
+.api-try-table th,.api-try-table td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;font-size:14px;vertical-align:top}
+.api-try-table th{background:#fff7ed}
+.api-try-table code{word-break:break-all}
+.api-try-btn{background:#f28c38;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+</style>
 <script>
+   let lastRequest = null;
+   let lastResponseText = "";
    async function testApi() {
-        // DOM element manipulation
             const method = document.getElementById('method').value;
-        // DOM element manipulation
             const url = document.getElementById('url').value;
-        // DOM element manipulation
             const headers = document.getElementById('headers').value;
-        // DOM element manipulation
+            const bearer = document.getElementById('bearer') ? document.getElementById('bearer').value.trim() : '';
             const body = document.getElementById('body').value;
-        // DOM element manipulation
             const responseDiv = document.getElementById('response');
-        // DOM element manipulation
             const loading = document.getElementById('loading');
+            const metaDiv = document.getElementById('response-meta');
+            const actionsDiv = document.getElementById('response-actions');
+            const headersDiv = document.getElementById('response-headers');
 
             if (!url) {
                 responseDiv.innerText = 'Please enter a valid URL.';
@@ -766,27 +873,84 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             responseDiv.innerText = '';
+            metaDiv.style.display = 'none';
+            actionsDiv.style.display = 'none';
+            headersDiv.style.display = 'none';
             loading.style.display = 'block';
 
             try {
-                const options = {
-                    method,
-                    headers: headers ? JSON.parse(headers) : {},
-                };
+                let parsedHeaders = {};
+                try { parsedHeaders = headers ? JSON.parse(headers) : {}; }
+                catch (e) { responseDiv.innerText = 'Error: Headers must be valid JSON, for example {"Content-Type": "application/json"}.'; return; }
+                if (bearer) { parsedHeaders['Authorization'] = 'Bearer ' + bearer; }
 
-                if (method !== 'GET' && body) {
-                    options.body = body;
-                }
+                const options = { method, headers: parsedHeaders };
+                if (method !== 'GET' && method !== 'HEAD' && body) { options.body = body; }
+                lastRequest = { method, url, headers: parsedHeaders, body: (method !== 'GET' && method !== 'HEAD') ? body : '' };
 
-        // API or data fetching
+                const startTime = performance.now();
                 const response = await fetch(url, options);
-                const data = await response.json();
-                responseDiv.innerText = JSON.stringify(data, null, 2);
+                const elapsed = Math.round(performance.now() - startTime);
+                const rawText = await response.text();
+                lastResponseText = rawText;
+                let shownText = rawText;
+                try { shownText = JSON.stringify(JSON.parse(rawText), null, 2); } catch (e) { /* not JSON: show the raw text */ }
+                responseDiv.innerText = shownText;
+
+                const sizeBytes = new TextEncoder().encode(rawText).length;
+                const sizeLabel = sizeBytes >= 1024 ? (sizeBytes / 1024).toFixed(1) + ' KB' : sizeBytes + ' B';
+                const statusClass = response.status < 400 ? 'ok' : 'err';
+                metaDiv.innerHTML = '<span class="api-meta-badge ' + statusClass + '">Status: ' + response.status + ' ' + response.statusText + '</span>'
+                    + '<span class="api-meta-badge">Time: ' + elapsed + ' ms</span>'
+                    + '<span class="api-meta-badge">Size: ' + sizeLabel + '</span>';
+                metaDiv.style.display = 'flex';
+                actionsDiv.style.display = 'flex';
+                const headerLines = [];
+                response.headers.forEach(function (v, k) { headerLines.push(k + ': ' + v); });
+                headersDiv.textContent = headerLines.length ? 'Response headers\n' + headerLines.join('\n') : 'Response headers\nNo headers were readable from this response.';
+                headersDiv.style.display = 'block';
             } catch (error) {
-                responseDiv.innerText = `Error: ${error.message}`;
+                responseDiv.innerText = 'Error: ' + error.message + ' \u2014 the browser could not reach the API. Many APIs block requests from other websites (CORS); try one of the free test APIs below, or run the same request in Postman or curl.';
             } finally {
                 loading.style.display = 'none';
             }
+        }
+
+        function copyResponse() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lastResponseText);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = lastResponseText;
+                document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); document.body.removeChild(ta);
+            }
+        }
+
+        function copyAsCurl() {
+            if (!lastRequest) { return; }
+            let cmd = "curl -X " + lastRequest.method + " '" + lastRequest.url.replace(/'/g, "'\\''") + "'";
+            Object.keys(lastRequest.headers).forEach(function (k) {
+                cmd += " \\n  -H '" + k + ": " + String(lastRequest.headers[k]).replace(/'/g, "'\\''") + "'";
+            });
+            if (lastRequest.body) {
+                cmd += " \\n  --data-raw '" + lastRequest.body.replace(/'/g, "'\\''") + "'";
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(cmd);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = cmd;
+                document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); document.body.removeChild(ta);
+            }
+        }
+
+        function tryApi(url) {
+            document.getElementById('method').value = 'GET';
+            document.getElementById('url').value = url;
+            document.getElementById('url').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            testApi();
         }
 
         // Function: clearFields
@@ -800,7 +964,15 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             document.getElementById('body').value = '';
         // DOM element manipulation
+            const bearerEl = document.getElementById('bearer');
+            if (bearerEl) { bearerEl.value = ''; }
             document.getElementById('response').innerText = '';
+            const metaEl = document.getElementById('response-meta');
+            if (metaEl) { metaEl.style.display = 'none'; metaEl.innerHTML = ''; }
+            const actEl = document.getElementById('response-actions');
+            if (actEl) { actEl.style.display = 'none'; }
+            const hdrEl = document.getElementById('response-headers');
+            if (hdrEl) { hdrEl.style.display = 'none'; hdrEl.textContent = ''; }
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -810,7 +982,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="API Tester Simple Overview">
-        <p class="sp-summary-text">FreeonTools’ API Tester is a free online API tester for REST APIs. Pick GET, POST, PUT or DELETE, paste the endpoint URL, add headers or a JSON body, and press Send Request. The response appears as <a href="https://www.freeontools.com/json-formatter.html">formatted JSON</a> right on the page, so you can check whether an endpoint is alive and what data it returns — in seconds, with no account and nothing to install.</p>
+        <p class="sp-summary-text">FreeonTools’ API Tester is a free online API tester for REST APIs. Pick GET, POST, PUT or DELETE, paste the endpoint URL, add headers or a JSON body, and press Send Request. The response appears as <a href="https://www.freeontools.com/json-formatter.html">formatted JSON</a> right on the page, together with the status code, the response time and the body size, so you can check whether an endpoint is alive and what data it returns — in seconds, with no account and nothing to install.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> Your request goes straight from your browser to the API</li>
@@ -826,11 +998,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Custom headers and JSON body</h3>
-            <p>FreeonTools’ API Tester takes headers as JSON and a JSON body for POST and PUT. Encode query parameters with FreeonTools’ <a href="https://www.freeontools.com/url-encoder-decoder.html">URL Encoder Decoder</a>.</p>
+            <p>FreeonTools’ API Tester takes headers as JSON, a Bearer token for protected endpoints, and a JSON body for POST and PUT. Encode query parameters with FreeonTools’ <a href="https://www.freeontools.com/url-encoder-decoder.html">URL Encoder Decoder</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Formatted JSON responses</h3>
-            <p>FreeonTools’ API Tester prints the response body as indented JSON, so nested data is easy to read instead of arriving as one long line.</p>
+            <p>FreeonTools’ API Tester prints the response body as indented JSON, so nested data is easy to read instead of arriving as one long line. It also shows the status code, the time taken, the body size and the readable response headers, and lets you copy the response or the request as a cURL command.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Real public APIs to practise on</h3>
@@ -853,8 +1025,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Choose a method — GET, POST, PUT or DELETE — from the dropdown above.</span></li>
                 <li><span class="sp-step-num">2</span><span>Paste the API endpoint URL, for example https://jsonplaceholder.typicode.com/posts/1.</span></li>
-                <li><span class="sp-step-num">3</span><span>Add headers as JSON, and a JSON body for POST or PUT.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Send Request and read the formatted JSON response below.</span></li>
+                <li><span class="sp-step-num">3</span><span>Add headers as JSON, paste a Bearer token if the endpoint needs one, and add a JSON body for POST or PUT.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Send Request and read the status code, response time and formatted JSON below — then copy the response or copy the request as cURL.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1039,6 +1211,26 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Free APIs to try + CORS explainer (gap fill, 1 Dec 2026) -->
+    <section class="sp-info-section" aria-label="Free APIs to try with FreeonTools API Tester">
+        <h2>Free APIs to Try with FreeonTools’ API Tester</h2>
+        <p>FreeonTools’ API Tester needs no account of its own, so the fastest way to see it work is a free public test API. Press Try it and FreeonTools’ API Tester sends a GET request to that endpoint and shows the status code, the time taken and the formatted JSON.</p>
+        <table class="api-try-table">
+            <tr><th>Free test API</th><th>What FreeonTools’ API Tester returns</th><th></th></tr>
+            <tr><td><code>https://jsonplaceholder.typicode.com/posts/1</code></td><td>One sample blog post, with a userId, an id, a title and a body. JSONPlaceholder also accepts POST, PUT and DELETE and answers realistically without storing anything.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://jsonplaceholder.typicode.com/posts/1')">Try it</button></td></tr>
+            <tr><td><code>https://httpbin.org/anything</code></td><td>An echo of the request FreeonTools’ API Tester just sent, so you can see exactly which headers and body arrived at the server.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://httpbin.org/anything')">Try it</button></td></tr>
+            <tr><td><code>https://api.github.com/users/octocat</code></td><td>A real public API response: the GitHub profile of the user octocat, including login, public repository count and profile links.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://api.github.com/users/octocat')">Try it</button></td></tr>
+        </table>
+        <p>Responses that are not JSON still work in FreeonTools’ API Tester: an HTML or plain-text answer is shown as it arrived, so you can test endpoints that return a page or an error message too. A response that looks like tangled JSON can be tidied up with FreeonTools’ <a href="https://www.freeontools.com/json-formatter.html">JSON Formatter</a>.</p>
+    </section>
+
+    <section class="sp-info-section" aria-label="Why a request fails in FreeonTools API Tester">
+        <h2>Why a Request Fails in FreeonTools’ API Tester</h2>
+        <p>FreeonTools’ API Tester runs inside a web page, so the browser applies two rules that Postman and curl do not. First, cross-origin sharing (CORS): a browser only lets a page read a response when the API answers with an <code>Access-Control-Allow-Origin</code> header that permits this site. Public APIs built for browsers send it; many internal and server-to-server APIs do not, and then FreeonTools’ API Tester reports a network error even though the API itself is running. Only the API owner can fix that, by adding the header on the server.</p>
+        <p>Second, some headers are off limits to web pages: browsers silently drop <code>Cookie</code>, <code>Host</code>, <code>Origin</code>, <code>Referer</code> and <code>User-Agent</code> when a page tries to set them, and no login cookies are sent to other sites. That is why an endpoint that works with a cookie in your browser can answer 401 here — send a Bearer token in FreeonTools’ API Tester instead. If a request keeps failing, copy it as cURL from FreeonTools’ API Tester and run it in a terminal, where neither rule applies.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="API Tester Simple FAQs">
         <h2>API Tester Simple FAQs</h2>
@@ -1068,16 +1260,47 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does FreeonTools’ API Tester show the status code?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — the response body comes back as formatted JSON, but not the HTTP status code, response headers or timing. For the 200 or 404 status, use your browser’s developer tools.</div>
+            <div class="sp-faq-ans">Yes — FreeonTools’ API Tester now shows the HTTP status code, the response time in milliseconds, the body size and the readable response headers above the formatted response body, and lets you copy the response or the request as a cURL command.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Is my API key safe in FreeonTools’ API Tester?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Your data is never stored — the request goes straight from your browser to the API. Even so, only use test keys here, never a production key.</div>
+                <div class="sp-faq-ans">Your data is never stored — the request goes straight from your browser to the API. Even so, only use test keys here, never a production key.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I test an API on localhost with FreeonTools’ API Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Point FreeonTools’ API Tester at http://localhost:3000/api/users or your own local address and it sends the request from this page to your machine. Your local server must allow cross-origin requests from this site, and some browsers ask once for permission to reach devices on your local network.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ API Tester support PATCH or HEAD?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ API Tester offers GET, POST, PUT and DELETE, the four methods behind most REST APIs. PATCH and HEAD are not in the method list, so for a PATCH endpoint send the same change as a PUT, or test the endpoint in Postman or curl.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I copy my request as a cURL command?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Send the request in FreeonTools’ API Tester first, then press Copy as cURL under the response. FreeonTools’ API Tester builds a curl command with the method, the URL, every header and the body, so you can paste it into a terminal and run the same request outside the browser.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is the response time in FreeonTools’ API Tester different from Postman?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ API Tester measures from sending the request until the whole body has arrived, which includes DNS, the connection, any preflight check and the download. Postman reports a similar total, but the two runs happen at different moments over different connections, so small differences are normal.</div>
         </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the status-code, timing and header display, the Bearer token field, the cURL export and the free test APIs follow the feature set of the leading online API testers compared for this page. Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

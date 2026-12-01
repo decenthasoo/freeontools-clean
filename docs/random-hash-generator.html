@@ -11,16 +11,16 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random hash generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Random Hash Generator hashes your text or fresh random data — real MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests, batch and compare modes." name="description"/>
 <meta content="random hash generator, youtube hash tag generator, instagram hash generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Random Hash Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random hash generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="FreeonTools' Random Hash Generator hashes your text or fresh random data — real MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests, batch and compare modes." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/random-hash-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="Random Hash Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random hash generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' Random Hash Generator hashes your text or fresh random data — real MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests, batch and compare modes." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <script type="application/ld+json">
@@ -59,6 +59,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this a real MD5 or SHA-256 hash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Random Hash Generator hashes the text you type: MD5 gives 32 hex characters, SHA-1 gives 40, SHA-256 gives 64, SHA-384 gives 96, and SHA-512 gives 128 — the real digest of your input, computed in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these hashes to verify a file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for text. Type the same text and FreeonTools’ Random Hash Generator always returns the same digest, so you can compare it with a published checksum. To verify a file itself you would hash the file’s bytes, which this page does not do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does changing one character change the whole hash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is how hash functions work: even a single-character change produces a completely different digest. It is also what makes FreeonTools’ Random Hash Generator useful for spotting changes — if the hash is different, the text is different."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are MD5, SHA-256, and SHA-512 used for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All five turn input into a fixed-length fingerprint: an md5 hash generator makes 32 hex characters, a sha256 hash generator makes 64, and a SHA-512 one makes 128, with SHA-1 at 40 and SHA-384 at 96 in between. Real ones verify downloads; MD5 and SHA-1 are broken and SHA-256 is the modern default."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I use a hash for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verify a download against its published checksum, fingerprint a piece of text, or check that two copies of the same text match. Pair it with FreeonTools’ UUID generator for a standard unique ID, or the random password generator when the value must be a password."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I generate a random hash with FreeonTools' Random Hash Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Switch the Mode to Random hash, pick an algorithm and how many — 1, 3 or 5 — then click Generate Hash. FreeonTools' Random Hash Generator hashes fresh random bytes each time, so every digest is new. Switch back to Hash my text when you want a digest of something you typed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between MD5, SHA-1, SHA-256, SHA-384 and SHA-512?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They differ in output length and strength: MD5 makes 32 hex characters, SHA-1 makes 40, SHA-256 makes 64, SHA-384 makes 96, and SHA-512 makes 128. MD5 and SHA-1 are legacy — collisions can be built for them — while the SHA-2 family (SHA-256, SHA-384, SHA-512) is current. FreeonTools' Random Hash Generator offers all five so you can match whatever a system expects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a random hash as a password or API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a token or test value, yes — a random SHA-256 digest makes a fine session ID or mock API key. As a stored password, no: passwords need a slow, salted function such as bcrypt or Argon2, because a plain fast hash is easy to brute-force. FreeonTools' Random Hash Generator is for checksums, tokens and test data, not password storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the same text giving me a different hash in Random mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Random mode does not hash your text at all — it hashes fresh random bytes, so the digest changes on every click by design. Switch the Mode back to Hash my text in FreeonTools' Random Hash Generator and the same input gives the same digest every time."
+      }
+    }
+  ]
 }
 </script>
 
@@ -394,7 +474,14 @@
             min-height: 0;
             display: block;
         }
-    </style>
+    
+        .mode-row { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+        .mode-label { display: flex; align-items: center; gap: 6px; margin: 0; }
+        .mode-label input { width: auto; margin: 0; }
+        .check-label { display: flex; align-items: center; gap: 6px; margin: 0; }
+        .check-label input { width: auto; margin: 0; }
+        .hash-value { white-space: pre-line; }
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -740,7 +827,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <header>
 <h1>Random Hash Generator</h1>
-<p>Type your text and FreeonTools’ Random Hash Generator gives you its real MD5, SHA-256, or SHA-512 hash.</p>
+<p>Type your text — or generate a random hash — and FreeonTools’ Random Hash Generator gives you its real MD5, SHA-1, SHA-256, SHA-384 or SHA-512 digest.</p>
 </header>
 <div class="container">
 <div class="form-group">
@@ -751,7 +838,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <label for="hash-type">Select Hash Type</label>
 <select id="hash-type" onchange="generateHash()">
 <option value="md5">MD5</option>
+<option value="sha1">SHA-1</option>
 <option value="sha256">SHA-256</option>
+<option value="sha384">SHA-384</option>
 <option value="sha512">SHA-512</option>
 </select>
 </div>
@@ -759,7 +848,27 @@ gtag('config', 'G-0JHCW4E0ET');
 <label for="hash-length">Hash Length (optional)</label>
 <input id="hash-length" max="128" min="8" oninput="generateHash()" placeholder="Default length" type="number"/>
 </div>
+<div class="form-group">
+<label>Mode</label>
+<div class="mode-row">
+<label class="mode-label"><input checked="" name="hashMode" onchange="switchMode()" type="radio" value="text"/> Hash my text</label>
+<label class="mode-label"><input name="hashMode" onchange="switchMode()" type="radio" value="random"/> Random hash</label>
+</div>
+</div>
+<div class="form-group">
+<label for="hash-count">How many (Random mode)</label>
+<select disabled="" id="hash-count" onchange="generateHash()">
+<option value="1">1 hash</option>
+<option value="3">3 hashes</option>
+<option value="5">5 hashes</option>
+</select>
+</div>
+<div class="form-group">
+<label class="check-label"><input id="hash-uppercase" onchange="generateHash()" type="checkbox"/> Uppercase output</label>
+</div>
 <button onclick="generateHash()">Generate Hash</button>
+<button onclick="compareAll()" type="button">Compare all algorithms</button>
+
 <div class="output" id="hash-output" style="display: none;">
 <button class="copy-btn" onclick="copyToClipboard()">Copy</button>
 <span class="hash-value" id="hash-value"></span>
@@ -772,39 +881,113 @@ gtag('config', 'G-0JHCW4E0ET');
         // no MD5), SHA-256 / SHA-512 via crypto.subtle. Same input always gives
         // the same digest; changing one character changes the whole hash.
         var hashRun = 0;
+        var ALGO_LABEL = {
+            md5: 'MD5 (128-bit)',
+            sha1: 'SHA-1 (160-bit)',
+            sha256: 'SHA-256 (256-bit)',
+            sha384: 'SHA-384 (384-bit)',
+            sha512: 'SHA-512 (512-bit)'
+        };
+        var ALGO_NAME = { sha1: 'SHA-1', sha256: 'SHA-256', sha384: 'SHA-384', sha512: 'SHA-512' };
+
+        async function shaDigest(algo, data) {
+            if (!window.crypto || !crypto.subtle) return null;
+            var input = (typeof data === 'string') ? new TextEncoder().encode(data) : data;
+            var buf = await crypto.subtle.digest(algo, input);
+            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        }
+
+        // Function: computeHash — MD5 via the inline implementation, SHA-* via WebCrypto.
+        // data is a string (text mode) or a Uint8Array (random mode).
+        async function computeHash(algo, data) {
+            if (algo === 'md5') {
+                var str = (typeof data === 'string') ? data : String.fromCharCode.apply(null, data);
+                return md5(str);
+            }
+            return await shaDigest(ALGO_NAME[algo], data);
+        }
+
+        // Function: switchMode — enable the controls for the chosen mode.
+        function switchMode() {
+            var mode = document.querySelector('input[name="hashMode"]:checked').value;
+            document.getElementById('hash-input').disabled = (mode === 'random');
+            document.getElementById('hash-count').disabled = (mode !== 'random');
+            document.getElementById('hash-length').disabled = (mode === 'random');
+            generateHash();
+        }
+
         async function generateHash() {
             var run = ++hashRun;
-            var text = document.getElementById('hash-input').value;
+            var mode = document.querySelector('input[name="hashMode"]:checked').value;
             var hashType = document.getElementById('hash-type').value;
             var hashLength = document.getElementById('hash-length').value || null;
+            var uppercase = document.getElementById('hash-uppercase').checked;
             var outputDiv = document.getElementById('hash-output');
             var hashValueSpan = document.getElementById('hash-value');
 
-            var hash;
-            if (hashType === 'md5') {
-                hash = md5(text);
-            } else if (hashType === 'sha256') {
-                hash = await shaDigest('SHA-256', text);
+            var lines = [];
+            if (mode === 'random') {
+                // Random mode: hash fresh random bytes — a new digest every click.
+                if (!window.crypto || !crypto.getRandomValues) {
+                    hashValueSpan.textContent = 'Your browser does not support secure random data (needs HTTPS or localhost).';
+                    outputDiv.style.display = 'flex';
+                    return;
+                }
+                var count = parseInt(document.getElementById('hash-count').value, 10) || 1;
+                for (var i = 0; i < count; i++) {
+                    var bytes = new Uint8Array(16);
+                    crypto.getRandomValues(bytes);
+                    var rh = await computeHash(hashType, bytes);
+                    if (run !== hashRun) return;
+                    if (rh === null) {
+                        hashValueSpan.textContent = 'Your browser does not support secure hashing (needs HTTPS or localhost).';
+                        outputDiv.style.display = 'flex';
+                        return;
+                    }
+                    if (uppercase) rh = rh.toUpperCase();
+                    lines.push(ALGO_LABEL[hashType] + ': ' + rh);
+                }
             } else {
-                hash = await shaDigest('SHA-512', text);
-            }
-            if (run !== hashRun) return; // a newer keystroke already took over
-            if (hash === null) {
-                hashValueSpan.textContent = 'Your browser does not support secure hashing (needs HTTPS or localhost).';
-            } else {
+                var text = document.getElementById('hash-input').value;
+                var hash = await computeHash(hashType, text);
+                if (run !== hashRun) return;
+                if (hash === null) {
+                    hashValueSpan.textContent = 'Your browser does not support secure hashing (needs HTTPS or localhost).';
+                    outputDiv.style.display = 'flex';
+                    return;
+                }
                 if (hashLength) {
                     hash = hash.substring(0, Math.min(hashLength, hash.length));
                 }
-                hashValueSpan.textContent = hash;
+                if (uppercase) hash = hash.toUpperCase();
+                lines.push(hash);
             }
+            hashValueSpan.textContent = lines.join('\n');
             outputDiv.style.display = 'flex';
         }
 
-        async function shaDigest(algo, str) {
-            if (!window.crypto || !crypto.subtle) return null;
-            var data = new TextEncoder().encode(str);
-            var buf = await crypto.subtle.digest(algo, data);
-            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        // Function: compareAll — hash the same text with all five algorithms.
+        async function compareAll() {
+            var run = ++hashRun;
+            var text = document.getElementById('hash-input').value;
+            var uppercase = document.getElementById('hash-uppercase').checked;
+            var outputDiv = document.getElementById('hash-output');
+            var hashValueSpan = document.getElementById('hash-value');
+            var algos = ['md5', 'sha1', 'sha256', 'sha384', 'sha512'];
+            var lines = [];
+            for (var i = 0; i < algos.length; i++) {
+                var hh = await computeHash(algos[i], text);
+                if (run !== hashRun) return;
+                if (hh === null) {
+                    hashValueSpan.textContent = 'Your browser does not support secure hashing (needs HTTPS or localhost).';
+                    outputDiv.style.display = 'flex';
+                    return;
+                }
+                if (uppercase) hh = hh.toUpperCase();
+                lines.push(ALGO_LABEL[algos[i]] + ': ' + hh);
+            }
+            hashValueSpan.textContent = lines.join('\n');
+            outputDiv.style.display = 'flex';
         }
 
         /* Compact MD5 (RFC 1321). Operates on single-byte chars; the md5()
@@ -942,7 +1125,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Random Hash Generator Overview">
-        <p class="sp-summary-text">FreeonTools’ Random Hash Generator hashes the text you type and gives you the real MD5, SHA-256, or SHA-512 digest: 32 hex characters for MD5, 64 for SHA-256, and 128 for SHA-512. Pick the algorithm, type your text, and FreeonTools’ Random Hash Generator prints the matching digest.</p>
+        <p class="sp-summary-text">FreeonTools’ Random Hash Generator hashes the text you type and gives you the real digest — MD5 at 32 hex characters, SHA-1 at 40, SHA-256 at 64, SHA-384 at 96, and SHA-512 at 128. Pick the algorithm, type your text, or switch to Random and FreeonTools’ Random Hash Generator hashes fresh random bytes instead.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -953,16 +1136,16 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Random Hash Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> MD5, SHA-256, and SHA-512 lengths</h3>
-            <p>FreeonTools’ Random Hash Generator offers the three lengths developers reach for most: MD5 at 32 hex characters, SHA-256 at 64, and SHA-512 at 128.</p>
+            <h3><i class="fas fa-bolt"></i> Five algorithms, five lengths</h3>
+            <p>FreeonTools’ Random Hash Generator offers the five lengths developers reach for most: MD5 at 32 hex characters, SHA-1 at 40, SHA-256 at 64, SHA-384 at 96, and SHA-512 at 128.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Same text, same hash, every time</h3>
-            <p>FreeonTools’ Random Hash Generator is deterministic: type the same text again and you get the same MD5, SHA-256, or SHA-512 digest. Change one character and every hash changes completely.</p>
+            <p>FreeonTools’ Random Hash Generator is deterministic: type the same text again and you get the same MD5, SHA-1, SHA-256, SHA-384 or SHA-512 digest. Change one character and every hash changes completely.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Trim the length to fit</h3>
-            <p>Set a length from 8 to 128 to cut the string to that size — but MD5 stops at 32, its full length.</p>
+            <p>Set a length from 8 to 128 to cut the string to that size — but MD5 stops at 32, its full length. The length box works in text mode; Random mode always shows the full digest.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> One-click copy</h3>
@@ -970,11 +1153,45 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Real digests, ready to check</h3>
-            <p>Use them to verify a download against its published checksum or to fingerprint a piece of text — the same input always gives the same digest. Never use MD5 for security: it is broken, and SHA-256 is the modern default.</p>
+            <p>Use them to verify a download against its published checksum or to fingerprint a piece of text — the same input always gives the same digest. Never use MD5 or SHA-1 for security: both are broken, and SHA-256 is the modern default.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Runs entirely in your browser</h3>
             <p>FreeonTools’ Random Hash Generator hashes your text on your own device with JavaScript’s built-in crypto. Nothing is sent anywhere.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-dice"></i> Random hashes, not just text</h3>
+            <p>Switch to Random and FreeonTools’ Random Hash Generator hashes fresh random bytes — a new digest every click, one to five at a time. Use them as tokens, test data or mock API responses, in the exact length of the algorithm you picked.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-columns"></i> Compare all five at once</h3>
+            <p>Click Compare all algorithms and FreeonTools’ Random Hash Generator hashes the same text with MD5, SHA-1, SHA-256, SHA-384 and SHA-512 side by side, each labelled with its bit length — the quickest way to see which digest a system expects.</p>
+        </div>
+    </section>
+
+    <!-- Algorithm reference -->
+    <section class="sp-howto-card" aria-label="Hash algorithm reference">
+        <div class="sp-howto-left">
+            <h2>Hash Algorithms, Side by Side</h2>
+            <p style="text-align:left">Every digest FreeonTools' Random Hash Generator prints is the real output of its algorithm: the same input always gives the same hex string, and the length is fixed by the algorithm, never by the size of your text. MD5 and SHA-1 are listed as legacy because collisions can be built for them on purpose — use them only for checksums and old systems.</p>
+            <p style="text-align:left">SHA-384 is the SHA-512 computation cut to 384 bits. FreeonTools' Random Hash Generator computes all five in your browser: MD5 with its own implementation, since WebCrypto has none, and the SHA family with the browser's built-in crypto.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Algorithm, bits and hex length</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Hash algorithm reference">
+                <thead>
+                    <tr><th>Algorithm</th><th>Output bits</th><th>Hex chars</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>MD5</td><td>128</td><td>32</td><td>Legacy</td></tr>
+                    <tr><td>SHA-1</td><td>160</td><td>40</td><td>Legacy</td></tr>
+                    <tr><td>SHA-256</td><td>256</td><td>64</td><td>Current</td></tr>
+                    <tr><td>SHA-384</td><td>384</td><td>96</td><td>Current</td></tr>
+                    <tr><td>SHA-512</td><td>512</td><td>128</td><td>Current</td></tr>
+                </tbody>
+            </table>
+            </div>
         </div>
     </section>
 
@@ -983,10 +1200,12 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Random Hash Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Pick MD5, SHA-256, or SHA-512 from the dropdown above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Set a shorter length, or leave it blank for the full 32, 64, or 128 characters.</span></li>
-                <li><span class="sp-step-num">3</span><span>Type your text in the box above — the hash updates as you type — or click Generate Hash.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy it with the Copy button; the same text always gives the same hash.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a mode: Hash my text for a digest of what you type, or Random hash for a digest of fresh random bytes.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick MD5, SHA-1, SHA-256, SHA-384 or SHA-512 from the dropdown above.</span></li>
+                <li><span class="sp-step-num">3</span><span>In Random mode, choose how many hashes — 1, 3 or 5. In text mode, set a shorter length, or leave it blank for the full digest.</span></li>
+                <li><span class="sp-step-num">4</span><span>Type your text in the box above — the hash updates as you type — or click Generate Hash. Click Compare all algorithms to see all five digests at once.</span></li>
+                <li><span class="sp-step-num">5</span><span>Tick Uppercase output if the system you are pasting into wants capital hex letters.</span></li>
+                <li><span class="sp-step-num">6</span><span>Copy it with the Copy button; the same text always gives the same hash.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1179,7 +1398,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is this a real MD5 or SHA-256 hash?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. FreeonTools’ Random Hash Generator hashes the text you type: MD5 gives 32 hex characters, SHA-256 gives 64, and SHA-512 gives 128 — the real digest of your input, computed in your browser.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Random Hash Generator hashes the text you type: MD5 gives 32 hex characters, SHA-1 gives 40, SHA-256 gives 64, SHA-384 gives 96, and SHA-512 gives 128 — the real digest of your input, computed in your browser.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1200,7 +1419,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What are MD5, SHA-256, and SHA-512 used for?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">All three turn input into a fixed-length fingerprint: an md5 hash generator makes 32 hex characters, a sha256 hash generator makes 64, and a SHA-512 one makes 128. Real ones verify downloads; MD5 is broken and SHA-256 is the modern default.</div>
+            <div class="sp-faq-ans">All five turn input into a fixed-length fingerprint: an md5 hash generator makes 32 hex characters, a sha256 hash generator makes 64, and a SHA-512 one makes 128, with SHA-1 at 40 and SHA-384 at 96 in between. Real ones verify downloads; MD5 and SHA-1 are broken and SHA-256 is the modern default.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1209,7 +1428,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Verify a download against its published checksum, fingerprint a piece of text, or check that two copies of the same text match. Pair it with FreeonTools’ <a href="https://www.freeontools.com/uuid-generator">UUID generator</a> for a standard unique ID, or the <a href="https://www.freeontools.com/random-password-generator">random password generator</a> when the value must be a password.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I generate a random hash with FreeonTools&#x27; Random Hash Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Switch the Mode to Random hash, pick an algorithm and how many — 1, 3 or 5 — then click Generate Hash. FreeonTools&#x27; Random Hash Generator hashes fresh random bytes each time, so every digest is new. Switch back to Hash my text when you want a digest of something you typed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between MD5, SHA-1, SHA-256, SHA-384 and SHA-512?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">They differ in output length and strength: MD5 makes 32 hex characters, SHA-1 makes 40, SHA-256 makes 64, SHA-384 makes 96, and SHA-512 makes 128. MD5 and SHA-1 are legacy — collisions can be built for them — while the SHA-2 family (SHA-256, SHA-384, SHA-512) is current. FreeonTools&#x27; Random Hash Generator offers all five so you can match whatever a system expects.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use a random hash as a password or API key?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">As a token or test value, yes — a random SHA-256 digest makes a fine session ID or mock API key. As a stored password, no: passwords need a slow, salted function such as bcrypt or Argon2, because a plain fast hash is easy to brute-force. FreeonTools&#x27; Random Hash Generator is for checksums, tokens and test data, not password storage.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is the same text giving me a different hash in Random mode?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Random mode does not hash your text at all — it hashes fresh random bytes, so the digest changes on every click by design. Switch the Mode back to Hash my text in FreeonTools&#x27; Random Hash Generator and the same input gives the same digest every time.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the five algorithms, their bit lengths and the random-data, batch and compare modes follow the features of the leading random hash generators; every digest on this page was checked against FreeonTools' Random Hash Generator. FreeonTools' Random Hash Generator hashes text and random bytes — it does not compute HMACs or hash files.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

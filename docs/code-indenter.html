@@ -14,7 +14,7 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online code indenter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Re-indent messy code in 2, 4, 8 spaces or a tab — with line and byte counts, a sample, and download. Free, private, no signup." name="description"/>
 <meta content="code indenter" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
@@ -675,7 +675,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Code Indenter
    </h1>
-<p>FreeonTools’ Code Indenter re-indents messy code in 2, 4 or 8 spaces, so nested blocks line up and the code is easy to read.</p>
+<p>FreeonTools’ Code Indenter re-indents messy code in 2, 4 or 8 spaces — or a real tab — so nested blocks line up and the code is easy to read.</p>
 </div>
 <!-- Main content container -->
 <div class="container">
@@ -691,7 +691,11 @@ gtag('config', 'G-0JHCW4E0ET');
 <option value="8">
        8 Spaces
       </option>
+<option value="tab">
+       Tab
+      </option>
 </select>
+<label style="margin-left:8px;"><input type="checkbox" id="keep-blanks"> Keep blank lines</label>
 <button onclick="indentCode()">
       Format Code
      </button>
@@ -700,6 +704,12 @@ gtag('config', 'G-0JHCW4E0ET');
      </button>
 <button onclick="clearCode()">
       Clear
+     </button>
+<button onclick="loadSample()">
+      Load Sample
+     </button>
+<button onclick="downloadCode()">
+      Download
      </button>
 </div>
 <div class="code-areas">
@@ -719,6 +729,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <textarea id="output-code" placeholder="Formatted code will appear here..." readonly=""></textarea>
 </div>
 </div>
+<div id="code-stats"></div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -729,7 +740,9 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const inputCode = document.getElementById('input-code').value;
         // DOM element manipulation
-            const indentSize = parseInt(document.getElementById('indent-size').value);
+            const indentVal = document.getElementById('indent-size').value;
+            const indentSize = indentVal === 'tab' ? 1 : parseInt(indentVal, 10);
+            const keepBlanks = document.getElementById('keep-blanks').checked;
         // DOM element manipulation
             const errorDiv = document.getElementById('input-error');
         // DOM element manipulation
@@ -741,7 +754,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 let indentLevel = 0;
                 let braceDepth = 0;
                 let colonDepth = 0;
-                const indentStr = ' '.repeat(indentSize);
+                const indentStr = indentVal === 'tab' ? '\t' : ' '.repeat(indentSize);
                 let formattedLines = [];
 
                 const countChar = (s, c) => s.split(c).length - 1;
@@ -772,7 +785,11 @@ gtag('config', 'G-0JHCW4E0ET');
                     const lead = leadWidth(rawLine);
                     // Trim the line and skip if empty
                     const line = rawLine.trim();
-                    if (!line) continue;
+                    if (!line) {
+                        // Blank line: dropped by default; kept (collapsed to one) with the toggle
+                        if (keepBlanks && formattedLines.length && formattedLines[formattedLines.length - 1] !== '') formattedLines.push('');
+                        continue;
+                    }
 
                     // A drop in the pasted code's own indentation ends
                     // Python-style ':' blocks; brace levels are untouched,
@@ -834,7 +851,15 @@ gtag('config', 'G-0JHCW4E0ET');
                     }
                 }
 
-                outputCode.value = formattedLines.join('\n');
+                while (formattedLines.length && formattedLines[formattedLines.length - 1] === '') formattedLines.pop();
+                const outText = formattedLines.join('\n');
+                outputCode.value = outText;
+                const inBytes = new TextEncoder().encode(inputCode).length;
+                const outBytes = new TextEncoder().encode(outText).length;
+                const pct = inBytes ? Math.round((outBytes - inBytes) / inBytes * 100) : 0;
+                const sign = pct > 0 ? '+' : '';
+                document.getElementById('code-stats').textContent =
+                    'Input: ' + rawLines.length + ' lines, ' + inBytes + ' bytes · Output: ' + formattedLines.length + ' lines, ' + outBytes + ' bytes (' + sign + pct + '%)';
                 errorDiv.style.display = 'none';
             } catch (e) {
                 errorDiv.style.display = 'block';
@@ -859,7 +884,32 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             document.getElementById('output-code').value = '';
         // DOM element manipulation
+            document.getElementById('code-stats').textContent = '';
+        // DOM element manipulation
             document.getElementById('input-error').style.display = 'none';
+        }
+
+        // Function: loadSample — fill the input with a tangled snippet and format it
+        function loadSample() {
+            document.getElementById('input-code').value = 'function test(){let x=1;if(x){console.log(x);}}';
+            indentCode();
+        }
+
+        // Function: downloadCode — save the formatted code as a file
+        function downloadCode() {
+            const text = document.getElementById('output-code').value;
+            if (!text) {
+                alert('Nothing to download. Format some code first.');
+                return;
+            }
+            const blob = new Blob([text], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'formatted-code.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -880,8 +930,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Code Indenter Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> 2, 4 or 8 spaces — your choice</h3>
-            <p>FreeonTools’ Code Indenter lets you pick the indent width that matches your project: 2 spaces for compact code, 4 for the common default, or 8 for deeply nested blocks.</p>
+            <h3><i class="fas fa-bolt"></i> 2, 4 or 8 spaces — or a tab</h3>
+            <p>FreeonTools’ Code Indenter lets you pick the indent width that matches your project: 2 spaces for compact code, 4 for the common default, 8 for deeply nested blocks, or a real tab character if your project uses tabs.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Braces set the indent level</h3>
@@ -893,11 +943,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Copy the formatted code</h3>
-            <p>FreeonTools’ Code Indenter has a Copy Formatted Code button, so the cleaned-up version goes straight to the clipboard without retyping anything. For a deeper JavaScript cleanup, try FreeonTools’ <a href="https://www.freeontools.com/javascript-beautifier.html">JavaScript Beautifier</a>.</p>
+            <p>FreeonTools’ Code Indenter has a Copy Formatted Code button, so the cleaned-up version goes straight to the clipboard without retyping anything, and a Download button that saves it as a file. The stats line under the output shows input and output lines and bytes, so you can see what changed. For a deeper JavaScript cleanup, try FreeonTools’ <a href="https://www.freeontools.com/javascript-beautifier">JavaScript Beautifier</a>.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> Blank lines are removed</h3>
-            <p>FreeonTools’ Code Indenter drops empty lines while it formats, so the output is compact. If your code needs blank lines between sections, add them back after copying.</p>
+            <h3><i class="fas fa-mobile-alt"></i> Blank lines: your call</h3>
+            <p>By default FreeonTools’ Code Indenter drops empty lines while it formats, so the output is compact. Tick Keep blank lines and single blank lines between sections survive — runs of blanks still collapse to one — so the breathing room in your code stays where you put it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Honest about Python</h3>
@@ -911,7 +961,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Code Indenter</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your code into the Input Code box above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Select your indent size — 2, 4 or 8 spaces.</span></li>
+                <li><span class="sp-step-num">2</span><span>Select your indent size — 2, 4 or 8 spaces, or a tab — and tick Keep blank lines if you want them. Load Sample fills in a tangled snippet to try first.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Format Code, then Copy Formatted Code to use the result — or compare the before and after with FreeonTools’ <a href="https://www.freeontools.com/code-diff-checker.html">Code Diff Checker</a>.</span></li>
             </ol>
         </div>
@@ -1112,7 +1162,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I use tabs instead of spaces?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not in FreeonTools’ Code Indenter — it only offers 2, 4 or 8 spaces. Copy the output and convert spaces to tabs in your editor if your project uses tabs.</div>
+            <div class="sp-faq-ans">Yes — pick Tab in the indent-size dropdown and FreeonTools’ Code Indenter indents every level with a real tab character instead of spaces. The rest of the formatting works exactly the same way.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1134,8 +1184,119 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">FreeonTools’ Code Indenter is a simple indenter, not a full formatter — it splits lines at braces and semicolons and cannot understand strings, comments or unusual syntax. If the output looks wrong, check the original code for an unbalanced brace, then paste it again or click Clear and start over.</div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the formatted code from FreeonTools’ Code Indenter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. After formatting, click Download and FreeonTools’ Code Indenter saves the result as formatted-code.txt. Copy Formatted Code puts the same text on your clipboard instead, and the stats line under the output shows the input and output lines and bytes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ Code Indenter work with JSON?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It re-indents JSON the same way it re-indents any brace language, because JSON uses { } and [ ] nesting — but it does not check whether the JSON is valid. For JSON with validation and error positions, use FreeonTools’ <a href="https://www.freeontools.com/json-formatter">JSON Formatter</a> instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between indenting and minifying code?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Indenting adds whitespace so nested blocks line up and the code is easy to read — the file usually gets bigger. Minifying strips whitespace to make the file as small as possible for shipping. FreeonTools’ Code Indenter only indents; it never minifies.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does my Python code need its original indentation in FreeonTools’ Code Indenter?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Python has no braces, so the only signal for where a block ends is the pasted code’s own indentation: a line ending in a colon, such as if name:, opens a block, and a drop in indentation closes it. Paste Python with no indentation and FreeonTools’ Code Indenter cannot tell where a block ends.</div>
         </div>
     </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Code Indenter support all programming languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript, HTML and CSS work best, since they use braces and semicolons. Python works too in FreeonTools’ Code Indenter, if the pasted code keeps its own indentation. For XML, FreeonTools’ XML Formatter handles tags properly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use tabs instead of spaces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick Tab in the indent-size dropdown and FreeonTools’ Code Indenter indents every level with a real tab character instead of spaces. The rest of the formatting works exactly the same way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my code safe in FreeonTools’ Code Indenter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — everything runs in your browser, and nothing you paste is uploaded or stored. Close the tab and the code is gone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I format code offline with FreeonTools’ Code Indenter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Once the page has loaded, formatting works without an internet connection, because all the formatting happens in the page itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the formatted code looks wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Code Indenter is a simple indenter, not a full formatter — it splits lines at braces and semicolons and cannot understand strings, comments or unusual syntax. If the output looks wrong, check the original code for an unbalanced brace, then paste it again or click Clear and start over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the formatted code from FreeonTools’ Code Indenter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After formatting, click Download and FreeonTools’ Code Indenter saves the result as formatted-code.txt. Copy Formatted Code puts the same text on your clipboard instead, and the stats line under the output shows the input and output lines and bytes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Code Indenter work with JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It re-indents JSON the same way it re-indents any brace language, because JSON uses { } and [ ] nesting — but it does not check whether the JSON is valid. For JSON with validation and error positions, use FreeonTools’ JSON Formatter instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between indenting and minifying code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Indenting adds whitespace so nested blocks line up and the code is easy to read — the file usually gets bigger. Minifying strips whitespace to make the file as small as possible for shipping. FreeonTools’ Code Indenter only indents; it never minifies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my Python code need its original indentation in FreeonTools’ Code Indenter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Python has no braces, so the only signal for where a block ends is the pasted code’s own indentation: a line ending in a colon, such as if name:, opens a block, and a drop in indentation closes it. Paste Python with no indentation and FreeonTools’ Code Indenter cannot tell where a block ends."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the tab indent, keep-blank-lines toggle, stats line, sample and download features follow the leading online code indenter; every behaviour on this page was checked against FreeonTools’ code indenter. FreeonTools’ code indenter does not auto-detect the language and does not minify code.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
