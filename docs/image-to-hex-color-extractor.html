@@ -1076,7 +1076,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     const colorBox = document.createElement('div');
                     colorBox.className = 'color-box';
                     colorBox.style.backgroundColor = hex;
-                    colorBox.innerHTML = `<span>${hex}</span>`;
+                    const brightness = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+                    colorBox.innerHTML = `<span style="color:${brightness < 128 ? '#ffffff' : '#1e293b'}">${hex}</span>`;
         // Event listener for user interactions
                     colorBox.addEventListener('click', () => copyHex(hex));
                     colorsDiv.appendChild(colorBox);
