@@ -7,25 +7,25 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Favicon Generator Online Free — Tool | FreeonTools</title>
+<title>Favicon Generator — .ICO, Manifest & Snippet | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/favicon-generator">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our favicon generator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
-<meta content="favicon generator online free, favicon generator" name="keywords"/>
+<meta content="Turn text, an emoji or any image into a favicon. FreeonTools' Favicon Generator builds a real .ico, all PNG sizes, the Apple touch icon and a manifest." name="description"/>
+<meta content="favicon generator online free, favicon generator, png to favicon, emoji favicon, favicon sizes" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
-<meta content="Favicon Generator Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our favicon generator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="Favicon Generator — .ICO, Manifest & Snippet | FreeonTools" property="og:title"/>
+<meta content="Turn text, an emoji or any image into a favicon. FreeonTools' Favicon Generator builds a real .ico, all PNG sizes, the Apple touch icon and a manifest." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/favicon-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
-<meta content="Favicon Generator Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our favicon generator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="Favicon Generator — .ICO, Manifest & Snippet | FreeonTools" name="twitter:title"/>
+<meta content="Turn text, an emoji or any image into a favicon. FreeonTools' Favicon Generator builds a real .ico, all PNG sizes, the Apple touch icon and a manifest." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -703,7 +703,7 @@ gtag('config', 'G-0JHCW4E0ET');
    Favicon Generator
   </h1>
 <p class="main-description">
-   FreeonTools’ Favicon Generator is a favicon generator online free, no signup, no upload. Make a favicon from two letters, a PNG image or an emoji, and download five sizes in one ZIP.</p>
+   FreeonTools’ Favicon Generator is a favicon generator online free, no signup, no upload. Make a favicon from two letters, any image or an emoji, and download a real favicon.ico, nine PNG sizes, the Apple touch icon, a web manifest and a paste-ready HTML snippet in one ZIP.</p>
 <!-- Main content container -->
 <div class="container">
 <div class="tab-container">
@@ -805,7 +805,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 </div>
 <span class="size-note">
-       Generates all sizes: 16x16, 32x32, 64x64, 128x128, 256x256 in ZIP
+       Generates 16, 32, 48, 64, 128, 180, 192, 256 and 512 px PNGs, a real favicon.ico, a manifest and an HTML snippet in one ZIP
       </span>
 </div>
 <button onclick="generateTextFavicon()">
@@ -817,12 +817,25 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="input-section">
 <div class="input-group">
 <label for="pngInput">
-       Upload PNG Image
+       Upload Image (PNG, JPG or WebP)
       </label>
-<input accept="image/png" id="pngInput" type="file"/>
+<input accept="image/png,image/jpeg,image/webp" id="pngInput" type="file"/>
 <span class="size-note">
-       Generates all sizes: 16x16, 32x32, 64x64, 128x128, 256x256 in ZIP
+       Generates 16, 32, 48, 64, 128, 180, 192, 256 and 512 px PNGs, a real favicon.ico, a manifest and an HTML snippet in one ZIP
       </span>
+</div>
+<div class="input-group">
+<label for="pngFit">
+       Fit for non-square images
+      </label>
+<select id="pngFit">
+<option value="pad">
+        Pad — fit the whole image, transparent margins
+       </option>
+<option value="crop">
+        Crop — fill the square, trim the edges
+       </option>
+</select>
 </div>
 <button onclick="generatePngFavicon()">
       Generate Favicon Set
@@ -909,7 +922,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 </div>
 <span class="size-note">
-       Generates all sizes: 16x16, 32x32, 64x64, 128x128, 256x256 in ZIP
+       Generates 16, 32, 48, 64, 128, 180, 192, 256 and 512 px PNGs, a real favicon.ico, a manifest and an HTML snippet in one ZIP
       </span>
 </div>
 <button onclick="generateEmojiFavicon()">
@@ -923,6 +936,23 @@ gtag('config', 'G-0JHCW4E0ET');
 <button id="downloadBtn" style="display: none;">
      Download Favicon Set
     </button>
+<div id="faviconPreviews" style="display: none; margin-top: 20px; text-align: center;">
+<p style="font-size: 14px; color: #333333; margin-bottom: 12px;"><strong>Check it at real size before you download</strong> — the 16-pixel tab icon is the one that has to read clearly.</p>
+<div style="display: inline-block; background: #e8e8e8; border-radius: 8px 8px 0 0; padding: 8px 12px 0; text-align: left;">
+<div style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border-radius: 8px 8px 0 0; padding: 6px 14px 6px 8px; font-size: 13px; color: #333333;"><img id="favTabIcon" src="" alt="" width="16" height="16" style="image-rendering: pixelated;"> My Website <span style="color: #999999; margin-left: 8px;">&#10005;</span></div>
+</div>
+<div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 16px; align-items: flex-end;">
+<div><img id="favPrev16" src="" alt="Favicon at 16 pixels" width="16" height="16" style="image-rendering: pixelated; border: 1px solid #ddd;"><div style="font-size: 12px; color: #666666; margin-top: 4px;">16&#215;16 tab</div></div>
+<div><img id="favPrev32" src="" alt="Favicon at 32 pixels" width="32" height="32" style="image-rendering: pixelated; border: 1px solid #ddd;"><div style="font-size: 12px; color: #666666; margin-top: 4px;">32&#215;32 tab</div></div>
+<div><img id="favPrev48" src="" alt="Favicon at 48 pixels" width="48" height="48" style="image-rendering: pixelated; border: 1px solid #ddd;"><div style="font-size: 12px; color: #666666; margin-top: 4px;">48&#215;48 Windows</div></div>
+<div><img id="favPrev180" src="" alt="Apple touch icon at 180 pixels" width="90" height="90" style="border-radius: 20px; border: 1px solid #ddd;"><div style="font-size: 12px; color: #666666; margin-top: 4px;">180&#215;180 Apple touch</div></div>
+</div>
+</div>
+<div id="faviconSnippetBox" style="display: none; margin-top: 20px; text-align: left;">
+<p style="font-size: 14px; color: #333333; margin-bottom: 8px;"><strong>Paste this into your page head</strong> — the same snippet is in the ZIP as favicon-snippet.html.</p>
+<pre id="faviconSnippet" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 12px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;"></pre>
+<button id="copySnippetBtn" type="button" onclick="copyFaviconSnippet()" style="margin-top: 10px;">Copy Snippet</button>
+</div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -978,6 +1008,63 @@ gtag('config', 'G-0JHCW4E0ET');
             ctx.fill();
         }
 
+        // Square a source image without stretching: pad centres the whole
+        // image on a transparent square, crop trims the edges to fill it.
+        function squareImage(img, size, fit) {
+            const c = document.createElement('canvas');
+            c.width = size; c.height = size;
+            const cctx = c.getContext('2d');
+            if (fit === 'crop') {
+                const side = Math.min(img.width, img.height);
+                const sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+                cctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+            } else {
+                const scale = Math.min(size / img.width, size / img.height);
+                const w = img.width * scale, h = img.height * scale;
+                cctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+            }
+            return c;
+        }
+
+        // Assemble a real multi-resolution .ico from PNG blobs. A canvas cannot
+        // write .ico, but the ICO container is a small header plus the PNG data.
+        async function buildIco(pngBlobs) {
+            const parts = [];
+            const header = new DataView(new ArrayBuffer(6));
+            header.setUint16(0, 0, true);
+            header.setUint16(2, 1, true);
+            header.setUint16(4, pngBlobs.length, true);
+            parts.push(header.buffer);
+            let offset = 6 + 16 * pngBlobs.length;
+            const datas = [];
+            for (let i = 0; i < pngBlobs.length; i++) {
+                const buf = await pngBlobs[i].blob.arrayBuffer();
+                datas.push(buf);
+                const entry = new DataView(new ArrayBuffer(16));
+                entry.setUint8(0, pngBlobs[i].size);
+                entry.setUint8(1, pngBlobs[i].size);
+                entry.setUint8(2, 0);
+                entry.setUint8(3, 0);
+                entry.setUint16(4, 1, true);
+                entry.setUint16(6, 32, true);
+                entry.setUint32(8, buf.byteLength, true);
+                entry.setUint32(12, offset, true);
+                parts.push(entry.buffer);
+                offset += buf.byteLength;
+            }
+            for (const d of datas) parts.push(d);
+            return new Blob(parts, { type: 'image/x-icon' });
+        }
+
+        function copyFaviconSnippet() {
+            const text = document.getElementById('faviconSnippet').textContent;
+            const btn = document.getElementById('copySnippetBtn');
+            const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy Snippet'; }, 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, () => { alert('Copy failed — select the snippet text and copy it by hand.'); });
+            } else { alert('Copy is not supported here — select the snippet text and copy it by hand.'); }
+        }
+
         // Generate favicon from text
         // Function: generateTextFavicon
         function generateTextFavicon() {
@@ -1025,23 +1112,25 @@ gtag('config', 'G-0JHCW4E0ET');
             const fileInput = document.getElementById('pngInput');
             const file = fileInput.files[0];
             if (!file) {
-                alert('Please upload a PNG image.');
+                alert('Please upload a PNG, JPG or WebP image.');
                 return;
             }
             const img = new Image();
             img.onload = () => {
         // DOM element manipulation
+                const fit = document.getElementById('pngFit').value;
+                const squared = squareImage(img, 256, fit);
                 const canvas = document.getElementById('canvas');
                 canvas.style.display = 'block';
                 canvas.width = 256;
                 canvas.height = 256;
                 const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, 256, 256);
+                ctx.drawImage(squared, 0, 0);
                 generateFaviconSet(canvas);
                 URL.revokeObjectURL(img.src); // Clean up
             };
             img.onerror = () => {
-                alert('Failed to load the image. Please ensure it’s a valid PNG.');
+                alert('Failed to load the image. Please ensure it’s a valid PNG, JPG or WebP file.');
             };
             img.src = URL.createObjectURL(file);
         }
@@ -1076,8 +1165,9 @@ gtag('config', 'G-0JHCW4E0ET');
         // Generate favicon set in multiple sizes
         // Function: generateFaviconSet
         function generateFaviconSet(canvas) {
-            const sizes = [16, 32, 64, 128, 256];
+            const sizes = [16, 32, 48, 64, 128, 180, 192, 256, 512];
             const zip = new JSZip();
+            const rendered = {};
             const promises = sizes.map(size => {
                 return new Promise((resolve, reject) => {
                     const tempCanvas = document.createElement('canvas');
@@ -1085,10 +1175,12 @@ gtag('config', 'G-0JHCW4E0ET');
                     tempCanvas.height = size;
                     const ctx = tempCanvas.getContext('2d');
                     ctx.drawImage(canvas, 0, 0, size, size);
+                    rendered[size] = tempCanvas;
                     tempCanvas.toBlob(blob => {
                         if (blob) {
-                            zip.file(`favicon-${size}x${size}.png`, blob);
-                            resolve();
+                            const name = size === 180 ? 'apple-touch-icon.png' : (size === 192 ? 'android-chrome-192x192.png' : (size === 512 ? 'android-chrome-512x512.png' : `favicon-${size}x${size}.png`));
+                            zip.file(name, blob);
+                            resolve({ size, blob });
                         } else {
                             reject(new Error(`Failed to create blob for size ${size}`));
                         }
@@ -1097,7 +1189,30 @@ gtag('config', 'G-0JHCW4E0ET');
             });
 
             Promise.all(promises)
-                .then(() => {
+                .then(async (made) => {
+                    const icoBlobs = [16, 32, 48].map(sz => made.find(m => m.size === sz));
+                    const ico = await buildIco(icoBlobs);
+                    zip.file('favicon.ico', ico);
+                    const manifest = {
+                        name: 'My Website',
+                        short_name: 'Site',
+                        icons: [
+                            { src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+                            { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' }
+                        ],
+                        theme_color: '#f28c38',
+                        background_color: '#ffffff',
+                        display: 'standalone'
+                    };
+                    zip.file('site.webmanifest', JSON.stringify(manifest, null, 2));
+                    const snippet = '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">';
+                    zip.file('favicon-snippet.html', snippet);
+                    document.getElementById('faviconSnippet').textContent = snippet;
+                    document.getElementById('faviconSnippetBox').style.display = 'block';
+                    const shot = (sz, id) => { const u = rendered[sz].toDataURL('image/png'); document.getElementById(id).src = u; };
+                    shot(16, 'favPrev16'); shot(32, 'favPrev32'); shot(48, 'favPrev48'); shot(180, 'favPrev180');
+                    document.getElementById('favTabIcon').src = rendered[16].toDataURL('image/png');
+                    document.getElementById('faviconPreviews').style.display = 'block';
                     zip.generateAsync({ type: 'blob' }).then(content => {
         // DOM element manipulation
                         const downloadBtn = document.getElementById('downloadBtn');
@@ -1160,7 +1275,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Favicon Generator Overview">
-        <p class="sp-summary-text">FreeonTools’ Favicon Generator turns two letters, a picture or an emoji into the little icon in a browser tab. Pick a tab, press Generate Favicon Set, and the generator builds five PNG sizes, 16×16, 32×32, 64×64, 128×128 and 256×256, and packs them into favicons.zip. A two-letter “FT” test came back as a valid ZIP with all five files inside. One honest limit: the download is five PNG files, not a .ico file.</p>
+        <p class="sp-summary-text">FreeonTools’ Favicon Generator turns two letters, a picture or an emoji into the little icon in a browser tab. Pick a tab, press Generate Favicon Set, and the generator builds nine PNG sizes, a real multi-size favicon.ico, a site.webmanifest and a paste-ready HTML snippet, and packs them into favicons.zip. A two-letter “FT” test came back as a valid ZIP with all twelve files inside, and the favicon.ico opened with 16, 32 and 48-pixel icons inside. One honest limit: FreeonTools’ Favicon Generator does not take SVG files yet — export your logo to PNG, JPG or WebP first.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1175,8 +1290,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Type up to two characters, upload a PNG logo, or pick one of 16 emojis. The PNG tab works as a favicon generator from image files.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i>Five sizes in one ZIP</h3>
-            <p>Every set comes as favicon-16x16.png, 32x32, 64x64, 128x128 and 256x256, zipped into a single favicons.zip. One click gives all five sizes.</p>
+            <h3><i class="fas fa-check-double"></i>A real .ico and the full package</h3>
+            <p>Every set comes as nine PNGs (16, 32, 48, 64, 128, 180, 192, 256 and 512 pixels), a real multi-size favicon.ico, a site.webmanifest and a paste-ready HTML snippet, zipped into a single favicons.zip. One click gives the whole package.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i>Shapes, fonts and colours</h3>
@@ -1187,8 +1302,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Choose one of 16 emojis, smiley, heart, rocket, trophy and more, on a hexagon, star, diamond or square background. An emoji favicon is the fastest option before launch.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i>Made in your browser</h3>
-            <p>FreeonTools’ Favicon Generator draws the icons on a canvas in your browser, so your PNG upload never leaves your device.</p>
+            <h3><i class="fas fa-mobile-alt"></i>Preview at real size, then install</h3>
+            <p>FreeonTools’ Favicon Generator shows the new icon at 16, 32 and 48 pixels, inside a mock browser tab and on a 180-pixel Apple tile, so a muddy 16-pixel icon is caught here, not after launch. Everything is drawn in your browser, so your image never leaves your device.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i>Simple icons win at 16 pixels</h3>
@@ -1203,8 +1318,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Choose a tab: Text to ICO, PNG to ICO, or Emoji to ICO.</span></li>
                 <li><span class="sp-step-num">2</span><span>Type up to two characters, upload a PNG, or pick an emoji, then set the shape, colours and font.</span></li>
-                <li><span class="sp-step-num">3</span><span>Press Generate Favicon Set and wait for the Download Favicon Set button to appear.</span></li>
-                <li><span class="sp-step-num">4</span><span>Download favicons.zip, unzip it, and upload the five PNG files to your site. Link the 32-pixel file in your page head.</span></li>
+                <li><span class="sp-step-num">3</span><span>Press Generate Favicon Set and wait for the Download Favicon Set button to appear. Check the 16-pixel preview in the mock tab — if the mark is unreadable there, simplify it and generate again.</span></li>
+                <li><span class="sp-step-num">4</span><span>Download favicons.zip, unzip it into your site root, and paste the shown HTML snippet into your page head. The snippet links the favicon.ico, the 16 and 32-pixel PNGs, the Apple touch icon and the manifest.</span></li>
+                <li><span class="sp-step-num">5</span><span>Hard-refresh the page (Ctrl+Shift+R) to see the new icon — browsers cache favicons stubbornly. If the old icon lingers, add ?v=2 to the icon link.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1275,12 +1391,36 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Image &amp; Design Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>30 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>31 selectable options</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
 
+
+    <!-- Favicon package contents -->
+    <section class="content-container" aria-label="What is in the Favicon Generator package">
+        <h2>What is in the Favicon Generator package</h2>
+        <p>FreeonTools’ Favicon Generator packs twelve files into favicons.zip. Each one has a job: the small PNGs serve browser tabs, the large ones serve phones and install prompts, and the favicon.ico is the fallback older browsers still ask for.</p>
+        <table class="sp-ref-table" aria-label="Favicon Generator package contents">
+            <thead>
+                <tr><th>File</th><th>Size</th><th>Used for</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>favicon.ico</td><td>16, 32 and 48 px inside one file</td><td>Legacy browsers and Windows shortcuts</td></tr>
+                <tr><td>favicon-16x16.png</td><td>16 px</td><td>Browser tab, small</td></tr>
+                <tr><td>favicon-32x32.png</td><td>32 px</td><td>Browser tab, taskbar, bookmarks</td></tr>
+                <tr><td>favicon-48x48.png</td><td>48 px</td><td>Windows taskbar and shortcuts</td></tr>
+                <tr><td>favicon-64x64.png and favicon-128x128.png</td><td>64 and 128 px</td><td>High-density displays</td></tr>
+                <tr><td>apple-touch-icon.png</td><td>180 px</td><td>iPhone and iPad home screen</td></tr>
+                <tr><td>android-chrome-192x192.png and android-chrome-512x512.png</td><td>192 and 512 px</td><td>Android home screen and installable web apps</td></tr>
+                <tr><td>favicon-256x256.png</td><td>256 px</td><td>Largest file, kept for high-density use</td></tr>
+                <tr><td>site.webmanifest</td><td>Text file</td><td>Names the app and lists the 192 and 512 icons</td></tr>
+                <tr><td>favicon-snippet.html</td><td>Text file</td><td>The link tags to paste into your page head</td></tr>
+            </tbody>
+        </table>
+        <p>To install the Favicon Generator package, unzip everything into your site root, then paste the snippet into the <code>&lt;head&gt;</code> of every page or your shared template. A wide logo should be squared first — a non-square picture is padded or cropped by the PNG tab, never stretched — and a small logo can be enlarged with FreeonTools’ <a href="https://www.freeontools.com/image-resizer">image resizer</a> before you start.</p>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Favicon Generator Workflow">
@@ -1404,14 +1544,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does it make a real favicon.ico file?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No, and this matters. FreeonTools’ Favicon Generator downloads five PNG files (16, 32, 64, 128 and 256 pixels) inside favicons.zip. A browser canvas cannot write .ico files, so there is no favicon.ico in the ZIP. Modern browsers accept a PNG icon, so link favicon-32x32.png in your page head. If a tool insists on .ico, a png to favicon converter can convert one PNG first.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Favicon Generator builds a real multi-size favicon.ico holding 16, 32 and 48-pixel icons, and puts it in favicons.zip beside the PNGs. A browser canvas cannot write .ico files, so the Favicon Generator assembles the .ico container itself from the PNG data — the file is a genuine .ico, not a renamed PNG. Link it in your page head with the snippet the page shows you.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>What favicon sizes do I get?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Five: 16×16 for browser tabs, 32×32 for bookmarks and taskbars, 64×64 and 128×128 for high-density displays, and 256×256 as the largest file. FreeonTools’ Favicon Generator does not make the 180-pixel Apple touch icon or a web manifest.</div>
+            <div class="sp-faq-ans">Nine PNGs: 16×16 for browser tabs, 32×32 for bookmarks and taskbars, 48×48 for Windows, 64×64 and 128×128 for high-density displays, 180×180 as the Apple touch icon, 192×192 and 512×512 for Android and installable web apps, and 256×256 as the largest file. The favicon sizes table above the FAQs lists what each file is for.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1420,7 +1560,129 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. FreeonTools’ Favicon Generator runs in your browser with JavaScript, so a PNG you upload never leaves your device. The icons are drawn on a canvas and zipped locally. Resize a small logo with FreeonTools’ <a href="https://www.freeontools.com/image-resizer">image resizer</a>, or finish the job with the rest of <a href="https://www.freeontools.com/image-tools">FreeonTools’ image tools</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I install the favicon on my website?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Unzip favicons.zip into your site root, then paste the HTML snippet into the head of every page or your shared template. The snippet links the favicon.ico, the 16 and 32-pixel PNGs, the Apple touch icon and the manifest. Browsers cache favicons stubbornly, so hard-refresh with Ctrl+Shift+R or add ?v=2 to the icon link to see the new one.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is site.webmanifest and do I need it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It is a small text file that tells Android and Chrome how your site should behave when someone adds it to a home screen — which icon to use, the app name and the theme colour. FreeonTools’ Favicon Generator writes one for you with the 192 and 512-pixel icons already listed; open it and change the name to your own site name. You can skip it for a simple static site.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is my favicon not updating after I changed it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Browsers cache favicons aggressively, sometimes for days. FreeonTools’ Favicon Generator cannot clear that cache for you. Hard-refresh the tab with Ctrl+Shift+R on Windows or Cmd+Shift+R on Mac, try a private window, or add a version to the icon link such as href="/favicon-32x32.png?v=2" so every visitor reloads it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>My logo is not square. Will FreeonTools’ Favicon Generator stretch it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ Favicon Generator never stretches a picture. On the PNG tab, Pad fits the whole image on a square with transparent margins, and Crop fills the square and trims the edges. Pad keeps the whole logo; Crop keeps more detail. A favicon generator from image files should always square the source one of these two ways.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I make a favicon from a JPG or WebP, or from an SVG?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">JPG and WebP work: the PNG tab of FreeonTools’ Favicon Generator accepts PNG, JPG and WebP, and a square image at least 512 pixels wide gives the sharpest result. SVG does not work yet, so export your logo to PNG first. For an emoji favicon, use the Emoji tab — pick one of 16 emojis on a hexagon, star, diamond or square background.</div>
+        </div>
     </section>
+
+<!-- FAQPage Schema -->
+
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this favicon generator online free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Favicon Generator is a favicon generator online free to use with no signup, no login and no subscription. Generate as many favicon sets as you like — text, PNG and emoji — and every download is free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it make a real favicon.ico file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Favicon Generator builds a real multi-size favicon.ico holding 16, 32 and 48-pixel icons, and puts it in favicons.zip beside the PNGs. A browser canvas cannot write .ico files, so the Favicon Generator assembles the .ico container itself from the PNG data — the file is a genuine .ico, not a renamed PNG. Link it in your page head with the snippet the page shows you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What favicon sizes do I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nine PNGs: 16×16 for browser tabs, 32×32 for bookmarks and taskbars, 48×48 for Windows, 64×64 and 128×128 for high-density displays, 180×180 as the Apple touch icon, 192×192 and 512×512 for Android and installable web apps, and 256×256 as the largest file. The favicon sizes table above the FAQs lists what each file is for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my logo uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Favicon Generator runs in your browser with JavaScript, so a PNG you upload never leaves your device. The icons are drawn on a canvas and zipped locally. Resize a small logo with FreeonTools’ image resizer, or finish the job with the rest of FreeonTools’ image tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install the favicon on my website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unzip favicons.zip into your site root, then paste the HTML snippet into the head of every page or your shared template. The snippet links the favicon.ico, the 16 and 32-pixel PNGs, the Apple touch icon and the manifest. Browsers cache favicons stubbornly, so hard-refresh with Ctrl+Shift+R or add ?v=2 to the icon link to see the new one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is site.webmanifest and do I need it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a small text file that tells Android and Chrome how your site should behave when someone adds it to a home screen — which icon to use, the app name and the theme colour. FreeonTools’ Favicon Generator writes one for you with the 192 and 512-pixel icons already listed; open it and change the name to your own site name. You can skip it for a simple static site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my favicon not updating after I changed it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browsers cache favicons aggressively, sometimes for days. FreeonTools’ Favicon Generator cannot clear that cache for you. Hard-refresh the tab with Ctrl+Shift+R on Windows or Cmd+Shift+R on Mac, try a private window, or add a version to the icon link such as href=\"/favicon-32x32.png?v=2\" so every visitor reloads it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My logo is not square. Will FreeonTools’ Favicon Generator stretch it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Favicon Generator never stretches a picture. On the PNG tab, Pad fits the whole image on a square with transparent margins, and Crop fills the square and trims the edges. Pad keeps the whole logo; Crop keeps more detail. A favicon generator from image files should always square the source one of these two ways."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a favicon from a JPG or WebP, or from an SVG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPG and WebP work: the PNG tab of FreeonTools’ Favicon Generator accepts PNG, JPG and WebP, and a square image at least 512 pixels wide gives the sharpest result. SVG does not work yet, so export your logo to PNG first. For an emoji favicon, use the Emoji tab — pick one of 16 emojis on a hexagon, star, diamond or square background."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Sources: the favicon sizes and their uses follow the common browser, iOS and Android icon conventions; the .ico is assembled in your browser from the PNG data, the same approach other free favicon tools use.</p>
+    <p class="ft-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our image collage maker online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
-<meta content="image collage maker online free, image collage maker" name="keywords"/>
+<meta content="Make a photo collage free in your browser: grid layouts, spacing, background colour, and PNG or JPG download at 1080px for Instagram." name="description"/>
+<meta content="image collage maker online free, image collage maker, photo collage maker, grid collage, collage maker for Instagram" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Image Collage Maker Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our image collage maker online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="Make a photo collage free in your browser: grid layouts, spacing, background colour, and PNG or JPG download at 1080px for Instagram." property="og:description">
 <meta content="https://www.freeontools.com/image-collage-maker-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Image Collage Maker Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our image collage maker online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="Make a photo collage free in your browser: grid layouts, spacing, background colour, and PNG or JPG download at 1080px for Instagram." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I upload as many images as I want?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Image Collage Maker accepts several files at once, but each layout holds only as many photos as it has cells — four in the 2×2 grid, nine in the 3×3 grid, and three in either strip — and extra photos are ignored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need any special design skills?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Image Collage Maker asks you to make a photo collage in three moves — pick a layout, upload your photos, and download the collage — with no design app and no signup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I resize or crop the images in the collage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Image Collage Maker has no resize or crop controls — each photo is drawn stretched to fill its cell in the downloaded PNG — so crop or resize your photos first with FreeonTools’ Image Cropper, then build the collage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What formats do the images need to be in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Image Collage Maker takes any image your browser can open, including JPG, PNG, and WebP, and downloads the finished collage as a PNG or JPG file — pick the format before you download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ Image Collage Maker free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Collage Maker is free with no signup, no watermark, and no limit on downloads, and your photos stay in your browser because the collage is drawn on a canvas on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size collage works best for Instagram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A square grid at the 1080 px download size comes out 1080 by 1080, the size Instagram shows for a feed post. FreeonTools’ Image Collage Maker draws the 2×2 and 3×3 grids square, so pick either grid, set the download size to 1080 px, and post the file as it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add spacing or a background colour between the photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Collage Maker has a Spacing slider from 0 to 20 pixels, a background colour picker, and a rounded-corners switch, and the spacing, colour and corners appear in the downloaded collage exactly as shown in the preview."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download my collage as a JPG instead of a PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Collage Maker offers PNG and JPG in the Format menu. PNG keeps every pixel exactly; JPG makes a smaller file for sharing, and both downloads carry the spacing and background colour you picked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rearrange the photos after uploading them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with Shuffle. FreeonTools’ Image Collage Maker has a Shuffle Photos button that mixes the order of the photos already in the grid. Dragging a photo from one cell to another is not supported — to place a photo in a specific cell, upload your photos in the order you want them to appear."
+      }
+    }
+  ]
 }
 </script>
 
@@ -378,6 +458,44 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        .collage-style {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .collage-style label {
+            font-size: 0.95em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .collage-style select,
+        .collage-style input[type="color"] {
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: Inter, Arial, sans-serif;
+            background: #fff;
+        }
+
+        .collage-style input[type="range"] {
+            accent-color: #f28c38;
+        }
+
+        /* Let Download / Shuffle / Reset wrap inside the narrow controls
+           column instead of spilling under the collage preview, where the
+           preview would intercept their clicks. */
+        .action-buttons {
+            flex-wrap: wrap;
+        }
+
+        main > .container { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; max-width: none !important; width: 100% !important; padding: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -730,7 +848,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Image Collage Maker (Simple)
    </h1>
 <p>
-    FreeonTools’ image collage maker online free gives you three photo-grid layouts and a PNG download, with no signup.
+    FreeonTools’ image collage maker online free gives you four photo-grid layouts, spacing and background controls, and a PNG or JPG download, with no signup.
    </p>
 </header>
 <main>
@@ -750,6 +868,19 @@ gtag('config', 'G-0JHCW4E0ET');
 <button class="layout-btn" data-layout="1x3">
        Horizontal Strip
       </button>
+<button class="layout-btn" data-layout="1x3v">
+       Vertical Strip
+      </button>
+</div>
+<h2>
+      Style Your Collage
+     </h2>
+<div class="collage-style">
+<label>Spacing <input id="spacing" max="20" min="0" type="range" value="10"/> <span id="spacingValue">10px</span></label>
+<label>Background <input id="bgColor" type="color" value="#eeeeee"/></label>
+<label><input id="roundedCorners" type="checkbox"/> Rounded corners</label>
+<label>Download size <select id="outputSize"><option selected="" value="600">600 px (standard)</option><option value="1080">1080 px (Instagram post)</option><option value="2048">2048 px (large / print)</option></select></label>
+<label>Format <select id="outputFormat"><option selected="" value="png">PNG</option><option value="jpeg">JPG</option></select></label>
 </div>
 <h2>
       Upload Images
@@ -761,6 +892,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="action-buttons">
 <button id="download-btn">
        Download Collage
+      </button>
+<button id="shuffle-btn">
+       Shuffle Photos
       </button>
 <button id="reset-btn">
        Reset
@@ -786,6 +920,13 @@ gtag('config', 'G-0JHCW4E0ET');
         const downloadBtn = document.getElementById('download-btn');
         // DOM element manipulation
         const resetBtn = document.getElementById('reset-btn');
+        const spacingInput = document.getElementById('spacing');
+        const spacingValue = document.getElementById('spacingValue');
+        const bgColorInput = document.getElementById('bgColor');
+        const roundedInput = document.getElementById('roundedCorners');
+        const outputSizeSelect = document.getElementById('outputSize');
+        const outputFormatSelect = document.getElementById('outputFormat');
+        const shuffleBtn = document.getElementById('shuffle-btn');
 
         // Function: updateCollageArea
         function updateCollageArea() {
@@ -804,6 +945,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     rows = 1;
                     cols = 3;
                     break;
+                case '1x3v':
+                    rows = 3;
+                    cols = 1;
+                    break;
             }
             collageArea.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
             collageArea.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
@@ -814,6 +959,19 @@ gtag('config', 'G-0JHCW4E0ET');
                 cell.classList.add('grid-cell');
                 collageArea.appendChild(cell);
             }
+            applyCollageStyle();
+        }
+
+        // Apply spacing, background colour and rounded corners to the preview
+        function applyCollageStyle() {
+            const spacing = parseInt(spacingInput.value, 10) || 0;
+            collageArea.style.gap = spacing + 'px';
+            collageArea.style.padding = spacing + 'px';
+            collageArea.style.backgroundColor = bgColorInput.value;
+            collageArea.querySelectorAll('.grid-cell').forEach((cell) => {
+                cell.style.borderRadius = roundedInput.checked ? '12px' : '4px';
+            });
+            spacingValue.textContent = spacing + 'px';
         }
 
         // Initial setup
@@ -827,6 +985,22 @@ gtag('config', 'G-0JHCW4E0ET');
                 currentLayout = button.dataset.layout;
                 updateCollageArea();
             });
+        });
+
+        // Style controls update the preview live
+        spacingInput.addEventListener('input', applyCollageStyle);
+        bgColorInput.addEventListener('input', applyCollageStyle);
+        roundedInput.addEventListener('change', applyCollageStyle);
+
+        // Shuffle the photos already in the grid
+        shuffleBtn.addEventListener('click', () => {
+            const cells = Array.from(document.querySelectorAll('.grid-cell'));
+            const photos = cells.map((cell) => cell.style.backgroundImage);
+            for (let i = photos.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [photos[i], photos[j]] = [photos[j], photos[i]];
+            }
+            cells.forEach((cell, i) => { cell.style.backgroundImage = photos[i]; });
         });
 
         // Trigger file upload
@@ -867,7 +1041,11 @@ gtag('config', 'G-0JHCW4E0ET');
         // Event listener for user interactions
         downloadBtn.addEventListener('click', () => {
             const canvas = document.createElement('canvas');
-            const maxSize = 600;
+            const maxSize = parseInt(outputSizeSelect.value, 10) || 600;
+            const spacing = parseInt(spacingInput.value, 10) || 0;
+            const gap = Math.round(spacing * (maxSize / 600));
+            const rounded = roundedInput.checked;
+            const radius = Math.round(12 * (maxSize / 600));
             let rows, cols;
             switch (currentLayout) {
                 case '2x2':
@@ -882,6 +1060,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     rows = 1;
                     cols = 3;
                     break;
+                case '1x3v':
+                    rows = 3;
+                    cols = 1;
+                    break;
             }
             if (cols >= rows) {
                 canvas.width = maxSize;
@@ -891,10 +1073,12 @@ gtag('config', 'G-0JHCW4E0ET');
                 canvas.width = maxSize * (cols / rows);
             }
             const ctx = canvas.getContext('2d');
+            ctx.fillStyle = bgColorInput.value;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
         // DOM element manipulation
             const gridCells = document.querySelectorAll('.grid-cell');
-            const cellWidth = canvas.width / cols;
-            const cellHeight = canvas.height / rows;
+            const cellWidth = (canvas.width - gap * (cols + 1)) / cols;
+            const cellHeight = (canvas.height - gap * (rows + 1)) / rows;
             let imagesLoaded = 0;
             const totalCells = rows * cols;
 
@@ -907,9 +1091,18 @@ gtag('config', 'G-0JHCW4E0ET');
                     const url = bgImage.slice(4, -1).replace(/"/g, "");
                     img.src = url;
                     img.onload = () => {
-                        const x = (index % cols) * cellWidth;
-                        const y = Math.floor(index / cols) * cellHeight;
-                        ctx.drawImage(img, x, y, cellWidth, cellHeight);
+                        const x = gap + (index % cols) * (cellWidth + gap);
+                        const y = gap + Math.floor(index / cols) * (cellHeight + gap);
+                        if (rounded) {
+                            ctx.save();
+                            ctx.beginPath();
+                            if (ctx.roundRect) { ctx.roundRect(x, y, cellWidth, cellHeight, radius); } else { ctx.rect(x, y, cellWidth, cellHeight); }
+                            ctx.clip();
+                            ctx.drawImage(img, x, y, cellWidth, cellHeight);
+                            ctx.restore();
+                        } else {
+                            ctx.drawImage(img, x, y, cellWidth, cellHeight);
+                        }
                         imagesLoaded++;
                         if (imagesLoaded === totalCells) {
                             triggerDownload(canvas);
@@ -934,10 +1127,11 @@ gtag('config', 'G-0JHCW4E0ET');
         // Helper function to trigger download
         // Function: triggerDownload
         function triggerDownload(canvas) {
-            const dataURL = canvas.toDataURL('image/png');
+            const format = outputFormatSelect.value;
+            const dataURL = format === 'jpeg' ? canvas.toDataURL('image/jpeg', 0.92) : canvas.toDataURL('image/png');
             const link = document.createElement('a');
             link.href = dataURL;
-            link.download = 'collage.png';
+            link.download = format === 'jpeg' ? 'collage.jpg' : 'collage.png';
             link.click();
         }
   </script>
@@ -948,7 +1142,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Image Collage Maker (Simple) Overview">
-        <p class="sp-summary-text">FreeonTools’ image collage maker online free is a photo collage maker with three layouts — a 2×2 grid, a 3×3 grid, and a horizontal strip — and a PNG download, all in your browser.</p>
+        <p class="sp-summary-text">FreeonTools’ image collage maker online free is a photo collage maker with four layouts — a 2×2 grid, a 3×3 grid, a horizontal strip, and a vertical strip — plus spacing, background colour and rounded corners, and a PNG or JPG download at up to 2048 pixels, all in your browser.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -968,7 +1162,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Great for social media</h3>
-            <p>FreeonTools’ Image Collage Maker makes a single square PNG for an Instagram post, so followers see four or nine photos without swiping through a carousel.</p>
+            <p>FreeonTools’ Image Collage Maker is a collage maker for Instagram: pick the 2×2 or 3×3 square grid, choose the 1080 px download size, and the grid collage comes out at 1080 by 1080, ready for an Instagram post — four or nine photos in one square, with no swiping through a carousel.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Design tool for projects</h3>
@@ -976,11 +1170,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Simple layout choices</h3>
-            <p>FreeonTools’ Image Collage Maker keeps the choice simple: pick 2×2, 3×3, or the horizontal strip, and the grid on the page changes to match.</p>
+            <p>FreeonTools’ Image Collage Maker keeps the choice simple: pick 2×2, 3×3, the horizontal strip, or the vertical strip for tall phone screens, and the grid on the page changes to match.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Multiple layout options</h3>
-            <p>FreeonTools’ Image Collage Maker builds each layout on a canvas up to 600 pixels wide, and the download is a PNG file named collage.png. If the PNG is too heavy to send, <a href="https://www.freeontools.com/image-compressor-simple">FreeonTools’ Image Compressor</a> shrinks the file without changing its 600-pixel width.</p>
+            <p>FreeonTools’ Image Collage Maker builds each layout on a canvas up to 2048 pixels wide, with a spacing slider, a background colour picker, rounded corners, and a PNG or JPG download named collage.png or collage.jpg. If the PNG is too heavy to send, <a href="https://www.freeontools.com/image-compressor-simple">FreeonTools’ Image Compressor</a> shrinks the file without changing its 600-pixel width.</p>
         </div>
     </section>
 
@@ -989,12 +1183,13 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Image Collage Maker (Simple)</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Open FreeonTools’ Image Collage Maker and pick a layout: 2×2 Grid, 3×3 Grid, or Horizontal Strip.</span></li>
+                <li><span class="sp-step-num">1</span><span>Open FreeonTools’ Image Collage Maker and pick a layout: 2×2 Grid, 3×3 Grid, Horizontal Strip, or Vertical Strip.</span></li>
                 <li><span class="sp-step-num">2</span><span>Click Upload Images and choose your photos — JPG, PNG, or WebP files work.</span></li>
                 <li><span class="sp-step-num">3</span><span>Your photos appear in the grid — check them before you download.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Download Collage to save the finished PNG.</span></li>
-                <li><span class="sp-step-num">5</span><span>Open collage.png from your downloads and post it where you like.</span></li>
-                <li><span class="sp-step-num">6</span><span>Click Reset to clear the grid and start a new collage.</span></li>
+                <li><span class="sp-step-num">4</span><span>Style it: move the Spacing slider, pick a background colour, switch on rounded corners, and choose the download size and format — PNG or JPG.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Download Collage to save the finished collage as collage.png or collage.jpg.</span></li>
+                <li><span class="sp-step-num">6</span><span>Open the file from your downloads and post it where you like — a 1080 px square grid is ready for Instagram.</span></li>
+                <li><span class="sp-step-num">7</span><span>Click Reset to clear the grid and start a new collage, or Shuffle Photos to mix the order and try again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1133,7 +1328,8 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Image Collage Maker (Simple)</h2>
-            <p>FreeonTools’ Image Collage Maker keeps three layouts — 2×2 Grid, 3×3 Grid, and Horizontal Strip — in one uncluttered workspace, and the finished grid downloads as a PNG.</p>
+            <p>FreeonTools’ Image Collage Maker keeps four layouts — 2×2 Grid, 3×3 Grid, Horizontal Strip, and Vertical Strip — in one uncluttered workspace, with spacing, background colour and rounded corners, and the finished grid downloads as a PNG or JPG at 600, 1080 or 2048 pixels.</p>
+            <p>For Instagram, FreeonTools’ Image Collage Maker covers the sizes that matter: the square 2×2 and 3×3 grids at the 1080 px download size come out at 1080 by 1080 for a feed post, while the vertical strip stacks three photos tall for phone screens. Photos that need trimming first go through <a href="https://www.freeontools.com/image-cropper">FreeonTools’ Image Cropper</a>, so each cell shows the part of the photo you want.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1187,14 +1383,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I upload as many images as I want?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ Image Collage Maker accepts several files at once, but each layout holds only as many photos as it has cells — four in the 2×2 grid, nine in the 3×3 grid, and three in the strip — and extra photos are ignored.</div>
+            <div class="sp-faq-ans">FreeonTools’ Image Collage Maker accepts several files at once, but each layout holds only as many photos as it has cells — four in the 2×2 grid, nine in the 3×3 grid, and three in either strip — and extra photos are ignored.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Do I need any special design skills?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools’ Image Collage Maker asks you to make a photo collage in three moves — pick a layout, upload your photos, and download the PNG — with no design app and no signup.</div>
+            <div class="sp-faq-ans">No. FreeonTools’ Image Collage Maker asks you to make a photo collage in three moves — pick a layout, upload your photos, and download the collage — with no design app and no signup.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1208,7 +1404,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What formats do the images need to be in?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ Image Collage Maker takes any image your browser can open, including JPG, PNG, and WebP, and always downloads the finished collage as a PNG file.</div>
+            <div class="sp-faq-ans">FreeonTools’ Image Collage Maker takes any image your browser can open, including JPG, PNG, and WebP, and downloads the finished collage as a PNG or JPG file — pick the format before you download.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1217,7 +1413,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ Image Collage Maker is free with no signup, no watermark, and no limit on downloads, and your photos stay in your browser because the collage is drawn on a canvas on your device.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What size collage works best for Instagram?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A square grid at the 1080 px download size comes out 1080 by 1080, the size Instagram shows for a feed post. FreeonTools’ Image Collage Maker draws the 2×2 and 3×3 grids square, so pick either grid, set the download size to 1080 px, and post the file as it is.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I add spacing or a background colour between the photos?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Image Collage Maker has a Spacing slider from 0 to 20 pixels, a background colour picker, and a rounded-corners switch, and the spacing, colour and corners appear in the downloaded collage exactly as shown in the preview.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download my collage as a JPG instead of a PNG?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Image Collage Maker offers PNG and JPG in the Format menu. PNG keeps every pixel exactly; JPG makes a smaller file for sharing, and both downloads carry the spacing and background colour you picked.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I rearrange the photos after uploading them?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, with Shuffle. FreeonTools’ Image Collage Maker has a Shuffle Photos button that mixes the order of the photos already in the grid. Dragging a photo from one cell to another is not supported — to place a photo in a specific cell, upload your photos in the order you want them to appear.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

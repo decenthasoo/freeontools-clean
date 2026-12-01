@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image transparency tool. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Make an image transparent online free: fade a whole photo to any opacity, add a gradient fade, and download a transparent PNG. No signup, no upload." name="description"/>
 <meta content="image transparency tool" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Image Transparency Tool — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image transparency tool. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Make an image transparent online free: fade a whole photo to any opacity, add a gradient fade, and download a transparent PNG. No signup, no upload." property="og:description">
 <meta content="https://www.freeontools.com/image-transparency-tool" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Image Transparency Tool — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image transparency tool. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Make an image transparent online free: fade a whole photo to any opacity, add a gradient fade, and download a transparent PNG. No signup, no upload." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,87 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I make parts of the image transparent, not the whole thing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' image transparency tool fades the whole picture evenly and cannot pick out a background or a single object — fading is its job, not cutting out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool work with all image formats?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' image transparency tool opens any image your browser can read — JPG, PNG and GIF — up to 10 MB. The download is always a PNG — JPG cannot store transparency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I download the transparent image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Download Image when the opacity is set. The file saves as transparent-image.png at the original pixel size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this tool for logos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only to fade a whole logo, such as a pale logo behind text. FreeonTools' image transparency tool will not remove the white box around a logo — every pixel fades equally, box included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tool free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with no signup. Your picture is processed in your browser, never uploaded. To use the faded PNG on a web page, embed it with FreeonTools' image to base64 converter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What opacity should I use for a watermark?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 20% to 30% for a watermark that sits over text or a photo without hiding it — FreeonTools’ image transparency tool has a Watermark 25% preset for exactly that. For a soft backdrop behind text, 70% to 80% works better. Stamp the faded logo onto a photo afterwards with FreeonTools’ Watermark Tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I fade only one side of an image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ image transparency tool has Fade modes: Left to right and Top to bottom fade one side while the other stays solid, Edges fade thins the corners like a vignette, and Centre fades thins the middle like a spotlight. The slider sets how far the faded side goes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the faded PNG work on a website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ image transparency tool downloads a standard PNG, and every browser shows its alpha channel — place it over text, a colour or another image and the faded areas let what sits behind show through. Use it as a CSS background image or an <img> overlay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between transparency and a transparent background?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Transparency fades the whole image by a percentage, so every pixel is equally see-through. A transparent background removes the background around a subject while the subject stays solid. FreeonTools’ image transparency tool does the first job — fading — and cannot pick out a background."
+      }
+    }
+  ]
 }
 </script>
 
@@ -254,6 +335,70 @@ margin-right: auto;
             gap: 10px;
             justify-content: center;
             flex-wrap: wrap;
+        }
+
+        /* Gap-fill: opacity presets + fade modes + preview background */
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .preset-row button:not(.sp-faq-btn) {
+            width: auto;
+            max-width: none;
+            background: #fff;
+            color: #f28c38;
+            border: 1px solid #f28c38;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+        }
+
+        .preset-row button:not(.sp-faq-btn):hover {
+            background: #fff7ed;
+            transform: none;
+        }
+
+        .fade-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .fade-row select {
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .fade-row .bg-btn {
+            width: auto;
+            max-width: none;
+            background: #fff;
+            color: #f28c38;
+            border: 1px solid #f28c38;
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+
+        .fade-row .bg-btn:hover {
+            background: #fff7ed;
+            transform: none;
+        }
+
+        .fade-row .bg-btn.active {
+            background: #f28c38;
+            color: #fff;
         }
 
         .loader {
@@ -751,6 +896,26 @@ gtag('config', 'G-0JHCW4E0ET');
      Reset
     </button>
 </div>
+<div class="preset-row" aria-label="Opacity presets">
+<button class="opacity-preset" data-value="10" type="button">Faint 10%</button>
+<button class="opacity-preset" data-value="25" type="button">Watermark 25%</button>
+<button class="opacity-preset" data-value="50" type="button">Glass 50%</button>
+<button class="opacity-preset" data-value="80" type="button">Backdrop 80%</button>
+</div>
+<div class="fade-row">
+<label for="fade-mode">Fade:</label>
+<select aria-label="Fade mode" id="fade-mode">
+<option value="uniform">Even fade</option>
+<option value="left-right">Left to right</option>
+<option value="top-bottom">Top to bottom</option>
+<option value="edges">Edges fade (vignette)</option>
+<option value="centre">Centre fades (spotlight)</option>
+</select>
+<span>Preview on:</span>
+<button class="bg-btn active" data-bg="checker" type="button">Checkerboard</button>
+<button class="bg-btn" data-bg="white" type="button">White</button>
+<button class="bg-btn" data-bg="black" type="button">Black</button>
+</div>
 <div class="loader" id="loader">
 </div>
 </div>
@@ -791,6 +956,49 @@ gtag('config', 'G-0JHCW4E0ET');
         let currentImage = null;
         let transparency = 1;
         let debounceTimeout;
+        // Gap-fill: gradient fades, preview background, presets
+        const fadeModeSelect = document.getElementById('fade-mode');
+        const srcCanvas = document.createElement('canvas');
+        const srcCtx = srcCanvas.getContext('2d');
+        const workCanvas = document.createElement('canvas');
+        const workCtx = workCanvas.getContext('2d');
+        let origData = null;
+        let fadeMode = 'uniform';
+        let previewBg = 'checker';
+
+        // Fade factor at one pixel: 1 = fully visible, transparency = the faded end
+        function fadeFactor(x, y, w, h) {
+            if (fadeMode === 'left-right') return 1 - (x / Math.max(1, w - 1)) * (1 - transparency);
+            if (fadeMode === 'top-bottom') return 1 - (y / Math.max(1, h - 1)) * (1 - transparency);
+            if (fadeMode === 'edges' || fadeMode === 'centre') {
+                const dx = (x - w / 2) / (w / 2);
+                const dy = (y - h / 2) / (h / 2);
+                const d = Math.min(1, Math.sqrt(dx * dx + dy * dy));
+                return fadeMode === 'edges' ? 1 - d * (1 - transparency) : transparency + d * (1 - transparency);
+            }
+            return transparency;
+        }
+
+        // Rebuild the faded pixels from the cached original (gradient modes only)
+        function renderWork() {
+            if (!origData) return;
+            const w = workCanvas.width;
+            const h = workCanvas.height;
+            const out = workCtx.createImageData(w, h);
+            const src = origData.data;
+            const dst = out.data;
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const i = (y * w + x) * 4;
+                    const f = fadeFactor(x, y, w, h);
+                    dst[i] = src[i];
+                    dst[i + 1] = src[i + 1];
+                    dst[i + 2] = src[i + 2];
+                    dst[i + 3] = src[i + 3] * f;
+                }
+            }
+            workCtx.putImageData(out, 0, 0);
+        }
 
         // Checkerboard pattern for transparency
         // Function: drawCheckerboard
@@ -850,6 +1058,15 @@ gtag('config', 'G-0JHCW4E0ET');
                     canvas.style.maxHeight = '300px';
                     canvas.style.display = 'block';
                     currentImage = img;
+                    // Cache the original pixels for the gradient fade modes
+                    srcCanvas.width = img.width;
+                    srcCanvas.height = img.height;
+                    srcCtx.drawImage(img, 0, 0);
+                    origData = srcCtx.getImageData(0, 0, img.width, img.height);
+                    workCanvas.width = img.width;
+                    workCanvas.height = img.height;
+                    fadeMode = 'uniform';
+                    fadeModeSelect.value = 'uniform';
                     transparency = 1;
                     opacitySlider.value = 100;
                     opacityInput.value = 100;
@@ -871,9 +1088,20 @@ gtag('config', 'G-0JHCW4E0ET');
         function drawImage() {
             if (!currentImage) return;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            drawCheckerboard();
-            ctx.globalAlpha = transparency;
-            ctx.drawImage(currentImage, 0, 0);
+            if (previewBg === 'checker') {
+                drawCheckerboard();
+            } else {
+                ctx.fillStyle = previewBg === 'black' ? '#000000' : '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            if (fadeMode === 'uniform') {
+                ctx.globalAlpha = transparency;
+                ctx.drawImage(currentImage, 0, 0);
+                ctx.globalAlpha = 1;
+            } else {
+                renderWork();
+                ctx.drawImage(workCanvas, 0, 0);
+            }
         }
 
         // Debounced update
@@ -908,7 +1136,31 @@ gtag('config', 'G-0JHCW4E0ET');
             opacitySlider.value = 100;
             opacityInput.value = 100;
             opacityValue.textContent = '100%';
+            fadeMode = 'uniform';
+            fadeModeSelect.value = 'uniform';
             drawImage();
+        });
+
+        // Opacity presets (gap-fill: competitor preset values)
+        document.querySelectorAll('.opacity-preset').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (currentImage) updateTransparency(btn.dataset.value);
+            });
+        });
+
+        // Fade mode (gap-fill: competitor gradient-fade idea)
+        fadeModeSelect.addEventListener('change', () => {
+            fadeMode = fadeModeSelect.value;
+            drawImage();
+        });
+
+        // Preview background (gap-fill: competitor light/dark preview idea)
+        document.querySelectorAll('.bg-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                previewBg = btn.dataset.bg;
+                document.querySelectorAll('.bg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+                drawImage();
+            });
         });
 
         // Download image
@@ -919,8 +1171,13 @@ gtag('config', 'G-0JHCW4E0ET');
             downloadCanvas.width = currentImage.width;
             downloadCanvas.height = currentImage.height;
             const downloadCtx = downloadCanvas.getContext('2d');
-            downloadCtx.globalAlpha = transparency;
-            downloadCtx.drawImage(currentImage, 0, 0);
+            if (fadeMode === 'uniform') {
+                downloadCtx.globalAlpha = transparency;
+                downloadCtx.drawImage(currentImage, 0, 0);
+            } else {
+                renderWork();
+                downloadCtx.drawImage(workCanvas, 0, 0);
+            }
             const link = document.createElement('a');
             link.href = downloadCanvas.toDataURL('image/png');
             link.download = 'transparent-image.png';
@@ -992,7 +1249,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Adjust transparency levels</h3>
-            <p>Use the slider or type a number from 0 to 100 — both stay in step. Reset returns to 100% in one click, and clicking the preview opens the full-size result.</p>
+            <p>Use the slider or type a number from 0 to 100 — both stay in step. Tap a preset for a watermark or a glass effect, or pick a fade that thins one side of the picture instead of the whole thing. Reset returns to 100% in one click, and clicking the preview opens the full-size result.</p>
         </div>
     </section>
 
@@ -1002,7 +1259,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Image Transparency Tool</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Drag your picture onto the upload box, or click it to choose a file. Files must be under 10 MB — shrink big photos first with FreeonTools' <a href="https://www.freeontools.com/image-resizer">image resizer</a>.</span></li>
-                <li><span class="sp-step-num">2</span><span>Drag the Transparency slider to set the image opacity, or type a number from 0 to 100. The preview updates on a checkerboard that marks see-through areas.</span></li>
+                <li><span class="sp-step-num">2</span><span>Drag the Transparency slider to set the image opacity, or type a number from 0 to 100. Tap a preset for a watermark or a glass effect, or pick a Fade mode to thin one side of the picture. The preview updates on a checkerboard that marks see-through areas — switch it to white or black to judge the fade on a solid background.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click the preview to check the fade at full size.</span></li>
                 <li><span class="sp-step-num">4</span><span>Press Download Image to save the result as transparent-image.png, a PNG at your picture's original size.</span></li>
                 <li><span class="sp-step-num">5</span><span>Press Reset for 100%, or upload a new picture.</span></li>
@@ -1190,6 +1447,13 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Transparency vs a Transparent Background (gap-fill: competitor angle) -->
+    <section class="content-container" aria-label="Transparency vs Transparent Background">
+        <h2>Transparency vs a Transparent Background in Image Transparency Tool</h2>
+        <p>FreeonTools’ image transparency tool fades the whole picture by the percentage you choose — at 50%, every pixel is half see-through, and the picture underneath shows through evenly. That is what you want for a watermark, a soft overlay, or a faded background panel.</p>
+        <p>A transparent background is a different job: the background around a subject is removed completely while the subject stays solid. FreeonTools’ image transparency tool does not cut out a background or pick out parts — every pixel fades equally, so a white box around a logo fades with the logo. One rule covers both jobs: JPG cannot store transparency at all, so a faded picture must be saved as a PNG, which is what FreeonTools’ image transparency tool downloads.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Image Transparency Tool FAQs">
         <h2>Image Transparency Tool FAQs</h2>
@@ -1228,7 +1492,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes, with no signup. Your picture is processed in your browser, never uploaded. To use the faded PNG on a web page, embed it with FreeonTools' <a href="https://www.freeontools.com/image-to-base64-converter">image to base64 converter</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What opacity should I use for a watermark?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Use 20% to 30% for a watermark that sits over text or a photo without hiding it — FreeonTools’ image transparency tool has a Watermark 25% preset for exactly that. For a soft backdrop behind text, 70% to 80% works better. Stamp the faded logo onto a photo afterwards with FreeonTools’ <a href="https://www.freeontools.com/watermark-tool">Watermark Tool</a>.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I fade only one side of an image?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ image transparency tool has Fade modes: Left to right and Top to bottom fade one side while the other stays solid, Edges fade thins the corners like a vignette, and Centre fades thins the middle like a spotlight. The slider sets how far the faded side goes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the faded PNG work on a website?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ image transparency tool downloads a standard PNG, and every browser shows its alpha channel — place it over text, a colour or another image and the faded areas let what sits behind show through. Use it as a CSS background image or an &lt;img&gt; overlay.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between transparency and a transparent background?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Transparency fades the whole image by a percentage, so every pixel is equally see-through. A transparent background removes the background around a subject while the subject stays solid. FreeonTools’ image transparency tool does the first job — fading — and cannot pick out a background.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="sp-sources-note">Sources: feature comparison with the top results for “image transparency tool” (Cloudinary, LaoZhang, shadcn.io); transparency runs entirely in the browser on a canvas.</p>
+    <p class="sp-sources-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

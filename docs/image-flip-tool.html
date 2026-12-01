@@ -15,17 +15,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image flip tool. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Flip an image horizontally or vertically online free: mirror a selfie, combine both flips for a 180-degree turn, and download as PNG, JPG or WebP. No signup." name="description"/>
 <meta content="image flip tool" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Image Flip Tool — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image flip tool. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Flip an image horizontally or vertically online free: mirror a selfie, combine both flips for a 180-degree turn, and download as PNG, JPG or WebP. No signup." property="og:description">
 <meta content="https://www.freeontools.com/image-flip-tool" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Image Flip Tool — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image flip tool. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Flip an image horizontally or vertically online free: mirror a selfie, combine both flips for a 180-degree turn, and download as PNG, JPG or WebP. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,87 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Image Flip Tool free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Flip Tool is free with no signup, no login, and no subscription, and you can flip as many images as you like, one after another, in the same browser tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data kept private when using Image Flip Tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Flip Tool runs in your browser with JavaScript and a canvas, so your photo never leaves your device — nothing is uploaded to a server, and closing the page clears the work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Image Flip Tool work on mobile phones and tablets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Flip Tool runs in any modern mobile browser with no app to install, so you can flip a selfie on your phone: upload it, tap Flip Horizontal, and download the mirrored PNG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there any usage limits on Image Flip Tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Image Flip Tool has no daily limit and no file counter — and the flips now combine: turn on Flip Horizontal and Flip Vertical together for a 180-degree turn, or press Rotate 180° to do it in one click. For a quarter turn instead, use FreeonTools’ Image Rotator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between flipping and rotating an image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flipping mirrors the image, so left becomes right and any text reads backwards. Rotating turns the image around its centre, so the text stays readable and the picture simply points another way. FreeonTools’ Image Flip Tool mirrors; for a 90-degree turn, use FreeonTools’ Image Rotator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will flipping an image reduce its quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Image Flip Tool only rearranges pixels — nothing is resampled, cropped or resized — so the flipped photo is exactly as sharp as the original, at the same pixel size. JPG is the one exception: saving as JPG compresses the file, so choose PNG for an exact copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I flip an image 180 degrees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Flip Tool turns both flips on together for a 180-degree turn — press Flip Horizontal and Flip Vertical, or press Rotate 180° to do it in one click. The width and height stay the same."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does flipping a photo flip the text in it too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Flip Tool mirrors everything in the photo, so signs, labels and logos read backwards after a flip. If the photo is sideways and the text must stay readable, rotate it instead with FreeonTools’ Image Rotator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which download format should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose PNG for an exact copy that keeps transparency, JPG for the smallest file when the photo has no transparency, and WebP for a modern file that is small and keeps transparency. Shrink a large PNG afterwards with FreeonTools’ Image Compressor."
+      }
+    }
+  ]
 }
 </script>
 
@@ -189,6 +270,38 @@
             cursor: not-allowed;
         }
 
+        /* Gap-fill: pressed state for toggleable flip buttons */
+        .controls button.active {
+            background-color: #d96f1e;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Gap-fill: download format picker */
+        .format-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .format-row select {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* Gap-fill: drag-over highlight on the tool card */
+        .tool-wrapper.drag-over {
+            outline: 2px dashed #f28c38;
+            outline-offset: -2px;
+        }
+
         .download-section {
             display: none;
         }
@@ -311,6 +424,10 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        .tool-wrapper { max-width: none !important; width: 100% !important; background-color: #fff !important; }
+
+        .tool-wrapper > .container { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; max-width: none !important; width: 100% !important; padding: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -685,8 +802,19 @@ gtag('config', 'G-0JHCW4E0ET');
 <button disabled="" id="flipVertical">
        Flip Vertical
       </button>
+<button disabled="" id="flipBoth">
+       Rotate 180°
+      </button>
 </div>
 <div class="download-section">
+<div class="format-row">
+<label for="downloadFormat">Download as:</label>
+<select id="downloadFormat">
+<option value="png">PNG</option>
+<option value="jpeg">JPG</option>
+<option value="webp">WebP</option>
+</select>
+</div>
 <button id="downloadImage">
        Download Flipped Image
       </button>
@@ -713,61 +841,138 @@ gtag('config', 'G-0JHCW4E0ET');
         const downloadBtn = document.getElementById('downloadImage');
         // DOM element manipulation
         const downloadSection = document.querySelector('.download-section');
+        // Gap-fill: combined flips, format choice, drag-drop and paste
+        const flipBothBtn = document.getElementById('flipBoth');
+        const formatSelect = document.getElementById('downloadFormat');
+        const toolWrapper = document.querySelector('.tool-wrapper');
+        let flipH = false;
+        let flipV = false;
+
+        // Draw the original image with the current flip state applied
+        function renderFlip() {
+            canvas.width = currentImage.width;
+            canvas.height = currentImage.height;
+            ctx.save();
+            ctx.translate(flipH ? currentImage.width : 0, flipV ? currentImage.height : 0);
+            ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+            ctx.drawImage(currentImage, 0, 0);
+            ctx.restore();
+            previewImage.src = canvas.toDataURL('image/png');
+            downloadSection.style.display = 'block';
+        }
+
+        function syncFlipButtons() {
+            flipHorizontalBtn.classList.toggle('active', flipH);
+            flipVerticalBtn.classList.toggle('active', flipV);
+            flipBothBtn.classList.toggle('active', flipH && flipV);
+        }
 
         let canvas = document.createElement('canvas');
         let ctx = canvas.getContext('2d');
         let currentImage = new Image();
 
+        // Load one image file (shared by the file input, drag-drop and paste)
+        function loadFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                currentImage.src = event.target.result;
+                currentImage.onload = () => {
+                    flipH = false;
+                    flipV = false;
+                    syncFlipButtons();
+                    imagePreview.style.display = 'block';
+                    previewImage.src = currentImage.src;
+                    flipHorizontalBtn.disabled = false;
+                    flipVerticalBtn.disabled = false;
+                    flipBothBtn.disabled = false;
+                    canvas.width = currentImage.width;
+                    canvas.height = currentImage.height;
+                    ctx.drawImage(currentImage, 0, 0);
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
         // Event listener for user interactions
         imageInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    currentImage.src = event.target.result;
-                    currentImage.onload = () => {
-                        imagePreview.style.display = 'block';
-                        previewImage.src = currentImage.src;
-                        flipHorizontalBtn.disabled = false;
-                        flipVerticalBtn.disabled = false;
-                        canvas.width = currentImage.width;
-                        canvas.height = currentImage.height;
-                        ctx.drawImage(currentImage, 0, 0);
-                    };
-                };
-                reader.readAsDataURL(file);
-            }
+            loadFile(e.target.files[0]);
+        });
+
+        // Drag and drop onto the tool card (gap-fill: competitor drop idea)
+        toolWrapper.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            toolWrapper.classList.add('drag-over');
+        });
+        toolWrapper.addEventListener('dragleave', () => {
+            toolWrapper.classList.remove('drag-over');
+        });
+        toolWrapper.addEventListener('drop', (e) => {
+            e.preventDefault();
+            toolWrapper.classList.remove('drag-over');
+            loadFile(e.dataTransfer.files[0]);
+        });
+
+        // Paste a copied image (gap-fill: competitor paste idea)
+        document.addEventListener('paste', (e) => {
+            const file = e.clipboardData && e.clipboardData.files && e.clipboardData.files[0];
+            if (file) loadFile(file);
+        });
+
+        // Keyboard shortcuts: H flips horizontally, V flips vertically
+        document.addEventListener('keydown', (e) => {
+            if (flipHorizontalBtn.disabled) return;
+            if (e.key === 'h' || e.key === 'H') { flipH = !flipH; syncFlipButtons(); renderFlip(); }
+            if (e.key === 'v' || e.key === 'V') { flipV = !flipV; syncFlipButtons(); renderFlip(); }
         });
 
         // Event listener for user interactions
+        // Flips now combine: horizontal + vertical together is a 180-degree turn
         flipHorizontalBtn.addEventListener('click', () => {
-            canvas.width = currentImage.width;
-            canvas.height = currentImage.height;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.scale(-1, 1);
-            ctx.drawImage(currentImage, -currentImage.width, 0);
-            ctx.scale(-1, 1);
-            previewImage.src = canvas.toDataURL('image/png');
-            downloadSection.style.display = 'block';
+            flipH = !flipH;
+            syncFlipButtons();
+            renderFlip();
         });
 
         // Event listener for user interactions
         flipVerticalBtn.addEventListener('click', () => {
-            canvas.width = currentImage.width;
-            canvas.height = currentImage.height;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.scale(1, -1);
-            ctx.drawImage(currentImage, 0, -currentImage.height);
-            ctx.scale(1, -1);
-            previewImage.src = canvas.toDataURL('image/png');
-            downloadSection.style.display = 'block';
+            flipV = !flipV;
+            syncFlipButtons();
+            renderFlip();
+        });
+
+        // Event listener for user interactions
+        flipBothBtn.addEventListener('click', () => {
+            const bothOn = flipH && flipV;
+            flipH = !bothOn;
+            flipV = !bothOn;
+            syncFlipButtons();
+            renderFlip();
         });
 
         // Event listener for user interactions
         downloadBtn.addEventListener('click', () => {
+            const format = formatSelect.value;
+            let dataUrl;
+            let ext = format === 'jpeg' ? 'jpg' : format;
+            if (format === 'jpeg') {
+                // JPG has no transparency: flatten onto white first
+                const flat = document.createElement('canvas');
+                flat.width = canvas.width;
+                flat.height = canvas.height;
+                const flatCtx = flat.getContext('2d');
+                flatCtx.fillStyle = '#ffffff';
+                flatCtx.fillRect(0, 0, flat.width, flat.height);
+                flatCtx.drawImage(canvas, 0, 0);
+                dataUrl = flat.toDataURL('image/jpeg', 0.92);
+            } else if (format === 'webp') {
+                dataUrl = canvas.toDataURL('image/webp', 0.92);
+            } else {
+                dataUrl = canvas.toDataURL('image/png');
+            }
             const link = document.createElement('a');
-            link.href = canvas.toDataURL('image/png');
-            link.download = 'flipped-image.png';
+            link.href = dataUrl;
+            link.download = 'flipped-image.' + ext;
             link.click();
         });
    </script>
@@ -820,11 +1025,11 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Image Flip Tool</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Upload a JPG, PNG, or WebP image — FreeonTools’ Image Flip Tool shows it in the preview.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Flip Horizontal to mirror the image online from left to right.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Flip Vertical instead to turn the photo upside down, top to bottom.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Flip Horizontal to mirror the image online from left to right, or Flip Vertical to turn it upside down. Turn both on for a 180-degree turn, or press Rotate 180° to do it in one click.</span></li>
+                <li><span class="sp-step-num">3</span><span>You can also drop an image onto the tool card, or paste a copied picture with Ctrl+V. Press H to flip horizontally and V to flip vertically.</span></li>
                 <li><span class="sp-step-num">4</span><span>Check the flipped preview, especially any text, before you download.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Download Flipped Image to save the result as a PNG.</span></li>
-                <li><span class="sp-step-num">6</span><span>Open the PNG and check the direction, then flip again from the original if needed.</span></li>
+                <li><span class="sp-step-num">5</span><span>Pick PNG, JPG or WebP under Download, then click Download Flipped Image.</span></li>
+                <li><span class="sp-step-num">6</span><span>Open the file and check the direction, then flip again from the original if needed.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1009,6 +1214,13 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Flip vs Rotate (gap-fill: competitor explainer idea) -->
+    <section class="content-container" aria-label="Flip vs Rotate with Image Flip Tool">
+        <h2>Flip vs Rotate: What Image Flip Tool Does Differently</h2>
+        <p>FreeonTools’ Image Flip Tool mirrors a photo: a horizontal flip swaps left and right, a vertical flip swaps top and bottom, and the width and height stay exactly the same. Because it is a mirror, any text, numbers or logos in the photo read backwards after the flip — that is how you know it worked, and it is also why a flip is the wrong fix for a sideways photo.</p>
+        <p>A rotation turns the photo around its centre instead, so the text stays readable and the picture simply points another way. If your photo is sideways, use <a href="https://www.freeontools.com/image-rotator">FreeonTools’ Image Rotator</a> for a 90-degree turn. If your selfie came out backwards, or a product photo should face the other way, FreeonTools’ Image Flip Tool is the right choice — and turning both flips on at once gives you a 180-degree turn without touching the rotator.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Image Flip Tool FAQs">
         <h2>Image Flip Tool FAQs</h2>
@@ -1038,9 +1250,48 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Are there any usage limits on Image Flip Tool?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools’ Image Flip Tool has no daily limit and no file counter — but remember that each flip starts again from your original photo, so clicking Flip Horizontal and then Flip Vertical gives you only the vertical flip, not a 180-degree turn. For a true 180-degree turn, use <a href="https://www.freeontools.com/image-rotator">FreeonTools’ Image Rotator</a>.</div>
+            <div class="sp-faq-ans">No. FreeonTools’ Image Flip Tool has no daily limit and no file counter — and the flips now combine: turn on Flip Horizontal and Flip Vertical together for a 180-degree turn, or press Rotate 180° to do it in one click. For a quarter turn instead, use <a href="https://www.freeontools.com/image-rotator">FreeonTools’ Image Rotator</a>.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between flipping and rotating an image?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Flipping mirrors the image, so left becomes right and any text reads backwards. Rotating turns the image around its centre, so the text stays readable and the picture simply points another way. FreeonTools’ Image Flip Tool mirrors; for a 90-degree turn, use FreeonTools’ Image Rotator.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will flipping an image reduce its quality?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ Image Flip Tool only rearranges pixels — nothing is resampled, cropped or resized — so the flipped photo is exactly as sharp as the original, at the same pixel size. JPG is the one exception: saving as JPG compresses the file, so choose PNG for an exact copy.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I flip an image 180 degrees?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Image Flip Tool turns both flips on together for a 180-degree turn — press Flip Horizontal and Flip Vertical, or press Rotate 180° to do it in one click. The width and height stay the same.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does flipping a photo flip the text in it too?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Image Flip Tool mirrors everything in the photo, so signs, labels and logos read backwards after a flip. If the photo is sideways and the text must stay readable, rotate it instead with FreeonTools’ Image Rotator.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which download format should I choose?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Choose PNG for an exact copy that keeps transparency, JPG for the smallest file when the photo has no transparency, and WebP for a modern file that is small and keeps transparency. Shrink a large PNG afterwards with <a href="https://www.freeontools.com/image-compressor-simple">FreeonTools’ Image Compressor</a>.</div>
         </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="sp-sources-note">Sources: feature comparison with the top results for “image flip tool” (Cloudinary, ImageOnline, serverless.tools); flips run entirely in the browser on a canvas.</p>
+    <p class="sp-sources-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

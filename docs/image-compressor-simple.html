@@ -15,17 +15,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our image compressor online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
-<meta content="image compressor online free, image compressor" name="keywords"/>
+<meta content="Compress images free in your browser: pick JPEG, WebP or PNG, set a target size in KB, and see the before and after file sizes. No upload, no signup." name="description"/>
+<meta content="image compressor online free, image compressor, reduce image file size, compress images for a website" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Image Compressor Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our image compressor online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="Compress images free in your browser: pick JPEG, WebP or PNG, set a target size in KB, and see the before and after file sizes. No upload, no signup." property="og:description">
 <meta content="https://www.freeontools.com/image-compressor-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Image Compressor Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our image compressor online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="Compress images free in your browser: pick JPEG, WebP or PNG, set a target size in KB, and see the before and after file sizes. No upload, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the Image Compressor really reduce image quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A little, by design. FreeonTools’ Image Compressor re-saves your photo at the quality you pick — JPEG by default, or WebP or PNG if you choose them — so at 80% the change is hard to spot, while at 10% the same 1,200×900 photo fell to 9,374 bytes and looked visibly rough."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compress images in different formats?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Image Compressor accepts JPG, PNG, and WebP uploads, and you choose the output: JPEG, WebP or PNG. A photo PNG usually comes back smaller as a JPEG, but a tiny flat PNG can come back larger — in FreeonTools’ test a 2,805-byte PNG came back as a 7,803-byte JPEG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many images can I compress at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One. FreeonTools’ Image Compressor works on a single image per run, so compress your photos one after another — each run takes seconds, and the download is named compressed with the time it was made."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the image compressor work for web images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Compressor is built to reduce image file size before upload, so pages load faster — resize oversized photos first with FreeonTools’ Image Resizer, then compress them here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to upload my images here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, because nothing is uploaded at all. FreeonTools’ Image Compressor processes your photo inside your browser, so no copy ever reaches a server, and closing the page ends the session."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which format should I choose — JPEG, WebP or PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For photos, FreeonTools’ Image Compressor gives the smallest files as WebP, with JPEG a close second that every form accepts. Pick PNG only for logos, screenshots or pictures with transparency, because a photo saved as PNG stays large."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compress an image to 100 KB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type 100 in the Target size box in FreeonTools’ Image Compressor, then click Compress Image. FreeonTools’ Image Compressor tries lower qualities until the file fits at or under 100 KB and keeps the highest quality that fits; if even the lowest quality is still too big, it says so and gives you the smallest file it can make."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What quality setting should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with Balanced 80% in FreeonTools’ Image Compressor — it suits most web photos. Use High 92% for portfolio work and Smallest 60% for thumbnails and backgrounds, and check the preview before you download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much smaller will my image get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the photo. FreeonTools’ Image Compressor shows the exact original and compressed sizes after every run, so you see the real saving — a detailed photo shrinks less than a plain one, and a file that is already well compressed may barely shrink at all. If no compressed copy is smaller than the original, FreeonTools’ Image Compressor keeps the original file for download instead of giving you a bigger one."
+      }
+    }
+  ]
 }
 </script>
 
@@ -267,6 +347,45 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        .format-control, .target-control {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .format-control label, .target-control label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .format-control select, .target-control input {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: Inter, Arial, sans-serif;
+            background: #fff;
+        }
+
+        .preset-control {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .preset-control button {
+            width: auto;
+            padding: 0.6rem 1rem;
+        }
+
+        #originalInfo, #sizeInfo {
+            color: #333;
+            font-weight: 600;
+            margin: 0.75rem 0;
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -618,7 +737,7 @@ gtag('config', 'G-0JHCW4E0ET');
      Image Compressor (Simple)
     </h1>
 <p class="subtitle">
-     FreeonTools’ image compressor online free re-saves JPG and PNG photos as JPEG files, with a quality slider from 0 to 100%.
+     FreeonTools’ image compressor online free re-saves JPG, PNG and WebP photos as JPEG, WebP or PNG files, with a quality slider, presets, and an optional target size in KB.
     </p>
 </div>
 <!-- Main content container -->
@@ -630,18 +749,37 @@ gtag('config', 'G-0JHCW4E0ET');
 <input accept="image/*" hidden="" id="fileInput" type="file"/>
 </div>
 <img id="preview"/>
+<p id="originalInfo"></p>
 <div class="controls">
 <div class="quality-control">
-<input id="quality" max="1" min="0" step="0.1" type="range" value="0.8"/>
+<input id="quality" max="1" min="0" step="0.01" type="range" value="0.8"/>
 <span id="qualityValue">
        80%
       </span>
+</div>
+<div class="format-control">
+<label for="format">Output format</label>
+<select id="format">
+<option selected="" value="jpeg">JPEG — smallest for photos</option>
+<option value="webp">WebP — smallest for websites</option>
+<option value="png">PNG — keeps transparency</option>
+</select>
+</div>
+<div class="preset-control">
+<button class="preset-btn" data-quality="0.92" type="button">High 92%</button>
+<button class="preset-btn" data-quality="0.8" type="button">Balanced 80%</button>
+<button class="preset-btn" data-quality="0.6" type="button">Smallest 60%</button>
+</div>
+<div class="target-control">
+<label for="targetSize">Target size (KB, optional)</label>
+<input id="targetSize" min="1" placeholder="e.g. 100" type="number"/>
 </div>
 <button id="compressBtn">
       Compress Image
      </button>
 </div>
 <div class="result" id="result">
+<p id="sizeInfo"></p>
 <a download="" id="downloadBtn">
 <button>
        Download Compressed Image
@@ -670,6 +808,35 @@ gtag('config', 'G-0JHCW4E0ET');
         const result = document.getElementById('result');
         // DOM element manipulation
         const downloadBtn = document.getElementById('downloadBtn');
+        const formatSelect = document.getElementById('format');
+        const targetSizeInput = document.getElementById('targetSize');
+        const originalInfo = document.getElementById('originalInfo');
+        const sizeInfo = document.getElementById('sizeInfo');
+
+        let originalFileSize = 0;
+        let originalFileName = '';
+        let originalDataUrl = '';
+
+        function formatBytes(bytes) {
+            if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
+            if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return bytes + ' bytes';
+        }
+
+        // Quality presets set the slider
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                quality.value = btn.dataset.quality;
+                qualityValue.textContent = Math.round(quality.value * 100) + '%';
+            });
+        });
+
+        // PNG has no quality setting and no target-size search
+        formatSelect.addEventListener('change', () => {
+            const isPng = formatSelect.value === 'png';
+            quality.disabled = isPng;
+            targetSizeInput.disabled = isPng;
+        });
 
         // Drag & Drop handlers
         // Event listener for user interactions
@@ -702,35 +869,77 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: handleFile
         function handleFile(file) {
-            if (!file.type.startsWith('image/')) return;
+            if (!file || !file.type.startsWith('image/')) return;
+            originalFileSize = file.size;
+            originalFileName = file.name || 'image';
+            originalDataUrl = '';
             
             const reader = new FileReader();
             reader.onload = (e) => {
                 preview.src = e.target.result;
                 preview.style.display = 'block';
                 controls.style.display = 'block';
+                const img = new Image();
+                img.onload = () => {
+                    originalInfo.textContent = 'Original: ' + img.width + ' \u00d7 ' + img.height + ' \u2022 ' + formatBytes(originalFileSize);
+                };
+                img.src = e.target.result;
+                originalDataUrl = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
+        // Encode the canvas at one quality level and return the blob
+        function encodeAt(canvas, mime, q) {
+            return new Promise((resolve) => canvas.toBlob(resolve, mime, q));
+        }
+
         // Function: compressImage
         function compressImage() {
-            const qualityValue = parseFloat(quality.value);
+            const format = formatSelect.value;
+            const mime = format === 'webp' ? 'image/webp' : (format === 'png' ? 'image/png' : 'image/jpeg');
+            const ext = format === 'webp' ? 'webp' : (format === 'png' ? 'png' : 'jpg');
+            const targetKB = parseFloat(targetSizeInput.value);
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
             const img = new Image();
-            
-            img.onload = () => {
+
+            img.onload = async () => {
                 canvas.width = img.width;
                 canvas.height = img.height;
                 ctx.drawImage(img, 0, 0);
-                
-                canvas.toBlob((blob) => {
+
+                let blob = null;
+                let note = '';
+                if (!isNaN(targetKB) && targetKB > 0 && format !== 'png') {
+                    // Try qualities high to low; keep the first that fits the target.
+                    const targetBytes = Math.round(targetKB * 1024);
+                    const tries = [0.92, 0.85, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1];
+                    for (const q of tries) {
+                        const candidate = await encodeAt(canvas, mime, q);
+                        blob = candidate;
+                        if (candidate && candidate.size <= targetBytes) break;
+                    }
+                    if (blob && blob.size > targetBytes) {
+                        note = ' (target ' + targetKB + ' KB not reached \u2014 smallest possible is ' + formatBytes(blob.size) + ')';
+                    }
+                } else {
+                    blob = await encodeAt(canvas, mime, parseFloat(quality.value));
+                }
+                if (!blob) return;
+                if (originalFileSize > 0 && blob.size >= originalFileSize && originalDataUrl) {
+                    // Never hand back a bigger file: keep the original instead.
+                    downloadBtn.href = originalDataUrl;
+                    downloadBtn.download = originalFileName;
+                    sizeInfo.textContent = 'Original: ' + formatBytes(originalFileSize) + ' \u2014 no compressed copy was smaller, so the original file is kept for download.' + note;
+                } else {
                     const url = URL.createObjectURL(blob);
                     downloadBtn.href = url;
-                    downloadBtn.download = `compressed-${Date.now()}.jpg`;
-                    result.style.display = 'block';
-                }, 'image/jpeg', qualityValue);
+                    downloadBtn.download = 'compressed-' + Date.now() + '.' + ext;
+                    const saved = originalFileSize > 0 ? Math.max(0, Math.round((1 - blob.size / originalFileSize) * 100)) : 0;
+                    sizeInfo.textContent = 'Original: ' + formatBytes(originalFileSize) + ' \u2192 Compressed: ' + formatBytes(blob.size) + ' (' + saved + '% smaller)' + note;
+                }
+                result.style.display = 'block';
             };
             img.src = preview.src;
         }
@@ -784,8 +993,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Image Compressor (Simple)</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Drop a JPG, PNG, or WebP image on the upload box, or click it to choose a file.</span></li>
-                <li><span class="sp-step-num">2</span><span>Drag the quality slider — 80% is the starting point — and watch the percentage change.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Compress Image, then click Download Compressed Image to save the JPEG.</span></li>
+                <li><span class="sp-step-num">2</span><span>Drag the quality slider — 80% is the starting point — or tap a preset (High 92%, Balanced 80%, Smallest 60%), pick JPEG, WebP or PNG output, and set a target size in KB if a form demands one.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Compress Image, check the original and compressed sizes, then click Download Compressed Image to save the file.</span></li>
                 <li><span class="sp-step-num">4</span><span>Repeat the same steps for the next image; FreeonTools’ Image Compressor handles one at a time.</span></li>
             </ol>
         </div>
@@ -925,7 +1134,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Image Compressor (Simple)</h2>
-            <p>FreeonTools’ Image Compressor keeps the pixel size of your photo and changes only the file weight, with a quality slider from 0 to 100% starting at 80%.</p>
+            <p>FreeonTools’ Image Compressor keeps the pixel size of your photo and changes only the file weight, with a quality slider from 0 to 100% starting at 80%, High, Balanced and Smallest presets, a choice of JPEG, WebP or PNG output, and an optional target size in KB — the result shows the original and compressed sizes side by side, so you can see exactly how much smaller the file got.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -979,14 +1188,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does the Image Compressor really reduce image quality?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">A little, by design. FreeonTools’ Image Compressor re-saves your photo as a JPEG at the quality you pick, so at 80% the change is hard to spot, while at 10% the same 1,200×900 photo fell to 9,374 bytes and looked visibly rough.</div>
+            <div class="sp-faq-ans">A little, by design. FreeonTools’ Image Compressor re-saves your photo at the quality you pick — JPEG by default, or WebP or PNG if you choose them — so at 80% the change is hard to spot, while at 10% the same 1,200×900 photo fell to 9,374 bytes and looked visibly rough.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I compress images in different formats?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ Image Compressor accepts JPG, PNG, and WebP uploads, and every result downloads as a JPEG. A photo PNG usually comes back smaller, but a tiny flat PNG can come back larger — in FreeonTools’ test a 2,805-byte PNG came back as a 7,803-byte JPEG.</div>
+            <div class="sp-faq-ans">FreeonTools’ Image Compressor accepts JPG, PNG, and WebP uploads, and you choose the output: JPEG, WebP or PNG. A photo PNG usually comes back smaller as a JPEG, but a tiny flat PNG can come back larger — in FreeonTools’ test a 2,805-byte PNG came back as a 7,803-byte JPEG.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1009,7 +1218,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes, because nothing is uploaded at all. FreeonTools’ Image Compressor processes your photo inside your browser, so no copy ever reaches a server, and closing the page ends the session.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which format should I choose — JPEG, WebP or PNG?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">For photos, FreeonTools’ Image Compressor gives the smallest files as WebP, with JPEG a close second that every form accepts. Pick PNG only for logos, screenshots or pictures with transparency, because a photo saved as PNG stays large.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I compress an image to 100 KB?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Type 100 in the Target size box in FreeonTools’ Image Compressor, then click Compress Image. FreeonTools’ Image Compressor tries lower qualities until the file fits at or under 100 KB and keeps the highest quality that fits; if even the lowest quality is still too big, it says so and gives you the smallest file it can make.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What quality setting should I use?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Start with Balanced 80% in FreeonTools’ Image Compressor — it suits most web photos. Use High 92% for portfolio work and Smallest 60% for thumbnails and backgrounds, and check the preview before you download.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much smaller will my image get?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It depends on the photo. FreeonTools’ Image Compressor shows the exact original and compressed sizes after every run, so you see the real saving — a detailed photo shrinks less than a plain one, and a file that is already well compressed may barely shrink at all. If no compressed copy is smaller than the original, FreeonTools’ Image Compressor keeps the original file for download instead of giving you a bigger one.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

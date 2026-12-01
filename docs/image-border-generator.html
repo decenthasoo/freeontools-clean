@@ -8,24 +8,24 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Document head with metadata and resources -->
-<title>Image Border Generator — Free Online Tool | FreeonTools</title>
+<title>Image Border Generator — CSS Export & Presets | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/image-border-generator">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image border generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
-<meta content="image border generator" name="keywords"/>
+<meta content="Add a border to any image in your browser. FreeonTools' Image Border Generator gives CSS to copy, one-tap presets, pixel or percent widths and a PNG download." name="description"/>
+<meta content="image border generator, add border to image, add border to photo" name="keywords"/>
 <meta content="index, follow" name="robots"/>
-<meta content="Image Border Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image border generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Image Border Generator — CSS Export & Presets | FreeonTools" property="og:title"/>
+<meta content="Add a border to any image in your browser. FreeonTools' Image Border Generator gives CSS to copy, one-tap presets, pixel or percent widths and a PNG download.">
 <meta content="https://www.freeontools.com/image-border-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Image Border Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image border generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Image Border Generator — CSS Export & Presets | FreeonTools" name="twitter:title"/>
+<meta content="Add a border to any image in your browser. FreeonTools' Image Border Generator gives CSS to copy, one-tap presets, pixel or percent widths and a PNG download."/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -629,16 +629,30 @@ gtag('config', 'G-0JHCW4E0ET');
      Image Border Generator
     </h1>
 <p class="intro-text">
-     FreeonTools’ Image Border Generator frames any photo with a border up to 50 pixels wide, solid, dashed, dotted or double, in any colour, with rounded corners up to 100 pixels.</p>
+     FreeonTools’ Image Border Generator frames any photo with a border up to 50 pixels wide, or up to 20 percent of the photo width, solid, dashed, dotted or double, in any colour, with rounded corners up to 100 pixels — and gives you the CSS to use it on a website too.</p>
 </header>
 <!-- Main content container -->
 <div class="container">
 <div class="controls">
 <div class="control-group">
 <label for="borderWidth">
-       Border Width (px)
+       Border Width
       </label>
 <input id="borderWidth" max="50" min="0" type="range" value="5"/>
+<span class="size-note" id="borderWidthLabel">5 px</span>
+</div>
+<div class="control-group">
+<label for="borderUnit">
+       Width Unit
+      </label>
+<select id="borderUnit">
+<option value="px">
+        Pixels — same thickness on any photo
+       </option>
+<option value="%">
+        Percent of photo width — scales with the photo
+       </option>
+</select>
 </div>
 <div class="control-group">
 <label for="borderColor">
@@ -649,6 +663,8 @@ gtag('config', 'G-0JHCW4E0ET');
 <i class="fas fa-paintbrush">
 </i>
 </div>
+<input id="borderHex" type="text" value="#000000" maxlength="7" style="margin-top: 8px;" aria-label="Border colour as a hex value"/>
+<span class="size-note">Type an exact hex value, for example #FFFFFF for white.</span>
 </div>
 <div class="control-group">
 <label for="borderStyle">
@@ -680,10 +696,29 @@ gtag('config', 'G-0JHCW4E0ET');
        Upload Image
       </label>
 <input accept="image/*" id="imageUpload" type="file"/>
+<button id="sampleBtn" type="button" style="margin-top: 10px;">Try a sample photo</button>
+<span class="size-note">No file handy? The sample photo is drawn in your browser, so you can test every control first.</span>
+</div>
+<div class="control-group">
+<label>
+       One-tap presets
+      </label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+<button id="presetWhite" type="button">White gallery</button>
+<button id="presetDark" type="button">Thin dark frame</button>
+<button id="presetDouble" type="button">Gallery double</button>
+</div>
+<span class="size-note">White gallery: a wide white frame for feeds. Thin dark frame: a hard edge for screenshots. Gallery double: two rings with a gap.</span>
 </div>
 </div>
 <div class="image-preview">
 <img alt="Image Preview" id="preview" src=""/>
+</div>
+<p id="borderStats" style="text-align: center; font-size: 14px; color: #333333; margin-top: 10px;">Original: 400 &#215; 400 px &middot; Final: 410 &#215; 410 px &middot; Added area: 8,100 px</p>
+<div id="cssExportBox" style="margin-top: 16px; text-align: left;">
+<p style="font-size: 14px; color: #333333; margin-bottom: 8px;"><strong>Use the same border on your website</strong> — copy the CSS and paste it into your stylesheet.</p>
+<pre id="cssOutput" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 12px; font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;"></pre>
+<button id="copyCssBtn" type="button" style="margin-top: 10px;">Copy CSS</button>
 </div>
 <div class="download-section">
 <button id="downloadBtn">
@@ -714,6 +749,13 @@ gtag('config', 'G-0JHCW4E0ET');
         const downloadBtn = document.getElementById('downloadBtn');
         // DOM element manipulation
         const clearBtn = document.getElementById('clearBtn');
+        const borderUnit = document.getElementById('borderUnit');
+        const borderHex = document.getElementById('borderHex');
+        const borderWidthLabel = document.getElementById('borderWidthLabel');
+        const borderStats = document.getElementById('borderStats');
+        const cssOutput = document.getElementById('cssOutput');
+        let currentImageWidth = 400, currentImageHeight = 400;
+        let sampleLoaded = false;
 
         // Create a fallback placeholder image using canvas
         // Function: setPlaceholderImage
@@ -743,6 +785,47 @@ gtag('config', 'G-0JHCW4E0ET');
         // Real-time border updates
         // Event listener for user interactions
         borderWidth.addEventListener('input', updateBorder);
+        borderUnit.addEventListener('change', () => {
+            if (borderUnit.value === '%') { borderWidth.max = 20; if (parseInt(borderWidth.value, 10) > 20) borderWidth.value = 10; }
+            else { borderWidth.max = 50; }
+            updateBorder();
+        });
+        borderColor.addEventListener('input', () => { borderHex.value = borderColor.value; updateBorder(); });
+        borderHex.addEventListener('input', () => {
+            const v = borderHex.value.trim();
+            if (/^#[0-9a-fA-F]{6}$/.test(v)) { borderColor.value = v; updateBorder(); }
+        });
+        document.getElementById('sampleBtn').addEventListener('click', () => {
+            const c = document.createElement('canvas'); c.width = 400; c.height = 300;
+            const x = c.getContext('2d');
+            const g = x.createLinearGradient(0, 0, 0, 300);
+            g.addColorStop(0, '#7ec8f7'); g.addColorStop(0.6, '#f7d774'); g.addColorStop(1, '#e07840');
+            x.fillStyle = g; x.fillRect(0, 0, 400, 300);
+            x.fillStyle = '#fff3b0'; x.beginPath(); x.arc(320, 60, 34, 0, Math.PI * 2); x.fill();
+            x.fillStyle = '#3f7d44'; x.beginPath(); x.moveTo(0, 300); x.lineTo(0, 210); x.lineTo(130, 140); x.lineTo(260, 220); x.lineTo(400, 170); x.lineTo(400, 300); x.closePath(); x.fill();
+            x.fillStyle = '#ffffff'; x.font = 'bold 24px Inter, Arial, sans-serif'; x.textAlign = 'center';
+            x.fillText('Sample photo', 200, 150);
+            currentImageWidth = 400; currentImageHeight = 300; sampleLoaded = true;
+            preview.src = c.toDataURL('image/png');
+            updateBorder();
+        });
+        const applyPreset = (unit, width, style, color, radius) => {
+            borderUnit.value = unit;
+            borderUnit.dispatchEvent(new Event('change'));
+            borderWidth.value = width; borderStyle.value = style;
+            borderColor.value = color; borderHex.value = color;
+            borderRadius.value = radius; updateBorder();
+        };
+        document.getElementById('presetWhite').addEventListener('click', () => applyPreset('%', 10, 'solid', '#ffffff', 0));
+        document.getElementById('presetDark').addEventListener('click', () => applyPreset('px', 12, 'solid', '#111111', 0));
+        document.getElementById('presetDouble').addEventListener('click', () => applyPreset('px', 20, 'double', '#c9a227', 0));
+        document.getElementById('copyCssBtn').addEventListener('click', () => {
+            const btn = document.getElementById('copyCssBtn');
+            const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy CSS'; }, 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(cssOutput.textContent).then(done, () => { alert('Copy failed — select the CSS text and copy it by hand.'); });
+            } else { alert('Copy is not supported here — select the CSS text and copy it by hand.'); }
+        });
         // Event listener for user interactions
         borderColor.addEventListener('input', updateBorder);
         // Event listener for user interactions
@@ -750,12 +833,26 @@ gtag('config', 'G-0JHCW4E0ET');
         // Event listener for user interactions
         borderRadius.addEventListener('input', updateBorder);
 
+        // Effective border width in pixels: a percent is taken from the
+        // photo width, so the same setting frames big and small photos alike.
+        function effectiveBorderPx() {
+            if (borderUnit.value === '%') {
+                return Math.round(currentImageWidth * parseFloat(borderWidth.value) / 100);
+            }
+            return parseInt(borderWidth.value, 10);
+        }
         // Function: updateBorder
         function updateBorder() {
             // Use brand color #f28c38 initially, then user-selected color
             const currentBorderColor = borderColor.value && borderColor.value !== '#000000' ? borderColor.value : '#f28c38';
-            preview.style.border = `${borderWidth.value}px ${borderStyle.value} ${currentBorderColor}`;
+            const px = effectiveBorderPx();
+            preview.style.border = `${px}px ${borderStyle.value} ${currentBorderColor}`;
             preview.style.borderRadius = `${borderRadius.value}px`;
+            borderWidthLabel.textContent = borderUnit.value === '%' ? `${borderWidth.value}% of width = ${px} px` : `${px} px`;
+            const finalW = currentImageWidth + px * 2, finalH = currentImageHeight + px * 2;
+            const added = finalW * finalH - currentImageWidth * currentImageHeight;
+            borderStats.textContent = `Original: ${currentImageWidth} \u00d7 ${currentImageHeight} px \u00b7 Final: ${finalW} \u00d7 ${finalH} px \u00b7 Added area: ${added.toLocaleString('en-US')} px`;
+            cssOutput.textContent = `.bordered-image {\n  border: ${px}px ${borderStyle.value} ${currentBorderColor};\n  border-radius: ${borderRadius.value}px;\n  box-sizing: border-box;\n}`;
         }
 
         // Image upload handling
@@ -765,8 +862,15 @@ gtag('config', 'G-0JHCW4E0ET');
             if (file) {
                 const reader = new FileReader();
                 reader.onload = (event) => {
-                    preview.src = event.target.result;
-                    updateBorder();
+                    const probe = new Image();
+                    probe.onload = () => {
+                        currentImageWidth = probe.naturalWidth;
+                        currentImageHeight = probe.naturalHeight;
+                        sampleLoaded = false;
+                        preview.src = event.target.result;
+                        updateBorder();
+                    };
+                    probe.src = event.target.result;
                 };
                 reader.onerror = () => {
                     console.log('Error reading uploaded image, reverting to placeholder');
@@ -780,10 +884,12 @@ gtag('config', 'G-0JHCW4E0ET');
         // Event listener for user interactions
         clearBtn.addEventListener('click', () => {
             borderWidth.value = 5;
-            borderColor.value = '#000000';
+            borderUnit.value = 'px'; borderWidth.max = 50;
+            borderColor.value = '#000000'; borderHex.value = '#000000';
             borderStyle.value = 'solid';
             borderRadius.value = 0;
             imageUpload.value = ''; // Clear file input
+            currentImageWidth = 400; currentImageHeight = 400; sampleLoaded = false;
             setPlaceholderImage();
             updateBorder();
         });
@@ -798,7 +904,7 @@ gtag('config', 'G-0JHCW4E0ET');
             img.src = preview.src;
 
             img.onload = () => {
-                const borderPx = parseInt(borderWidth.value);
+                const borderPx = effectiveBorderPx();
                 canvas.width = img.width + borderPx * 2;
                 canvas.height = img.height + borderPx * 2;
 
@@ -938,7 +1044,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Image Border Generator Overview">
-        <p class="sp-summary-text">FreeonTools’ Image Border Generator adds a frame around a photo and bakes it into the file, so the border travels with the image wherever it is posted. Set the width from 0 to 50 pixels, pick any colour and style, and round the corners up to 100 pixels. A 400×300 test photo with a 20-pixel double red border downloaded as a 440×340 PNG. It starts with a 5-pixel orange frame.</p>
+        <p class="sp-summary-text">FreeonTools’ Image Border Generator adds a frame around a photo and bakes it into the file, so the border travels with the image wherever it is posted. Set the width from 0 to 50 pixels, or as a percent of the photo width, pick any colour and style, round the corners up to 100 pixels, and copy the matching CSS for your own site. A 400×300 test photo with a 20-pixel double red border downloaded as a 440×340 PNG. No photo of your own? Press Try a sample photo and test every control first. It starts with a 5-pixel orange frame.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -953,24 +1059,24 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Solid, dashed, dotted and double. A solid frame suits product shots, a dashed line suits a playful post, a double frame looks like a mounted print.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i>Width from 0 to 50 pixels</h3>
-            <p>Drag the width slider from a 1-pixel edge to a bold 50-pixel frame. The download grows by twice the border width, so a 20-pixel border on a 400×300 photo makes a 440×340 file.</p>
+            <h3><i class="fas fa-check-double"></i>Width in pixels or percent</h3>
+            <p>Drag the width slider from a 1-pixel edge to a bold 50-pixel frame, or switch to percent and the border scales with the photo — 10 percent of an 800-pixel photo is an 80-pixel frame. The download grows by twice the border width, so a 20-pixel border on a 400×300 photo makes a 440×340 file.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i>Any colour you want</h3>
-            <p>Pick a colour from the picker, or type an exact hex value to match a brand. FreeonTools’ Image Border Generator starts with its orange frame; white suits a gallery look, black a classic print.</p>
+            <p>Pick a colour from the picker, or type an exact hex value such as #FFFFFF into the hex box to match a brand. FreeonTools’ Image Border Generator starts with its orange frame; white suits a gallery look, black a classic print.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i>Rounded corners up to 100 pixels</h3>
             <p>Drag the radius slider to round the frame’s corners, from square at 0 to fully rounded at 100 pixels. The corners turn transparent in the downloaded PNG.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i>Live preview, no guessing</h3>
-            <p>Every change updates the preview immediately. What you see is the frame you download, there is no Generate button to press.</p>
+            <h3><i class="fas fa-mobile-alt"></i>Live preview and live CSS</h3>
+            <p>Every change updates the preview immediately, and the CSS box under it updates too — copy the border, radius and box-sizing rules straight into your stylesheet. What you see is the frame you download, there is no Generate button to press.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-layer-group"></i>Free and private</h3>
-            <p>FreeonTools’ Image Border Generator is free with no signup, and your photo is read in your browser, never uploaded. Press Clear to reset everything in one click.</p>
+            <h3><i class="fas fa-layer-group"></i>Free, private, try it first</h3>
+            <p>FreeonTools’ Image Border Generator is free with no signup, and your photo is read in your browser, never uploaded. Press Try a sample photo to test every control without a file of your own, or Clear to reset everything in one click.</p>
         </div>
     </section>
 
@@ -983,6 +1089,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Drag the Border Width slider and pick a style — solid, dashed, dotted or double.</span></li>
                 <li><span class="sp-step-num">3</span><span>Choose a border colour and a corner radius, watching the live preview. To add border to image files too large for their destination, <a href="https://www.freeontools.com/image-resizer">resize the photo first</a>.</span></li>
                 <li><span class="sp-step-num">4</span><span>Press Download Image to save the framed photo as bordered-image.png, or Clear to start over.</span></li>
+                <li><span class="sp-step-num">5</span><span>Want the same frame on your website? Copy the CSS under the preview and paste it into your stylesheet, then add class="bordered-image" to any image. No photo handy? Press Try a sample photo first.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1053,7 +1160,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Image &amp; Design Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>4 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>9 selectable options</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1121,7 +1228,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Image Border Generator</h2>
-            <p>Customize Image Border Generator using built-in options such as Solid, Dashed, Dotted, Double to match your exact task without switching tools.</p>
+            <p>Customize Image Border Generator using built-in options such as Solid, Dashed, Dotted, Double, pixel or percent width, a hex colour box, one-tap presets and live CSS export to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1189,7 +1296,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I change the colour of the border?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, any colour. Use the picker, or type an exact hex value such as #FFFFFF for white. FreeonTools’ Image Border Generator shows its orange frame until you pick a colour.</div>
+            <div class="sp-faq-ans">Yes, any colour. Use the picker, or type an exact hex value such as #FFFFFF for white into the hex box under the picker — the two stay in sync. FreeonTools’ Image Border Generator shows its orange frame until you pick a colour.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1205,7 +1312,122 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No, one image at a time, with no batch mode. Ten photos is ten quick passes; to add border to photo after photo, keep the same width, style and colour.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I use the border CSS on my website?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Image Border Generator writes the CSS for you under the preview: a .bordered-image class with your border, radius and box-sizing rules. Press Copy CSS, paste it into your stylesheet, and add class="bordered-image" to any image on your site. The class name is yours to rename.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Should I set the border in pixels or percent?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pixels when the destination is fixed: 20 pixels is 20 pixels on a thumbnail and on a poster. Percent when a set of photos at different sizes must look equally framed — 10 percent of an 800-pixel photo is an 80-pixel border, and the same 10 percent on a 4,000-pixel phone photo is 400 pixels. FreeonTools’ Image Border Generator shows the pixel result of a percent setting under the width slider, so you always know the exact thickness.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I try Image Border Generator without uploading a photo?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Try a sample photo and FreeonTools’ Image Border Generator draws a 400 by 300 sample picture in your browser, so every control — width, style, colour, radius, presets and the CSS export — works before you upload anything. Your own photo is never uploaded either; it is read in your browser and the framed file downloads as a PNG.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What size will the downloaded photo be?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Your photo plus twice the border width in each direction. A 20-pixel border on a 400 by 300 photo makes a 440 by 340 file, and the added area is 29,600 pixels. FreeonTools’ Image Border Generator shows the original size, the final size and the added area under the preview, so the numbers are in front of you before you download. The border never covers any of your photo pixels — it is new canvas added around the outside. If the framed PNG is too large for its destination, shrink it afterwards with FreeonTools’ <a href="https://www.freeontools.com/image-compressor-simple">image compressor</a>.</div>
+        </div>
     </section>
+
+<!-- FAQPage Schema -->
+
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use different border styles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, four: solid, dashed, dotted and double. FreeonTools’ Image Border Generator draws each one on the live preview, so compare them on your own photo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tool free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free with no signup and no limit. Add a border to as many photos as you like, one at a time, alongside the rest of FreeonTools’ image tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the colour of the border?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, any colour. Use the picker, or type an exact hex value such as #FFFFFF for white into the hex box under the picker — the two stay in sync. FreeonTools’ Image Border Generator shows its orange frame until you pick a colour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What image formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any image your browser can open, JPG, PNG, GIF, WebP and more. The download is always a PNG called bordered-image.png, sized at your photo plus twice the border width."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add a border to multiple images at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, one image at a time, with no batch mode. Ten photos is ten quick passes; to add border to photo after photo, keep the same width, style and colour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the border CSS on my website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Image Border Generator writes the CSS for you under the preview: a .bordered-image class with your border, radius and box-sizing rules. Press Copy CSS, paste it into your stylesheet, and add class=\"bordered-image\" to any image on your site. The class name is yours to rename."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I set the border in pixels or percent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pixels when the destination is fixed: 20 pixels is 20 pixels on a thumbnail and on a poster. Percent when a set of photos at different sizes must look equally framed — 10 percent of an 800-pixel photo is an 80-pixel border, and the same 10 percent on a 4,000-pixel phone photo is 400 pixels. FreeonTools’ Image Border Generator shows the pixel result of a percent setting under the width slider, so you always know the exact thickness."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I try Image Border Generator without uploading a photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Try a sample photo and FreeonTools’ Image Border Generator draws a 400 by 300 sample picture in your browser, so every control — width, style, colour, radius, presets and the CSS export — works before you upload anything. Your own photo is never uploaded either; it is read in your browser and the framed file downloads as a PNG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size will the downloaded photo be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your photo plus twice the border width in each direction. A 20-pixel border on a 400 by 300 photo makes a 440 by 340 file, and the added area is 29,600 pixels. FreeonTools’ Image Border Generator shows the original size, the final size and the added area under the preview, so the numbers are in front of you before you download. The border never covers any of your photo pixels — it is new canvas added around the outside. If the framed PNG is too large for its destination, shrink it afterwards with FreeonTools’ image compressor."
+      }
+    }
+  ]
+}
+</script>
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Sources: the border math and the percent-of-width rule follow the common CSS border conventions; the CSS export matches the border the preview shows.</p>
+    <p class="ft-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

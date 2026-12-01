@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image to icon converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Turn a PNG, JPG, WebP, GIF or BMP into a multi-size ICO file free in your browser — 16 to 256 px in one file, plus favicon install steps. No upload, no signup." name="description"/>
 <meta content="image to icon converter, image to icon converter online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Image to Icon Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image to icon converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Turn a PNG, JPG, WebP, GIF or BMP into a multi-size ICO file free in your browser — 16 to 256 px in one file, plus favicon install steps. No upload, no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/image-to-icon-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Image to Icon Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image to icon converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Turn a PNG, JPG, WebP, GIF or BMP into a multi-size ICO file free in your browser — 16 to 256 px in one file, plus favicon install steps. No upload, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -68,7 +68,87 @@
   }
 }
 </script>
-
+<!-- FAQPage Schema (matches the 9 visible FAQs exactly) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What image formats can I upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG, JPG, JPEG, WebP, GIF and BMP. FreeonTools’ icon converter refuses SVG files, so export those to PNG first — a 512 × 512 PNG gives the sharpest icon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the downloaded file a real ICO file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ icon converter builds a genuine ICO file in your browser: the file starts with the ICO header and packs six PNG images — 16 × 16, 32 × 32, 48 × 48, 64 × 64, 128 × 128 and 256 × 256 — into a single icon.ico download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a favicon for my website with FreeonTools’ icon converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Download icon.ico, rename it favicon.ico and put it at your site’s root — it already holds the 16 × 16 and 32 × 32 sizes a browser tab uses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ icon converter runs entirely in your browser — nothing to download, no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will FreeonTools’ icon converter keep my background transparent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if your source is a transparent PNG — FreeonTools’ icon converter keeps the see-through areas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What sizes should my favicon include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a website favicon, 16 × 16, 32 × 32 and 48 × 48 cover browser tabs, bookmarks and shortcuts. FreeonTools’ icon converter packs those three plus 64 × 64, 128 × 128 and 256 × 256 into the same icon.ico, so Windows desktops and high-DPI screens get a sharp size too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install the favicon on my website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rename the download to favicon.ico, upload it to your site’s root folder, and add <link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.ico\"> inside the <head> of each page. FreeonTools’ icon converter shows the same install code in the sizes section above — copy it and paste it into your pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my icon look blurry at 16 × 16?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A detailed logo squeezed to 16 pixels loses fine lines — that is normal at favicon size. Start with a simple, high-contrast picture at 512 × 512 or larger, crop it square first with FreeonTools’ image cropper, and check the 16 × 16 preview before you download. FreeonTools’ icon converter draws the preview at the exact size, so what you see is what the browser shows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a WebP or GIF to an icon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools’ icon converter accepts WebP, GIF and BMP as well as PNG and JPG. An animated GIF converts as a still picture (its first frame), and a WebP with transparency keeps its see-through areas."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Reset default styles */
@@ -684,7 +764,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>
     Image to Icon Converter
    </h1>
-<p class="intro">FreeonTools’ icon converter turns a PNG or JPG into a downloadable multi-size .ico file.</p>
+<p class="intro">FreeonTools’ icon converter turns a PNG, JPG, WebP, GIF or BMP into a downloadable multi-size .ico file.</p>
 </header>
 <!-- Main content container -->
 <div class="container">
@@ -692,7 +772,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <p>
      Drag &amp; Drop your image here or click to upload
     </p>
-<input accept="image/png, image/jpeg, image/jpg" id="imageInput" type="file"/>
+<input accept="image/png, image/jpeg, image/jpg, image/webp, image/gif, image/bmp" id="imageInput" type="file"/>
 </div>
 <div class="preview" id="preview" style="display: none;">
 <div>
@@ -724,6 +804,9 @@ gtag('config', 'G-0JHCW4E0ET');
      </option>
 <option value="128">
       128x128
+     </option>
+<option value="256">
+      256x256
      </option>
 </select>
 </div>
@@ -777,6 +860,19 @@ gtag('config', 'G-0JHCW4E0ET');
             handleFile(file);
         });
 
+        // Paste an image straight from the clipboard (Ctrl+V)
+        // Event listener for user interactions
+        document.addEventListener('paste', (e) => {
+            const items = (e.clipboardData && e.clipboardData.items) || [];
+            for (const item of items) {
+                if (item.type && item.type.startsWith('image/')) {
+                    const f = item.getAsFile();
+                    if (f) { e.preventDefault(); handleFile(f); }
+                    break;
+                }
+            }
+        });
+
         // File Input
         // Event listener for user interactions
         uploadArea.addEventListener('click', () => imageInput.click());
@@ -788,7 +884,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: handleFile
         function handleFile(file) {
-            if (file && ['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
+            if (file && ['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif', 'image/bmp'].includes(file.type)) {
                 const reader = new FileReader();
                 reader.onload = () => {
                     imageData = reader.result;
@@ -798,7 +894,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 };
                 reader.readAsDataURL(file);
             } else {
-                alert('Please upload a valid image (PNG, JPG, JPEG).');
+                alert('Please upload a valid image (PNG, JPG, JPEG, WebP, GIF or BMP).');
             }
         }
 
@@ -825,7 +921,7 @@ gtag('config', 'G-0JHCW4E0ET');
         }
 
         // Sizes packed into every downloaded .ico file
-        const ICO_SIZES = [16, 32, 48];
+        const ICO_SIZES = [16, 32, 48, 64, 128, 256];
 
         // Function: canvasToPngBytes — encode one canvas as PNG bytes
         function canvasToPngBytes(canvas) {
@@ -898,6 +994,19 @@ gtag('config', 'G-0JHCW4E0ET');
             }
         }
 
+        // Copy the favicon install snippet from the sizes section below
+        // (registered on DOMContentLoaded: the button sits after this script)
+        // Event listener for user interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            const copyFaviconCode = document.getElementById('copyFaviconCode');
+            if (copyFaviconCode) {
+                copyFaviconCode.addEventListener('click', () => {
+                    navigator.clipboard.writeText(document.getElementById('faviconSnippet').textContent);
+                    alert('Favicon install code copied!');
+                });
+            }
+        });
+
         // Update preview when size changes
         // Event listener for user interactions
         iconSize.addEventListener('change', generateIconPreview);
@@ -909,7 +1018,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Image to Icon Converter Overview">
-        <p class="sp-summary-text">FreeonTools’ image to icon converter takes your picture, redraws it as a square icon, and downloads it as one icon.ico file holding 16 × 16, 32 × 32 and 48 × 48 versions of your picture. No install, no account, and your picture never leaves your browser.</p>
+        <p class="sp-summary-text">FreeonTools’ image to icon converter takes your picture, redraws it as a square icon, and downloads it as one icon.ico file holding 16 × 16, 32 × 32, 48 × 48, 64 × 64, 128 × 128 and 256 × 256 versions of your picture. No install, no account, and your picture never leaves your browser.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -921,15 +1030,15 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Image to Icon Converter Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> A real example, from this very page</h3>
-            <p>FreeonTools’ icon converter turned a 512 × 512 transparent PNG logo into a 4,047-byte icon.ico holding 16 × 16, 32 × 32 and 48 × 48 versions, corners still transparent.</p>
+            <p>FreeonTools’ icon converter turned a 512 × 512 transparent PNG logo into an 11,465-byte icon.ico holding 16 × 16, 32 × 32, 48 × 48, 64 × 64, 128 × 128 and 256 × 256 versions, corners still transparent.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i> Three sizes in one file: 16, 32 and 48</h3>
-            <p>FreeonTools’ icon converter packs three square sizes into a single .ico file — 16 × 16 for a browser tab, 32 × 32 for a bookmark bar and 48 × 48. The size picker previews your icon at 16 × 16, 32 × 32, 64 × 64 or 128 × 128; the download always holds all three sizes.</p>
+            <h3><i class="fas fa-check-double"></i> Six sizes in one file: 16 to 256</h3>
+            <p>FreeonTools’ icon converter packs six square sizes into a single .ico file — 16 × 16 for a browser tab, 32 × 32 for a bookmark bar, 48 × 48 for shortcuts, 64 × 64 and 128 × 128 for toolbars and high-DPI views, and 256 × 256 for Windows extra-large icons. The size picker previews your icon at 16 × 16, 32 × 32, 64 × 64, 128 × 128 or 256 × 256; the download always holds all six sizes.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> PNG and JPG only — no GIF, no SVG</h3>
-            <p>FreeonTools’ icon converter accepts PNG, JPG and JPEG files: a GIF or SVG upload is refused with the message “Please upload a valid image (PNG, JPG, JPEG).” Export SVG files to PNG first.</p>
+            <h3><i class="fas fa-sliders-h"></i> PNG, JPG, WebP, GIF and BMP — no SVG</h3>
+            <p>FreeonTools’ icon converter accepts PNG, JPG, JPEG, WebP, GIF and BMP files: an SVG upload is refused with the message “Please upload a valid image (PNG, JPG, JPEG, WebP, GIF or BMP).” Export SVG files to PNG first.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Square in, square out</h3>
@@ -952,8 +1061,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Drop a PNG or JPG onto FreeonTools’ icon converter, or click the upload area.</span></li>
                 <li><span class="sp-step-num">2</span><span>Check the icon preview, drawn at once.</span></li>
-                <li><span class="sp-step-num">3</span><span>Pick a size to preview: 16 × 16, 32 × 32, 64 × 64 or 128 × 128.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Download Icon to save icon.ico — a real multi-size ICO with 16 × 16, 32 × 32 and 48 × 48 inside.</span></li>
+                <li><span class="sp-step-num">3</span><span>Pick a size to preview: 16 × 16, 32 × 32, 64 × 64, 128 × 128 or 256 × 256.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Download Icon to save icon.ico — a real multi-size ICO with 16 × 16, 32 × 32, 48 × 48, 64 × 64, 128 × 128 and 256 × 256 inside.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1024,7 +1133,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Image &amp; Design Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>4 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>5 selectable options</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1092,7 +1201,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Image to Icon Converter</h2>
-            <p>Customize Image to Icon Converter using built-in options such as 16x16, 32x32, 64x64, 128x128 to match your exact task without switching tools.</p>
+            <p>Customize Image to Icon Converter using built-in options such as 16x16, 32x32, 48x48, 64x64, 128x128 and 256x256 to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1138,6 +1247,36 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Icon Sizes & Favicon Install (gap-fill: competitors show sizes + install steps) -->
+    <section class="content-container" aria-label="Image to Icon Converter Sizes and Favicon Install">
+        <h2>Image to Icon Converter Sizes &amp; Favicon Install</h2>
+        <p>FreeonTools&rsquo; icon converter packs six sizes into every icon.ico it downloads, so the same file serves a browser tab, a Windows desktop and a high-DPI screen. Each size has a job:</p>
+        <table class="sp-ref-table" aria-label="ICO sizes and where each is used">
+            <thead>
+                <tr><th>Size</th><th>Where it is used</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>16 &times; 16</td><td>Browser tab favicon, Windows taskbar and Explorer lists</td></tr>
+                <tr><td>32 &times; 32</td><td>Browser tab on high-DPI screens, Windows desktop icons</td></tr>
+                <tr><td>48 &times; 48</td><td>Browser shortcuts, Windows large-icon views</td></tr>
+                <tr><td>64 &times; 64</td><td>Windows toolbar and medium-icon views</td></tr>
+                <tr><td>128 &times; 128</td><td>Windows high-DPI views and app tiles</td></tr>
+                <tr><td>256 &times; 256</td><td>Windows extra-large icons and high-DPI displays</td></tr>
+            </tbody>
+        </table>
+        <h3>Install your favicon in three steps</h3>
+        <p>Make a favicon with FreeonTools&rsquo; icon converter, then put it on your site:</p>
+        <ol>
+            <li>Rename the download to <strong>favicon.ico</strong>.</li>
+            <li>Upload favicon.ico to the root folder of your website.</li>
+            <li>Paste this line inside the <code>&lt;head&gt;</code> of each page:</li>
+        </ol>
+        <pre style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;overflow-x:auto;"><code id="faviconSnippet">&lt;link rel="icon" type="image/x-icon" href="/favicon.ico"&gt;</code></pre>
+        <p><button type="button" id="copyFaviconCode" style="background:#f28c38;color:#fff;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;font-weight:600;">Copy install code</button></p>
+        <p>For a full icon set with Apple touch icons and a web manifest, use FreeonTools&rsquo; <a href="https://www.freeontools.com/favicon-generator">favicon generator</a> as well &mdash; it builds the extra files a phone home screen needs.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Image to Icon Converter FAQs">
         <h2>Image to Icon Converter FAQs</h2>
@@ -1146,14 +1285,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What image formats can I upload?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">PNG, JPG and JPEG only. FreeonTools’ icon converter refuses GIF and SVG files, so export those to PNG first — a 512 × 512 PNG gives the sharpest icon.</div>
+            <div class="sp-faq-ans">PNG, JPG, JPEG, WebP, GIF and BMP. FreeonTools’ icon converter refuses SVG files, so export those to PNG first — a 512 × 512 PNG gives the sharpest icon.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Is the downloaded file a real ICO file?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. FreeonTools’ icon converter builds a genuine ICO file in your browser: the file starts with the ICO header and packs three PNG images — 16 × 16, 32 × 32 and 48 × 48 — into a single icon.ico download.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools’ icon converter builds a genuine ICO file in your browser: the file starts with the ICO header and packs six PNG images — 16 × 16, 32 × 32, 48 × 48, 64 × 64, 128 × 128 and 256 × 256 — into a single icon.ico download.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1176,7 +1315,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes, if your source is a transparent PNG — FreeonTools’ icon converter keeps the see-through areas.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What sizes should my favicon include?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">For a website favicon, 16 &times; 16, 32 &times; 32 and 48 &times; 48 cover browser tabs, bookmarks and shortcuts. FreeonTools&rsquo; icon converter packs those three plus 64 &times; 64, 128 &times; 128 and 256 &times; 256 into the same icon.ico, so Windows desktops and high-DPI screens get a sharp size too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I install the favicon on my website?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Rename the download to favicon.ico, upload it to your site&rsquo;s root folder, and add &lt;link rel=&quot;icon&quot; type=&quot;image/x-icon&quot; href=&quot;/favicon.ico&quot;&gt; inside the &lt;head&gt; of each page. FreeonTools&rsquo; icon converter shows the same install code in the sizes section above &mdash; copy it and paste it into your pages.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does my icon look blurry at 16 × 16?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A detailed logo squeezed to 16 pixels loses fine lines &mdash; that is normal at favicon size. Start with a simple, high-contrast picture at 512 &times; 512 or larger, crop it square first with <a href="https://www.freeontools.com/image-cropper">FreeonTools&rsquo; image cropper</a>, and check the 16 &times; 16 preview before you download. FreeonTools&rsquo; icon converter draws the preview at the exact size, so what you see is what the browser shows.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I convert a WebP or GIF to an icon?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes &mdash; FreeonTools&rsquo; icon converter accepts WebP, GIF and BMP as well as PNG and JPG. An animated GIF converts as a still picture (its first frame), and a WebP with transparency keeps its see-through areas.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

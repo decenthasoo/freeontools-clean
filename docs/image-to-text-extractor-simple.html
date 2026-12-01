@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image to text extractor. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online image to text extractor. Fast, accurate, browser-based OCR with no signup. Copy the text or download it as a .txt file." name="description"/>
 <meta content="image to text extractor, image to text extractor online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Image to Text Extractor — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image to text extractor. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online image to text extractor. Fast, accurate, browser-based OCR with no signup. Copy the text or download it as a .txt file." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/image-to-text-extractor-simple" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Image to Text Extractor — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image to text extractor. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online image to text extractor. Fast, accurate, browser-based OCR with no signup. Copy the text or download it as a .txt file." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -69,6 +69,88 @@
 }
 </script>
 
+
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What types of image files can I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most common ones like JPG, PNG, and JPEG are good to go."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will this extract handwriting too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If it’s super neat handwriting, maybe. But mostly it’s tuned for printed or digital text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a size limit on the images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, images must be 5 MB or smaller. Smaller files also load faster — if your image is larger, shrink it first with FreeonTools' image compressor and try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I extract text from memes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Totally. Whether it’s a meme, a screenshot of a tweet, or anything with readable words—it works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the tool free forever?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yep. No fees, no sign-ups. Just click and extract."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the extracted text as a file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After Image to Text Extractor reads your image, press Download .txt to save the text as an extracted-text.txt file. Copy Text puts the same text on your clipboard instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is Image to Text Extractor, and does it show a confidence score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clean printed text at a good resolution usually reads back very accurately, and Image to Text Extractor shows a confidence score with every result so you can judge the reading. If the score is low, try a sharper, higher-contrast image, or crop the image first with FreeonTools' image cropper so only the text is read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I paste a screenshot instead of uploading a file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Copy any screenshot or image to your clipboard, then press Ctrl+V (or Cmd+V on a Mac) anywhere on the page and Image to Text Extractor loads it straight into the upload area. Drag and drop and the file picker work too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I do with the text after Image to Text Extractor reads it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copy it into a document, download it as a .txt file, or paste it into FreeonTools' word counter to count its words and characters. The text is editable, so fix any misread character before you use it."
+      }
+    }
+  ]
+}
+</script>
 
 <script src="/js/vendor/tesseract.min.js">
 </script>
@@ -281,6 +363,14 @@ margin-right: auto;
             margin-top: 10px;
             display: none;
         }
+
+        .result-stats {
+            color: #555;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+        .ft-note { color: #64748b; font-size: 13px; margin: 4px 0 16px; }
 
         @keyframes fadeIn {
             from { opacity: 0; }
@@ -733,12 +823,13 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="container">
 <div class="upload-area" id="upload-area">
 <p>
-     Drag &amp; Drop your image here or click to upload (Max 1 MB, high-resolution, high-contrast images work best)
+     Drag &amp; Drop your image here, click to upload, or paste a screenshot with Ctrl+V (Max 5 MB, high-resolution, high-contrast images work best)
     </p>
 <input accept="image/*" hidden="" id="image-input" type="file"/>
 <img alt="Uploaded image preview" id="preview"/>
 </div>
 <textarea id="extracted-text" placeholder="Extracted text will appear here..." readonly=""></textarea>
+<div class="result-stats" id="result-stats"></div>
 <div class="loader" id="loader">
 </div>
 <div class="status" id="status">
@@ -750,6 +841,9 @@ gtag('config', 'G-0JHCW4E0ET');
    </button>
 <button class="btn" disabled="" id="copy-btn">
     Copy Text
+   </button>
+<button class="btn" disabled="" id="download-btn">
+    Download .txt
    </button>
 <button class="btn" id="clear-btn">
     Clear
@@ -770,6 +864,8 @@ gtag('config', 'G-0JHCW4E0ET');
         const extractBtn = document.getElementById('extract-btn');
         // DOM element manipulation
         const copyBtn = document.getElementById('copy-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const resultStats = document.getElementById('result-stats');
         // DOM element manipulation
         const clearBtn = document.getElementById('clear-btn');
         // DOM element manipulation
@@ -806,6 +902,17 @@ gtag('config', 'G-0JHCW4E0ET');
             handleFile(file);
         });
 
+        // Paste from clipboard (Ctrl+V) — screenshot or copied image
+        document.addEventListener('paste', (e) => {
+            const items = (e.clipboardData || window.clipboardData).items;
+            for (const item of items) {
+                if (item.type.startsWith('image/')) {
+                    handleFile(item.getAsFile());
+                    break;
+                }
+            }
+        });
+
         // Function: handleFile
         function handleFile(file) {
             if (!file || !file.type.startsWith('image/')) {
@@ -813,9 +920,9 @@ gtag('config', 'G-0JHCW4E0ET');
                 resetPreview();
                 return;
             }
-            // Check file size (1 MB = 1,048,576 bytes)
-            if (file.size > 1048576) {
-                showError('Image size exceeds 1 MB. Please compress the image (e.g., use an online tool like TinyPNG) and try again.');
+            // Check file size (5 MB = 5,242,880 bytes)
+            if (file.size > 5242880) {
+                showError('Image size exceeds 5 MB. Please compress the image (e.g., use an online tool like TinyPNG) and try again.');
                 resetPreview();
                 return;
             }
@@ -996,14 +1103,18 @@ gtag('config', 'G-0JHCW4E0ET');
                 const result = await extractWithTesseract(preview.src);
 
                 if (!result || !result.text) {
-                    throw new Error('No text detected. Ensure the image (max 1 MB) contains clear, printed text.');
+                    throw new Error('No text detected. Ensure the image (max 5 MB) contains clear, printed text.');
                 }
 
                 extractedText.value = result.text;
                 copyBtn.disabled = !result.text;
+                downloadBtn.disabled = !result.text;
+                const words = result.text.split(/\s+/).filter(Boolean).length;
+                resultStats.textContent = `Confidence: ${Math.round(result.confidence * 100)}% \u00b7 ${words} words \u00b7 ${result.text.length} characters`;
+                resultStats.style.display = 'block';
                 console.timeEnd('Total Extraction');
             } catch (err) {
-                showError(`Text extraction failed: ${err.message}. Use a high-resolution (300-2000 pixels), high-contrast image with clear, printed text (max 1 MB).`);
+                showError(`Text extraction failed: ${err.message}. Use a high-resolution (300-2000 pixels), high-contrast image with clear, printed text (max 5 MB).`);
                 console.error('Extraction error:', err);
             } finally {
                 setStatus('');
@@ -1020,6 +1131,16 @@ gtag('config', 'G-0JHCW4E0ET');
             alert('Text copied to clipboard!');
         });
 
+        // Download Text
+        downloadBtn.addEventListener('click', () => {
+            const blob = new Blob([extractedText.value], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'extracted-text.txt';
+            link.click();
+            URL.revokeObjectURL(link.href);
+        });
+
         // Clear
         // Event listener for user interactions
         clearBtn.addEventListener('click', () => {
@@ -1028,6 +1149,9 @@ gtag('config', 'G-0JHCW4E0ET');
             imageInput.value = '';
             extractBtn.disabled = true;
             copyBtn.disabled = true;
+            downloadBtn.disabled = true;
+            resultStats.style.display = 'none';
+            resultStats.textContent = '';
             error.style.display = 'none';
         });
 
@@ -1068,7 +1192,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Image to Text Extractor (Simple) Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> One-Click Copy &amp; Share</h3>
-            <p>This little tool grabs the text hiding inside an image and pulls it out so you can copy, paste, edit, or do whatever you need with it. No typing things out manually.</p>
+            <p>This little tool grabs the text hiding inside an image and pulls it out so you can copy, paste, edit, or download it as a .txt file. No typing things out manually. Image to Text Extractor also shows a confidence score with every result, so you can see how sure the reading is.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Got a picture with words</h3>
@@ -1172,6 +1296,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Max File Size</td><td>5 MB</td></tr>
+                    <tr><td>Output</td><td>Editable text &mdash; copy or download as .txt</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1239,7 +1365,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Image to Text Extractor (Simple)</h2>
-            <p>Use Image to Text Extractor (Simple) with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
+            <p>Use Image to Text Extractor (Simple) with a clean, focused workspace built to turn your inputs into clear results in seconds. Once the text is out, paste it into FreeonTools' <a href="https://www.freeontools.com/word-counter">word counter</a> to count its words and characters.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1307,7 +1433,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is there a size limit on the images?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, images must be 1 MB or smaller. Smaller files also load faster — if your image is larger, compress it a little (for example with TinyPNG) and try again.</div>
+            <div class="sp-faq-ans">Yes, images must be 5 MB or smaller. Smaller files also load faster — if your image is larger, shrink it first with FreeonTools' <a href="https://www.freeontools.com/image-compressor-simple">image compressor</a> and try again.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1323,7 +1449,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yep. No fees, no sign-ups. Just click and extract.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the extracted text as a file?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. After Image to Text Extractor reads your image, press Download .txt to save the text as an extracted-text.txt file. Copy Text puts the same text on your clipboard instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How accurate is Image to Text Extractor, and does it show a confidence score?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Clean printed text at a good resolution usually reads back very accurately, and Image to Text Extractor shows a confidence score with every result so you can judge the reading. If the score is low, try a sharper, higher-contrast image, or crop the image first with FreeonTools' <a href="https://www.freeontools.com/image-cropper">image cropper</a> so only the text is read.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I paste a screenshot instead of uploading a file?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Copy any screenshot or image to your clipboard, then press Ctrl+V (or Cmd+V on a Mac) anywhere on the page and Image to Text Extractor loads it straight into the upload area. Drag and drop and the file picker work too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What can I do with the text after Image to Text Extractor reads it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Copy it into a document, download it as a .txt file, or paste it into FreeonTools' <a href="https://www.freeontools.com/word-counter">word counter</a> to count its words and characters. The text is editable, so fix any misread character before you use it.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Sources: the download, confidence-score, word-count and paste features follow the leading image-to-text tools; the OCR runs entirely in your browser with Tesseract.js.</p>
+    <p class="ft-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

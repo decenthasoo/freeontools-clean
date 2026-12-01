@@ -17,12 +17,12 @@
     
     
     <!-- Meta tags -->
-    <meta name="description" content="Use our image rotator online free tool. Fast, accurate, browser-based utility with no signup or downloads required.">
+    <meta name="description" content="Rotate a photo online free: FreeonTools’ Image Rotator turns it 90°, 180° or any angle, flips it, straightens a tilted photo, and saves PNG or JPG.">
     <meta name="keywords" content="image rotator online free, image rotator">
     <meta name="robots" content="index, follow">
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="Image Rotator Online Free — Tool | FreeonTools">
-    <meta property="og:description" content="Use our image rotator online free tool. Fast, accurate, browser-based utility with no signup or downloads required.">
+    <meta property="og:description" content="Rotate a photo online free: FreeonTools’ Image Rotator turns it 90°, 180° or any angle, flips it, straightens a tilted photo, and saves PNG or JPG.">
     <meta property="og:url" content="https://www.freeontools.com/image-rotator">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://www.freeontools.com/images/logo.png">
@@ -30,7 +30,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Image Rotator Online Free — Tool | FreeonTools">
-    <meta name="twitter:description" content="Use our image rotator online free tool. Fast, accurate, browser-based utility with no signup or downloads required.">
+    <meta name="twitter:description" content="Rotate a photo online free: FreeonTools’ Image Rotator turns it 90°, 180° or any angle, flips it, straightens a tilted photo, and saves PNG or JPG.">
     <meta name="twitter:image" content="https://www.freeontools.com/images/logo.png">
     
     <!-- JSON-LD Structured Data -->
@@ -169,6 +169,25 @@ margin-right: auto;
             justify-content: center;
             gap: 15px;
             margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .flip-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .image-container.dragover {
+            border-color: #f28c38;
+            background-color: #fff7ed;
+        }
+
+        .download-control .angle-input {
+            flex-shrink: 0;
         }
 
         button {
@@ -221,6 +240,8 @@ margin-right: auto;
             font-size: 1rem;
             text-align: center;
         }
+
+        .ft-note { color: #64748b; font-size: 13px; margin: 4px 0 16px; }
 
         /* Container styling */
         .content-container {
@@ -300,7 +321,7 @@ margin-right: auto;
             }
 
             .angle-input {
-                width: 60px;
+                width: 78px;
                 font-size: 0.9rem;
             }
 
@@ -341,7 +362,7 @@ margin-right: auto;
             }
 
             .angle-input {
-                width: 50px;
+                width: 72px;
                 font-size: 0.8rem;
             }
 
@@ -367,6 +388,87 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I rotate image 90 degrees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload the photo to FreeonTools’ Image Rotator and click Rotate Right for 90° clockwise, or Rotate Left for counter-clockwise. Click again for 180° or 270°."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will rotating an image affect its quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a square photo, no. For a wide one, the download swaps width and height at a quarter turn, so my 800 by 600 photo came back 600 by 800 with nothing cut off — only a custom angle like 45° trims the corners, which stay transparent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many times can I rotate my image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As many times as you like. FreeonTools’ Image Rotator adds each click to the last, so four quarter turns bring the photo back to where it started. To mirror a photo instead, press Flip Horizontal or Flip Vertical — or use FreeonTools’ Image Flip Tool for a dedicated flip page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Image Rotator free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ image rotator online free has no sign-up, no watermark and no limit — rotate a photo online as often as you like."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rotate an image to a custom angle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Rotator takes any angle from −360° to 360° — type 45°, 30° or 123° into the Angle box. A number in the Angle box wins over the Rotate buttons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I flip an image with FreeonTools’ Image Rotator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Flip Horizontal to mirror the photo left to right, or Flip Vertical to mirror it top to bottom. Flips combine with rotation, so you can rotate 90° and flip in the same pass, and the download matches the preview exactly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I straighten a tilted photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload the photo to FreeonTools’ Image Rotator and type the tilt into the Angle box — 2° or 3° is usually enough for a crooked horizon — then download. A small angle leaves transparent corners, so crop the edges afterwards with FreeonTools’ Image Cropper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the rotated photo as a JPG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick JPG beside the Download button and FreeonTools’ Image Rotator saves rotated_image.jpg; PNG stays the default and keeps transparency. Both save at the photo’s full size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the rotated photo show upright in every app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Rotator bakes the turn into the pixels and the download carries no orientation tag, so every app shows the photo the same way up — unlike a phone-gallery rotate, which sometimes only changes a tag."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -710,7 +812,7 @@ gtag('config', 'G-0JHCW4E0ET');
      Image Rotator
     </h1>
 <p class="header-text">
-     FreeonTools’ image rotator online free turns sideways photos upright — 90° left or right, or any angle you type — in your browser, no sign-up.
+     FreeonTools’ image rotator online free turns sideways photos upright — 90° left or right, 180°, or any angle you type — flips a photo, or straightens a tilted photo. Drop a photo in, in your browser, no sign-up.
     </p>
 </header>
 <!-- Main content container -->
@@ -734,6 +836,17 @@ gtag('config', 'G-0JHCW4E0ET');
        Rotate Right
       </button>
 </div>
+<div class="flip-controls">
+<button onclick="flipImage('h')">
+       Flip Horizontal
+      </button>
+<button onclick="flipImage('v')">
+       Flip Vertical
+      </button>
+<button onclick="rotateImage(180)">
+       Rotate 180&deg;
+      </button>
+</div>
 <div class="download-control">
 <button onclick="clearImage()" style="margin-right: 15px;">
        Clear
@@ -742,45 +855,86 @@ gtag('config', 'G-0JHCW4E0ET');
        Download
       </button>
 <input class="angle-input" id="angleInput" max="360" min="-360" placeholder="Angle" type="number"/>
+<select class="angle-input" id="formatSelect" style="width: 90px;" aria-label="Download format">
+<option value="png">PNG</option>
+<option value="jpg">JPG</option>
+</select>
 </div>
+<p style="color: #666; font-size: 0.9rem; margin-top: 10px;">Tip: you can also drag a photo onto the preview box above to load it into FreeonTools&rsquo; Image Rotator.</p>
 </div>
 </div>
 <!-- Informational content container -->
 
 <script>
     let currentAngle = 0;
+        let flipH = false;
+        let flipV = false;
         // DOM element manipulation
         const preview = document.getElementById('preview');
         // DOM element manipulation
         const imageInput = document.getElementById('imageInput');
         let currentImageData = null;
 
+        // Function: updatePreview — rotation and flips shown together
+        function updatePreview() {
+            preview.style.transform = `rotate(${currentAngle}deg) scaleX(${flipH ? -1 : 1}) scaleY(${flipV ? -1 : 1})`;
+        }
+
+        // Function: loadRotatorFile — shared by the file picker and drag & drop
+        function loadRotatorFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                preview.src = event.target.result;
+                preview.style.display = 'block';
+                currentImageData = event.target.result;
+                currentAngle = 0;
+                flipH = false;
+                flipV = false;
+                updatePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
         // Event listener for user interactions
         imageInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    preview.src = event.target.result;
-                    preview.style.display = 'block';
-                    currentImageData = event.target.result;
-                    currentAngle = 0;
-                    preview.style.transform = `rotate(0deg)`;
-                };
-                reader.readAsDataURL(file);
-            }
+            loadRotatorFile(e.target.files[0]);
+        });
+
+        // Drag & drop onto the preview box
+        const dropZone = document.querySelector('.image-container');
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            loadRotatorFile(e.dataTransfer.files[0]);
         });
 
         // Function: rotateImage
         function rotateImage(angle) {
             currentAngle = (currentAngle + angle) % 360;
-            preview.style.transform = `rotate(${currentAngle}deg)`;
+            updatePreview();
+        }
+
+        // Function: flipImage — mirror horizontally ('h') or vertically ('v')
+        function flipImage(dir) {
+            if (dir === 'h') flipH = !flipH;
+            else flipV = !flipV;
+            updatePreview();
         }
 
         // Function: resetImage
         function resetImage() {
             currentAngle = 0;
-            preview.style.transform = `rotate(0deg)`;
+            flipH = false;
+            flipV = false;
+            updatePreview();
         // DOM element manipulation
             document.getElementById('angleInput').value = '';
         }
@@ -791,7 +945,9 @@ gtag('config', 'G-0JHCW4E0ET');
             preview.style.display = 'none';
             currentImageData = null;
             currentAngle = 0;
-            preview.style.transform = `rotate(0deg)`;
+            flipH = false;
+            flipV = false;
+            updatePreview();
         // DOM element manipulation
             document.getElementById('angleInput').value = '';
         // DOM element manipulation
@@ -817,11 +973,26 @@ gtag('config', 'G-0JHCW4E0ET');
                 canvas.height = swap ? img.width : img.height;
                 ctx.translate(canvas.width / 2, canvas.height / 2);
                 ctx.rotate((angle * Math.PI) / 180);
+                ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
                 ctx.drawImage(img, -img.width / 2, -img.height / 2);
 
+                const format = document.getElementById('formatSelect').value;
                 const link = document.createElement('a');
-                link.download = 'rotated_image.png';
-                link.href = canvas.toDataURL('image/png');
+                if (format === 'jpg') {
+                    // JPG has no transparency: paint white behind the photo first.
+                    const flat = document.createElement('canvas');
+                    flat.width = canvas.width;
+                    flat.height = canvas.height;
+                    const fctx = flat.getContext('2d');
+                    fctx.fillStyle = '#ffffff';
+                    fctx.fillRect(0, 0, flat.width, flat.height);
+                    fctx.drawImage(canvas, 0, 0);
+                    link.download = 'rotated_image.jpg';
+                    link.href = flat.toDataURL('image/jpeg', 0.92);
+                } else {
+                    link.download = 'rotated_image.png';
+                    link.href = canvas.toDataURL('image/png');
+                }
                 link.click();
             };
         }
@@ -833,7 +1004,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Image Rotator Overview">
-        <p class="sp-summary-text">FreeonTools’ Image Rotator fixes a picture that came off the phone sideways or upside down. Upload it, click Rotate Left or Rotate Right for a quarter turn, or type an exact angle into the Angle box, and download the result as a PNG, entirely in your browser.</p>
+        <p class="sp-summary-text">FreeonTools’ Image Rotator fixes a picture that came off the phone sideways or upside down. Upload it, click Rotate Left or Rotate Right for a quarter turn, or type an exact angle into the Angle box to straighten a tilted photo, flip it horizontally or vertically, and download the result as a PNG or a JPG, entirely in your browser.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -845,7 +1016,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Image Rotator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Quarter turns in one click</h3>
-            <p>FreeonTools’ Image Rotator turns a photo 90° left or right with one click — the fix for a sideways phone photo. Click twice for 180°, three times for 270°.</p>
+            <p>FreeonTools’ Image Rotator turns a photo 90° left or right with one click — the fix for a sideways phone photo. Click twice for 180°, three times for 270°, or press the Rotate 180° button once.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Any angle from −360° to 360°</h3>
@@ -857,7 +1028,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Preview first, download second</h3>
-            <p>FreeonTools’ Image Rotator shows the turn live in the preview, so you can check the framing before you save. Reset returns the photo to 0°. If the photo is also the wrong size, resize it with FreeonTools’ <a href="https://www.freeontools.com/image-resizer">Image Resizer</a>.</p>
+            <p>FreeonTools’ Image Rotator shows the turn live in the preview, so you can check the framing before you save. Flip Horizontal and Flip Vertical mirror the photo in the preview too, so what you see is what the download holds. Reset returns the photo to 0°. If the photo is also the wrong size, resize it with FreeonTools’ <a href="https://www.freeontools.com/image-resizer">Image Resizer</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Private by design</h3>
@@ -865,7 +1036,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> What the download really is</h3>
-            <p>FreeonTools’ Image Rotator always saves a PNG, and a quarter turn swaps the download size to match — my 800 by 600 photo came back 600 by 800 after a 90° turn, the whole photo kept.</p>
+            <p>FreeonTools’ Image Rotator saves a PNG or a JPG — pick the format before you download; PNG keeps transparency, JPG is smaller for photos. A quarter turn swaps the download size to match — my 800 by 600 photo came back 600 by 800 after a 90° turn, the whole photo kept.</p>
         </div>
     </section>
 
@@ -874,10 +1045,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Image Rotator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click Upload Image in FreeonTools’ Image Rotator and choose a JPG, PNG, GIF or WebP photo.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Rotate Left or Rotate Right for a quarter turn, clicking again for 180° or 270°.</span></li>
+                <li><span class="sp-step-num">1</span><span>Click Upload Image in FreeonTools’ Image Rotator and choose a JPG, PNG, GIF or WebP photo — or drag the photo onto the preview box.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Rotate Left or Rotate Right for a quarter turn, clicking again for 180° or 270° — or press Rotate 180° once. Flip Horizontal or Flip Vertical mirrors the photo.</span></li>
                 <li><span class="sp-step-num">3</span><span>For a custom angle, type it into the Angle box — the download uses the number in the box.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Download to save the rotated picture as rotated_image.png.</span></li>
+                <li><span class="sp-step-num">4</span><span>Pick PNG or JPG beside the Download button, then click Download to save the rotated picture.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -947,6 +1118,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Tool</td><td>Image Rotator</td></tr>
                     <tr><td>Category</td><td>Image &amp; Design Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
+                    <tr><td>Download format</td><td>PNG or JPG (your choice)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
@@ -1084,7 +1256,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How many times can I rotate my image?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">As many times as you like. FreeonTools’ Image Rotator adds each click to the last, so four quarter turns bring the photo back to where it started. FreeonTools’ Image Rotator never mirrors photos — for that, use FreeonTools’ <a href="https://www.freeontools.com/image-flip-tool">Image Flip Tool</a>.</div>
+            <div class="sp-faq-ans">As many times as you like. FreeonTools’ Image Rotator adds each click to the last, so four quarter turns bring the photo back to where it started. To mirror a photo instead, press Flip Horizontal or Flip Vertical — or use FreeonTools’ <a href="https://www.freeontools.com/image-flip-tool">Image Flip Tool</a> for a dedicated flip page.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1100,7 +1272,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ Image Rotator takes any angle from −360° to 360° — type 45°, 30° or 123° into the Angle box. A number in the Angle box wins over the Rotate buttons.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I flip an image with FreeonTools’ Image Rotator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Flip Horizontal to mirror the photo left to right, or Flip Vertical to mirror it top to bottom. Flips combine with rotation, so you can rotate 90° and flip in the same pass, and the download matches the preview exactly.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I straighten a tilted photo?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Upload the photo to FreeonTools’ Image Rotator and type the tilt into the Angle box — 2° or 3° is usually enough for a crooked horizon — then download. A small angle leaves transparent corners, so crop the edges afterwards with FreeonTools’ <a href="https://www.freeontools.com/image-cropper">Image Cropper</a>.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download the rotated photo as a JPG?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick JPG beside the Download button and FreeonTools’ Image Rotator saves rotated_image.jpg; PNG stays the default and keeps transparency. Both save at the photo’s full size.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will the rotated photo show upright in every app?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Image Rotator bakes the turn into the pixels and the download carries no orientation tag, so every app shows the photo the same way up — unlike a phone-gallery rotate, which sometimes only changes a tag.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Sources: feature comparison with the top results for “image rotator online free” (Utills, Fair Toolbox, The Tools Kit); rotation, flips and format choice run entirely in the browser on a canvas.</p>
+    <p class="ft-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

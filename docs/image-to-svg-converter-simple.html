@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image to svg converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Turn a PNG or JPG into black outline SVG paths free in your browser — trace logos, sketches and line art, tune the detail, copy the code. No upload, no signup." name="description"/>
 <meta content="image to svg converter, image to svg converter online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Image to SVG Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image to svg converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Turn a PNG or JPG into black outline SVG paths free in your browser — trace logos, sketches and line art, tune the detail, copy the code. No upload, no signup." property="og:description">
 <meta content="https://www.freeontools.com/image-to-svg-converter-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Image to SVG Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image to svg converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Turn a PNG or JPG into black outline SVG paths free in your browser — trace logos, sketches and line art, tune the detail, copy the code. No upload, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -56,7 +56,87 @@
   }
 }
 </script>
-
+<!-- FAQPage Schema (matches the 9 visible FAQs exactly) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I convert multiple images at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — one image per run. Converting is quick, so upload and convert each picture in turn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the SVG conversion free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with no signup, no account and no hidden cost, and your picture never leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool work with any image format?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' image to svg converter accepts any image your browser can open — PNG, JPG and GIF among them. A non-image file is refused with the message 'Please upload a valid image file.'"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' image to svg converter keep the colours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every path is a black outline with no fill. I tested a red square on blue: 4 paths, no red anywhere — use a colour tracer to keep colours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my SVG bigger than my PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can happen: my 1,049-byte circle PNG became a 6,346-byte SVG, because outlines are stored as path data. Simple shapes stay small."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the SVG for web or graphic design?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for logos, icons and line art — the paths scale cleanly. For a photo, keep the original PNG, or make an icon with FreeonTools' favicon generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Trace detail slider do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It sets the edge-strength threshold FreeonTools’ image to svg converter uses — 40 keeps faint edges, 160 keeps only strong outlines, and 80 is the default. Change it and press Convert to SVG again, or change it after a result and FreeonTools’ image to svg converter re-traces at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I paste an image instead of uploading a file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — copy a picture and press Ctrl+V (Cmd+V on a Mac) anywhere on the page and FreeonTools’ image to svg converter loads it for tracing, the same as dropping a file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the SVG code in my website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Copy SVG Code and paste the markup straight into your HTML, or save the file and use it as an image: <img src=\"logo.svg\" alt=\"traced logo\">. FreeonTools’ image to svg converter draws black outlines only, so recolour the paths in Figma or Inkscape if your site needs a different colour."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Reset default styles */
@@ -695,6 +775,11 @@ gtag('config', 'G-0JHCW4E0ET');
      Convert to SVG
     </span>
 </button>
+<div class="svg-options" style="margin-top:14px;text-align:left;">
+<label for="detailRange" style="font-weight:600;">Trace detail: <span id="detailValue">80</span></label>
+<input aria-label="Trace detail" id="detailRange" max="160" min="40" step="10" style="width:100%;" type="range" value="80"/>
+<p style="font-size:0.9rem;color:#475569;margin:6px 0 0;">Lower keeps faint edges; higher keeps only strong outlines. Change it after a result and FreeonTools&rsquo; image to svg converter re-traces at once.</p>
+</div>
 <div id="result">
 <div id="svgOutput">
 </div>
@@ -703,6 +788,12 @@ gtag('config', 'G-0JHCW4E0ET');
       Download SVG
      </span>
 </button>
+<button class="btn" id="copySvgBtn" style="display: none;">
+<span>
+      Copy SVG Code
+     </span>
+</button>
+<textarea aria-label="SVG code" id="svgCode" readonly="" rows="6" style="display: none;width:100%;margin-top:12px;font-family:monospace;font-size:12px;"></textarea>
 <p id="error">
 </p>
 </div>
@@ -724,7 +815,16 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
         const downloadBtn = document.getElementById('downloadBtn');
         // DOM element manipulation
+        const copySvgBtn = document.getElementById('copySvgBtn');
+        // DOM element manipulation
+        const svgCode = document.getElementById('svgCode');
+        // DOM element manipulation
+        const detailRange = document.getElementById('detailRange');
+        // DOM element manipulation
+        const detailValue = document.getElementById('detailValue');
+        // DOM element manipulation
         const error = document.getElementById('error');
+        let lastSvg = '';
 
         // Event listener for user interactions
         uploadArea.addEventListener('click', () => imageInput.click());
@@ -754,6 +854,19 @@ gtag('config', 'G-0JHCW4E0ET');
             handleFile(file);
         });
 
+        // Paste an image straight from the clipboard (Ctrl+V)
+        // Event listener for user interactions
+        document.addEventListener('paste', (e) => {
+            const items = (e.clipboardData && e.clipboardData.items) || [];
+            for (const item of items) {
+                if (item.type && item.type.startsWith('image/')) {
+                    const f = item.getAsFile();
+                    if (f) { e.preventDefault(); handleFile(f); }
+                    break;
+                }
+            }
+        });
+
         // Function: handleFile
         function handleFile(file) {
             if (file && file.type.startsWith('image/')) {
@@ -770,8 +883,9 @@ gtag('config', 'G-0JHCW4E0ET');
             }
         }
 
-        // Event listener for user interactions
-        convertBtn.addEventListener('click', () => {
+        // Trace the loaded image into black outline SVG paths
+        // Function: runConversion
+        function runConversion() {
             if (!preview.src) return;
 
             convertBtn.disabled = true;
@@ -818,7 +932,8 @@ gtag('config', 'G-0JHCW4E0ET');
 
                     // Apply Gaussian blur and Canny edge detection
                     const blur = gaussianBlur(gray, width, height);
-                    const edges = cannyEdgeDetection(blur, width, height);
+                    const detailThreshold = parseInt(detailRange.value, 10) || 80;
+                    const edges = cannyEdgeDetection(blur, width, height, detailThreshold);
 
                     // Trace edges to create optimized paths
                     const paths = traceEdges(edges, width, height);
@@ -831,9 +946,13 @@ gtag('config', 'G-0JHCW4E0ET');
                     svg += '</svg>';
 
                     // Display SVG in preview
+                    lastSvg = svg;
                     svgOutput.innerHTML = svg;
                     svgOutput.style.display = 'block';
                     downloadBtn.style.display = 'inline-block';
+                    svgCode.value = svg;
+                    svgCode.style.display = 'block';
+                    copySvgBtn.style.display = 'inline-block';
                     error.style.display = 'none';
                     convertBtn.disabled = false;
                     convertBtn.classList.remove('converting');
@@ -855,6 +974,25 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
                 convertBtn.querySelector('span').textContent = 'Convert to SVG';
             };
+        }
+
+        // Event listener for user interactions
+        convertBtn.addEventListener('click', runConversion);
+
+        // Trace detail slider: re-trace at once when a result already exists
+        // Event listener for user interactions
+        detailRange.addEventListener('input', () => {
+            detailValue.textContent = detailRange.value;
+        });
+        detailRange.addEventListener('change', () => {
+            if (lastSvg && preview.src) runConversion();
+        });
+
+        // Event listener for user interactions
+        copySvgBtn.addEventListener('click', () => {
+            if (!lastSvg) return;
+            navigator.clipboard.writeText(lastSvg);
+            alert('SVG code copied!');
         });
 
         // Event listener for user interactions
@@ -875,6 +1013,9 @@ gtag('config', 'G-0JHCW4E0ET');
             error.style.display = 'block';
             svgOutput.style.display = 'none';
             downloadBtn.style.display = 'none';
+            copySvgBtn.style.display = 'none';
+            svgCode.style.display = 'none';
+            lastSvg = '';
             preview.style.display = 'none';
             convertBtn.disabled = true;
             convertBtn.classList.remove('converting');
@@ -912,7 +1053,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Canny edge detection
         // Function: cannyEdgeDetection
-        function cannyEdgeDetection(data, width, height) {
+        function cannyEdgeDetection(data, width, height, highThreshold = 80) {
             const edges = new Uint8ClampedArray(width * height);
             const gradient = new Float32Array(width * height);
             const direction = new Float32Array(width * height);
@@ -979,8 +1120,7 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             // Double thresholding
-            const highThreshold = 80;
-            const lowThreshold = 20;
+            const lowThreshold = Math.round(highThreshold / 4);
             for (let i = 0; i < edges.length; i++) {
                 if (edges[i] > highThreshold) {
                     edges[i] = 255;
@@ -1135,7 +1275,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Instant conversion</h3>
-            <p>Upload, press Convert to SVG, and the outline preview appears in seconds — my 200 by 200 PNG took under two seconds. Then press Download SVG.</p>
+            <p>Upload, press Convert to SVG, and the outline preview appears in seconds — my 200 by 200 PNG took under two seconds. Then press Download SVG or Copy SVG Code.</p>
         </div>
     </section>
 
@@ -1147,7 +1287,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">1</span><span>Drag your image onto the upload box — a PNG to SVG or JPG to SVG conversion starts the same way: one image at a time.</span></li>
                 <li><span class="sp-step-num">2</span><span>Press Convert to SVG. Pictures over 500 pixels shrink first — an 800 by 600 photo becomes 500 by 375 — then the edges are traced.</span></li>
                 <li><span class="sp-step-num">3</span><span>Check the outline preview. A photo becomes a line drawing, not a coloured copy.</span></li>
-                <li><span class="sp-step-num">4</span><span>Press Download SVG to save converted_image.svg, then open it in a browser or Figma.</span></li>
+                <li><span class="sp-step-num">4</span><span>Press Download SVG to save converted_image.svg, or Copy SVG Code to paste the markup, then open it in a browser or Figma.</span></li>
             
                 <li><span class="sp-step-num">5</span><span>Upload a new file to trace another.</span></li>
             </ol>
@@ -1334,6 +1474,38 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Settings & Best Inputs (gap-fill: competitors explain settings + what traces well) -->
+    <section class="content-container" aria-label="Image to SVG Converter Settings and Best Inputs">
+        <h2>Image to SVG Converter (Simple) Settings &amp; Best Inputs</h2>
+        <p>FreeonTools&rsquo; image to svg converter traces edges, not colours &mdash; it draws the outlines it finds and drops everything else. One control shapes the result:</p>
+        <table class="sp-ref-table" aria-label="Image to SVG Converter settings">
+            <thead>
+                <tr><th>Setting</th><th>What it does</th><th>Tip</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Trace detail (40&ndash;160, default 80)</td><td>The edge-strength threshold: lower keeps faint edges, higher keeps only strong outlines</td><td>Start at 80; drop to 50 for a faint pencil sketch, raise to 120 for a noisy scan</td></tr>
+                <tr><td>Max size 500 px</td><td>Pictures over 500 pixels shrink first</td><td>An 800 by 600 photo becomes 500 by 375 before tracing</td></tr>
+                <tr><td>Stroke 0.5</td><td>Every path is a thin black outline, no fill</td><td>Open the SVG in Figma or Inkscape to recolour or thicken the lines</td></tr>
+                <tr><td>Output</td><td>One SVG file with black outline paths only</td><td>Copy the code or download converted_image.svg</td></tr>
+            </tbody>
+        </table>
+        <h3>What traces well &mdash; and what does not</h3>
+        <table class="sp-ref-table" aria-label="Which pictures trace well into SVG">
+            <thead>
+                <tr><th>Input</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Logos and icons with flat colours</td><td>Clean outlines, small file</td></tr>
+                <tr><td>Sketches, signatures and line art</td><td>Best results &mdash; single-colour lines trace exactly</td></tr>
+                <tr><td>Cartoons and flat illustrations</td><td>Good, if the shapes have clear edges</td></tr>
+                <tr><td>Photos and busy pictures</td><td>A tangle of outlines, not a coloured copy &mdash; a photo becomes a line drawing</td></tr>
+                <tr><td>Low-contrast or blurry images</td><td>Faint edges may vanish; lower the detail setting to keep them, or sharpen the source first</td></tr>
+            </tbody>
+        </table>
+        <p>For the cleanest trace, crop tight to the subject first with FreeonTools&rsquo; <a href="https://www.freeontools.com/image-cropper">image cropper</a> &mdash; a busy background adds outlines you do not want. And remember the trace is outlines only: for solid colours, use a colour tracer instead.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Image to SVG Converter (Simple) FAQs">
         <h2>Image to SVG Converter (Simple) FAQs</h2>
@@ -1379,7 +1551,32 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes, for logos, icons and line art — the paths scale cleanly. For a photo, keep the original PNG, or make an icon with FreeonTools' <a href="https://www.freeontools.com/favicon-generator">favicon generator</a>.</div>
-        </div></section>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the Trace detail slider do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It sets the edge-strength threshold FreeonTools&rsquo; image to svg converter uses &mdash; 40 keeps faint edges, 160 keeps only strong outlines, and 80 is the default. Change it and press Convert to SVG again, or change it after a result and FreeonTools&rsquo; image to svg converter re-traces at once.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I paste an image instead of uploading a file?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes &mdash; copy a picture and press Ctrl+V (Cmd+V on a Mac) anywhere on the page and FreeonTools&rsquo; image to svg converter loads it for tracing, the same as dropping a file.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I use the SVG code in my website?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press Copy SVG Code and paste the markup straight into your HTML, or save the file and use it as an image: &lt;img src=&quot;logo.svg&quot; alt=&quot;traced logo&quot;&gt;. FreeonTools&rsquo; image to svg converter draws black outlines only, so recolour the paths in Figma or Inkscape if your site needs a different colour.</div>
+        </div>
+    </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

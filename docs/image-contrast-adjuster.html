@@ -15,17 +15,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image contrast adjuster. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Adjust image contrast online free: fix a washed-out photo with one slider, try a preset, compare with the original and download a PNG. No signup, no upload." name="description"/>
 <meta content="image contrast adjuster" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Image Contrast Adjuster — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image contrast adjuster. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Adjust image contrast online free: fix a washed-out photo with one slider, try a preset, compare with the original and download a PNG. No signup, no upload." property="og:description">
 <meta content="https://www.freeontools.com/image-contrast-adjuster" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Image Contrast Adjuster — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image contrast adjuster. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Adjust image contrast online free: fix a washed-out photo with one slider, try a preset, compare with the original and download a PNG. No signup, no upload." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,87 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I adjust the contrast for multiple images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Image Contrast Adjuster handles one image at a time, so adjust each photo separately — each run takes seconds, and the download keeps the original pixel size. Shrink the PNG afterwards with FreeonTools’ Image Compressor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I overdo the contrast?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shadows turn solid black and highlights turn solid white, and the detail inside them is gone. In FreeonTools’ test, a grey gradient running from 60 to 180 stretched to 26 to 204 at 150%, so small moves work best."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ Image Contrast Adjuster free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Contrast Adjuster is free with no signup and no watermark, and your photo never leaves your browser because the adjustment runs on a canvas on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What image formats are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Image Contrast Adjuster opens any image your browser can read, including JPG, PNG, and WebP, and always downloads the result as a PNG at the same pixel size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make sure I don’t adjust the contrast too much?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Move the slider in small steps and watch the darkest and lightest areas. To increase the contrast of a photo safely, stop at 110 to 130% — in FreeonTools’ test, 150% already pushed the gradient’s ends hard toward black and white."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between contrast and brightness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Brightness moves every tone in the same direction, so the whole photo gets lighter or darker. Contrast moves dark tones down and light tones up at the same time, so the gap between them grows. FreeonTools’ Image Contrast Adjuster only changes that gap — for a photo that is evenly too dark, use FreeonTools’ Image Brightness Adjuster instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What contrast setting fixes a washed-out photo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the Gentle Lift preset at 115% — most washed-out photos look right between 115% and 130%. If the photo is still pale, try the Punchy preset at 135%, then check the darkest and lightest areas before you download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does adjusting contrast reduce image quality or size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Image Contrast Adjuster keeps the original pixel size, and a flip of tones does not resample the photo, so nothing goes soft. The only loss is tonal: tones pushed past black or white lose the detail inside them, which is why small steps work best."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I adjust image contrast on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Image Contrast Adjuster runs in any modern mobile browser with no app to install — upload a photo, drag the contrast slider or tap a preset, and download the PNG."
+      }
+    }
+  ]
 }
 </script>
 
@@ -157,6 +238,53 @@
             display: flex;
             gap: 1rem;
             justify-content: center;
+        }
+
+        .preset-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .preset-group button {
+            background-color: #fff;
+            color: #f28c38;
+            border: 1px solid #f28c38;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+        }
+
+        .preset-group button:hover {
+            background-color: #fff7ed;
+        }
+
+        /* Gap-fill table: when contrast helps */
+        .sp-gap-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .sp-gap-table th,
+        .sp-gap-table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+            color: #555;
+        }
+
+        .sp-gap-table th {
+            background-color: #fff7ed;
+            color: #222;
+        }
+
+        @media (max-width: 480px) {
+            .sp-gap-table {
+                display: block;
+                overflow-x: auto;
+            }
         }
 
         button {
@@ -682,9 +810,26 @@ gtag('config', 'G-0JHCW4E0ET');
 </label>
 <input id="contrast" max="200" min="0" type="range" value="100"/>
 </div>
+<div class="preset-group" aria-label="Contrast presets">
+<button class="preset-btn" data-value="115" type="button">
+       Gentle Lift +15
+      </button>
+<button class="preset-btn" data-value="135" type="button">
+       Punchy +35
+      </button>
+<button class="preset-btn" data-value="80" type="button">
+       Soft Matte −20
+      </button>
+<button class="preset-btn" data-value="0" type="button">
+       Flat Grey 0
+      </button>
+</div>
 <div class="button-group">
 <button id="resetBtn">
        Reset
+      </button>
+<button disabled="" id="compareBtn">
+       Show Original
       </button>
 <button disabled="" id="downloadBtn">
        Download
@@ -707,7 +852,34 @@ gtag('config', 'G-0JHCW4E0ET');
         const resetBtn = document.getElementById('resetBtn');
         // DOM element manipulation
         const downloadBtn = document.getElementById('downloadBtn');
+        // DOM element manipulation
+        const compareBtn = document.getElementById('compareBtn');
         let originalImage = null;
+        let showingOriginal = false;
+
+        // One-click contrast presets (gap-fill: competitor preset idea)
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                contrastSlider.value = btn.dataset.value;
+                contrastValue.textContent = `${btn.dataset.value}%`;
+                showingOriginal = false;
+                compareBtn.textContent = 'Show Original';
+                applyContrast();
+            });
+        });
+
+        // Compare with the original (gap-fill: competitor compare idea)
+        compareBtn.addEventListener('click', () => {
+            if (!originalImage) return;
+            showingOriginal = !showingOriginal;
+            if (showingOriginal) {
+                preview.src = originalImage.src;
+                compareBtn.textContent = 'Show Adjusted';
+            } else {
+                compareBtn.textContent = 'Show Original';
+                applyContrast();
+            }
+        });
 
         // Event listener for user interactions
         imageInput.addEventListener('change', (e) => {
@@ -722,6 +894,9 @@ gtag('config', 'G-0JHCW4E0ET');
                         preview.style.display = 'block';
                         applyContrast();
                         downloadBtn.disabled = false;
+                        compareBtn.disabled = false;
+                        showingOriginal = false;
+                        compareBtn.textContent = 'Show Original';
                     };
                 };
                 reader.readAsDataURL(file);
@@ -732,6 +907,8 @@ gtag('config', 'G-0JHCW4E0ET');
         contrastSlider.addEventListener('input', () => {
             const value = contrastSlider.value;
             contrastValue.textContent = `${value}%`;
+            showingOriginal = false;
+            compareBtn.textContent = 'Show Original';
             applyContrast();
         });
 
@@ -752,6 +929,8 @@ gtag('config', 'G-0JHCW4E0ET');
         resetBtn.addEventListener('click', () => {
             contrastSlider.value = 100;
             contrastValue.textContent = '100%';
+            showingOriginal = false;
+            compareBtn.textContent = 'Show Original';
             applyContrast();
         });
 
@@ -800,7 +979,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Simple tool</h3>
-            <p>FreeonTools’ Image Contrast Adjuster needs no photo-editing skill: one slider, one Reset button, and one Download button are the whole workspace. To change brightness too, use <a href="https://www.freeontools.com/image-brightness-adjuster">FreeonTools’ Image Brightness Adjuster</a>.</p>
+            <p>FreeonTools’ Image Contrast Adjuster needs no photo-editing skill: one slider, four one-click presets, a compare button, and a Download button are the whole workspace. To change brightness too, use <a href="https://www.freeontools.com/image-brightness-adjuster">FreeonTools’ Image Brightness Adjuster</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Instant results</h3>
@@ -814,8 +993,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Image Contrast Adjuster</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Upload a JPG, PNG, or WebP image — FreeonTools’ Image Contrast Adjuster opens it at full size.</span></li>
-                <li><span class="sp-step-num">2</span><span>Drag the contrast slider right to increase contrast, or left to lower it below 100%.</span></li>
-                <li><span class="sp-step-num">3</span><span>Watch the preview change as you drag; 100% is the untouched original.</span></li>
+                <li><span class="sp-step-num">2</span><span>Drag the contrast slider right to increase contrast, or left to lower it below 100%. Or tap a preset: Gentle Lift for a washed-out photo, Punchy for a flat photo, Soft Matte for a harsh one.</span></li>
+                <li><span class="sp-step-num">3</span><span>Watch the preview change as you drag; 100% is the untouched original. Click Show Original at any time to compare the adjusted photo with the original.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Reset to return the slider to 100% and see the original again.</span></li>
                 <li><span class="sp-step-num">5</span><span>Click Download to save the adjusted image as a PNG.</span></li>
                 <li><span class="sp-step-num">6</span><span>Open the PNG and check the darkest and lightest areas before you share it.</span></li>
@@ -1003,6 +1182,21 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- When Contrast Helps (gap-fill: competitor guide-table idea) -->
+    <section class="content-container" aria-label="When Image Contrast Adjuster Helps">
+        <h2>When to Raise or Lower Contrast with Image Contrast Adjuster</h2>
+        <p>FreeonTools’ Image Contrast Adjuster suits different photos at different settings. Use these starting points, then move the slider in small steps and check the darkest and lightest areas before you download.</p>
+        <table class="sp-gap-table">
+            <tr><th>Your photo</th><th>Suggested setting</th><th>What to check</th></tr>
+            <tr><td>Washed-out photo, pale and flat</td><td>115% to 130%</td><td>Skies and skin tones gain definition without turning harsh.</td></tr>
+            <tr><td>Faded scan or old document photo</td><td>120% to 140%</td><td>Text and lines sharpen; stop before the paper turns grey.</td></tr>
+            <tr><td>Hazy or foggy outdoor photo</td><td>110% to 125%</td><td>Distant shapes separate from the haze.</td></tr>
+            <tr><td>Harsh photo, blacks already solid</td><td>80% to 95%</td><td>Shadow detail returns; the photo looks softer, not grey.</td></tr>
+            <tr><td>Photo that is evenly too dark</td><td>Leave at 100%</td><td>Contrast will not fix it — brighten it first with <a href="https://www.freeontools.com/image-brightness-adjuster">FreeonTools’ Image Brightness Adjuster</a>.</td></tr>
+        </table>
+        <p>FreeonTools’ Image Contrast Adjuster changes tones around the middle grey, so a photo that is flat because it is too dark needs brightness, not contrast. If the colour itself looks wrong, strip it first with <a href="https://www.freeontools.com/image-to-grayscale">FreeonTools’ Image to Grayscale</a> and judge the tones in black and white.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Image Contrast Adjuster FAQs">
         <h2>Image Contrast Adjuster FAQs</h2>
@@ -1041,7 +1235,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Move the slider in small steps and watch the darkest and lightest areas. To increase the contrast of a photo safely, stop at 110 to 130% — in FreeonTools’ test, 150% already pushed the gradient’s ends hard toward black and white.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between contrast and brightness?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Brightness moves every tone in the same direction, so the whole photo gets lighter or darker. Contrast moves dark tones down and light tones up at the same time, so the gap between them grows. FreeonTools’ Image Contrast Adjuster only changes that gap — for a photo that is evenly too dark, use FreeonTools’ Image Brightness Adjuster instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What contrast setting fixes a washed-out photo?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Start with the Gentle Lift preset at 115% — most washed-out photos look right between 115% and 130%. If the photo is still pale, try the Punchy preset at 135%, then check the darkest and lightest areas before you download.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does adjusting contrast reduce image quality or size?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ Image Contrast Adjuster keeps the original pixel size, and a flip of tones does not resample the photo, so nothing goes soft. The only loss is tonal: tones pushed past black or white lose the detail inside them, which is why small steps work best.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I adjust image contrast on my phone?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ Image Contrast Adjuster runs in any modern mobile browser with no app to install — upload a photo, drag the contrast slider or tap a preset, and download the PNG.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="sp-sources-note">Sources: feature comparison with the top results for “image contrast adjuster” (AllInOneTools, ImageToolkit, Media Manipulator); contrast runs entirely in the browser on a canvas.</p>
+    <p class="sp-sources-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

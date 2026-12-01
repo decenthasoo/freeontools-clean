@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online image to base64 converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Convert any image to Base64 free in your browser: turn a PNG, JPG or WebP into a data URI, CSS, HTML or Markdown snippet, with no upload and no signup." name="description"/>
 <meta content="image to base64 converter, base64 decode image, decode image base64 online, base64 convert to image, decode base64 image javascript, image to base64 converter online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Image to Base64 Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online image to base64 converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Convert any image to Base64 free in your browser: turn a PNG, JPG or WebP into a data URI, CSS, HTML or Markdown snippet, with no upload and no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/image-to-base64-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Image to Base64 Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online image to base64 converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Convert any image to Base64 free in your browser: turn a PNG, JPG or WebP into a data URI, CSS, HTML or Markdown snippet, with no upload and no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,87 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<!-- FAQPage Schema (matches the 9 visible FAQs exactly) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What types of images can FreeonTools’ Base64 converter encode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any image your browser can open — PNG, JPG, GIF, BMP, WebP and SVG. FreeonTools’ Base64 converter skips non-images, so a text file dropped by mistake gets no card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the Base64 string in my code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the data URI as the src of an img tag (<img src=\"data:image/png;base64,...\">) or as a CSS background-image url. FreeonTools’ Base64 converter copies both forms with one click."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Base64 converter sets no size limit of its own and reads whatever file you drop. Very large pictures still make very long strings, so shrink a big photo first with FreeonTools’ image compressor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does converting an image to Base64 change its quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — Base64 only rewrites the same bytes as text. To go the other way, FreeonTools’ Base64 encoder-decoder turns a string back into a picture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert an image to Base64 online without uploading it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools’ Base64 converter encodes in your browser, so the file never leaves your device and no account is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a data URI and raw Base64?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A data URI is the raw string with a header in front — data:image/png;base64, — that tells the browser it is a picture. Raw Base64 is the characters alone, with no header. Use the data URI for an img tag or CSS, and raw Base64 for a JSON field or API that adds its own file-type label. FreeonTools’ Base64 converter copies both forms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I turn a Base64 string back into an image file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the reverse direction — decode image Base64 online with FreeonTools’ Base64 encoder-decoder: paste the string there and download the picture it rebuilds. FreeonTools’ Base64 converter on this page only encodes pictures into strings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much bigger does Base64 make my image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About a third bigger: every 3 bytes become 4 characters, so a 30 KB picture becomes roughly a 40 KB string, plus a short data: header. FreeonTools’ Base64 converter shows the exact character count on each picture card, so you can see the cost before you paste it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert an image to Base64 with JavaScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — in JavaScript, read the file with FileReader.readAsDataURL and you get the same data URI FreeonTools’ Base64 converter copies. To decode a Base64 image string back in JavaScript, use atob() on the characters after the comma, then build a Blob from the bytes. No library is needed for either direction."
+      }
+    }
+  ]
 }
 </script>
 
@@ -115,12 +196,14 @@
             margin: 0 auto;
         }
 
-        .converter-container {
-            background: #fff;
-            border-radius: 15px;
-            padding: 2rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-margin-top: -40px !important;
+        section.converter-container.container {
+            background: transparent !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            margin-top: 0 !important;
+            max-width: none !important;
+            width: 100% !important;
         }
 
         .input-area {
@@ -734,6 +817,12 @@ gtag('config', 'G-0JHCW4E0ET');
 <button class="clear-btn" id="clearBtn" style="display: none;">
      Clear All
     </button>
+<button class="clear-btn" id="copyAllBtn" style="display: none;">
+     Copy All
+    </button>
+<button class="clear-btn" id="downloadAllBtn" style="display: none;">
+     Download All (.txt)
+    </button>
 </section>
 <!-- Informational content container -->
 
@@ -766,6 +855,9 @@ gtag('config', 'G-0JHCW4E0ET');
             const clearBtn = document.getElementById('clearBtn');
         // DOM element manipulation
             const codeModal = document.getElementById('codeModal');
+            const copyAllBtn = document.getElementById('copyAllBtn');
+            const downloadAllBtn = document.getElementById('downloadAllBtn');
+            const encodedFiles = [];
         // DOM element manipulation
             const modalCode = document.getElementById('modalCode');
         // DOM element manipulation
@@ -792,6 +884,23 @@ gtag('config', 'G-0JHCW4E0ET');
                 processFiles(e.dataTransfer.files);
             });
 
+            // Paste an image straight from the clipboard (Ctrl+V)
+        // Event listener for user interactions
+            document.addEventListener('paste', (e) => {
+                const items = (e.clipboardData && e.clipboardData.items) || [];
+                const files = [];
+                for (const item of items) {
+                    if (item.type && item.type.startsWith('image/')) {
+                        const f = item.getAsFile();
+                        if (f) files.push(f);
+                    }
+                }
+                if (files.length > 0) {
+                    e.preventDefault();
+                    processFiles(files);
+                }
+            });
+
             // Upload button triggers file input
         // Event listener for user interactions
             uploadBtn.addEventListener('click', (e) => {
@@ -816,10 +925,13 @@ gtag('config', 'G-0JHCW4E0ET');
                 if (files.length === 0) return;
                 loader.style.display = 'block';
                 clearBtn.style.display = 'block';
+                copyAllBtn.style.display = 'block';
+                downloadAllBtn.style.display = 'block';
                 Array.from(files).forEach(file => {
                     if (file.type.startsWith('image/')) {
                         const reader = new FileReader();
                         reader.onload = () => {
+                            encodedFiles.push({ name: file.name, dataUri: reader.result });
                             createImageCard(file, reader.result);
                             loader.style.display = 'none';
                         };
@@ -836,12 +948,18 @@ gtag('config', 'G-0JHCW4E0ET');
                 const fileSize = (file.size / 1024).toFixed(2); // Size in KB
                 const fileExt = file.name.split('.').pop().toLowerCase(); // Get file extension
 
+                const rawBase64 = base64String.split(',')[1] || '';
                 card.innerHTML = `
                     <img src="${base64String}" alt="${file.name}">
                     <p>File: ${file.name} (${fileSize} KB)</p>
+                    <p>Base64: ${base64String.length} characters (${(base64String.length / 1024).toFixed(1)} KB) &mdash; about 33% larger than the file</p>
                     <div class="button-group">
                         <button class="action-btn copy-base64">Copy Base64</button>
+                        <button class="action-btn copy-raw">Copy Raw Base64</button>
                         <button class="action-btn copy-css">Copy CSS</button>
+                        <button class="action-btn copy-html">Copy HTML</button>
+                        <button class="action-btn copy-markdown">Copy Markdown</button>
+                        <button class="action-btn copy-json">Copy JSON</button>
                         <button class="action-btn copy-image">Copy Image</button>
                         <button class="action-btn show-code">Show Code</button>
                         <button class="action-btn download-image">Download Image</button>
@@ -855,6 +973,33 @@ gtag('config', 'G-0JHCW4E0ET');
                 card.querySelector('.copy-base64').addEventListener('click', () => {
                     navigator.clipboard.writeText(base64String);
                     alert('Base64 string copied!');
+                });
+
+        // Event listener for user interactions
+                card.querySelector('.copy-raw').addEventListener('click', () => {
+                    navigator.clipboard.writeText(rawBase64);
+                    alert('Raw Base64 string copied (no data URI prefix)!');
+                });
+
+        // Event listener for user interactions
+                card.querySelector('.copy-html').addEventListener('click', () => {
+                    const htmlTag = `<img src="${base64String}" alt="${file.name}">`;
+                    navigator.clipboard.writeText(htmlTag);
+                    alert('HTML img tag copied!');
+                });
+
+        // Event listener for user interactions
+                card.querySelector('.copy-markdown').addEventListener('click', () => {
+                    const md = `![${file.name}](${base64String})`;
+                    navigator.clipboard.writeText(md);
+                    alert('Markdown image copied!');
+                });
+
+        // Event listener for user interactions
+                card.querySelector('.copy-json').addEventListener('click', () => {
+                    const jsonField = JSON.stringify({ name: file.name, data: base64String });
+                    navigator.clipboard.writeText(jsonField);
+                    alert('JSON field copied!');
                 });
 
         // Event listener for user interactions
@@ -922,7 +1067,32 @@ gtag('config', 'G-0JHCW4E0ET');
         // Event listener for user interactions
             clearBtn.addEventListener('click', () => {
                 imagesGrid.innerHTML = '';
+                encodedFiles.length = 0;
                 clearBtn.style.display = 'none';
+                copyAllBtn.style.display = 'none';
+                downloadAllBtn.style.display = 'none';
+            });
+
+        // Event listener for user interactions
+            copyAllBtn.addEventListener('click', () => {
+                if (encodedFiles.length === 0) return;
+                navigator.clipboard.writeText(encodedFiles.map(f => f.dataUri).join('\n'));
+                alert(encodedFiles.length + ' Base64 data URI(s) copied, one per line!');
+            });
+
+        // Event listener for user interactions
+            downloadAllBtn.addEventListener('click', () => {
+                if (encodedFiles.length === 0) return;
+                const text = encodedFiles.map(f => f.name + ': ' + f.dataUri).join('\n');
+                const blob = new Blob([text], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'base64-images.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
             });
         });
   </script>
@@ -1053,6 +1223,42 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Output Formats & MIME Reference (gap-fill: competitors offer format choice) -->
+    <section class="content-container" aria-label="Image to Base64 Converter Output Formats">
+        <h2>Image to Base64 Converter Output Formats</h2>
+        <p>FreeonTools&rsquo; Base64 converter copies the same picture in six ready-to-paste forms, so the image to data URI you need is one click away instead of a manual rewrite. Pick the form that matches where the picture is going:</p>
+        <table class="sp-ref-table" aria-label="Image to Base64 Converter output formats">
+            <thead>
+                <tr><th>Output format</th><th>What FreeonTools&rsquo; Base64 converter copies</th><th>Paste it into</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Data URI</td><td>data:image/png;base64,iVBORw0KGgo&hellip;</td><td>An img src, a CSS url(), a JavaScript string</td></tr>
+                <tr><td>Raw Base64</td><td>iVBORw0KGgo&hellip; (no data: prefix)</td><td>A JSON field, an API payload, a database column</td></tr>
+                <tr><td>CSS background</td><td>background-image: url(&lsquo;data:&hellip;&rsquo;);</td><td>A rule in your stylesheet</td></tr>
+                <tr><td>HTML img tag</td><td>&lt;img src=&quot;data:&hellip;&quot; alt=&quot;logo.png&quot;&gt;</td><td>Any HTML page, with the file name as alt text</td></tr>
+                <tr><td>Markdown image</td><td>![logo.png](data:&hellip;)</td><td>A README or notes app that renders Markdown</td></tr>
+                <tr><td>JSON field</td><td>{"name": "logo.png", "data": "data:&hellip;"}</td><td>An API request or config file that takes a named image field</td></tr>
+            </tbody>
+        </table>
+        <h3>What the start of the string tells you</h3>
+        <p>Every picture FreeonTools&rsquo; Base64 converter encodes starts with a signature that names its format, so you can tell a PNG from a JPG without opening the file:</p>
+        <table class="sp-ref-table" aria-label="Image formats and their Base64 signatures">
+            <thead>
+                <tr><th>Format</th><th>MIME type</th><th>Base64 starts with</th><th>Transparency</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>PNG</td><td>image/png</td><td>iVBORw0KGgo</td><td>Yes</td></tr>
+                <tr><td>JPG / JPEG</td><td>image/jpeg</td><td>/9j/</td><td>No</td></tr>
+                <tr><td>GIF</td><td>image/gif</td><td>R0lGOD</td><td>Yes (one colour)</td></tr>
+                <tr><td>WebP</td><td>image/webp</td><td>UklGR</td><td>Yes</td></tr>
+                <tr><td>SVG</td><td>image/svg+xml</td><td>PHN2Zy</td><td>Yes</td></tr>
+                <tr><td>BMP</td><td>image/bmp</td><td>Qk</td><td>No</td></tr>
+                <tr><td>ICO</td><td>image/x-icon</td><td>AAABAA</td><td>Yes</td></tr>
+            </tbody>
+        </table>
+        <p>To go the other way — a Base64 string back into a picture file — use <a href="https://www.freeontools.com/base64-encoder-decoder">FreeonTools&rsquo; Base64 encoder-decoder</a>. Base64 is an encoding, not encryption: anyone who receives the string can decode the original picture, so never encode a private screenshot you would not share as a file.</p>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Image to Base64 Converter Workflow">
@@ -1199,8 +1405,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — FreeonTools’ Base64 converter encodes in your browser, so the file never leaves your device and no account is needed.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between a data URI and raw Base64?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A data URI is the raw string with a header in front — data:image/png;base64, — that tells the browser it is a picture. Raw Base64 is the characters alone, with no header. Use the data URI for an img tag or CSS, and raw Base64 for a JSON field or API that adds its own file-type label. FreeonTools’ Base64 converter copies both forms.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I turn a Base64 string back into an image file?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">That is the reverse direction — decode image Base64 online with FreeonTools’ Base64 encoder-decoder: paste the string there and download the picture it rebuilds. FreeonTools’ Base64 converter on this page only encodes pictures into strings.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much bigger does Base64 make my image?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">About a third bigger: every 3 bytes become 4 characters, so a 30 KB picture becomes roughly a 40 KB string, plus a short data: header. FreeonTools’ Base64 converter shows the exact character count on each picture card, so you can see the cost before you paste it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I convert an image to Base64 with JavaScript?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — in JavaScript, read the file with FileReader.readAsDataURL and you get the same data URI FreeonTools’ Base64 converter copies. To decode a Base64 image string back in JavaScript, use atob() on the characters after the comma, then build a Blob from the bytes. No library is needed for either direction.</div>
+        </div>
     </section>
 
+
+    <!-- Sources & Last Updated -->
+    <p class="ft-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
