@@ -910,6 +910,11 @@ gtag('config', 'G-0JHCW4E0ET');
 </main>
 <script>
    let currentLayout = '2x2';
+        // Every uploaded photo, in order. The grid only ever shows the first
+        // N of these (N = cells in the current layout); keeping them here means
+        // a layout switch never loses a photo, even when the new layout has
+        // fewer cells than photos.
+        let uploadedPhotos = [];
         // DOM element manipulation
         const collageArea = document.getElementById('collage-area');
         // DOM element manipulation
@@ -959,6 +964,11 @@ gtag('config', 'G-0JHCW4E0ET');
                 cell.classList.add('grid-cell');
                 collageArea.appendChild(cell);
             }
+            // Put the uploaded photos back into the new grid, in order.
+            // A smaller layout only shows the first N; the rest stay in the
+            // array and come back when the layout grows again.
+            const cells = collageArea.querySelectorAll('.grid-cell');
+            uploadedPhotos.forEach((url, i) => { if (cells[i]) cells[i].style.backgroundImage = `url(${url})`; });
             applyCollageStyle();
         }
 
@@ -1001,6 +1011,9 @@ gtag('config', 'G-0JHCW4E0ET');
                 [photos[i], photos[j]] = [photos[j], photos[i]];
             }
             cells.forEach((cell, i) => { cell.style.backgroundImage = photos[i]; });
+            // Keep the array in the same order, so a later layout switch
+            // does not undo the shuffle.
+            uploadedPhotos = photos.filter((bg) => bg && bg !== 'none').map((bg) => bg.slice(4, -1).replace(/"/g, ''));
         });
 
         // Trigger file upload
@@ -1031,10 +1044,13 @@ gtag('config', 'G-0JHCW4E0ET');
                 nextCell++;
                 const reader = new FileReader();
                 reader.onload = (e) => {
+                    uploadedPhotos.push(e.target.result);
                     gridCells[cellIndex].style.backgroundImage = `url(${e.target.result})`;
                 };
                 reader.readAsDataURL(file);
             }
+            // Clear the input so re-selecting the same files fires a change event.
+            imageUpload.value = '';
         });
 
         // Download collage
@@ -1120,6 +1136,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // Reset collage
         // Event listener for user interactions
         resetBtn.addEventListener('click', () => {
+            uploadedPhotos = [];
             updateCollageArea();
             imageUpload.value = '';
         });
@@ -1444,6 +1461,7 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: feature comparison with the top results for “image collage maker online free” (Pixlr, imageonline.io, thetoolapp.com); collages are built entirely in the browser on a canvas.</p>
     <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->

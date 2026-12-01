@@ -277,7 +277,9 @@ text-align: left;
                 padding-right: 15px; /* Mobile right padding */
             }
         }
-    </style>
+    
+        input[type="range"] { accent-color: #f28c38; }
+</style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -659,11 +661,11 @@ gtag('config', 'G-0JHCW4E0ET');
        Border Color
       </label>
 <div class="color-picker-wrapper">
-<input id="borderColor" type="color" value="#000000"/>
+<input id="borderColor" type="color" value="#f28c38"/>
 <i class="fas fa-paintbrush">
 </i>
 </div>
-<input id="borderHex" type="text" value="#000000" maxlength="7" style="margin-top: 8px;" aria-label="Border colour as a hex value"/>
+<input id="borderHex" type="text" value="#f28c38" maxlength="7" style="margin-top: 8px;" aria-label="Border colour as a hex value"/>
 <span class="size-note">Type an exact hex value, for example #FFFFFF for white.</span>
 </div>
 <div class="control-group">
@@ -714,7 +716,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="image-preview">
 <img alt="Image Preview" id="preview" src=""/>
 </div>
-<p id="borderStats" style="text-align: center; font-size: 14px; color: #333333; margin-top: 10px;">Original: 400 &#215; 400 px &middot; Final: 410 &#215; 410 px &middot; Added area: 8,100 px</p>
+<p id="borderStats" style="text-align: center; font-size: 14px; color: #333333; margin-top: 10px;">Upload an image or try the sample photo to see the sizes.</p>
 <div id="cssExportBox" style="margin-top: 16px; text-align: left;">
 <p style="font-size: 14px; color: #333333; margin-bottom: 8px;"><strong>Use the same border on your website</strong> — copy the CSS and paste it into your stylesheet.</p>
 <pre id="cssOutput" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 12px; font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;"></pre>
@@ -756,6 +758,7 @@ gtag('config', 'G-0JHCW4E0ET');
         const cssOutput = document.getElementById('cssOutput');
         let currentImageWidth = 400, currentImageHeight = 400;
         let sampleLoaded = false;
+        let imageLoaded = false;
 
         // Create a fallback placeholder image using canvas
         // Function: setPlaceholderImage
@@ -805,7 +808,7 @@ gtag('config', 'G-0JHCW4E0ET');
             x.fillStyle = '#3f7d44'; x.beginPath(); x.moveTo(0, 300); x.lineTo(0, 210); x.lineTo(130, 140); x.lineTo(260, 220); x.lineTo(400, 170); x.lineTo(400, 300); x.closePath(); x.fill();
             x.fillStyle = '#ffffff'; x.font = 'bold 24px Inter, Arial, sans-serif'; x.textAlign = 'center';
             x.fillText('Sample photo', 200, 150);
-            currentImageWidth = 400; currentImageHeight = 300; sampleLoaded = true;
+            currentImageWidth = 400; currentImageHeight = 300; sampleLoaded = true; imageLoaded = true;
             preview.src = c.toDataURL('image/png');
             updateBorder();
         });
@@ -851,7 +854,9 @@ gtag('config', 'G-0JHCW4E0ET');
             borderWidthLabel.textContent = borderUnit.value === '%' ? `${borderWidth.value}% of width = ${px} px` : `${px} px`;
             const finalW = currentImageWidth + px * 2, finalH = currentImageHeight + px * 2;
             const added = finalW * finalH - currentImageWidth * currentImageHeight;
-            borderStats.textContent = `Original: ${currentImageWidth} \u00d7 ${currentImageHeight} px \u00b7 Final: ${finalW} \u00d7 ${finalH} px \u00b7 Added area: ${added.toLocaleString('en-US')} px`;
+            borderStats.textContent = imageLoaded
+                ? `Original: ${currentImageWidth} \u00d7 ${currentImageHeight} px \u00b7 Final: ${finalW} \u00d7 ${finalH} px \u00b7 Added area: ${added.toLocaleString('en-US')} px`
+                : 'Upload an image or try the sample photo to see the sizes.';
             cssOutput.textContent = `.bordered-image {\n  border: ${px}px ${borderStyle.value} ${currentBorderColor};\n  border-radius: ${borderRadius.value}px;\n  box-sizing: border-box;\n}`;
         }
 
@@ -867,6 +872,7 @@ gtag('config', 'G-0JHCW4E0ET');
                         currentImageWidth = probe.naturalWidth;
                         currentImageHeight = probe.naturalHeight;
                         sampleLoaded = false;
+                        imageLoaded = true;
                         preview.src = event.target.result;
                         updateBorder();
                     };
@@ -885,11 +891,11 @@ gtag('config', 'G-0JHCW4E0ET');
         clearBtn.addEventListener('click', () => {
             borderWidth.value = 5;
             borderUnit.value = 'px'; borderWidth.max = 50;
-            borderColor.value = '#000000'; borderHex.value = '#000000';
+            borderColor.value = '#f28c38'; borderHex.value = '#f28c38';
             borderStyle.value = 'solid';
             borderRadius.value = 0;
             imageUpload.value = ''; // Clear file input
-            currentImageWidth = 400; currentImageHeight = 400; sampleLoaded = false;
+            currentImageWidth = 400; currentImageHeight = 400; sampleLoaded = false; imageLoaded = false;
             setPlaceholderImage();
             updateBorder();
         });
