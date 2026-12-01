@@ -305,6 +305,10 @@ margin-top: 15px !important;
   /* Redesign fix 2026-11-17: hero heading/subtitle were white on a light hero background (invisible). */
   .hero h1 { color: #111827; }
   .hero p { color: #374151; }
+        @media (max-width: 768px) {
+            table[aria-label="Robots.txt Directives Quick Reference"] { min-width: 540px !important; }
+            table[aria-label="Robots.txt Directives Quick Reference"] td { overflow-wrap: anywhere; }
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -1147,7 +1151,8 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-howto-right">
             <h3>The Four Directives</h3>
-            <table class="sp-ref-table" aria-label="Robots.txt Directives Quick Reference">
+                        <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Robots.txt Directives Quick Reference">
                 <thead>
                     <tr><th>Directive</th><th>Example</th><th>What it does</th></tr>
                 </thead>
@@ -1160,6 +1165,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Crawl-delay</td><td>Crawl-delay: 10</td><td>Seconds a polite crawler waits between requests; Google ignores it.</td></tr>
                 </tbody>
             </table>
+            </div>
         </div>
     </section>
 

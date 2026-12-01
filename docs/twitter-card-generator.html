@@ -885,7 +885,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             document.getElementById('previewSite').textContent = 
         // DOM element manipulation
-                document.getElementById('site').value || '@yourhandle';
+                document.getElementById('site').value ? '@' + document.getElementById('site').value.replace(/^@+/, '') : '@yourhandle';
             
         // DOM element manipulation
             document.getElementById('previewImage').src = 
@@ -902,7 +902,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const image = document.getElementById('image').value;
         // DOM element manipulation
-            const site = document.getElementById('site').value;
+            const site = document.getElementById('site').value.replace(/^@+/, '');
 
             if (!title || !image || !site) {
                 alert('Please fill in all required fields');
