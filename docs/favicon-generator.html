@@ -162,10 +162,12 @@ margin-top: 45px !important;
 
         .input-section {
             display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 15px;
-            max-width: 600px;
             margin: 0 auto;
         }
+
+        .input-section > button { grid-column: 1 / -1; justify-self: center; }
 
         .input-group {
             display: flex;
@@ -335,6 +337,7 @@ max-width: 1000px !important;
 
             .input-section {
                 gap: 10px;
+                grid-template-columns: 1fr;
             }
 
             button {
