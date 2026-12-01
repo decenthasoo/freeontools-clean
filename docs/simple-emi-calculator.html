@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online simple emi calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Work out your monthly EMI, total interest and payoff date for a home, car or personal loan — with a full year-by-year schedule. Free, in your browser." name="description"/>
 <meta content="simple emi calculator, emi calculator with gst, extra emi payment calculator, emi repayment calculator, emi calculator and repayment schedule, emi calculator repayment schedule" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Simple EMI Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online simple emi calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Work out your monthly EMI, total interest and payoff date for a home, car or personal loan — with a full year-by-year schedule. Free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/simple-emi-calculator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Simple EMI Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online simple emi calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Work out your monthly EMI, total interest and payoff date for a home, car or personal loan — with a full year-by-year schedule. Free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -354,6 +354,7 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What information do I need to use the EMI calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Three numbers: loan amount, annual rate and tenure. The calculator runs the EMI formula on those three: EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1)."}}, {"@type": "Question", "name": "Can I use it for any type of loan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Home, car and personal loans all use the same reducing-balance EMI formula, so one page covers them all. For a loan’s full life, see FreeonTools’ Loan Repayment Calculator."}}, {"@type": "Question", "name": "Does FreeonTools’ Simple EMI Calculator account for prepayment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FreeonTools’ Simple EMI Calculator is an emi calculator with prepayment: the prepayment is subtracted from the loan amount before the EMI is worked out — ₹1,00,000 prepaid on a ₹10 lakh loan cuts it from ₹8,997.26 to ₹8,097.53 a month. The tenure does not shorten."}}, {"@type": "Question", "name": "Why is my first EMI mostly interest?", "acceptedAnswer": {"@type": "Answer", "text": "Because interest is charged on the balance still owed, which is largest at the start. On a ₹10 lakh loan at 9%, the first EMI is ₹7,500.00 interest and ₹1,497.26 principal; the last is ₹66.98 interest and ₹8,930.28 principal."}}, {"@type": "Question", "name": "How is EMI calculated?", "acceptedAnswer": {"@type": "Answer", "text": "An EMI is the fixed monthly payment that clears a loan and its interest in equal instalments. Each payment first covers the interest on the balance still owed, and the rest reduces the principal — so early payments are mostly interest and later ones mostly principal. FreeonTools’ Simple EMI Calculator works this out from the loan amount, the annual rate and the tenure."}}, {"@type": "Question", "name": "What is the EMI formula?", "acceptedAnswer": {"@type": "Answer", "text": "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly instalments. FreeonTools’ Simple EMI Calculator runs this EMI formula on your numbers — see the worked example above for ₹10,00,000 at 9% over 20 years."}}, {"@type": "Question", "name": "Why does a longer tenure cost more total interest?", "acceptedAnswer": {"@type": "Answer", "text": "A longer tenure cuts the monthly EMI but stretches the interest over more payments. On a ₹10,00,000 loan at 9%, 5 years costs ₹2,45,501 in interest and 30 years costs ₹18,96,641 — more than the loan itself. FreeonTools’ Simple EMI Calculator shows the trade-off in the EMI by tenure table above."}}, {"@type": "Question", "name": "Does the EMI change if my interest rate is floating?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FreeonTools’ Simple EMI Calculator assumes a fixed rate for the whole tenure. With a floating-rate loan, your EMI or your tenure changes when the rate moves — rerun the numbers at the new rate to see the new EMI."}}, {"@type": "Question", "name": "What is a loan EMI calculator?", "acceptedAnswer": {"@type": "Answer", "text": "A loan EMI calculator works out the fixed monthly instalment that repays a loan — home, car or personal — with interest, over the tenure you choose. FreeonTools’ Simple EMI Calculator also shows the total interest, the total amount paid, the payoff date and a year-by-year repayment schedule."}}]}</script>
 </head>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -1035,6 +1036,24 @@ gtag('config', 'G-0JHCW4E0ET');
 </tbody>
 </table>
 </div>
+<div class="chart-container" id="yearlyScheduleContainer" style="display: none;">
+<h3>
+       Year-by-Year Repayment Schedule
+      </h3>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Paid</th>
+<th>Principal</th>
+<th>Interest</th>
+<th>Balance</th>
+</tr>
+</thead>
+<tbody id="yearlyScheduleTable">
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </div>
@@ -1171,6 +1190,7 @@ gtag('config', 'G-0JHCW4E0ET');
             payoffDate.toLocaleDateString();
 
         generateAmortizationSchedule(remainingPrincipal, rate, emi, totalPeriods, country);
+        generateYearlySchedule(remainingPrincipal, rate, emi, totalPeriods, periodsPerYear, country);
 
         // DOM element manipulation
         document.getElementById('results').style.display = 'block';
@@ -1198,6 +1218,40 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // DOM element manipulation
         document.getElementById('scheduleTable').innerHTML = scheduleHTML;
+    }
+
+        // Function: generateYearlySchedule — full year-by-year schedule for
+        // the whole tenure, aggregated from the same per-period maths.
+    function generateYearlySchedule(principal, rate, emi, periods, periodsPerYear, country) {
+        let balance = principal;
+        let scheduleHTML = '';
+        const years = Math.ceil(periods / periodsPerYear);
+        for (let y = 1; y <= years; y++) {
+            let yearPaid = 0, yearPrincipal = 0, yearInterest = 0;
+            for (let p = 0; p < periodsPerYear; p++) {
+                const idx = (y - 1) * periodsPerYear + p + 1;
+                if (idx > periods) break;
+                const interest = balance * rate;
+                const principalPayment = emi - interest;
+                balance -= principalPayment;
+                yearPaid += emi;
+                yearPrincipal += principalPayment;
+                yearInterest += interest;
+            }
+            scheduleHTML += `
+                <tr>
+                    <td>Year ${y}</td>
+                    <td>${formatCurrency(yearPaid, country)}</td>
+                    <td>${formatCurrency(yearPrincipal, country)}</td>
+                    <td>${formatCurrency(yearInterest, country)}</td>
+                    <td>${formatCurrency(Math.max(balance, 0), country)}</td>
+                </tr>
+            `;
+        }
+        // DOM element manipulation
+        document.getElementById('yearlyScheduleTable').innerHTML = scheduleHTML;
+        // DOM element manipulation
+        document.getElementById('yearlyScheduleContainer').style.display = 'block';
     }
 
         // DOM element manipulation
@@ -1262,7 +1316,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">1</span><span>Pick your country so the currency symbol matches your loan.</span></li>
                 <li><span class="sp-step-num">2</span><span>Enter the loan amount, the annual interest rate and the tenure in years.</span></li>
                 <li><span class="sp-step-num">3</span><span>Add a prepayment if you plan one, and choose monthly, quarterly or yearly payments.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Calculate EMI — the EMI, total interest and payoff date appear, plus the first 12 payments.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Calculate EMI — the EMI, total interest and payoff date appear, plus the first 12 payments and a year-by-year schedule for the whole loan.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1447,6 +1501,54 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Extra Content: EMI by Tenure, EMI by Rate, Worked Formula -->
+    <section class="sp-features-grid" aria-label="Simple EMI Calculator Comparison Tables">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-calendar-alt"></i> Same loan, different tenure: EMI by tenure</h3>
+            <p>A shorter tenure means a higher EMI but far less interest. FreeonTools&rsquo; Simple EMI Calculator shows the trade-off for any loan — here it is for one loan at one rate.</p>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="EMI by loan tenure">
+                <thead>
+                    <tr><th>Tenure</th><th>EMI</th><th>Total interest</th><th>Total paid</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>5 years</td><td>&#8377;20,758.36</td><td>&#8377;2,45,501.31</td><td>&#8377;12,45,501.31</td></tr>
+                    <tr><td>10 years</td><td>&#8377;12,667.58</td><td>&#8377;5,20,109.29</td><td>&#8377;15,20,109.29</td></tr>
+                    <tr><td>15 years</td><td>&#8377;10,142.67</td><td>&#8377;8,25,679.85</td><td>&#8377;18,25,679.85</td></tr>
+                    <tr><td>20 years</td><td>&#8377;8,997.26</td><td>&#8377;11,59,342.29</td><td>&#8377;21,59,342.29</td></tr>
+                    <tr><td>25 years</td><td>&#8377;8,391.96</td><td>&#8377;15,17,589.09</td><td>&#8377;25,17,589.09</td></tr>
+                    <tr><td>30 years</td><td>&#8377;8,046.23</td><td>&#8377;18,96,641.42</td><td>&#8377;28,96,641.42</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p>&#8377;10,00,000 loan at 9% a year, monthly payments, no prepayment.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-percent"></i> Same loan, different rate: EMI by interest rate</h3>
+            <p>Half a point on the rate is worth about &#8377;324 a month on this loan. FreeonTools&rsquo; Simple EMI Calculator reruns the numbers at any rate, so check the rate your lender actually offers.</p>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="EMI by interest rate">
+                <thead>
+                    <tr><th>Rate</th><th>EMI</th><th>Total interest</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>7.5%</td><td>&#8377;8,055.93</td><td>&#8377;9,33,423.66</td></tr>
+                    <tr><td>8%</td><td>&#8377;8,364.40</td><td>&#8377;10,07,456.17</td></tr>
+                    <tr><td>8.5%</td><td>&#8377;8,678.23</td><td>&#8377;10,82,775.76</td></tr>
+                    <tr><td>9%</td><td>&#8377;8,997.26</td><td>&#8377;11,59,342.29</td></tr>
+                    <tr><td>9.5%</td><td>&#8377;9,321.31</td><td>&#8377;12,37,114.85</td></tr>
+                    <tr><td>10%</td><td>&#8377;9,650.22</td><td>&#8377;13,16,051.95</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p>&#8377;10,00,000 loan over 20 years, monthly payments, no prepayment.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-square-root-alt"></i> The EMI formula, worked step by step</h3>
+            <p>FreeonTools&rsquo; Simple EMI Calculator uses the reducing-balance EMI formula: EMI = P &times; r &times; (1 + r)<sup>n</sup> &divide; ((1 + r)<sup>n</sup> &minus; 1). On the &#8377;10,00,000 example at 9% for 20 years: r = 9 &divide; 12 &divide; 100 = 0.0075 a month, n = 20 &times; 12 = 240 payments, (1 + r)<sup>n</sup> = 6.0092, so EMI = 10,00,000 &times; 0.0075 &times; 6.0092 &divide; 5.0092 = &#8377;8,997.26.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Simple EMI Calculator FAQs">
         <h2>Simple EMI Calculator FAQs</h2>
@@ -1478,7 +1580,46 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Because interest is charged on the balance still owed, which is largest at the start. On a ₹10 lakh loan at 9%, the first EMI is ₹7,500.00 interest and ₹1,497.26 principal; the last is ₹66.98 interest and ₹8,930.28 principal.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How is EMI calculated?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">An EMI is the fixed monthly payment that clears a loan and its interest in equal instalments. Each payment first covers the interest on the balance still owed, and the rest reduces the principal — so early payments are mostly interest and later ones mostly principal. FreeonTools&rsquo; Simple EMI Calculator works this out from the loan amount, the annual rate and the tenure.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the EMI formula?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">EMI = P &times; r &times; (1 + r)^n &divide; ((1 + r)^n &minus; 1), where P is the loan amount, r is the monthly interest rate (annual rate &divide; 12 &divide; 100) and n is the number of monthly instalments. FreeonTools&rsquo; Simple EMI Calculator runs this EMI formula on your numbers — see the worked example above for &#8377;10,00,000 at 9% over 20 years.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does a longer tenure cost more total interest?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A longer tenure cuts the monthly EMI but stretches the interest over more payments. On a &#8377;10,00,000 loan at 9%, 5 years costs &#8377;2,45,501 in interest and 30 years costs &#8377;18,96,641 — more than the loan itself. FreeonTools&rsquo; Simple EMI Calculator shows the trade-off in the EMI by tenure table above.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the EMI change if my interest rate is floating?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools&rsquo; Simple EMI Calculator assumes a fixed rate for the whole tenure. With a floating-rate loan, your EMI or your tenure changes when the rate moves — rerun the numbers at the new rate to see the new EMI.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a loan EMI calculator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A loan EMI calculator works out the fixed monthly instalment that repays a loan — home, car or personal — with interest, over the tenure you choose. FreeonTools&rsquo; Simple EMI Calculator also shows the total interest, the total amount paid, the payoff date and a year-by-year repayment schedule.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: EMI figures use the standard reducing-balance EMI formula banks use. Rates in the tables are examples, not lender offers.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

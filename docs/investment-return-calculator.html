@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online investment return calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools’ investment return calculator projects your investment growth with compound interest, contributions, inflation, tax and a year-by-year table." name="description"/>
 <meta content="investment return calculator, rental return on investment calculator, 401k investment return calculator, 401k return on investment calculator, investment property return calculator, compound investment return calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Investment Return Calculator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online investment return calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools’ investment return calculator projects your investment growth with compound interest, contributions, inflation, tax and a year-by-year table." property="og:description">
 <meta content="https://www.freeontools.com/investment-return-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Investment Return Calculator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online investment return calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools’ investment return calculator projects your investment growth with compound interest, contributions, inflation, tax and a year-by-year table." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -56,6 +56,86 @@
     "price": 0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does return on investment (ROI) mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Return on investment is the gain compared with what you put in: (final value − starting amount) ÷ starting amount × 100. On the $10,000 example, the gain is $11,589.25, so the ROI is 115.89%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the total return different from the annualised return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Total return is the whole gain over the whole period — $11,589.25 here. The annualised return is the steady yearly rate that would produce it: 8% a year here. Work the yearly rate out by hand from the two totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare two investments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One at a time — there is no side-by-side comparison, so run each one separately and compare the totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I adjust for inflation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — there is an inflation rate box. At 3% inflation, $21,589.25 in 10 years is worth $16,064.43 today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the investment return calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ investment return calculator is free, with no signup — and your amounts never leave your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the gain by what you put in and multiply by 100: ROI = (final value − starting amount) ÷ starting amount × 100. On the $10,000 example, the gain is $11,589.25, so the ROI is 115.89%. FreeonTools’ investment return calculator shows that figure as the total ROI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to double my money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide 72 by the yearly return: at 8% a year, money doubles in about 9 years. FreeonTools’ investment return calculator projects the balance year by year, so you can see the doubling year in the table."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the investment growth calculator handle monthly contributions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every monthly contribution is added to the total invested and earns returns from the month it goes in. On the $10,000 example, adding $100 a month at 8%, compounded monthly for 10 years, gives $40,491.01 — $12,000.00 of contributions and $18,491.01 of gains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include dividends, fees and tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It includes a tax rate box for tax on the gains, but it does not add dividends or subtract fees by itself. To allow for fees, type a lower yearly rate; to allow for dividends, add them to the yearly rate. FreeonTools’ investment return calculator is a planning estimate, not financial advice."
+      }
+    }
+  ]
 }
 </script>
 
@@ -760,6 +840,8 @@ gtag('config', 'G-0JHCW4E0ET');
 </p>
 <p id="totalGains">
 </p>
+<p id="totalROI">
+</p>
 <p id="totalContributions">
 </p>
 <p id="inflationAdjusted">
@@ -768,6 +850,8 @@ gtag('config', 'G-0JHCW4E0ET');
 </p>
 <p id="chart">
 </p>
+<div id="yearTable" style="overflow-x:auto">
+</div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -849,7 +933,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     // Future value of a series: FV = PMT * [(1 + r/n)^(nt) - 1] / (r/n)
                     const monthlyRate = rate / frequency;
                     const periods = frequency * time;
-                    totalValue += contribution * 12 / frequency * ((Math.pow(1 + monthlyRate, periods) - 1) / monthlyRate);
+                    totalValue += contribution * 12 / frequency * (monthlyRate === 0 ? periods : ((Math.pow(1 + monthlyRate, periods) - 1) / monthlyRate));
                 }
             } else if (investmentType === 'simple') {
                 // Simple interest: A = P + P*r*t
@@ -863,7 +947,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 totalValue = principal * Math.pow(1 + rate, time); // Annual compounding for simplicity
                 if (contribution > 0) {
                     // Approximate contributions with annual compounding
-                    totalValue += contribution * 12 * ((Math.pow(1 + rate, time) - 1) / rate);
+                    totalValue += contribution * 12 * (rate === 0 ? time : ((Math.pow(1 + rate, time) - 1) / rate));
                 }
             }
 
@@ -882,6 +966,11 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('totalValue').textContent = `Total Value: $${totalValue.toFixed(2)}`;
         // DOM element manipulation
             document.getElementById('totalGains').textContent = `Total Gains: $${totalGains.toFixed(2)}`;
+            // Total ROI: gains as a percentage of everything put in
+            const totalInvested = principal + totalContributions;
+            const totalROI = totalInvested > 0 ? (totalGains / totalInvested) * 100 : 0;
+        // DOM element manipulation
+            document.getElementById('totalROI').textContent = `Total ROI: ${totalROI.toFixed(2)}%`;
         // DOM element manipulation
             document.getElementById('totalContributions').textContent = `Total Contributions: $${totalContributions.toFixed(2)}`;
         // DOM element manipulation
@@ -895,6 +984,37 @@ gtag('config', 'G-0JHCW4E0ET');
             const chart = '█'.repeat(Math.floor(valueScaled)) + '-'.repeat(maxChartWidth - Math.floor(valueScaled));
         // DOM element manipulation
             document.getElementById('chart').innerHTML = `Growth: [${chart}]`;
+
+            // Year-by-year table, using the same formulas as the totals above
+            function valueAtYear(y) {
+                let v = 0;
+                if (investmentType === 'compound') {
+                    v = principal * Math.pow(1 + rate / frequency, frequency * y);
+                    if (contribution > 0) {
+                        const monthlyRate = rate / frequency;
+                        const periods = frequency * y;
+                        v += contribution * 12 / frequency * (monthlyRate === 0 ? periods : ((Math.pow(1 + monthlyRate, periods) - 1) / monthlyRate));
+                    }
+                } else if (investmentType === 'simple') {
+                    v = principal * (1 + rate * y) + contribution * 12 * y;
+                } else {
+                    v = principal * Math.pow(1 + rate, y);
+                    if (contribution > 0) {
+                        v += contribution * 12 * (rate === 0 ? y : ((Math.pow(1 + rate, y) - 1) / rate));
+                    }
+                }
+                return v;
+            }
+            let tableHtml = '<table class="sp-ref-table" aria-label="Investment Growth Year by Year"><thead><tr><th>Year</th><th>Contributions</th><th>Gains</th><th>Balance</th></tr></thead><tbody>';
+            for (let y = 1; y <= time; y++) {
+                const balY = valueAtYear(y);
+                const contribY = contribution * 12 * y;
+                const gainsY = balY - principal - contribY;
+                tableHtml += `<tr><td>${y}</td><td>$${contribY.toFixed(2)}</td><td>$${gainsY.toFixed(2)}</td><td>$${balY.toFixed(2)}</td></tr>`;
+            }
+            tableHtml += '</tbody></table>';
+        // DOM element manipulation
+            document.getElementById('yearTable').innerHTML = tableHtml;
 
         // DOM element manipulation
             document.getElementById('results').style.display = 'block';
@@ -957,7 +1077,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> What it does not show</h3>
-            <p>FreeonTools’ Investment Return Calculator shows your total gain in dollars, not an annualised percentage, and it cannot compare two investments side by side — run each one separately.</p>
+            <p>FreeonTools’ Investment Return Calculator shows your total gain in dollars and as a total ROI percentage, with a year-by-year table of the balance, but it cannot compare two investments side by side — run each one separately.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, private, no signup</h3>
@@ -972,7 +1092,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Pick Compound Interest, Simple Interest, or Stock/Portfolio Returns. Then enter your initial investment, the annual rate, and the period in years — at least 1 year.</span></li>
                 <li><span class="sp-step-num">2</span><span>Add a monthly contribution if you invest regularly, and inflation and tax rates for the adjusted figures.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Calculate Returns to see the total value, total gains, total contributions, the inflation-adjusted value and the after-tax value.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Calculate Returns to see the total value, total gains, total contributions, the total ROI percentage, the inflation-adjusted value, the after-tax value and a year-by-year table of the balance.</span></li>
                 <li><span class="sp-step-num">4</span><span>Change one number at a time and calculate again to compare scenarios.</span></li>
             </ol>
         </div>
@@ -1050,6 +1170,34 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+
+    <!-- How to Calculate ROI and the Rule of 72 -->
+    <section class="sp-howto-card" aria-label="How to Calculate ROI and the Rule of 72">
+        <div class="sp-howto-left">
+            <h2>How to calculate ROI</h2>
+            <p style="text-align:left">Return on investment, or ROI, is the gain compared with what you put in: ROI = (final value − starting amount) ÷ starting amount × 100. On the $10,000 example on this page, the gain is $11,589.25, so the ROI is 115.89%. FreeonTools’ investment return calculator shows that figure as the total ROI, and the year-by-year table shows how the balance grows to it.</p>
+            <p style="text-align:left">Total ROI says nothing about time: 115.89% over 10 years is 8% a year, while the same 115.89% over 5 years would be far faster growth. That is why the annualised return matters alongside the total, and why FreeonTools’ investment return calculator keeps the period in years front and centre.</p>
+            <p style="text-align:left">To judge how fast money doubles, use the Rule of 72: divide 72 by the yearly return. At 8% a year, money doubles in about 9 years; at 6%, in about 12. The table on the right gives the doubling time at the rates investors quote most.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Years to double your money</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Rule of 72 Doubling Times">
+                <thead>
+                    <tr><th>Yearly return</th><th>Years to double</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>4%</td><td>18 years</td></tr>
+                    <tr><td>6%</td><td>12 years</td></tr>
+                    <tr><td>8%</td><td>9 years</td></tr>
+                    <tr><td>10%</td><td>7.2 years</td></tr>
+                    <tr><td>12%</td><td>6 years</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Investment Return Calculator Workflow">
@@ -1196,7 +1344,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ investment return calculator is free, with no signup — and your amounts never leave your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I calculate ROI?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Divide the gain by what you put in and multiply by 100: ROI = (final value − starting amount) ÷ starting amount × 100. On the $10,000 example, the gain is $11,589.25, so the ROI is 115.89%. FreeonTools’ investment return calculator shows that figure as the total ROI.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long does it take to double my money?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Divide 72 by the yearly return: at 8% a year, money doubles in about 9 years. FreeonTools’ investment return calculator projects the balance year by year, so you can see the doubling year in the table.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does the investment growth calculator handle monthly contributions?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Every monthly contribution is added to the total invested and earns returns from the month it goes in. On the $10,000 example, adding $100 a month at 8%, compounded monthly for 10 years, gives $40,491.01 — $12,000.00 of contributions and $18,491.01 of gains.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the calculator include dividends, fees and tax?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It includes a tax rate box for tax on the gains, but it does not add dividends or subtract fees by itself. To allow for fees, type a lower yearly rate; to allow for dividends, add them to the yearly rate. FreeonTools’ investment return calculator is a planning estimate, not financial advice.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the ROI formula, the Rule of 72 and the year-by-year growth figures follow the worked examples published by the leading investment return calculators; every figure on this page was checked against FreeonTools’ investment return calculator. FreeonTools’ investment return calculator projects a steady yearly return &mdash; real investments go up and down, so treat the result as a planning estimate, not financial advice.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

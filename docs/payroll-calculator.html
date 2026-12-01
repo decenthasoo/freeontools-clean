@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our payroll calculator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' payroll calculator online free works out gross pay, overtime pay at time and a half, taxes and take-home pay for hourly and salaried staff — free." name="description"/>
 <meta content="payroll calculator online free, roth ira payroll deduction calculator, payroll calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Payroll Calculator Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our payroll calculator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' payroll calculator online free works out gross pay, overtime pay at time and a half, taxes and take-home pay for hourly and salaried staff — free." property="og:description">
 <meta content="https://www.freeontools.com/payroll-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Payroll Calculator Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our payroll calculator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' payroll calculator online free works out gross pay, overtime pay at time and a half, taxes and take-home pay for hourly and salaried staff — free." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -56,6 +56,86 @@
     "price": 0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What information do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' payroll calculator needs an hourly rate, regular hours, overtime hours if any, the federal and state tax rates as percentages, and any other deductions. Overtime, state tax and deductions start at zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Payroll Calculator account for taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It applies the tax rates you type as flat percentages of gross pay. FreeonTools' payroll calculator has no boxes for Social Security or Medicare: put those in Other Deductions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for salaried employees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Choose Salary at the top of FreeonTools' payroll calculator, enter the annual salary and weekly hours, and the calculator works out the hourly rate itself — salary ÷ 52 ÷ weekly hours — then applies overtime at time and a half."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate overtime pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the overtime hours separately: FreeonTools' payroll calculator pays them at 1.5 times the hourly rate — the job of a time and a half calculator. At $20 an hour, 5 overtime hours pay $30 × 5 = $150."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this Payroll Calculator free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. As a net pay calculator, FreeonTools' payroll calculator online free is free: no fees, no subscriptions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is gross pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross pay is everything earned before anything is taken off: regular pay plus overtime pay plus any bonus. FreeonTools' payroll calculator shows it first in the Payroll Summary, before taxes and deductions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between gross pay and net pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross pay is the total earned; net pay — take-home pay — is what is left after taxes and deductions. FreeonTools' payroll calculator shows both, plus the take-home share: net pay as a percentage of gross pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate take-home pay from an annual salary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Salary in FreeonTools' payroll calculator, enter the annual salary and weekly hours, and the calculator derives the hourly rate — salary ÷ 52 ÷ weekly hours — then works out gross pay, taxes and take-home pay for the pay frequency you pick."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run payroll for more than one employee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' payroll calculator handles one employee at a time. Run each person separately with their own rate, hours and tax rates, and press Copy Summary after each run to keep the figures."
+      }
+    }
+  ]
 }
 </script>
 
@@ -638,6 +718,25 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- User input form -->
 <form id="payrollForm">
 <div class="form-group">
+<label for="payType">
+      Pay Type
+     </label>
+<select id="payType" required="">
+<option value="hourly">
+       Hourly
+      </option>
+<option value="salary">
+       Salary
+      </option>
+</select>
+</div>
+<div class="form-group" id="annualSalaryGroup" style="display:none;">
+<label for="annualSalary">
+      Annual Salary ($)
+     </label>
+<input id="annualSalary" min="0" placeholder="e.g., 52000.00" step="0.01" type="number"/>
+</div>
+<div class="form-group" id="hourlyRateGroup">
 <label for="hourlyRate">
       Hourly Rate ($)
      </label>
@@ -648,6 +747,12 @@ gtag('config', 'G-0JHCW4E0ET');
       Hours Worked (per week)
      </label>
 <input id="hoursWorked" min="0" placeholder="e.g., 40" required="" step="0.1" type="number"/>
+</div>
+<div class="form-group">
+<label for="bonus">
+      Bonus ($ per week)
+     </label>
+<input id="bonus" min="0" placeholder="e.g., 100.00" step="0.01" type="number" value="0"/>
 </div>
 <div class="form-group">
 <label for="overtimeHours">
@@ -735,18 +840,50 @@ gtag('config', 'G-0JHCW4E0ET');
 <span id="netPay">
 </span>
 </p>
+<p>
+<strong>
+      Take-Home Share:
+     </strong>
+<span id="takeHomeShare">
+</span>
+</p>
+<button id="copySummary" type="button">
+     Copy Summary
+    </button>
 </div>
 </div>
 <!-- Informational content container -->
 
 <script>
         // Event listener for user interactions
+   // Pay type toggle: Salary shows the annual-salary box and hides the hourly-rate
+   // box (excelide gap: salary mode). The hourly rate is derived as salary / 52 /
+   // weekly hours, so overtime still pays at time and a half.
+   // Event listener for user interactions
+   document.getElementById('payType').addEventListener('change', function () {
+            const isSalary = this.value === 'salary';
+        // DOM element manipulation
+            document.getElementById('annualSalaryGroup').style.display = isSalary ? 'block' : 'none';
+        // DOM element manipulation
+            document.getElementById('hourlyRateGroup').style.display = isSalary ? 'none' : 'block';
+        // DOM element manipulation
+            document.getElementById('annualSalary').required = isSalary;
+        // DOM element manipulation
+            document.getElementById('hourlyRate').required = !isSalary;
+        });
+
    document.getElementById('payrollForm').addEventListener('submit', function (e) {
             e.preventDefault();
 
             // Get input values
         // DOM element manipulation
-            const hourlyRate = parseFloat(document.getElementById('hourlyRate').value);
+            const payType = document.getElementById('payType').value;
+        // DOM element manipulation
+            let hourlyRate = parseFloat(document.getElementById('hourlyRate').value);
+        // DOM element manipulation
+            const annualSalary = parseFloat(document.getElementById('annualSalary').value);
+        // DOM element manipulation
+            const bonus = parseFloat(document.getElementById('bonus').value) || 0;
         // DOM element manipulation
             const hoursWorked = parseFloat(document.getElementById('hoursWorked').value);
         // DOM element manipulation
@@ -760,9 +897,16 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const payFrequency = document.getElementById('payFrequency').value;
 
-            // Calculate weekly gross pay
+            // Calculate weekly gross pay. Salary mode: the weekly base is the annual
+            // salary / 52 and the hourly rate is derived for overtime only.
             const overtimeRate = hourlyRate * 1.5;
-            const weeklyGrossPay = (hourlyRate * hoursWorked) + (overtimeRate * overtimeHours);
+            let weeklyGrossPay;
+            if (payType === 'salary') {
+                hourlyRate = annualSalary / 52 / hoursWorked;
+                weeklyGrossPay = (annualSalary / 52) + (hourlyRate * 1.5 * overtimeHours) + bonus;
+            } else {
+                weeklyGrossPay = (hourlyRate * hoursWorked) + (overtimeRate * overtimeHours) + bonus;
+            }
 
             // Adjust gross pay based on pay frequency
             let grossPay;
@@ -798,11 +942,46 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('deductionsResult').textContent = `$${totalDeductions.toFixed(2)}`;
         // DOM element manipulation
             document.getElementById('netPay').textContent = `$${netPay.toFixed(2)}`;
+        // DOM element manipulation
+            document.getElementById('takeHomeShare').textContent =
+                grossPay > 0 ? ((netPay / grossPay) * 100).toFixed(1) + '%' : '—';
 
             // Show result section
         // DOM element manipulation
             document.getElementById('result').style.display = 'block';
         });
+
+        // Copy the payroll summary to the clipboard (excelide gap: exportable record).
+        // Event listener for user interactions
+   document.getElementById('copySummary').addEventListener('click', function () {
+            const lines = [
+                'Gross Pay: ' + document.getElementById('grossPay').textContent,
+                'Federal Tax: ' + document.getElementById('federalTax').textContent,
+                'State Tax: ' + document.getElementById('stateTax').textContent,
+                'Deductions: ' + document.getElementById('deductionsResult').textContent,
+                'Net Pay: ' + document.getElementById('netPay').textContent,
+                'Take-Home Share: ' + document.getElementById('takeHomeShare').textContent
+            ];
+            const text = lines.join('\n');
+            const btn = this;
+            const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = 'Copy Summary'; }, 1500); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        });
+
+        // Function: fallbackCopy
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            done();
+        }
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -811,7 +990,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Payroll Calculator Overview">
-        <p class="sp-summary-text">Payday maths is simple until overtime, two tax rates and a deduction all land in the same week. FreeonTools' payroll calculator online free takes one hourly employee — rate, hours, overtime, tax rates and deductions — and returns gross pay, both taxes and net pay for weekly, biweekly, monthly or annual pay.</p>
+        <p class="sp-summary-text">Payday maths is simple until overtime, two tax rates and a deduction all land in the same week. FreeonTools' payroll calculator online free takes one employee — hourly rate or annual salary, hours, overtime, tax rates and deductions — and returns gross pay, both taxes and net pay for weekly, biweekly, monthly or annual pay.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -831,15 +1010,15 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Four pay frequencies, one weekly base</h3>
-            <p>As a gross pay calculator, FreeonTools' payroll calculator starts with one week, then scales it: weekly × 1, biweekly × 2, monthly × 4.333, annually × 52. The same $950 week becomes $1,900 biweekly, $4,116.35 monthly, $49,400 a year.</p>
+            <p>As a gross pay calculator, FreeonTools' payroll calculator starts with one week, then scales it: weekly × 1, biweekly × 2, monthly × 4.333, annually × 52. The same $950 week becomes $1,900 biweekly, $4,116.35 monthly, $49,400 a year. For salaried staff the weekly base is the annual salary divided by 52.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> You set the tax rates</h3>
             <p>FreeonTools' payroll calculator applies the percentages you type as flat rates. It does not know your tax bracket — put Social Security and Medicare in the Other Deductions box. Check your bracket with the <a href="https://www.freeontools.com/tax-bracket-estimator-simple">tax bracket estimator</a>.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> Hourly only — no salary mode</h3>
-            <p>FreeonTools' payroll calculator is built for hourly pay: there is no box for an annual salary. Convert one first: divide it by 52, then by hours per week.</p>
+            <h3><i class="fas fa-mobile-alt"></i> Hourly or salary — your choice</h3>
+            <p>FreeonTools' payroll calculator handles hourly and salaried staff: choose Salary at the top of the form and enter the annual salary, and the calculator works out the hourly rate itself — salary ÷ 52 ÷ weekly hours — then pays overtime at time and a half.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Check it against your payslip</h3>
@@ -852,8 +1031,8 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Payroll Calculator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Enter the hourly rate and the regular hours worked in the week.</span></li>
-                <li><span class="sp-step-num">2</span><span>Add overtime hours, tax rates and other deductions.</span></li>
+                <li><span class="sp-step-num">1</span><span>Choose Hourly or Salary, then enter the hourly rate (or annual salary) and the regular hours worked in the week.</span></li>
+                <li><span class="sp-step-num">2</span><span>Add overtime hours, a bonus if there is one, tax rates and other deductions.</span></li>
                 <li><span class="sp-step-num">3</span><span>Choose the pay frequency — weekly, biweekly, monthly or annually — then press Calculate Payroll.</span></li>
                 <li><span class="sp-step-num">4</span><span>Read gross pay, taxes, deductions and net pay in the Payroll Summary.</span></li>
             </ol>
@@ -1062,7 +1241,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I use it for salaried employees?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not directly. FreeonTools' payroll calculator has no salary box — it only takes an hourly rate. Convert a salary first: divide it by 52, then by weekly hours.</div>
+            <div class="sp-faq-ans">Yes. Choose Salary at the top of FreeonTools' payroll calculator, enter the annual salary and weekly hours, and the calculator works out the hourly rate itself — salary ÷ 52 ÷ weekly hours — then applies overtime at time and a half.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1078,7 +1257,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. As a net pay calculator, FreeonTools' payroll calculator online free is free: no fees, no subscriptions.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is gross pay?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Gross pay is everything earned before anything is taken off: regular pay plus overtime pay plus any bonus. FreeonTools' payroll calculator shows it first in the Payroll Summary, before taxes and deductions.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between gross pay and net pay?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Gross pay is the total earned; net pay — take-home pay — is what is left after taxes and deductions. FreeonTools' payroll calculator shows both, plus the take-home share: net pay as a percentage of gross pay.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I calculate take-home pay from an annual salary?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Choose Salary in FreeonTools' payroll calculator, enter the annual salary and weekly hours, and the calculator derives the hourly rate — salary ÷ 52 ÷ weekly hours — then works out gross pay, taxes and take-home pay for the pay frequency you pick.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I run payroll for more than one employee?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools' payroll calculator handles one employee at a time. Run each person separately with their own rate, hours and tax rates, and press Copy Summary after each run to keep the figures.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="gpa-note">Sources: overtime at time and a half (1.5×) is the standard US rate for hours over 40 a week; tax rates are the flat percentages you type, not tax brackets — check them against your payslip or local rules.</p>
+    <p class="gpa-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

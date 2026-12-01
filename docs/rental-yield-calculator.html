@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online rental yield calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free rental yield calculator: gross and net yield after vacancy, costs and purchase costs, plus the price-to-rent ratio. No sign-up." name="description"/>
 <meta content="rental yield calculator, commercial rental yield calculator, house rental yield calculator, investment property rental yield calculator, rental income yield calculator, rental yield calculator mortgage" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Rental Yield Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online rental yield calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free rental yield calculator: gross and net yield after vacancy, costs and purchase costs, plus the price-to-rent ratio. No sign-up." property="og:description">
 <meta content="https://www.freeontools.com/rental-yield-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Rental Yield Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online rental yield calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free rental yield calculator: gross and net yield after vacancy, costs and purchase costs, plus the price-to-rent ratio. No sign-up." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -58,6 +58,87 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate rental yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the annual rent by the property value and multiply by 100. ₹20,000 a month is ₹2,40,000 a year, so on a ₹75 lakh flat the calculator gives 3.2%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good rental yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For residential property in Indian metros, 2% to 4% gross is typical and 3% to 5% is healthy; commercial property usually runs 6% to 9%. Judge your figure against the type of property, not a single magic number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Rental Yield Calculator count expenses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter yearly maintenance, tax, insurance and management fees, the months the flat stands empty, and the purchase costs — stamp duty, registration and brokerage — and the calculator shows the net yield alongside the gross yield."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools’ Rental Yield Calculator for a house, a flat or a shop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The formula is the same for any property — the calculator divides the annual rent by the value, whatever the building is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ Rental Yield Calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is no charge and no sign-up, and every calculation runs in your browser, so your property figures stay on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should vacancy be counted in rental yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — a flat empty for one month a year collects 11 months of rent, not 12. FreeonTools’ Rental Yield Calculator has a vacancy box: on the ₹75 lakh flat at ₹20,000 a month, one empty month cuts the rent collected from ₹2,40,000 to ₹2,20,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do purchase costs like stamp duty change the net yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stamp duty, registration and brokerage are money you paid, so FreeonTools’ Rental Yield Calculator adds them to the property value for the net yield. On the ₹75 lakh flat, adding ₹5,25,000 of purchase costs and one empty month takes the net yield from 2.08% to 1.69%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the price-to-rent ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The property value divided by the annual rent. FreeonTools’ Rental Yield Calculator shows it with the yields: the ₹75 lakh flat at ₹2,40,000 a year is 31.25 times the rent. Below 20 times is landlord-friendly; above 35 times the rent is low next to the price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What rent do I need for a 4% rental yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a ₹75 lakh flat, a 4% gross yield needs ₹3,00,000 a year, or ₹25,000 a month. The yield table on this page shows the same flat at ₹15,000, ₹20,000, ₹25,000 and ₹30,000 a month, with the net yield after costs, vacancy and purchase costs."
+      }
+    }
+  ]
+}
+</script>
+
 
 
 
@@ -679,6 +760,21 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <input id="annualExpenses" min="0" placeholder="Enter annual expenses (optional)" step="0.01" type="number"/>
 </div>
+<div class="form-group">
+<label for="vacancyMonths">
+      Vacancy (months per year, optional)
+     </label>
+<input id="vacancyMonths" max="11" min="0" placeholder="e.g., 1" step="1" type="number"/>
+</div>
+<div class="form-group">
+<label for="purchaseCosts">
+      Purchase Costs — Stamp Duty, Registration &amp; Brokerage ($, optional)
+     </label>
+<input id="purchaseCosts" min="0" placeholder="e.g., 525000" step="0.01" type="number"/>
+<div class="error" id="yieldOptionsError">
+      Vacancy must be between 0 and 11 months, and purchase costs cannot be negative.
+     </div>
+</div>
 <button onclick="calculateYield()" type="submit">
      Calculate Yield
     </button>
@@ -696,6 +792,17 @@ gtag('config', 'G-0JHCW4E0ET');
 </span>
      %
     </p>
+<p>
+     Price-to-Rent Ratio:
+     <span id="priceToRent">
+</span>
+     ×
+    </p>
+<p>
+     Net Income per Year: $
+     <span id="netIncome">
+</span>
+    </p>
 </div>
 </div>
 <!-- Informational content container -->
@@ -710,18 +817,22 @@ gtag('config', 'G-0JHCW4E0ET');
             const annualRent = parseFloat(document.getElementById('annualRent').value);
         // DOM element manipulation
             const annualExpenses = parseFloat(document.getElementById('annualExpenses').value) || 0;
+            const vacancyMonths = parseFloat(document.getElementById('vacancyMonths').value) || 0;
+            const purchaseCosts = parseFloat(document.getElementById('purchaseCosts').value) || 0;
 
             // Get error elements
         // DOM element manipulation
             const propertyValueError = document.getElementById('propertyValueError');
         // DOM element manipulation
             const annualRentError = document.getElementById('annualRentError');
+            const yieldOptionsError = document.getElementById('yieldOptionsError');
         // DOM element manipulation
             const resultDiv = document.getElementById('result');
 
             // Reset error messages
             propertyValueError.style.display = 'none';
             annualRentError.style.display = 'none';
+            yieldOptionsError.style.display = 'none';
             resultDiv.style.display = 'none';
 
             // Validate inputs
@@ -737,15 +848,27 @@ gtag('config', 'G-0JHCW4E0ET');
 
             if (!isValid) return;
 
-            // Calculate yields
+            if (vacancyMonths < 0 || vacancyMonths >= 12 || purchaseCosts < 0) {
+                yieldOptionsError.style.display = 'block';
+                return;
+            }
+
+            // Calculate yields: vacancy cuts the rent collected, and purchase
+            // costs (stamp duty, registration, brokerage) join the price.
+            const effectiveRent = annualRent * (12 - vacancyMonths) / 12;
+            const netIncome = effectiveRent - annualExpenses;
+            const totalInvestment = propertyValue + purchaseCosts;
             const grossYield = ((annualRent / propertyValue) * 100).toFixed(2);
-            const netYield = (((annualRent - annualExpenses) / propertyValue) * 100).toFixed(2);
+            const netYield = ((netIncome / totalInvestment) * 100).toFixed(2);
+            const priceToRent = (propertyValue / annualRent).toFixed(2);
 
             // Display results
         // DOM element manipulation
             document.getElementById('grossYield').textContent = grossYield;
         // DOM element manipulation
             document.getElementById('netYield').textContent = netYield;
+            document.getElementById('priceToRent').textContent = priceToRent;
+            document.getElementById('netIncome').textContent = netIncome.toFixed(2);
             resultDiv.style.display = 'block';
         }
 
@@ -760,6 +883,18 @@ gtag('config', 'G-0JHCW4E0ET');
         document.getElementById('annualRent').addEventListener('input', () => {
         // DOM element manipulation
             document.getElementById('annualRentError').style.display = 'none';
+        });
+
+        // Event listener for user interactions
+        document.getElementById('vacancyMonths').addEventListener('input', () => {
+        // DOM element manipulation
+            document.getElementById('yieldOptionsError').style.display = 'none';
+        });
+
+        // Event listener for user interactions
+        document.getElementById('purchaseCosts').addEventListener('input', () => {
+        // DOM element manipulation
+            document.getElementById('yieldOptionsError').style.display = 'none';
         });
   </script>
 <!-- Placeholder for dynamic content -->
@@ -781,11 +916,11 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Rental Yield Calculator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Gross yield first, net yield second</h3>
-            <p>FreeonTools’ Rental Yield Calculator shows two numbers. Gross rental yield is annual rent ÷ property value × 100. Net rental yield subtracts yearly costs first, so it shows what you actually keep.</p>
+            <p>FreeonTools’ Rental Yield Calculator shows two numbers. Gross rental yield is annual rent ÷ property value × 100. Net rental yield subtracts yearly costs first, so it shows what you actually keep. FreeonTools’ Rental Yield Calculator also shows the price-to-rent ratio — the ₹75 lakh flat at ₹2,40,000 a year is 31.25 times the rent, so it would take about 31 years of rent to cover the price.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example: a ₹75 lakh flat</h3>
-            <p>A flat worth ₹75,00,000 lets for ₹20,000 a month — annual rent ₹2,40,000 — and FreeonTools’ Rental Yield Calculator gives a gross yield of 3.2%. With ₹84,000 a year in costs, the net yield is 2.08%.</p>
+            <p>A flat worth ₹75,00,000 lets for ₹20,000 a month — annual rent ₹2,40,000 — and FreeonTools’ Rental Yield Calculator gives a gross yield of 3.2%. With ₹84,000 a year in costs, one empty month and ₹5,25,000 of stamp duty and registration, the net yield is 1.69%.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> What is a good rental yield?</h3>
@@ -793,7 +928,18 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Your costs count — gross and net</h3>
-            <p>FreeonTools’ Rental Yield Calculator counts your costs: enter yearly maintenance, property tax, insurance and management fees, and the net yield reflects them. One honest limit: the calculator divides by the property value alone, with no stamp duty or registration added.</p>
+            <p>FreeonTools’ Rental Yield Calculator counts your costs: enter yearly maintenance, property tax, insurance and management fees, the months the flat stands empty, and the one-off purchase costs — stamp duty, registration and brokerage — and the net yield reflects them all. The empty months cut the rent collected, and the purchase costs join the price, so the net yield is the return on everything you actually paid. The same ₹75 lakh flat, with ₹84,000 a year in costs, one empty month and ₹5,25,000 of purchase costs, yields very differently at different rents:</p>
+            <table class="sp-ref-table" aria-label="Rental yield of the same flat at different rents">
+                <thead>
+                    <tr><th>Monthly rent</th><th>Annual rent</th><th>Gross yield</th><th>Net yield</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>₹15,000</td><td>₹1,80,000</td><td>2.40%</td><td>1.01%</td></tr>
+                    <tr><td>₹20,000</td><td>₹2,40,000</td><td>3.20%</td><td>1.69%</td></tr>
+                    <tr><td>₹25,000</td><td>₹3,00,000</td><td>4.00%</td><td>2.38%</td></tr>
+                    <tr><td>₹30,000</td><td>₹3,60,000</td><td>4.80%</td><td>3.07%</td></tr>
+                </tbody>
+            </table>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Compare two properties before you buy</h3>
@@ -812,7 +958,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Enter the property value — what you would pay for it.</span></li>
                 <li><span class="sp-step-num">2</span><span>Enter the annual rental income — monthly rent × 12.</span></li>
-                <li><span class="sp-step-num">3</span><span>Add yearly costs such as maintenance, tax and insurance.</span></li>
+                <li><span class="sp-step-num">3</span><span>Add yearly costs such as maintenance, tax and insurance, plus empty months and purchase costs if they apply.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Calculate Yield and compare the gross and net percentages.</span></li>
             </ol>
         </div>
@@ -1020,7 +1166,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does FreeonTools’ Rental Yield Calculator count expenses?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Enter yearly maintenance, tax, insurance and management fees, and the calculator shows the net yield alongside the gross yield. Empty months are not counted — allow for them in the rent you enter.</div>
+            <div class="sp-faq-ans">Yes. Enter yearly maintenance, tax, insurance and management fees, the months the flat stands empty, and the purchase costs — stamp duty, registration and brokerage — and the calculator shows the net yield alongside the gross yield.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1036,7 +1182,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. There is no charge and no sign-up, and every calculation runs in your browser, so your property figures stay on your device.</div>
         </div>
-    </section>
+            <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Should vacancy be counted in rental yield?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — a flat empty for one month a year collects 11 months of rent, not 12. FreeonTools’ Rental Yield Calculator has a vacancy box: on the ₹75 lakh flat at ₹20,000 a month, one empty month cuts the rent collected from ₹2,40,000 to ₹2,20,000.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do purchase costs like stamp duty change the net yield?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Stamp duty, registration and brokerage are money you paid, so FreeonTools’ Rental Yield Calculator adds them to the property value for the net yield. On the ₹75 lakh flat, adding ₹5,25,000 of purchase costs and one empty month takes the net yield from 2.08% to 1.69%.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the price-to-rent ratio?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The property value divided by the annual rent. FreeonTools’ Rental Yield Calculator shows it with the yields: the ₹75 lakh flat at ₹2,40,000 a year is 31.25 times the rent. Below 20 times is landlord-friendly; above 35 times the rent is low next to the price.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What rent do I need for a 4% rental yield?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">On a ₹75 lakh flat, a 4% gross yield needs ₹3,00,000 a year, or ₹25,000 a month. The yield table on this page shows the same flat at ₹15,000, ₹20,000, ₹25,000 and ₹30,000 a month, with the net yield after costs, vacancy and purchase costs.</div>
+        </div>
+</section>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: feature comparison with the top results for “rental yield calculator” (Sum.money, CredoCalc, Nivesh); all yields on this page were worked from the ₹75 lakh flat example with ₹84,000 a year in costs, one empty month and ₹5,25,000 of purchase costs.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
+
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

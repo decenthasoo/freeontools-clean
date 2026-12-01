@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online break even point calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' break even point calculator finds your break-even units and revenue, contribution margin and target-profit sales — free, in your browser." name="description"/>
 <meta content="break even point calculator, calculate break even point calculator, break even point analysis calculator, break even point calculator online, break even point calculator options, break even point online calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Break Even Point Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online break even point calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' break even point calculator finds your break-even units and revenue, contribution margin and target-profit sales — free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/break-even-point-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Break Even Point Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online break even point calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' break even point calculator finds your break-even units and revenue, contribution margin and target-profit sales — free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -56,7 +56,87 @@
 }
 </script>
 
-
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the break-even point?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the sales level where total revenue equals total costs — no profit, no loss. FreeonTools’ calculator finds it from your costs and price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the break even point formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even units = fixed costs ÷ (selling price − variable cost per unit). Break-even revenue is those units × the selling price. FreeonTools’ calculator applies the formula in its break even analysis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are fixed costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fixed costs stay the same no matter how much you sell — rent, salaries, insurance and software. FreeonTools’ calculator takes them as one total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are variable costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Variable costs rise with every unit sold — materials, packaging and payment fees. In a fixed costs vs variable costs split, rent sits on the fixed side and materials on the variable side."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the break even point calculator free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ calculator is completely free, with no sign-up. Your costs and prices stay in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is contribution margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Contribution margin is the selling price minus the variable cost of one unit — what each sale leaves towards the fixed costs. FreeonTools’ break even point calculator shows it in the result: a $35 price and a $20 variable cost give a $15 contribution margin per unit, or 42.9% of the price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between fixed costs and variable costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fixed costs stay the same whatever you sell — rent, salaries, insurance — while variable costs grow with every unit, like materials, packaging and shipping. FreeonTools’ break even point calculator needs both: fixed costs go in the Fixed Costs box, the per-unit costs in the Variable Cost box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is break-even analysis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even analysis finds the sales volume where total revenue equals total costs, so the business makes neither a profit nor a loss. FreeonTools’ break even point calculator gives that volume in units and in revenue, and with expected sales added it also shows the margin of safety and the profit at that volume."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is break-even revenue worked out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even revenue is break-even units × selling price, which is the same as fixed costs ÷ contribution margin ratio. FreeonTools’ break even point calculator shows both: 1,600 units at $35 give a break-even revenue of $56,000."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
   /* Reset default styles */
@@ -667,6 +747,14 @@ gtag('config', 'G-0JHCW4E0ET');
 <label for="marginOfSafety">Desired Margin of Safety (%)</label>
 <input id="marginOfSafety" max="100" min="0" placeholder="Enter margin of safety (optional)" step="0.1" type="number"/>
 </div>
+<div class="input-group">
+<label for="targetProfit">Target Profit ($) (optional)</label>
+<input id="targetProfit" min="0" placeholder="Enter profit you want, if any" step="0.01" type="number"/>
+</div>
+<div class="input-group">
+<label for="expectedSales">Expected Sales (units) (optional)</label>
+<input id="expectedSales" min="0" placeholder="Enter units you expect to sell" step="1" type="number"/>
+</div>
 </div>
 <div class="button-group">
 <button onclick="calculateBreakEven()">Calculate</button>
@@ -674,9 +762,12 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div id="result">
 <h2>Break Even Analysis</h2>
+<p id="contributionMargin"></p>
 <p id="breakEvenUnits"></p>
 <p id="breakEvenRevenue"></p>
 <p id="marginOfSafetyResult"></p>
+<p id="targetProfitResult"></p>
+<p id="expectedSalesResult"></p>
 </div>
 </div>
 
@@ -686,6 +777,8 @@ function calculateBreakEven() {
   const variableCost = parseFloat(document.getElementById('variableCost').value);
   const sellingPrice = parseFloat(document.getElementById('sellingPrice').value);
   const marginOfSafety = parseFloat(document.getElementById('marginOfSafety').value) || 0;
+  const targetProfit = parseFloat(document.getElementById('targetProfit').value) || 0;
+  const expectedSales = parseFloat(document.getElementById('expectedSales').value) || 0;
 
   document.getElementById('fixedCostsError').style.display = 'none';
   document.getElementById('variableCostError').style.display = 'none';
@@ -726,9 +819,35 @@ function calculateBreakEven() {
     marginOfSafetyUnits = `Units with ${marginOfSafety}% Margin of Safety: ${safetyUnits}`;
   }
 
+  const contributionRatio = contributionMargin / sellingPrice * 100;
+  document.getElementById('contributionMargin').textContent = `Contribution margin: $${contributionMargin.toFixed(2)} per unit (${contributionRatio.toFixed(1)}% of the price)`;
   document.getElementById('breakEvenUnits').textContent = `Break Even Units: ${breakEvenUnits}`;
   document.getElementById('breakEvenRevenue').textContent = `Break Even Revenue: $${breakEvenRevenue}`;
   document.getElementById('marginOfSafetyResult').textContent = marginOfSafetyUnits;
+
+  let targetProfitText = '';
+  if (targetProfit > 0) {
+    const targetUnits = Math.ceil((fixedCosts + targetProfit) / contributionMargin - 1e-9);
+    const targetRevenue = (targetUnits * sellingPrice).toFixed(2);
+    targetProfitText = `Units for $${targetProfit.toFixed(2)} profit: ${targetUnits} (revenue $${targetRevenue})`;
+  }
+  document.getElementById('targetProfitResult').textContent = targetProfitText;
+
+  let expectedSalesText = '';
+  if (expectedSales > 0) {
+    const safetyUnits = Math.round(expectedSales - breakEvenUnits);
+    const safetyPct = (expectedSales - breakEvenUnits) / expectedSales * 100;
+    const profitAtExpected = expectedSales * contributionMargin - fixedCosts;
+    const safetyLine = safetyUnits >= 0
+      ? `Margin of safety: ${safetyUnits} units (${safetyPct.toFixed(1)}% of expected sales)`
+      : `Below break-even by ${Math.abs(safetyUnits)} units (${safetyPct.toFixed(1)}% short of expected sales)`;
+    const profitLine = profitAtExpected >= 0
+      ? `Profit at ${Math.round(expectedSales)} units: $${profitAtExpected.toFixed(2)}`
+      : `Loss at ${Math.round(expectedSales)} units: $${Math.abs(profitAtExpected).toFixed(2)}`;
+    expectedSalesText = `${safetyLine} — ${profitLine}`;
+  }
+  document.getElementById('expectedSalesResult').textContent = expectedSalesText;
+
   document.getElementById('result').style.display = 'block';
 }
 
@@ -737,6 +856,11 @@ function resetForm() {
   document.getElementById('variableCost').value = '';
   document.getElementById('sellingPrice').value = '';
   document.getElementById('marginOfSafety').value = '';
+  document.getElementById('targetProfit').value = '';
+  document.getElementById('expectedSales').value = '';
+  document.getElementById('contributionMargin').textContent = '';
+  document.getElementById('targetProfitResult').textContent = '';
+  document.getElementById('expectedSalesResult').textContent = '';
   document.getElementById('result').style.display = 'none';
   document.getElementById('fixedCostsError').style.display = 'none';
   document.getElementById('variableCostError').style.display = 'none';
@@ -870,6 +994,39 @@ function resetForm() {
         </div>
     </section>
 
+
+    <!-- How-To 2: Fixed costs vs variable costs -->
+    <section class="sp-howto-card" aria-label="Fixed Costs vs Variable Costs">
+        <div class="sp-howto-left">
+            <h2>Fixed costs vs variable costs</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>List the costs that stay the same whatever you sell &mdash; rent, salaries, insurance, software &mdash; and add them up as your fixed costs for the period.</span></li>
+                <li><span class="sp-step-num">2</span><span>List the costs of one unit &mdash; materials, packaging, shipping, payment fees &mdash; and add them up as your variable cost per unit.</span></li>
+                <li><span class="sp-step-num">3</span><span>Subtract the variable cost from the selling price: the contribution margin is what each sale leaves towards the fixed costs.</span></li>
+                <li><span class="sp-step-num">4</span><span>Type both figures into FreeonTools&rsquo; break even point calculator above, and it divides the fixed costs by the contribution margin for your break-even point.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Which costs go where</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Fixed Costs vs Variable Costs">
+                <thead>
+                    <tr><th>Cost</th><th>Type</th><th>Why</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Rent</td><td>Fixed</td><td>Same every month, whatever you sell</td></tr>
+                    <tr><td>Salaries</td><td>Fixed</td><td>Paid whether sales rise or fall</td></tr>
+                    <tr><td>Insurance</td><td>Fixed</td><td>A set premium for the period</td></tr>
+                    <tr><td>Software subscriptions</td><td>Fixed</td><td>Flat monthly fee</td></tr>
+                    <tr><td>Materials</td><td>Variable</td><td>Bought again for every unit</td></tr>
+                    <tr><td>Packaging</td><td>Variable</td><td>One box per order</td></tr>
+                    <tr><td>Shipping per order</td><td>Variable</td><td>Paid once per sale</td></tr>
+                    <tr><td>Payment fees</td><td>Variable</td><td>A cut of each sale</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Break Even Point Calculator Workflow">
@@ -1016,7 +1173,38 @@ function resetForm() {
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ calculator is completely free, with no sign-up. Your costs and prices stay in your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is contribution margin?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Contribution margin is the selling price minus the variable cost of one unit &mdash; what each sale leaves towards the fixed costs. FreeonTools&rsquo; break even point calculator shows it in the result: a $35 price and a $20 variable cost give a $15 contribution margin per unit, or 42.9% of the price.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between fixed costs and variable costs?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Fixed costs stay the same whatever you sell &mdash; rent, salaries, insurance &mdash; while variable costs grow with every unit, like materials, packaging and shipping. FreeonTools&rsquo; break even point calculator needs both: fixed costs go in the Fixed Costs box, the per-unit costs in the Variable Cost box.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is break-even analysis?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Break-even analysis finds the sales volume where total revenue equals total costs, so the business makes neither a profit nor a loss. FreeonTools&rsquo; break even point calculator gives that volume in units and in revenue, and with expected sales added it also shows the margin of safety and the profit at that volume.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How is break-even revenue worked out?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Break-even revenue is break-even units &times; selling price, which is the same as fixed costs &divide; contribution margin ratio. FreeonTools&rsquo; break even point calculator shows both: 1,600 units at $35 give a break-even revenue of $56,000.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p style="color:#64748b;font-size:.85rem;text-align:center;margin:0 0 40px;">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

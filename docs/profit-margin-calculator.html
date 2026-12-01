@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online omni calculator profit margin. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Work out gross, operating and net profit margin from revenue and costs, find the price for a target margin, and see margin vs markup — free in your browser." name="description"/>
 <meta content="omni calculator profit margin, omni profit margin calculator, gross profit margin calculator, net profit margin calculator, profit margin calculator excel, online profit margin calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Omni Calculator Profit Margin — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online omni calculator profit margin. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Work out gross, operating and net profit margin from revenue and costs, find the price for a target margin, and see margin vs markup — free in your browser." property="og:description">
 <meta content="https://www.freeontools.com/profit-margin-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Omni Calculator Profit Margin — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online omni calculator profit margin. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Work out gross, operating and net profit margin from revenue and costs, find the price for a target margin, and see margin vs markup — free in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -344,6 +344,7 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is profit margin?", "acceptedAnswer": {"@type": "Answer", "text": "Profit margin is the share of revenue left as profit after costs. FreeonTools’ Profit Margin Calculator — an omni calculator profit margin page — works out all three versions."}}, {"@type": "Question", "name": "How do I calculate profit margin?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract costs from revenue, divide by revenue and multiply by 100. Gross margin counts only COGS; net margin subtracts everything."}}, {"@type": "Question", "name": "What is the difference between gross and net profit margin?", "acceptedAnswer": {"@type": "Answer", "text": "Gross margin counts only the direct cost of what you sold; net margin counts everything, so net is always smaller."}}, {"@type": "Question", "name": "Can FreeonTools’ Profit Margin Calculator help me set prices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter the price as revenue with your costs, and the margins show whether it leaves enough profit. For GST or VAT, use FreeonTools’ GST/VAT Tax Calculator first."}}, {"@type": "Question", "name": "Is FreeonTools’ Profit Margin Calculator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — free, with no signup and no download. Your figures stay in your browser."}}, {"@type": "Question", "name": "What is the difference between margin and markup?", "acceptedAnswer": {"@type": "Answer", "text": "Margin divides profit by the selling price; markup divides profit by the cost. A 40% markup on a $60 cost gives an $84 price but only a 28.6% margin. FreeonTools’ Profit Margin Calculator uses the margin definition, so its result is the share of the price you keep."}}, {"@type": "Question", "name": "How do I find the selling price for a target profit margin?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the cost by one minus the target margin as a decimal: price = cost ÷ (1 − margin). For a $60 cost at a 40% margin, that is $60 ÷ 0.60 = $100. FreeonTools’ Profit Margin Calculator has a price finder below the results that does this for any cost and margin."}}, {"@type": "Question", "name": "What is operating profit margin?", "acceptedAnswer": {"@type": "Answer", "text": "Operating profit margin is (revenue − cost of goods sold − operating expenses) ÷ revenue × 100. It shows whether the day-to-day business is profitable before interest and tax. FreeonTools’ Profit Margin Calculator shows it beside gross margin and net margin, so the gap between the three shows what is eating your profit."}}, {"@type": "Question", "name": "What is a good profit margin for a small business?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single good number — it depends on the sector. A 10% net margin is generally healthy, and under 5% means prices or costs need attention. Grocery stores run on 1–3% net margins and software firms on 20–40%, so compare FreeonTools’ Profit Margin Calculator results with your own industry."}}]}</script>
 </head>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -750,6 +751,43 @@ gtag('config', 'G-0JHCW4E0ET');
      Net Profit Margin: --%
     </p>
 </div>
+<div class="reverse-solver">
+<h2>
+     Work backwards: price for a target margin
+    </h2>
+<p>
+     Know your cost and the margin you want to keep? FreeonTools&rsquo; Profit Margin Calculator works out the selling price for you — and the markup that price needs.
+    </p>
+<div class="form-group">
+<label for="target-cost">
+     Cost per unit ($)
+    </label>
+<input aria-describedby="target-cost-error" id="target-cost" min="0" placeholder="Enter cost per unit" step="0.01" type="number"/>
+<div class="error" id="target-cost-error">
+     Please enter a valid cost above $0.
+    </div>
+</div>
+<div class="form-group">
+<label for="target-margin">
+     Target profit margin (%)
+    </label>
+<input aria-describedby="target-margin-error" id="target-margin" max="99.99" min="0" placeholder="e.g., 40" step="0.1" type="number"/>
+<div class="error" id="target-margin-error">
+     Enter a margin between 0% and 99%.
+    </div>
+</div>
+<div class="button-group">
+<button onclick="findTargetPrice()">
+     Find Price
+    </button>
+</div>
+<div class="results" id="target-price-results">
+<p id="target-price-line">
+</p>
+<p id="target-markup-line">
+</p>
+</div>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -853,6 +891,30 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('net-margin').textContent = 'Net Profit Margin: --%';
         }
 
+        // Function: findTargetPrice — solve backwards for the selling price
+        // that keeps a target profit margin: price = cost / (1 - margin).
+        function findTargetPrice() {
+            const cost = parseFloat(document.getElementById('target-cost').value);
+            const marginPct = parseFloat(document.getElementById('target-margin').value);
+            const costErr = document.getElementById('target-cost-error');
+            const marginErr = document.getElementById('target-margin-error');
+            let valid = true;
+            if (isNaN(cost) || cost <= 0) { costErr.style.display = 'block'; valid = false; }
+            else { costErr.style.display = 'none'; }
+            if (isNaN(marginPct) || marginPct < 0 || marginPct >= 100) { marginErr.style.display = 'block'; valid = false; }
+            else { marginErr.style.display = 'none'; }
+            if (!valid) {
+                document.getElementById('target-price-results').style.display = 'none';
+                return;
+            }
+            const margin = marginPct / 100;
+            const price = cost / (1 - margin);
+            const markup = ((price - cost) / cost) * 100;
+            document.getElementById('target-price-line').textContent = `To keep a ${marginPct}% profit margin on a $${cost.toFixed(2)} cost, charge $${price.toFixed(2)}.`;
+            document.getElementById('target-markup-line').textContent = `That is a ${markup.toFixed(1)}% markup on cost.`;
+            document.getElementById('target-price-results').style.display = 'block';
+        }
+
         // Accessibility: Allow Enter key to trigger calculation
         // Event listener for user interactions
         document.addEventListener('keydown', function(event) {
@@ -902,6 +964,49 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Reference Tables: Margin to Markup + Sector Benchmarks -->
+    <section class="sp-features-grid" aria-label="Profit Margin Calculator Reference Tables">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exchange-alt"></i> Margin to markup: the conversion table</h3>
+            <p>A 40% margin needs a 66.7% markup — the two numbers are never the same. FreeonTools&rsquo; Profit Margin Calculator uses the margin definition; this table translates between the two.</p>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Margin to markup conversion table">
+                <thead>
+                    <tr><th>Target margin</th><th>Markup needed</th><th>Divide cost by</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10%</td><td>11.1%</td><td>0.90</td></tr>
+                    <tr><td>20%</td><td>25.0%</td><td>0.80</td></tr>
+                    <tr><td>25%</td><td>33.3%</td><td>0.75</td></tr>
+                    <tr><td>30%</td><td>42.9%</td><td>0.70</td></tr>
+                    <tr><td>40%</td><td>66.7%</td><td>0.60</td></tr>
+                    <tr><td>50%</td><td>100.0%</td><td>0.50</td></tr>
+                    <tr><td>60%</td><td>150.0%</td><td>0.40</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-chart-bar"></i> Typical net margins by sector</h3>
+            <p>Broad indications only — margins vary widely inside any sector. Compare FreeonTools&rsquo; Profit Margin Calculator results with your own industry, not with a single &ldquo;good&rdquo; number.</p>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Typical net profit margins by sector">
+                <thead>
+                    <tr><th>Sector</th><th>Typical net margin</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Grocery retail</td><td>1%–3%</td></tr>
+                    <tr><td>General retail</td><td>2%–5%</td></tr>
+                    <tr><td>Restaurants</td><td>3%–9%</td></tr>
+                    <tr><td>Construction</td><td>3%–7%</td></tr>
+                    <tr><td>Professional services</td><td>10%–20%</td></tr>
+                    <tr><td>Software</td><td>20%–40%</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- How-To + Quick Reference Split Card -->
     <section class="sp-howto-card" aria-label="How to Use Profit Margin Calculator">
         <div class="sp-howto-left">
@@ -911,6 +1016,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Enter your cost of goods sold (COGS): what you paid to make or buy what you sold.</span></li>
                 <li><span class="sp-step-num">3</span><span>Add operating expenses such as rent and wages, then taxes and other expenses.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Calculate — FreeonTools’ Profit Margin Calculator shows all three margins. Change any number and calculate again to compare.</span></li>
+                <li><span class="sp-step-num">5</span><span>To work backwards, use the price finder below the results: enter a cost and a target margin to get the selling price.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1133,7 +1239,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — free, with no signup and no download. Your figures stay in your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between margin and markup?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Margin divides profit by the selling price; markup divides profit by the cost. A 40% markup on a $60 cost gives an $84 price but only a 28.6% margin. FreeonTools&rsquo; Profit Margin Calculator uses the margin definition, so its result is the share of the price you keep.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I find the selling price for a target profit margin?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Divide the cost by one minus the target margin as a decimal: price = cost &divide; (1 &minus; margin). For a $60 cost at a 40% margin, that is $60 &divide; 0.60 = $100. FreeonTools&rsquo; Profit Margin Calculator has a price finder below the results that does this for any cost and margin.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is operating profit margin?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Operating profit margin is (revenue &minus; cost of goods sold &minus; operating expenses) &divide; revenue &times; 100. It shows whether the day-to-day business is profitable before interest and tax. FreeonTools&rsquo; Profit Margin Calculator shows it beside gross margin and net margin, so the gap between the three shows what is eating your profit.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a good profit margin for a small business?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">There is no single good number — it depends on the sector. A 10% net margin is generally healthy, and under 5% means prices or costs need attention. Grocery stores run on 1–3% net margins and software firms on 20–40%, so compare FreeonTools&rsquo; Profit Margin Calculator results with your own industry.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: margin and markup follow the standard accounting definitions (margin = profit &divide; selling price, markup = profit &divide; cost). Sector net-margin ranges are broad indications only — margins vary widely within any sector.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

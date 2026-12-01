@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online discount value calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools’ discount value calculator finds the sale price, what you save and the discount needed — with stacked discounts, reverse mode and no signup." name="description"/>
 <meta content="discount value calculator, discount calculator online, discount rate calculator, discount calculator with tax, discount price calculator, 10 calculator discount" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Discount Value Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online discount value calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools’ discount value calculator finds the sale price, what you save and the discount needed — with stacked discounts, reverse mode and no signup." property="og:description">
 <meta content="https://www.freeontools.com/discount-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Discount Value Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online discount value calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools’ discount value calculator finds the sale price, what you save and the discount needed — with stacked discounts, reverse mode and no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the original price by the discount percent and divide by 100 — that is the discount value — then subtract it from the price. For that step alone, FreeonTools’ Percentage Calculator does the percentage sum for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for multiple items?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, one at a time. FreeonTools’ Discount Calculator handles a single price per run, so enter each item in turn. For a restaurant bill with a tip, FreeonTools’ Tip Calculator is the right tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it do buy-one-get-one-free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly — FreeonTools’ Discount Calculator takes a percentage or a fixed amount, not a “buy one, get one” offer. Two identical items, second free, is 50% off the pair, so enter 50%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work in any currency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Discount Calculator does the same maths whatever currency you type in, because it never converts currency — the $ in the label is just a label."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the discount value calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ discount value calculator is free, with no signup and nothing to install — open the page, type a price, and read the answer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do stacked discounts work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The second discount applies to the price after the first cut, not to the original price. 20% off, then 10% off, leaves 72% of the price — a true saving of 28%, not 30%. FreeonTools’ discount value calculator shows that true figure as the effective discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the sale price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the original price by the discount percent and divide by 100, then subtract the result from the price. A $100 item at 25% off loses $25, so the sale price is $75.00. FreeonTools’ discount value calculator is a sale price calculator that does that sum for any price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the discount value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The discount value is the amount taken off the original price: original price × discount percent ÷ 100. On an $80 jacket at 25% off, the discount value is $20.00 and you pay $60.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I combine a percentage discount with a fixed amount off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ discount value calculator takes one main discount — a percentage or a fixed amount — plus an optional second percentage. To combine a percentage with a fixed amount, run the percentage first, then enter the reduced price as the original price with the fixed amount."
+      }
+    }
+  ]
 }
 </script>
 
@@ -627,6 +707,12 @@ gtag('config', 'G-0JHCW4E0ET');
       </label>
 <input id="discount-value" min="0" name="discount-value" required="" step="0.01" type="number"/>
 </div>
+<div class="form-group">
+<label for="second-discount">
+       Second Discount (%) &mdash; optional
+      </label>
+<input id="second-discount" max="100" min="0" name="second-discount" placeholder="e.g. 10 for an extra 10% off" step="0.01" type="number"/>
+</div>
 <button type="submit">
       Calculate
      </button>
@@ -642,6 +728,12 @@ gtag('config', 'G-0JHCW4E0ET');
       <span id="savings">
 </span>
 </p>
+<p id="effective-line" style="display: none;">
+      Effective Discount:
+      <span id="effective-discount">
+</span>
+      %
+     </p>
 </div>
 </div>
 <!-- Main content container -->
@@ -691,6 +783,8 @@ gtag('config', 'G-0JHCW4E0ET');
       const discountType = document.querySelector('input[name="discount-type"]:checked').value;
         // DOM element manipulation
       const discountValue = parseFloat(document.getElementById('discount-value').value);
+        // DOM element manipulation
+      const secondDiscount = parseFloat(document.getElementById('second-discount').value) || 0;
 
       if (isNaN(originalPrice) || originalPrice <= 0) {
         alert('Please enter a valid original price.');
@@ -702,6 +796,10 @@ gtag('config', 'G-0JHCW4E0ET');
       }
       if (discountType === 'percentage' && discountValue > 100) {
         alert('Percentage discount cannot exceed 100%.');
+        return;
+      }
+      if (secondDiscount < 0 || secondDiscount > 100) {
+        alert('Second discount must be between 0% and 100%.');
         return;
       }
 
@@ -720,10 +818,24 @@ gtag('config', 'G-0JHCW4E0ET');
         savings = originalPrice;
       }
 
+      // Optional second percentage discount stacks on the reduced price
+      if (secondDiscount > 0) {
+        discountedPrice = discountedPrice * (1 - secondDiscount / 100);
+        savings = originalPrice - discountedPrice;
+      }
+
         // DOM element manipulation
       document.getElementById('discounted-price').textContent = discountedPrice.toFixed(2);
         // DOM element manipulation
       document.getElementById('savings').textContent = savings.toFixed(2);
+        // DOM element manipulation
+      const effectiveLine = document.getElementById('effective-line');
+      if (secondDiscount > 0) {
+        document.getElementById('effective-discount').textContent = ((1 - discountedPrice / originalPrice) * 100).toFixed(2);
+        effectiveLine.style.display = 'block';
+      } else {
+        effectiveLine.style.display = 'none';
+      }
         // DOM element manipulation
       document.getElementById('results').classList.remove('hidden');
     });
@@ -782,11 +894,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Percentage off or a fixed amount</h3>
-            <p>FreeonTools’ Discount Calculator handles both kinds of cut: a percentage, like 25% off, or a fixed amount, like $30 off a $120 bill, which leaves $90.00. No percentage can run past 100%.</p>
+            <p>FreeonTools’ Discount Calculator handles both kinds of cut: a percentage, like 25% off, or a fixed amount, like $30 off a $120 bill, which leaves $90.00. Add a second percentage in the optional box and FreeonTools’ Discount Calculator stacks it on the reduced price — 20% off, then 10% off, is 28% off in total, not 30%. No percentage can run past 100%.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> What it cannot do</h3>
-            <p>FreeonTools’ Discount Calculator does one discount at a time: no stacked coupons, no tax added, no buy-one-get-one-free button. Two identical items, second free, is 50% off the pair — enter 50%. For tax on top, use <a href="https://www.freeontools.com/gst-vat-tax-calculator">FreeonTools’ GST/VAT Tax Calculator</a> after this one.</p>
+            <p>FreeonTools’ Discount Calculator stacks two percentage discounts and handles a fixed amount, but it adds no tax and has no buy-one-get-one-free button. Two identical items, second free, is 50% off the pair — enter 50%. For tax on top, use <a href="https://www.freeontools.com/gst-vat-tax-calculator">FreeonTools’ GST/VAT Tax Calculator</a> after this one.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Free, private, no signup</h3>
@@ -804,7 +916,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to calculate a discount</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Enter the original price — the price before any discount.</span></li>
-                <li><span class="sp-step-num">2</span><span>Pick Percentage (%) or Fixed Amount ($), then enter the discount value.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick Percentage (%) or Fixed Amount ($), then enter the discount value. Add a second percentage in the optional box to stack another discount on the reduced price.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Calculate. FreeonTools’ Discount Calculator shows the discounted price and what you save.</span></li>
                 <li><span class="sp-step-num">4</span><span>To work backwards, use the second form: enter the original price and the price you want to pay.</span></li>
                 <li><span class="sp-step-num">5</span><span>Click Calculate there, and FreeonTools’ Discount Calculator shows the discount percentage needed.</span></li>
@@ -884,6 +996,35 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+
+    <!-- Common Discounts and Stacked Discounts -->
+    <section class="sp-howto-card" aria-label="Common Discounts and Stacked Discounts">
+        <div class="sp-howto-left">
+            <h2>What you pay at common discounts</h2>
+            <p style="text-align:left">The table shows what a $100 item costs at the discounts shops use most. FreeonTools’ discount value calculator works the same sum out for any price: multiply the price by the discount percent, divide by 100, and subtract the result from the price.</p>
+            <p style="text-align:left">Stacked discounts never add up to the sum of the two percentages. A second discount applies to the price after the first cut, not to the original price: 20% off, then 10% off, leaves 72% of the price, so the true saving is 28%, not 30%. FreeonTools’ discount value calculator shows that true figure as the effective discount.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Sale price on $100</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Common Discounts on 100 Dollars">
+                <thead>
+                    <tr><th>Discount</th><th>You pay</th><th>You save</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10% off</td><td>$90.00</td><td>$10.00</td></tr>
+                    <tr><td>20% off</td><td>$80.00</td><td>$20.00</td></tr>
+                    <tr><td>25% off</td><td>$75.00</td><td>$25.00</td></tr>
+                    <tr><td>30% off</td><td>$70.00</td><td>$30.00</td></tr>
+                    <tr><td>40% off</td><td>$60.00</td><td>$40.00</td></tr>
+                    <tr><td>50% off</td><td>$50.00</td><td>$50.00</td></tr>
+                    <tr><td>70% off</td><td>$30.00</td><td>$70.00</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Discount Calculator Workflow">
@@ -1030,7 +1171,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ discount value calculator is free, with no signup and nothing to install — open the page, type a price, and read the answer.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do stacked discounts work?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The second discount applies to the price after the first cut, not to the original price. 20% off, then 10% off, leaves 72% of the price — a true saving of 28%, not 30%. FreeonTools’ discount value calculator shows that true figure as the effective discount.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I find the sale price?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Multiply the original price by the discount percent and divide by 100, then subtract the result from the price. A $100 item at 25% off loses $25, so the sale price is $75.00. FreeonTools’ discount value calculator is a sale price calculator that does that sum for any price.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the discount value?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The discount value is the amount taken off the original price: original price × discount percent ÷ 100. On an $80 jacket at 25% off, the discount value is $20.00 and you pay $60.00.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I combine a percentage discount with a fixed amount off?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ discount value calculator takes one main discount — a percentage or a fixed amount — plus an optional second percentage. To combine a percentage with a fixed amount, run the percentage first, then enter the reduced price as the original price with the fixed amount.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the stacked-discount maths and the common-discounts table follow the worked examples published by the leading discount calculators; every figure on this page was checked against FreeonTools’ discount value calculator. FreeonTools’ discount value calculator stacks a second percentage on the reduced price &mdash; it does not add tax or handle buy-one-get-one-free offers.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -56,6 +56,87 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the compound interest formula FreeonTools’ Compound Interest Calculator uses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Compound Interest Calculator uses A = P(1 + r/n) to the power of n×t: P is the principal, r the annual rate, n the periods per year and t the years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between compound interest and simple interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple interest pays only on the original amount: $10,000 at 5% for 10 years reaches $15,000. FreeonTools’ Compound Interest Calculator shows the compounded figure, $16,288.95 — $1,288.95 more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools’ Compound Interest Calculator instead of a compound interest calculator Excel file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — =FV(5%,10,0,-10000) gives $16,288.95, the same answer FreeonTools’ Compound Interest Calculator gives for $10,000 at 5% over 10 years, without a spreadsheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ Compound Interest Calculator work for a savings account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Compound Interest Calculator suits any account that compounds interest — a savings account, a fixed deposit or an investment fund. Enter the rate the account actually pays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ Compound Interest Calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Compound Interest Calculator is free, with no sign-up, and every calculation runs in your browser, so your amounts stay on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much interest will I earn in total with FreeonTools’ Compound Interest Calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Compound Interest Calculator shows the total interest under the result. $10,000 at 5% for 10 years earns $6,288.95 in interest — the $16,288.95 future value minus the $10,000 you started with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Compound Interest Calculator show the balance year by year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After you click Calculate, FreeonTools’ Compound Interest Calculator lists the balance at the end of each year, with the interest earned in that year, so you can see the growth speed up over time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check the answer in a compound interest calculator Excel file with monthly contributions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the FV function in Excel: =FV(5%/12,120,-100,-10000) for $10,000 at 5% with $100 a month for 10 years gives $31,998.32, the same answer FreeonTools’ Compound Interest Calculator gives. The rate and the periods are monthly, and the $100 and $10,000 are negative because they are money paid in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I add a contribution with annual compounding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Compound Interest Calculator adds each contribution once per compounding period, so with annual compounding a $100 contribution is treated as $100 a year. Pick monthly compounding if you actually pay in every month."
+      }
+    }
+  ]
+}
+</script>
+
 
 
 <style>
@@ -135,6 +216,18 @@ margin: 0 auto;
             text-align: center;
             font-size: 1.5rem;
             color: #1a73e8;
+        }
+        #ci-breakdown {
+            margin-top: 14px;
+            font-size: 1rem;
+            text-align: left;
+            color: #333;
+        }
+        #ci-breakdown p {
+            margin: 6px 0;
+        }
+        #ci-breakdown table {
+            margin-top: 12px;
         }
         /* Container styling */
         .content-container {
@@ -632,6 +725,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </form>
 <div id="result">
 </div>
+<div id="ci-breakdown" style="display:none;"></div>
 </div>
 <!-- Informational content container -->
 
@@ -661,15 +755,55 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             // Calculate future value
-            let futureValue = principal * Math.pow(1 + rate / frequency, frequency * time);
-            if (contribution > 0) {
-                const contributionPart = contribution * ((Math.pow(1 + rate / frequency, frequency * time) - 1) / (rate / frequency));
-                futureValue += contributionPart;
+            let futureValue;
+            if (rate === 0) {
+                futureValue = principal + contribution * frequency * time;
+            } else {
+                futureValue = principal * Math.pow(1 + rate / frequency, frequency * time);
+                if (contribution > 0) {
+                    const contributionPart = contribution * ((Math.pow(1 + rate / frequency, frequency * time) - 1) / (rate / frequency));
+                    futureValue += contributionPart;
+                }
             }
+            const totalContributions = contribution * frequency * time;
+            const totalInterest = futureValue - principal - totalContributions;
 
             // Display result
         // DOM element manipulation
             document.getElementById('result').textContent = `The future value is $${futureValue.toFixed(2)}`;
+            const breakdownDiv = document.getElementById('ci-breakdown');
+            let breakdownHtml = `<p>Total contributions: $${totalContributions.toFixed(2)}</p>` +
+                `<p>Total interest earned: $${totalInterest.toFixed(2)}</p>`;
+            // Year-by-year balance table
+            const balanceAt = function(year) {
+                if (rate === 0) {
+                    return principal + contribution * frequency * year;
+                }
+                let b = principal * Math.pow(1 + rate / frequency, frequency * year);
+                if (contribution > 0) {
+                    b += contribution * ((Math.pow(1 + rate / frequency, frequency * year) - 1) / (rate / frequency));
+                }
+                return b;
+            };
+            let yearsToShow = [];
+            for (let y = 1; y <= time; y++) { yearsToShow.push(y); }
+            if (time > 30) {
+                yearsToShow = [];
+                for (let y = 1; y <= 10; y++) { yearsToShow.push(y); }
+                for (let y = 15; y < time; y += 5) { yearsToShow.push(y); }
+                yearsToShow.push(time);
+            }
+            let prevBalance = principal;
+            let rows = '';
+            yearsToShow.forEach(function(y) {
+                const bal = balanceAt(y);
+                const interestYear = bal - prevBalance - contribution * frequency * (y - (yearsToShow[yearsToShow.indexOf(y) - 1] || 0));
+                rows += `<tr><td>Year ${y}</td><td>$${bal.toFixed(2)}</td><td>$${interestYear.toFixed(2)}</td></tr>`;
+                prevBalance = bal;
+            });
+            breakdownHtml += `<table class="sp-ref-table" aria-label="Year by year balance"><thead><tr><th>Year</th><th>Balance</th><th>Interest earned</th></tr></thead><tbody>${rows}</tbody></table>`;
+            breakdownDiv.innerHTML = breakdownHtml;
+            breakdownDiv.style.display = 'block';
         });
   </script>
 <!-- Placeholder for dynamic content -->
@@ -695,11 +829,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example: $10,000 at 5% for 10 years</h3>
-            <p>Put $10,000 into FreeonTools’ Compound Interest Calculator at 5% a year for 10 years, compounded annually: the future value is $16,288.95. Check it with the FV function in Excel — =FV(5%,10,0,-10000).</p>
+            <p>Put $10,000 into FreeonTools’ Compound Interest Calculator at 5% a year for 10 years, compounded annually: the future value is $16,288.95. Check it with the FV function in Excel — =FV(5%,10,0,-10000). FreeonTools’ Compound Interest Calculator also lists the balance at the end of each year, so you can watch the growth speed up as the interest itself starts earning interest.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Monthly contributions change the answer most</h3>
-            <p>FreeonTools’ Compound Interest Calculator works as a compound interest calculator with monthly contributions too: each contribution is added once per compounding period. The same $10,000 at 5% for 10 years, plus $100 a month, grows to $31,998.32.</p>
+            <p>FreeonTools’ Compound Interest Calculator works as a compound interest calculator with monthly contributions too: each contribution is added once per compounding period. The same $10,000 at 5% for 10 years, plus $100 a month, grows to $31,998.32. The Excel check with monthly contributions is =FV(5%/12,120,-100,-10000), which gives the same $31,998.32 — the rate and the periods are monthly, and the $100 and $10,000 are negative because they are money paid in.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Annual, half-yearly, quarterly or monthly?</h3>
@@ -723,7 +857,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">1</span><span>Enter your principal amount — the lump sum you start with.</span></li>
                 <li><span class="sp-step-num">2</span><span>Add the annual interest rate, the number of years and how often the interest compounds.</span></li>
                 <li><span class="sp-step-num">3</span><span>Add a regular contribution if you will keep paying in, then click Calculate.</span></li>
-                <li><span class="sp-step-num">4</span><span>Read the future value, then change any figure to compare scenarios.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the future value, the total contributions and the total interest, then check the year-by-year table to see the balance grow.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -946,7 +1080,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ Compound Interest Calculator is free, with no sign-up, and every calculation runs in your browser, so your amounts stay on your device.</div>
         </div>
-    </section>
+            <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much interest will I earn in total with FreeonTools’ Compound Interest Calculator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Compound Interest Calculator shows the total interest under the result. $10,000 at 5% for 10 years earns $6,288.95 in interest — the $16,288.95 future value minus the $10,000 you started with.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ Compound Interest Calculator show the balance year by year?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. After you click Calculate, FreeonTools’ Compound Interest Calculator lists the balance at the end of each year, with the interest earned in that year, so you can see the growth speed up over time.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I check the answer in a compound interest calculator Excel file with monthly contributions?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Use the FV function in Excel: =FV(5%/12,120,-100,-10000) for $10,000 at 5% with $100 a month for 10 years gives $31,998.32, the same answer FreeonTools’ Compound Interest Calculator gives. The rate and the periods are monthly, and the $100 and $10,000 are negative because they are money paid in.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens if I add a contribution with annual compounding?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Compound Interest Calculator adds each contribution once per compounding period, so with annual compounding a $100 contribution is treated as $100 a year. Pick monthly compounding if you actually pay in every month.</div>
+        </div>
+</section>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: feature comparison with the top results for “compound interest calculator excel” (Vertex42, MyExcelOnline, TheBricks); all figures on this page were checked against the FV function in Excel.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
+
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our unit converter online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
+<meta content="Convert length, weight, temperature and 18 more — miles to km, kg to pounds, Celsius to Fahrenheit — with the exact factor shown. Free, in your browser." name="description"/>
 <meta content="unit converter online free, unit converter with formula, unit converter" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Unit Converter Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our unit converter online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="Convert length, weight, temperature and 18 more — miles to km, kg to pounds, Celsius to Fahrenheit — with the exact factor shown. Free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/unit-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Unit Converter Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our unit converter online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="Convert length, weight, temperature and 18 more — miles to km, kg to pounds, Celsius to Fahrenheit — with the exact factor shown. Free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -166,6 +166,30 @@ margin-right: auto;
             flex: 1 1 100%;
         }
 
+        .converter-box #allUnits {
+            flex: 1 1 100%;
+        }
+
+        .converter-box #allUnits h3 {
+            font-size: 1rem;
+            margin: 12px 0 4px;
+            text-align: center;
+            color: #334155;
+        }
+
+        .uc-factor {
+            display: block;
+            font-size: .9rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .uc-all-units {
+            max-height: 340px;
+            overflow: auto;
+            margin-top: 8px;
+        }
+
         select, input, button {
             padding: 10px;
 
@@ -300,6 +324,7 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I convert between multiple units at once?", "acceptedAnswer": {"@type": "Answer", "text": "FreeonTools’ Unit Converter converts one pair at a time, and then shows the same value in every other unit of the category in the table under the result — so one conversion still shows all the units at once."}}, {"@type": "Question", "name": "Does it convert stones?", "acceptedAnswer": {"@type": "Answer", "text": "No. FreeonTools’ Unit Converter covers kilograms, grams, milligrams, pounds, ounces and tons for weight, with no stone. It does cover the hand: 0.1016 metres, the unit for a horse’s height."}}, {"@type": "Question", "name": "Can I convert temperatures?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — Celsius, Fahrenheit and Kelvin, in both directions. The celsius to fahrenheit direction is the one people use most: 100°F comes out as 37.7778°C and 0°C as 32°F."}}, {"@type": "Question", "name": "Is FreeonTools’ Unit Converter free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — FreeonTools’ Unit Converter is a unit converter online free for anyone to use: no signup, no download, no limit on conversions, and your numbers stay in your browser."}}, {"@type": "Question", "name": "How many kilometres is 1 mile?", "acceptedAnswer": {"@type": "Answer", "text": "1 mile is 1.6093 kilometres — 5 miles is 8.0467 kilometres. FreeonTools’ Unit Converter multiplies by 1.60934, the exact kilometres in a mile."}}, {"@type": "Question", "name": "How many miles is 1 kilometre?", "acceptedAnswer": {"@type": "Answer", "text": "1 kilometre is 0.6214 miles — 5 kilometres is 3.1069 miles. FreeonTools’ Unit Converter does the km to miles direction the same way, or use the ⇆ button to swap the units."}}, {"@type": "Question", "name": "How do I convert Celsius to Fahrenheit?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the Celsius figure by 9/5 and add 32: °F = °C × 9/5 + 32. So 100°C is 212°F and 0°C is 32°F. FreeonTools’ Unit Converter handles Celsius, Fahrenheit and Kelvin in both directions — temperature needs a shift as well as a multiply, so it is not a single factor."}}, {"@type": "Question", "name": "How many pounds is 1 kilogram?", "acceptedAnswer": {"@type": "Answer", "text": "1 kilogram is 2.2046 pounds — 5 kilograms is 11.0231 pounds. FreeonTools’ Unit Converter multiplies by 2.20462, the exact pounds in a kilogram."}}, {"@type": "Question", "name": "How many inches is 1 centimetre?", "acceptedAnswer": {"@type": "Answer", "text": "1 centimetre is 0.3937 inches — 30 centimetres is 11.8110 inches. FreeonTools’ Unit Converter uses the exact definition, 1 inch = 2.54 centimetres."}}]}</script>
 </head>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -730,6 +755,18 @@ gtag('config', 'G-0JHCW4E0ET');
     </button>
 <div id="result">
 </div>
+<div id="allUnits" style="display: none;">
+<h3>Same value in every unit</h3>
+<div class="uc-all-units">
+<table class="sp-ref-table" aria-label="Same value in every unit of this category">
+<thead>
+<tr><th>Unit</th><th>Value</th></tr>
+</thead>
+<tbody id="allUnitsBody">
+</tbody>
+</table>
+</div>
+</div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -935,6 +972,41 @@ gtag('config', 'G-0JHCW4E0ET');
             }
         }
 
+        // Function: convertValue — one value through one category, shared
+        // by the main result, the factor line and the all-units table.
+        // Temperature is a formula, not a factor; currency factors are
+        // defined per US dollar, so they divide the other way round; fuel
+        // units are reciprocal (mpg = 235.215 / (L/100km)), so fuel goes
+        // through L/100km with an explicit inverse step.
+        function convertValue(category, value, fromUnit, toUnit) {
+            if (category === 'temperature') {
+                if (fromUnit === 'celsius' && toUnit === 'fahrenheit') return (value * 9/5) + 32;
+                if (fromUnit === 'fahrenheit' && toUnit === 'celsius') return (value - 32) * 5/9;
+                if (fromUnit === 'celsius' && toUnit === 'kelvin') return value + 273.15;
+                if (fromUnit === 'kelvin' && toUnit === 'celsius') return value - 273.15;
+                if (fromUnit === 'fahrenheit' && toUnit === 'kelvin') return ((value - 32) * 5/9) + 273.15;
+                if (fromUnit === 'kelvin' && toUnit === 'fahrenheit') return ((value - 273.15) * 9/5) + 32;
+                return value;
+            }
+            if (category === 'fuel') {
+                const toBase = (v, u) => u === 'L/100km' ? v : (u === 'km/L' ? 100 / v : (u === 'mpg (US)' ? 235.215 / v : 282.481 / v));
+                const fromBase = (b, u) => u === 'L/100km' ? b : (u === 'km/L' ? 100 / b : (u === 'mpg (US)' ? 235.215 / b : 282.481 / b));
+                return fromBase(toBase(value, fromUnit), toUnit);
+            }
+            const fromValue = units[category][fromUnit];
+            const toValue = units[category][toUnit];
+            if (category === 'currency') return value * (toValue / fromValue);
+            return value * (fromValue / toValue);
+        }
+
+        // Function: fmtAll — 4 decimals for ordinary values, exponential
+        // for very small or very large ones (light years, parsecs, ...).
+        function fmtAll(v) {
+            if (v === 0) return '0';
+            if (Math.abs(v) >= 0.0001 && Math.abs(v) < 1000000000000) return v.toFixed(4);
+            return v.toExponential(4);
+        }
+
         // Function: convert
         function convert() {
         // DOM element manipulation
@@ -951,46 +1023,24 @@ gtag('config', 'G-0JHCW4E0ET');
             if (isNaN(inputValue)) {
                 resultDiv.style.display = 'block';
                 resultDiv.textContent = 'Please enter a valid number';
+                document.getElementById('allUnits').style.display = 'none';
                 return;
             }
 
-            let result;
-            if (category === 'temperature') {
-                if (fromUnit === 'celsius' && toUnit === 'fahrenheit') {
-                    result = (inputValue * 9/5) + 32;
-                } else if (fromUnit === 'fahrenheit' && toUnit === 'celsius') {
-                    result = (inputValue - 32) * 5/9;
-                } else if (fromUnit === 'celsius' && toUnit === 'kelvin') {
-                    result = inputValue + 273.15;
-                } else if (fromUnit === 'kelvin' && toUnit === 'celsius') {
-                    result = inputValue - 273.15;
-                } else if (fromUnit === 'fahrenheit' && toUnit === 'kelvin') {
-                    result = ((inputValue - 32) * 5/9) + 273.15;
-                } else if (fromUnit === 'kelvin' && toUnit === 'fahrenheit') {
-                    result = ((inputValue - 273.15) * 9/5) + 32;
-                } else {
-                    result = inputValue;
-                }
-            } else if (category === 'fuel') {
-                const fromValue = units[category][fromUnit];
-                const toValue = units[category][toUnit];
-                if (fromUnit === 'L/100km') {
-                    result = fromValue / (inputValue * toValue);
-                } else {
-                    result = (fromValue / inputValue) * toValue;
-                }
-            } else if (category === 'currency') {
-                const fromValue = units[category][fromUnit];
-                const toValue = units[category][toUnit];
-                result = inputValue * (toValue / fromValue); // Corrected for currency
-            } else {
-                const fromValue = units[category][fromUnit];
-                const toValue = units[category][toUnit];
-                result = inputValue * (fromValue / toValue);
-            }
+            const result = convertValue(category, inputValue, fromUnit, toUnit);
+            const factor = convertValue(category, 1, fromUnit, toUnit);
 
             resultDiv.style.display = 'block';
-            resultDiv.textContent = `${inputValue} ${fromUnit} = ${result.toFixed(4)} ${toUnit}`;
+            resultDiv.innerHTML = `${inputValue} ${fromUnit} = ${result.toFixed(4)} ${toUnit}<span class="uc-factor">1 ${fromUnit} = ${fmtAll(factor)} ${toUnit}</span>`;
+
+            // Same value in every other unit of this category.
+            let rows = '';
+            for (let unit in units[category]) {
+                const v = convertValue(category, inputValue, fromUnit, unit);
+                rows += `<tr><td>${unit}</td><td>${fmtAll(v)}</td></tr>`;
+            }
+            document.getElementById('allUnitsBody').innerHTML = rows;
+            document.getElementById('allUnits').style.display = 'block';
         }
 
         // Function: swapUnits - swap from/to units and re-run the conversion
@@ -1254,6 +1304,38 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Extra Content: Common Factors Table + Every Unit at Once -->
+    <section class="sp-features-grid" aria-label="Unit Converter Reference Tables">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-table"></i> Common conversion factors</h3>
+            <p>The conversions people look up most. FreeonTools&rsquo; Unit Converter uses the exact definitions behind these numbers — 1 inch is exactly 2.54 centimetres, 1 mile exactly 1,609.344 metres.</p>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Common unit conversion factors">
+                <thead>
+                    <tr><th>Convert</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 mile</td><td>1.6093 kilometres</td></tr>
+                    <tr><td>1 kilometre</td><td>0.6214 miles</td></tr>
+                    <tr><td>1 inch</td><td>2.54 centimetres</td></tr>
+                    <tr><td>1 centimetre</td><td>0.3937 inches</td></tr>
+                    <tr><td>1 foot</td><td>0.3048 metres</td></tr>
+                    <tr><td>1 metre</td><td>3.2808 feet</td></tr>
+                    <tr><td>1 kilogram</td><td>2.2046 pounds</td></tr>
+                    <tr><td>1 pound</td><td>0.4536 kilograms</td></tr>
+                    <tr><td>1 litre</td><td>0.2642 US gallons</td></tr>
+                    <tr><td>1 US gallon</td><td>3.7854 litres</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p>Temperature is different: it needs a shift as well as a multiply — 0&deg;C is 32&deg;F and 100&deg;C is 212&deg;F, from &deg;F = &deg;C &times; 9/5 + 32.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-th-list"></i> Every unit at once</h3>
+            <p>FreeonTools&rsquo; Unit Converter now shows the same value in every unit of the category — convert 5 miles and see kilometres, yards, feet and inches together, instead of converting one pair at a time. Pick the category, type the number, click Convert, and the full table appears under the result. The result also shows the exact factor — 1 mile = 1.6093 kilometres — so the answer can be checked by hand.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Unit Converter FAQs">
         <h2>Unit Converter FAQs</h2>
@@ -1262,7 +1344,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I convert between multiple units at once?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ Unit Converter works one conversion at a time, but it is quick enough to run several in a row.</div>
+            <div class="sp-faq-ans">FreeonTools’ Unit Converter converts one pair at a time, and then shows the same value in every other unit of the category in the table under the result — so one conversion still shows all the units at once.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1285,7 +1367,46 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — FreeonTools’ Unit Converter is a unit converter online free for anyone to use: no signup, no download, no limit on conversions, and your numbers stay in your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many kilometres is 1 mile?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">1 mile is 1.6093 kilometres — 5 miles is 8.0467 kilometres. FreeonTools&rsquo; Unit Converter multiplies by 1.60934, the exact kilometres in a mile.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many miles is 1 kilometre?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">1 kilometre is 0.6214 miles — 5 kilometres is 3.1069 miles. FreeonTools&rsquo; Unit Converter does the km to miles direction the same way, or use the &#8646; button to swap the units.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I convert Celsius to Fahrenheit?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Multiply the Celsius figure by 9/5 and add 32: &deg;F = &deg;C &times; 9/5 + 32. So 100&deg;C is 212&deg;F and 0&deg;C is 32&deg;F. FreeonTools&rsquo; Unit Converter handles Celsius, Fahrenheit and Kelvin in both directions — temperature needs a shift as well as a multiply, so it is not a single factor.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many pounds is 1 kilogram?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">1 kilogram is 2.2046 pounds — 5 kilograms is 11.0231 pounds. FreeonTools&rsquo; Unit Converter multiplies by 2.20462, the exact pounds in a kilogram.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many inches is 1 centimetre?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">1 centimetre is 0.3937 inches — 30 centimetres is 11.8110 inches. FreeonTools&rsquo; Unit Converter uses the exact definition, 1 inch = 2.54 centimetres.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: conversion factors use exact definitions (1 inch = 2.54 cm, 1 pound = 0.45359237 kg, 1 mile = 1,609.344 m). Currency rates are fixed April 2025 figures, not live rates.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

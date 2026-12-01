@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online savings goal calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free savings goal calculator: how much to save each month, or how long saving takes, with or without interest. No sign-up." name="description"/>
 <meta content="savings goal calculator, retirement savings goal calculator, calculate your retirement savings goal" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Savings Goal Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online savings goal calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free savings goal calculator: how much to save each month, or how long saving takes, with or without interest. No sign-up." property="og:description">
 <meta content="https://www.freeontools.com/savings-goal-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Savings Goal Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online savings goal calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free savings goal calculator: how much to save each month, or how long saving takes, with or without interest. No sign-up." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -53,6 +53,87 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much do I need to save each month to reach my goal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$12,000 over 24 months at 5% takes $476.46 a month, not $500 — the calculator does the division for any goal, time and rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I have already saved some money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter it in the Already Saved box — FreeonTools’ Savings Goal Calculator grows it at your rate while it works out the monthly figure. A $25,000 goal with $5,000 saved over 5 years at 4% takes $285.00 a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ Savings Goal Calculator tell me how long saving will take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick “How long will it take?” at the top of FreeonTools’ Savings Goal Calculator, enter the amount you can save each month, and it works out the date — $150 a month reaches $10,000 in about 5 years 1 month at 4%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Savings Goal Calculator include interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The annual rate is compounded monthly — rate ÷ 12 each month — and each deposit is assumed to land at the end of the month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ Savings Goal Calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is no charge and no sign-up, and every calculation runs in your browser, so your money goals stay on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much of my goal comes from interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Savings Goal Calculator shows it under the result. On $12,000 over two years at 5%, $11,435.04 comes from your deposits and $564.96 from interest. Over five years at 4%, a $25,000 goal with $5,000 saved gets $2,900.00 from interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What return should I assume?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the rate your money actually earns. For a goal under five years, use your savings account rate — a stock-market average is no help if the market falls just before your deadline. FreeonTools’ Savings Goal Calculator lets you try a cautious rate and a hopeful one and compare the monthly figures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I cannot save the monthly amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Stretch the date, lower the goal, or start smaller and raise the amount later. FreeonTools’ Savings Goal Calculator shows the trade-off either way — a longer timeframe cuts the monthly figure, and the “How long will it take?” mode shows what your affordable amount reaches and when."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save weekly instead of monthly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — take the monthly figure from FreeonTools’ Savings Goal Calculator and divide it by 4.33, the average weeks in a month. $476.46 a month is about $110 a week. Set up the transfer for payday and the weekly habit takes care of itself."
+      }
+    }
+  ]
+}
+</script>
+
 
 
 <style>
@@ -577,12 +658,27 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="form-wrapper">
 <form id="savings-form">
 <div class="form-group">
+<label for="calc-mode">What do you want to find?</label>
+<select id="calc-mode">
+<option value="monthly-amount">Monthly amount to save</option>
+<option value="time-to-goal">How long it will take</option>
+</select>
+</div>
+<div class="form-group">
 <label for="goal">Goal Amount ($):</label>
 <input id="goal" min="0" placeholder="e.g., 10000" required="" step="0.01" type="number"/>
 </div>
 <div class="form-group">
+<label for="saved">Already Saved ($, optional):</label>
+<input id="saved" min="0" placeholder="e.g., 2000" step="0.01" type="number" value="0"/>
+</div>
+<div class="form-group" id="years-group">
 <label for="years">Timeframe (Years):</label>
 <input id="years" min="0.1" placeholder="e.g., 5" required="" step="0.1" type="number"/>
+</div>
+<div class="form-group" id="deposit-group" style="display:none;">
+<label for="monthly-deposit">Monthly Deposit ($):</label>
+<input id="monthly-deposit" min="0" placeholder="e.g., 150" step="0.01" type="number"/>
 </div>
 <div class="form-group">
 <label for="interest">Annual Interest Rate (%):</label>
@@ -595,33 +691,100 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 
 <script>
+    const calcMode = document.getElementById('calc-mode');
+    if (calcMode) {
+      calcMode.addEventListener('change', function() {
+        const timeMode = this.value === 'time-to-goal';
+        document.getElementById('years-group').style.display = timeMode ? 'none' : 'block';
+        document.getElementById('deposit-group').style.display = timeMode ? 'block' : 'none';
+      });
+    }
     const calculateBtn = document.getElementById('calculate-btn');
     const savingsForm = document.getElementById('savings-form');
     if (calculateBtn && savingsForm) {
       calculateBtn.removeEventListener('click', calculateSavings);
       calculateBtn.addEventListener('click', calculateSavings);
+      function showError(message) {
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerText = message;
+        resultDiv.classList.add('error');
+        resultDiv.style.display = 'block';
+      }
       function calculateSavings() {
         const goal = parseFloat(document.getElementById('goal').value);
-        const years = parseFloat(document.getElementById('years').value);
+        const saved = parseFloat(document.getElementById('saved').value) || 0;
         const annualInterest = parseFloat(document.getElementById('interest').value);
         const resultDiv = document.getElementById('result');
-        if (isNaN(goal) || isNaN(years) || isNaN(annualInterest) || goal <= 0 || years <= 0 || annualInterest < 0) {
-          resultDiv.innerText = 'Please enter valid positive numbers for Goal Amount and Timeframe, and a non-negative Interest Rate.';
-          resultDiv.classList.add('error');
+        const timeMode = calcMode && calcMode.value === 'time-to-goal';
+        if (isNaN(goal) || isNaN(annualInterest) || goal <= 0 || saved < 0 || annualInterest < 0) {
+          showError('Please enter a valid positive Goal Amount, a non-negative Already Saved amount, and a non-negative Interest Rate.');
+          return;
+        }
+        const monthlyInterest = (annualInterest / 100) / 12;
+        resultDiv.classList.remove('error');
+        if (timeMode) {
+          const monthlyDeposit = parseFloat(document.getElementById('monthly-deposit').value) || 0;
+          if (monthlyDeposit < 0) {
+            showError('Please enter a monthly deposit of 0 or more.');
+            return;
+          }
+          if (saved >= goal) {
+            resultDiv.innerHTML = `You have already saved $${saved.toFixed(2)} — that already reaches your $${goal.toFixed(2)} goal.`;
+            resultDiv.style.display = 'block';
+            return;
+          }
+          let months;
+          if (monthlyDeposit === 0) {
+            if (saved <= 0 || monthlyInterest === 0) {
+              showError('With no monthly deposit, your savings need a starting amount and an interest rate above 0 to reach the goal.');
+              return;
+            }
+            months = Math.log(goal / saved) / Math.log(1 + monthlyInterest);
+          } else if (monthlyInterest === 0) {
+            months = (goal - saved) / monthlyDeposit;
+          } else {
+            months = Math.log((goal * monthlyInterest + monthlyDeposit) / (saved * monthlyInterest + monthlyDeposit)) / Math.log(1 + monthlyInterest);
+          }
+          const totalMonths = Math.ceil(months);
+          const wholeYears = Math.floor(totalMonths / 12);
+          const remMonths = totalMonths % 12;
+          let timeText;
+          if (wholeYears > 0 && remMonths > 0) {
+            timeText = `${wholeYears} year${wholeYears === 1 ? '' : 's'} ${remMonths} month${remMonths === 1 ? '' : 's'} (${totalMonths} months)`;
+          } else if (wholeYears > 0) {
+            timeText = `${wholeYears} year${wholeYears === 1 ? '' : 's'} (${totalMonths} months)`;
+          } else {
+            timeText = `${totalMonths} month${totalMonths === 1 ? '' : 's'}`;
+          }
+          resultDiv.innerHTML = `Saving $${monthlyDeposit.toFixed(2)} a month, you will reach $${goal.toFixed(2)} in about ${timeText}.`;
           resultDiv.style.display = 'block';
           return;
         }
-        resultDiv.classList.remove('error');
+        const years = parseFloat(document.getElementById('years').value);
+        if (isNaN(years) || years <= 0) {
+          showError('Please enter a valid positive Timeframe in years.');
+          return;
+        }
         const months = years * 12;
-        const monthlyInterest = (annualInterest / 100) / 12;
         let monthlySavings;
         if (monthlyInterest === 0) {
-          monthlySavings = goal / months;
-          resultDiv.innerText = `You need to save $${monthlySavings.toFixed(2)} per month for ${months.toFixed(0)} months.`;
+          monthlySavings = (goal - saved) / months;
         } else {
           const futureValueFactor = (Math.pow(1 + monthlyInterest, months) - 1) / monthlyInterest;
-          monthlySavings = goal / futureValueFactor;
-          resultDiv.innerText = `With ${annualInterest}% annual interest, you need to save $${monthlySavings.toFixed(2)} per month for ${months.toFixed(0)} months.`;
+          monthlySavings = (goal - saved * Math.pow(1 + monthlyInterest, months)) / futureValueFactor;
+        }
+        if (monthlySavings <= 0) {
+          resultDiv.innerHTML = `Your savings of $${saved.toFixed(2)} already reach your $${goal.toFixed(2)} goal at ${annualInterest}% — no monthly deposit needed.`;
+          resultDiv.style.display = 'block';
+          return;
+        }
+        const totalDeposits = Math.round(monthlySavings * 100) / 100 * months;
+        const interestEarned = goal - saved - totalDeposits;
+        monthlySavings = Math.round(monthlySavings * 100) / 100;
+        if (monthlyInterest === 0) {
+          resultDiv.innerHTML = `You need to save $${monthlySavings.toFixed(2)} per month for ${months.toFixed(0)} months.<br>Total deposits: $${totalDeposits.toFixed(2)}.<br>Interest earned: $${interestEarned.toFixed(2)}.`;
+        } else {
+          resultDiv.innerHTML = `With ${annualInterest}% annual interest, you need to save $${monthlySavings.toFixed(2)} per month for ${months.toFixed(0)} months.<br>Total deposits: $${totalDeposits.toFixed(2)}.<br>Interest earned: $${interestEarned.toFixed(2)}.`;
         }
         resultDiv.style.display = 'block';
       }
@@ -654,8 +817,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>At 0%, saving is simple division — but interest quietly covers part of the goal. For $10,000 over five years, FreeonTools’ Savings Goal Calculator says $166.67 a month at 0%, and $150.83 at 4%.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> Starting from zero — no already-saved box</h3>
-            <p>FreeonTools’ Savings Goal Calculator has no box for money already saved — every plan starts from nothing. If you already have savings, enter the remaining gap as the goal — $20,000 with $2,000 saved is an $18,000 goal.</p>
+            <h3><i class="fas fa-sliders-h"></i> Already saved? FreeonTools’ Savings Goal Calculator counts it</h3>
+            <p>FreeonTools’ Savings Goal Calculator has a box for money already saved — enter it and the calculator grows it at your rate while it works out the monthly figure. A $25,000 goal with $5,000 saved over 5 years at 4% takes $285.00 a month, with $17,100.00 of deposits and $2,900.00 of interest doing the rest.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> A monthly savings calculator, with or without interest</h3>
@@ -663,7 +826,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Stretch the time, shrink the monthly amount</h3>
-            <p>The monthly figure is set by the deadline. That $12,000 goal at 5% takes $476.46 a month over two years, but $309.65 over three years. FreeonTools’ Savings Goal Calculator shows the trade-off instantly — check it against <a href="https://www.freeontools.com/budget-planner-simple">FreeonTools’ budget planner</a>.</p>
+            <p>The monthly figure is set by the deadline. That $12,000 goal at 5% takes $476.46 a month over two years, but $309.65 over three years. FreeonTools’ Savings Goal Calculator shows the trade-off instantly — check it against <a href="https://www.freeontools.com/budget-planner-simple">FreeonTools’ budget planner</a>. Or flip FreeonTools’ Savings Goal Calculator to “How long will it take?”, enter the amount you can actually save each month, and it works out the date instead: $150 a month reaches $10,000 in about 5 years 1 month at 4%.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, private and nothing to install</h3>
@@ -676,10 +839,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Savings Goal Calculator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Enter your goal amount — the total you want to have saved.</span></li>
+                <li><span class="sp-step-num">1</span><span>Enter your goal amount — the total you want to have saved — and what you have saved already.</span></li>
                 <li><span class="sp-step-num">2</span><span>Enter the timeframe in years — 1.5 means 18 months.</span></li>
                 <li><span class="sp-step-num">3</span><span>Add an annual interest rate, or leave it at 0.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Calculate Savings and read your monthly amount.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Calculate Savings and read your monthly amount, total deposits and interest — or switch to “How long will it take?” and enter the amount you can save each month.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -879,14 +1042,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What if I have already saved some money?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">There is no already-saved box, so enter the gap: a $20,000 goal with $2,000 saved is an $18,000 goal. The monthly figure comes out slightly high, since the $2,000 earns interest too.</div>
+            <div class="sp-faq-ans">Enter it in the Already Saved box — FreeonTools’ Savings Goal Calculator grows it at your rate while it works out the monthly figure. A $25,000 goal with $5,000 saved over 5 years at 4% takes $285.00 a month.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can FreeonTools’ Savings Goal Calculator tell me how long saving will take?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools’ Savings Goal Calculator answers one question — how much to save each month. Working backwards from a monthly amount to a date is not something the calculator does.</div>
+            <div class="sp-faq-ans">Yes. Pick “How long will it take?” at the top of FreeonTools’ Savings Goal Calculator, enter the amount you can save each month, and it works out the date — $150 a month reaches $10,000 in about 5 years 1 month at 4%.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -902,7 +1065,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. There is no charge and no sign-up, and every calculation runs in your browser, so your money goals stay on your device.</div>
         </div>
-    </section>
+            <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much of my goal comes from interest?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Savings Goal Calculator shows it under the result. On $12,000 over two years at 5%, $11,435.04 comes from your deposits and $564.96 from interest. Over five years at 4%, a $25,000 goal with $5,000 saved gets $2,900.00 from interest.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What return should I assume?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Use the rate your money actually earns. For a goal under five years, use your savings account rate — a stock-market average is no help if the market falls just before your deadline. FreeonTools’ Savings Goal Calculator lets you try a cautious rate and a hopeful one and compare the monthly figures.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What if I cannot save the monthly amount?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Stretch the date, lower the goal, or start smaller and raise the amount later. FreeonTools’ Savings Goal Calculator shows the trade-off either way — a longer timeframe cuts the monthly figure, and the “How long will it take?” mode shows what your affordable amount reaches and when.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I save weekly instead of monthly?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — take the monthly figure from FreeonTools’ Savings Goal Calculator and divide it by 4.33, the average weeks in a month. $476.46 a month is about $110 a week. Set up the transfer for payday and the weekly habit takes care of itself.</div>
+        </div>
+</section>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: feature comparison with the top results for “savings goal calculator” (KKCalc, CalculateItNow, OnlyCalculators); all figures on this page follow the future-value-of-an-annuity formula with end-of-month deposits.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
+
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

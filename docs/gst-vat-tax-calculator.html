@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online gst tax calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free GST tax calculator: add or remove GST and VAT, split CGST, SGST and IGST, and compare every GST rate. No sign-up, runs in your browser." name="description"/>
 <meta content="gst tax calculator, gst and tax calculator, gst calculator tax, gst input tax credit calculator, gst tax calculator online, tax before gst" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="GST Tax Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online gst tax calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free GST tax calculator: add or remove GST and VAT, split CGST, SGST and IGST, and compare every GST rate. No sign-up, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/gst-vat-tax-calculator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="GST Tax Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online gst tax calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free GST tax calculator: add or remove GST and VAT, split CGST, SGST and IGST, and compare every GST rate. No sign-up, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -68,6 +68,87 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I remove GST from a total with FreeonTools’ GST Tax Calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick Inclusive and enter the total: the calculator works out GST as total × rate ÷ (100 + rate). On ₹1,180 at 18%, that is ₹180 of GST."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which GST rates does FreeonTools’ GST Tax Calculator offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The GST half offers 0.25%, 3%, 5%, 18% and 40% — India’s main slabs since September 2025, when the old 12% and 28% slabs were abolished, plus the special rates for precious goods."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ GST Tax Calculator split CGST and SGST?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — on an intra-state sale, FreeonTools’ GST calculator shows CGST and SGST as equal halves of the GST: at 18%, ₹180 on a ₹1,000 sale is ₹90 CGST and ₹90 SGST. Between states, pick “To another state” in the sale type and FreeonTools’ GST Tax Calculator shows the same tax as one IGST line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ GST calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ GST calculator is free, with no sign-up, and every figure is worked out in your browser. For income tax rather than GST, FreeonTools’ tax bracket estimator works out your slab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I charge CGST and SGST or IGST?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Charge CGST and SGST when the buyer is in your state, and IGST when the buyer is in another state. FreeonTools’ GST Tax Calculator shows the right split once you pick the sale type — at 18%, intra-state is 9% CGST plus 9% SGST, and inter-state is 18% IGST. The total tax is the same either way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the GST on ₹1,000 at 5%, 18% and 40%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ GST Tax Calculator gives ₹50 of GST at 5% for a ₹1,050 total, ₹180 at 18% for ₹1,180, and ₹400 at 40% for ₹1,400. The rate table on this page shows the same ₹1,000 price at 0.25% and 3% too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate GST on an amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the price before GST by the rate: ₹1,000 at 18% carries ₹180 of GST, so the buyer pays ₹1,180. FreeonTools’ GST Tax Calculator does the same sum in one click — pick Exclusive when your price is before GST."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ GST Tax Calculator work as a VAT calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ GST Tax Calculator has a separate VAT calculator with its own amount, rate and Exclusive-or-Inclusive choice — enter 20 for the standard UK VAT rate, or any rate your country uses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the special GST rates for gold and diamonds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gold, silver and jewellery carry 3% GST, and rough diamonds carry 0.25%. FreeonTools’ GST Tax Calculator offers both rates alongside 5%, 18% and 40%, so you can check a jewellery bill exactly."
+      }
+    }
+  ]
+}
+</script>
+
 
 
 <style>
@@ -968,7 +1049,13 @@ gtag('config', 'G-0JHCW4E0ET');
       GST Rate (%):
      </label>
 <select id="gst-rate">
-<option value="5">
+<option value="0.25">
+       0.25%
+      </option>
+<option value="3">
+       3%
+      </option>
+<option value="5" selected>
        5%
       </option>
 <option value="18">
@@ -989,6 +1076,19 @@ gtag('config', 'G-0JHCW4E0ET');
       </option>
 <option value="inclusive">
        Inclusive of GST
+      </option>
+</select>
+</div>
+<div class="form-group">
+<label for="gst-sale-type">
+      Sale Type:
+     </label>
+<select id="gst-sale-type">
+<option value="intra-state">
+       Within the state (CGST + SGST)
+      </option>
+<option value="inter-state">
+       To another state (IGST)
       </option>
 </select>
 </div>
@@ -1361,6 +1461,8 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const type = document.getElementById('gst-type').value;
         // DOM element manipulation
+            const saleType = document.getElementById('gst-sale-type').value;
+        // DOM element manipulation
             const currencyData = document.getElementById('gst-currency').value;
             const currencySymbol = currencyData ? currencyData.split('|')[1] : '$'; // Default to USD
         // DOM element manipulation
@@ -1384,11 +1486,17 @@ gtag('config', 'G-0JHCW4E0ET');
                 totalAmount = amount;
             }
 
+            let splitLines;
+            if (saleType === 'inter-state') {
+                splitLines = `<p>IGST (${rate}%, inter-state): ${currencySymbol}${gstAmount.toFixed(2)}</p>`;
+            } else {
+                splitLines = `<p>CGST (${rate / 2}%, intra-state): ${currencySymbol}${(gstAmount / 2).toFixed(2)}</p>
+                <p>SGST (${rate / 2}%, intra-state): ${currencySymbol}${(gstAmount / 2).toFixed(2)}</p>`;
+            }
             resultDiv.innerHTML = `
                 <p>Net Amount: ${currencySymbol}${netAmount.toFixed(2)}</p>
                 <p>GST Amount (${rate}%): ${currencySymbol}${gstAmount.toFixed(2)}</p>
-                <p>CGST (${rate / 2}%, intra-state): ${currencySymbol}${(gstAmount / 2).toFixed(2)}</p>
-                <p>SGST (${rate / 2}%, intra-state): ${currencySymbol}${(gstAmount / 2).toFixed(2)}</p>
+                ${splitLines}
                 <p>Total Amount: ${currencySymbol}${totalAmount.toFixed(2)}</p>
             `;
             resultDiv.classList.add('show');
@@ -1457,11 +1565,23 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A real example: ₹1,000 at 18%</h3>
-            <p>Take a ₹1,000 price before GST at 18%: FreeonTools’ GST Tax Calculator gives GST of ₹180 and a total of ₹1,180. The other way, ₹1,180 inclusive holds ₹180 of GST and a net price of ₹1,000.</p>
+            <p>Take a ₹1,000 price before GST at 18%: FreeonTools’ GST Tax Calculator gives GST of ₹180 and a total of ₹1,180. The other way, ₹1,180 inclusive holds ₹180 of GST and a net price of ₹1,000. For a sale to another state, FreeonTools’ GST Tax Calculator shows the same ₹180 as one IGST line instead of the CGST and SGST split — the total tax is identical either way.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> India’s GST rates now: 5%, 18% and 40%</h3>
-            <p>Since September 2025, India’s main GST slabs are 5% and 18%, with 40% for luxury and sin goods; 12% and 28% are gone. FreeonTools’ GST Tax Calculator covers all three: 5%, 18% and 40%.</p>
+            <p>Since September 2025, India’s main GST slabs are 5% and 18%, with 40% for luxury and sin goods; 12% and 28% are gone. FreeonTools’ GST Tax Calculator covers 5%, 18% and 40%, plus the special 3% rate for gold and jewellery and 0.25% for rough diamonds. The same ₹1,000 price at every rate looks like this:</p>
+            <table class="sp-ref-table" aria-label="Same price at every GST rate">
+                <thead>
+                    <tr><th>GST rate</th><th>GST on ₹1,000</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0.25%</td><td>₹2.50</td><td>₹1,002.50</td></tr>
+                    <tr><td>3%</td><td>₹30.00</td><td>₹1,030.00</td></tr>
+                    <tr><td>5%</td><td>₹50.00</td><td>₹1,050.00</td></tr>
+                    <tr><td>18%</td><td>₹180.00</td><td>₹1,180.00</td></tr>
+                    <tr><td>40%</td><td>₹400.00</td><td>₹1,400.00</td></tr>
+                </tbody>
+            </table>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> VAT works the same way</h3>
@@ -1483,7 +1603,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use GST &amp; VAT Tax Calculator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Pick the GST calculator or the VAT calculator at the top of the page.</span></li>
-                <li><span class="sp-step-num">2</span><span>Enter the amount and the rate, then pick Exclusive to add tax or Inclusive to remove it.</span></li>
+                <li><span class="sp-step-num">2</span><span>Enter the amount and the rate, then pick Exclusive to add tax or Inclusive to remove it, and intra-state for a CGST and SGST split or inter-state for IGST.</span></li>
                 <li><span class="sp-step-num">3</span><span>Choose your currency so the result shows the right symbol.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Calculate GST or Calculate VAT and read the net, the tax and the total.</span></li>
             </ol>
@@ -1685,14 +1805,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Which GST rates does FreeonTools’ GST Tax Calculator offer?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The GST half offers 5%, 18% and 40% — India’s main slabs since September 2025, when the old 12% and 28% slabs were abolished.</div>
+            <div class="sp-faq-ans">The GST half offers 0.25%, 3%, 5%, 18% and 40% — India’s main slabs since September 2025, when the old 12% and 28% slabs were abolished, plus the special rates for precious goods.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does FreeonTools’ GST Tax Calculator split CGST and SGST?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — on an intra-state sale, FreeonTools’ GST calculator shows CGST and SGST as equal halves of the GST: at 18%, ₹180 on a ₹1,000 sale is ₹90 CGST and ₹90 SGST. Between states it is IGST, so the split does not apply.</div>
+            <div class="sp-faq-ans">Yes — on an intra-state sale, FreeonTools’ GST calculator shows CGST and SGST as equal halves of the GST: at 18%, ₹180 on a ₹1,000 sale is ₹90 CGST and ₹90 SGST. Between states, pick “To another state” in the sale type and FreeonTools’ GST Tax Calculator shows the same tax as one IGST line.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1701,7 +1821,46 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ GST calculator is free, with no sign-up, and every figure is worked out in your browser. For income tax rather than GST, <a href="https://www.freeontools.com/tax-bracket-estimator-simple">FreeonTools’ tax bracket estimator</a> works out your slab.</div>
         </div>
-    </section>
+            <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Should I charge CGST and SGST or IGST?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Charge CGST and SGST when the buyer is in your state, and IGST when the buyer is in another state. FreeonTools’ GST Tax Calculator shows the right split once you pick the sale type — at 18%, intra-state is 9% CGST plus 9% SGST, and inter-state is 18% IGST. The total tax is the same either way.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the GST on ₹1,000 at 5%, 18% and 40%?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ GST Tax Calculator gives ₹50 of GST at 5% for a ₹1,050 total, ₹180 at 18% for ₹1,180, and ₹400 at 40% for ₹1,400. The rate table on this page shows the same ₹1,000 price at 0.25% and 3% too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I calculate GST on an amount?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Multiply the price before GST by the rate: ₹1,000 at 18% carries ₹180 of GST, so the buyer pays ₹1,180. FreeonTools’ GST Tax Calculator does the same sum in one click — pick Exclusive when your price is before GST.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can FreeonTools’ GST Tax Calculator work as a VAT calculator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ GST Tax Calculator has a separate VAT calculator with its own amount, rate and Exclusive-or-Inclusive choice — enter 20 for the standard UK VAT rate, or any rate your country uses.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What are the special GST rates for gold and diamonds?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Gold, silver and jewellery carry 3% GST, and rough diamonds carry 0.25%. FreeonTools’ GST Tax Calculator offers both rates alongside 5%, 18% and 40%, so you can check a jewellery bill exactly.</div>
+        </div>
+</section>
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: feature comparison with the top results for “gst tax calculator” (OnlyCalculators, DipanshuTech, DevDeskApp); GST 2.0 slabs of 5%, 18% and 40% in force since 22 September 2025, with 3% for gold and jewellery and 0.25% for rough diamonds.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
+
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

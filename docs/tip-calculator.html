@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online tip calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' online tip calculator works out the tip, splits the bill per person and compares 10%, 15%, 18%, 20% and 25% — free, in your browser." name="description"/>
 <meta content="online tip calculator, tax and tip calculator, calculator tip calculator, gratuity tip calculator, hair stylist tip calculator, haircut tip calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Online Tip Calculator — Tool | FreeonTools" property="og:title"/>
-<meta content="Free online tip calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' online tip calculator works out the tip, splits the bill per person and compares 10%, 15%, 18%, 20% and 25% — free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/tip-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Online Tip Calculator — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online tip calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' online tip calculator works out the tip, splits the bill per person and compares 10%, 15%, 18%, 20% and 25% — free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -57,6 +57,87 @@
 }
 </script>
 
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I use the tip calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the bill, a tip percentage and the number of people, then click Calculate. FreeonTools’ online tip calculator shows the total tip, the tip per person and the total per person."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I split the tip between multiple people?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter the number of people and FreeonTools’ calculator divides the tip and the total equally. A $99.12 total split three ways is $33.04 each."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default the percentage applies to exactly the number you type, tax included, and no service charge is added. Tick “Tip on the pre-tax amount” and enter the tax, and FreeonTools’ calculator tips on the bill minus the tax instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the tip calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ calculator is free, with no sign-up and nothing to install. It runs in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate a tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the bill by the tip percentage and divide by 100: tip = bill × tip % ÷ 100. On a $50 bill at 18%, the tip is $9.00 and the total is $59.00. FreeonTools’ online tip calculator does the same sum and splits it between people."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much should you tip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single right figure: 15% is a common standard for table service, 18% is generous and 20% or more rewards excellent service, and customs differ by country. FreeonTools’ calculator leaves the choice to you — tap a preset or type any percentage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I tip on the bill before or after tax?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tipping on the amount before tax is the usual practice, since the tax is not part of the service. FreeonTools’ calculator supports both: leave the box unticked to tip on the full bill, or tick “Tip on the pre-tax amount” and enter the tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the bill does not split evenly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ calculator rounds each person’s share to the nearest cent, so shares can differ by a cent from an exact split of the total — on a $56.05 total split three ways, two people pay $18.68 and one pays $18.69. Choose a rounding option if you would rather pay whole dollars."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I tip on takeaway or delivery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Takeaway usually needs no tip, while delivery is often tipped at 10–15% of the food bill, more in bad weather or for a long trip. FreeonTools’ online tip calculator works for both — type the food bill, pick the percentage and read the total."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Body styling */
@@ -628,6 +709,27 @@ gtag('config', 'G-0JHCW4E0ET');
       Number of People:
      </label>
 <input id="people" min="1" name="people" placeholder="Number of people" step="1" type="number" value="1"/>
+<label for="tax">
+      Tax included in the bill (optional):
+     </label>
+<input id="tax" min="0" name="tax" placeholder="Tax amount, if any" step="0.01" type="number"/>
+<label style="display:flex;align-items:center;gap:8px;font-weight:400;margin-bottom:15px;">
+<input id="pretax" style="width:auto;margin:0;" type="checkbox"/> Tip on the pre-tax amount
+     </label>
+<label for="rounding">
+      Rounding:
+     </label>
+<select id="rounding" style="width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;font-size:1em;background:#fff;">
+<option selected="" value="none">
+         No rounding
+        </option>
+<option value="total">
+         Round the total up to the next whole dollar
+        </option>
+<option value="share">
+         Round each person's share up to the next whole dollar
+        </option>
+</select>
 <button id="calculate" type="submit">
       Calculate
      </button>
@@ -640,6 +742,11 @@ gtag('config', 'G-0JHCW4E0ET');
 </span>
 </p>
 <p>
+      Total to pay:
+      <span id="total-bill">
+</span>
+</p>
+<p>
       Tip per Person:
       <span id="tip-per-person">
 </span>
@@ -649,6 +756,8 @@ gtag('config', 'G-0JHCW4E0ET');
       <span id="total-per-person">
 </span>
 </p>
+<div id="tip-compare" style="overflow-x:auto; margin-top: 14px; text-align: left;"></div>
+<button id="copy-result" type="button" style="width:100%;padding:12px;background:#f28c38;color:#fff;border:none;border-radius:5px;font-size:1.1em;cursor:pointer;margin-top:10px;">Copy result</button>
 </div>
 </div>
 <!-- Informational content container -->
@@ -728,16 +837,70 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
             
-            const totalTip = bill * (tipPercentage / 100);
-            const tipPerPerson = totalTip / people;
-            const totalPerPerson = (bill / people) + tipPerPerson;
-            
+            const taxInput = parseFloat(document.getElementById('tax').value) || 0;
+            const preTax = document.getElementById('pretax').checked && taxInput > 0;
+            const tipBase = preTax ? bill - taxInput : bill;
+            if (tipBase <= 0) {
+                alert('The bill minus tax must be more than zero.');
+                return;
+            }
+            const rounding = document.getElementById('rounding').value;
+            let totalTip = tipBase * (tipPercentage / 100);
+            let totalBill = bill + totalTip;
+            if (rounding === 'total') {
+                totalBill = Math.ceil(totalBill);
+                totalTip = totalBill - bill;
+            }
+            let tipPerPerson = totalTip / people;
+            let totalPerPerson = totalBill / people;
+            if (rounding === 'share') {
+                totalPerPerson = Math.ceil(totalPerPerson);
+                tipPerPerson = totalPerPerson - bill / people;
+            }
+
             totalTipSpan.textContent = totalTip.toFixed(2);
+            document.getElementById('total-bill').textContent = totalBill.toFixed(2);
             tipPerPersonSpan.textContent = tipPerPerson.toFixed(2);
             totalPerPersonSpan.textContent = totalPerPerson.toFixed(2);
-            
+
+            // Comparison table: the same bill at 10%, 15%, 18%, 20% and 25%.
+            const presets = [10, 15, 18, 20, 25];
+            let rows = '';
+            presets.forEach(function(pct) {
+                const t = tipBase * pct / 100;
+                const tot = bill + t;
+                rows += '<tr><td>' + pct + '%</td><td>' + t.toFixed(2) + '</td><td>' + tot.toFixed(2) + '</td><td>' + (tot / people).toFixed(2) + '</td></tr>';
+            });
+            document.getElementById('tip-compare').innerHTML =
+                '<table class="sp-ref-table" aria-label="Tip comparison at common percentages"><thead><tr><th>Tip %</th><th>Tip</th><th>Total</th><th>Per person</th></tr></thead><tbody>' + rows + '</tbody></table>'
+                + (preTax ? '<p style="font-size: 0.9rem; color: #555; margin-top: 8px;">Tip worked out on the pre-tax amount (' + tipBase.toFixed(2) + ').</p>' : '');
+
         // DOM element manipulation
             document.getElementById('results').style.display = 'block';
+        });
+
+        // Copy result button: copies the headline figures as plain text.
+        document.getElementById('copy-result').addEventListener('click', function() {
+            const bill = parseFloat(billInput.value);
+            const people = parseInt(peopleInput.value);
+            const tipPct = customTipInput.value.trim() !== ''
+                ? parseFloat(customTipInput.value)
+                : (document.querySelector('.tip-btn.active') ? parseFloat(document.querySelector('.tip-btn.active').dataset.tip) : 0);
+            const text = 'Bill: ' + bill.toFixed(2) + ', Tip ' + tipPct + '%: ' + totalTipSpan.textContent
+                + ', Total: ' + document.getElementById('total-bill').textContent
+                + ', Tip per person: ' + tipPerPersonSpan.textContent
+                + ', Total per person: ' + totalPerPersonSpan.textContent
+                + ' (' + people + (people === 1 ? ' person' : ' people') + ') — FreeonTools Tip Calculator';
+            const done = function() { document.getElementById('copy-result').textContent = 'Copied!'; setTimeout(function() { document.getElementById('copy-result').textContent = 'Copy result'; }, 2000); };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function() { fallbackCopy(text); done(); });
+            } else { fallbackCopy(text); done(); }
+            function fallbackCopy(t) {
+                const ta = document.createElement('textarea');
+                ta.value = t; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
         });
   </script>
 <!-- Placeholder for dynamic content -->
@@ -869,6 +1032,36 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
 
+    <!-- How-To 2: Tip amounts on common bills -->
+    <section class="sp-howto-card" aria-label="Tip Amounts on Common Bills">
+        <div class="sp-howto-left">
+            <h2>Tip amounts on common bills</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Find your bill in the left column of the table &mdash; the figures are the tip only, before the bill itself.</span></li>
+                <li><span class="sp-step-num">2</span><span>Read across to the percentage you want: 10% for a quick thank-you, 15% as a standard, 18% for good service, 20% for excellent service.</span></li>
+                <li><span class="sp-step-num">3</span><span>Add the tip to the bill for the total, then divide by the number of people for each share.</span></li>
+                <li><span class="sp-step-num">4</span><span>For any other bill, type it into FreeonTools&rsquo; online tip calculator above &mdash; the comparison table there shows all five percentages for your exact bill.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>What the tip is at each percentage</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Tip Amounts on Common Bills">
+                <thead>
+                    <tr><th>Bill</th><th>10%</th><th>15%</th><th>18%</th><th>20%</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>$20.00</td><td>$2.00</td><td>$3.00</td><td>$3.60</td><td>$4.00</td></tr>
+                    <tr><td>$35.00</td><td>$3.50</td><td>$5.25</td><td>$6.30</td><td>$7.00</td></tr>
+                    <tr><td>$50.00</td><td>$5.00</td><td>$7.50</td><td>$9.00</td><td>$10.00</td></tr>
+                    <tr><td>$75.00</td><td>$7.50</td><td>$11.25</td><td>$13.50</td><td>$15.00</td></tr>
+                    <tr><td>$100.00</td><td>$10.00</td><td>$15.00</td><td>$18.00</td><td>$20.00</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Tip Calculator Workflow">
         <div class="sp-showcase-plain sp-showcase-visual">
@@ -998,7 +1191,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does the calculator include tax?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — and it does not add a service charge either. FreeonTools’ calculator applies your percentage to exactly the number you type.</div>
+            <div class="sp-faq-ans">By default the percentage applies to exactly the number you type, tax included, and no service charge is added. Tick &ldquo;Tip on the pre-tax amount&rdquo; and enter the tax, and FreeonTools&rsquo; calculator tips on the bill minus the tax instead.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1007,7 +1200,45 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ calculator is free, with no sign-up and nothing to install. It runs in your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I calculate a tip?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Multiply the bill by the tip percentage and divide by 100: tip = bill &times; tip % &divide; 100. On a $50 bill at 18%, the tip is $9.00 and the total is $59.00. FreeonTools&rsquo; online tip calculator does the same sum and splits it between people.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much should you tip?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">There is no single right figure: 15% is a common standard for table service, 18% is generous and 20% or more rewards excellent service, and customs differ by country. FreeonTools&rsquo; calculator leaves the choice to you &mdash; tap a preset or type any percentage.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Should I tip on the bill before or after tax?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Tipping on the amount before tax is the usual practice, since the tax is not part of the service. FreeonTools&rsquo; calculator supports both: leave the box unticked to tip on the full bill, or tick &ldquo;Tip on the pre-tax amount&rdquo; and enter the tax.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What if the bill does not split evenly?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools&rsquo; calculator rounds each person&rsquo;s share to the nearest cent, so shares can differ by a cent from an exact split of the total &mdash; on a $56.05 total split three ways, two people pay $18.68 and one pays $18.69. Choose a rounding option if you would rather pay whole dollars.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do I tip on takeaway or delivery?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Takeaway usually needs no tip, while delivery is often tipped at 10&ndash;15% of the food bill, more in bad weather or for a long trip. FreeonTools&rsquo; online tip calculator works for both &mdash; type the food bill, pick the percentage and read the total.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p style="color:#64748b;font-size:.85rem;text-align:center;margin:0 0 40px;">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

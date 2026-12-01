@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online student loan repayment calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools’ student loan repayment calculator works out your monthly payment, total interest and payoff time — plus what extra payments save you." name="description"/>
 <meta content="student loan repayment calculator, loan repayment calculator student loans, education loan repayment calculator, study loan repayment calculator, student loan repayment calculator monthly, federal student loan repayment calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Student Loan Repayment Calculator — Free | FreeonTools" property="og:title"/>
-<meta content="Free online student loan repayment calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools’ student loan repayment calculator works out your monthly payment, total interest and payoff time — plus what extra payments save you." property="og:description">
 <meta content="https://www.freeontools.com/loan-repayment-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Student Loan Repayment Calculator — Free | FreeonTools" name="twitter:title"/>
-<meta content="Free online student loan repayment calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools’ student loan repayment calculator works out your monthly payment, total interest and payoff time — plus what extra payments save you." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate my student loan monthly payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the amortisation formula with the monthly rate (annual rate ÷ 12): payment = balance × r × (1 + r)^n ÷ ((1 + r)^n − 1). For $30,000 at 6.5% over 10 years that is $340.64 a month. FreeonTools’ student loan calculator does that sum for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include taxes and insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Loan Repayment Calculator covers principal and interest only. Taxes and insurance are separate costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for fixed and variable-rate loans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Loan Repayment Calculator assumes one rate stays fixed for the whole term, so for a variable-rate loan run it again whenever the rate changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is my total repayment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The monthly payment times the number of months: $340.64 × 120 is $40,877.27, of which $10,877.27 is interest. FreeonTools’ Savings Goal Calculator works out the monthly saving for a lump-sum payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the student loan repayment calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ student loan repayment calculator is free, with no signup — and your loan details never leave your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much sooner will I pay off my student loan with extra payments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a $30,000 student loan at 6.5% over 10 years, paying an extra $50 a month clears the loan in 100 months — 8 years and 4 months — and saves $1,985.10 in interest. Enter your own extra amount in FreeonTools’ student loan repayment calculator to see your payoff time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a student loan monthly payment made of?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Principal and interest. Early payments are mostly interest; as the balance falls, more of each payment goes to principal. FreeonTools’ student loan repayment calculator uses the standard amortisation formula, so the payment stays the same every month while the split changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is the standard student loan term?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10 years is the standard student loan term in the United States. A longer term lowers the monthly payment but raises the total interest: the same $30,000 at 6.5% costs $223.67 a month over 20 years, but $23,681.27 in interest — more than double the 10-year figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include fees or a grace period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ student loan repayment calculator assumes repayment starts at once at one fixed rate, with no fees and no grace period. If interest built up while you studied, add it to the loan amount first — the balance you start repaying is the amount borrowed plus that interest."
+      }
+    }
+  ]
 }
 </script>
 
@@ -626,6 +706,12 @@ gtag('config', 'G-0JHCW4E0ET');
       </label>
 <input id="loan-term" placeholder="Enter loan term" required="" step="0.1" type="number"/>
 </div>
+<div class="input-group">
+<label for="extra-payment">
+       Extra Payment per Month ($) &mdash; optional
+      </label>
+<input id="extra-payment" min="0" placeholder="e.g. 50" step="0.01" type="number"/>
+</div>
 <button id="calculate-btn" type="button">
       Calculate
      </button>
@@ -647,6 +733,16 @@ gtag('config', 'G-0JHCW4E0ET');
 <p>
       Total Interest:
       <span id="total-interest">
+</span>
+</p>
+<p id="extra-line" style="display: none;">
+      Payoff Time with Extra Payment:
+      <span id="extra-summary">
+</span>
+</p>
+<p id="extra-saved-line" style="display: none;">
+      Interest Saved:
+      <span id="extra-saved">
 </span>
 </p>
 </div>
@@ -682,10 +778,11 @@ gtag('config', 'G-0JHCW4E0ET');
             const loanAmount = parseFloat(loanAmountInput.value);
             const interestRate = parseFloat(interestRateInput.value) / 100 / 12; // Monthly interest rate
             const loanTerm = parseFloat(loanTermInput.value) * 12; // Total months
+            const extraPayment = parseFloat(document.getElementById('extra-payment').value) || 0;
 
             // Input validation
-            if (isNaN(loanAmount) || isNaN(interestRate) || isNaN(loanTerm) || 
-                loanAmount <= 0 || interestRate < 0 || loanTerm <= 0) {
+            if (isNaN(loanAmount) || isNaN(interestRate) || isNaN(loanTerm) ||
+                loanAmount <= 0 || interestRate < 0 || loanTerm <= 0 || extraPayment < 0) {
                 alert('Please enter valid positive numbers for all fields.');
                 return;
             }
@@ -705,6 +802,33 @@ gtag('config', 'G-0JHCW4E0ET');
             monthlyPaymentSpan.textContent = '$' + monthlyPayment.toFixed(2);
             totalPaymentSpan.textContent = '$' + totalPayment.toFixed(2);
             totalInterestSpan.textContent = '$' + totalInterest.toFixed(2);
+
+            // Extra payments: simulate month by month
+            const extraLine = document.getElementById('extra-line');
+            const extraSavedLine = document.getElementById('extra-saved-line');
+            if (extraPayment > 0) {
+                let balance = loanAmount;
+                let months = 0;
+                let interestPaid = 0;
+                while (balance > 0 && months < 1200) {
+                    const interest = balance * interestRate;
+                    interestPaid += interest;
+                    balance += interest;
+                    const pay = Math.min(monthlyPayment + extraPayment, balance);
+                    balance -= pay;
+                    months += 1;
+                }
+                const saved = totalInterest - interestPaid;
+                const extraYears = Math.floor(months / 12);
+                const extraMonths = months % 12;
+                document.getElementById('extra-summary').textContent = extraYears + ' years ' + extraMonths + ' months (' + months + ' months)';
+                document.getElementById('extra-saved').textContent = '$' + saved.toFixed(2);
+                extraLine.style.display = 'block';
+                extraSavedLine.style.display = 'block';
+            } else {
+                extraLine.style.display = 'none';
+                extraSavedLine.style.display = 'none';
+            }
             resultsDiv.style.display = 'block';
         }
   </script>
@@ -739,7 +863,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> What it leaves out</h3>
-            <p>FreeonTools’ Loan Repayment Calculator shows the monthly payment, the total payment and the total interest — and nothing else. No month-by-month schedule, no extra-payment option, no income-driven plan: it assumes one fixed rate for the whole term.</p>
+            <p>FreeonTools’ Loan Repayment Calculator shows the monthly payment, the total payment and the total interest, plus what an extra monthly payment saves — and nothing else. No month-by-month schedule, no income-driven plan: it assumes one fixed rate for the whole term.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Free, private, no signup</h3>
@@ -760,7 +884,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Enter the annual interest rate — for example, 6.5%.</span></li>
                 <li><span class="sp-step-num">3</span><span>Enter the loan term in whole years — 10 years is the standard student loan term.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Calculate.</span></li>
-                <li><span class="sp-step-num">5</span><span>Read the monthly payment, the total payment and the total interest.</span></li>
+                <li><span class="sp-step-num">5</span><span>Read the monthly payment, the total payment and the total interest — and, if you entered an extra payment, the shorter payoff time and the interest saved.</span></li>
                 <li><span class="sp-step-num">6</span><span>Change the rate or the term and calculate again to compare.</span></li>
             </ol>
         </div>
@@ -838,6 +962,31 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+
+    <!-- What a Student Loan Costs at Common Amounts -->
+    <section class="sp-howto-card" aria-label="What a Student Loan Costs at Common Amounts">
+        <div class="sp-howto-left">
+            <h2>What a student loan costs at common amounts</h2>
+            <p style="text-align:left">The table shows the student loan monthly payment and the total interest on three common loan amounts, all at 6.5% a year over the standard 10-year term. FreeonTools’ student loan repayment calculator works the same sum out for any amount, rate and term: the monthly rate is the annual rate divided by 12, and the payment comes from the standard amortisation formula.</p>
+            <p style="text-align:left">Extra payments cut the cost fast, because every extra dollar goes straight to the balance. On a $30,000 student loan at 6.5% over 10 years, paying an extra $50 a month clears the loan in 100 months — 8 years and 4 months — and saves $1,985.10 in interest. An extra $100 a month clears it in 86 months and saves $3,346.98.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>At 6.5% over 10 years</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Student Loan Monthly Payment at Common Amounts">
+                <thead>
+                    <tr><th>Loan amount</th><th>Monthly payment</th><th>Total interest</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>$20,000</td><td>$227.10</td><td>$7,251.51</td></tr>
+                    <tr><td>$30,000</td><td>$340.64</td><td>$10,877.27</td></tr>
+                    <tr><td>$40,000</td><td>$454.19</td><td>$14,503.03</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Loan Repayment Calculator Workflow">
@@ -984,7 +1133,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ student loan repayment calculator is free, with no signup — and your loan details never leave your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How much sooner will I pay off my student loan with extra payments?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">On a $30,000 student loan at 6.5% over 10 years, paying an extra $50 a month clears the loan in 100 months — 8 years and 4 months — and saves $1,985.10 in interest. Enter your own extra amount in FreeonTools’ student loan repayment calculator to see your payoff time.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a student loan monthly payment made of?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Principal and interest. Early payments are mostly interest; as the balance falls, more of each payment goes to principal. FreeonTools’ student loan repayment calculator uses the standard amortisation formula, so the payment stays the same every month while the split changes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long is the standard student loan term?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">10 years is the standard student loan term in the United States. A longer term lowers the monthly payment but raises the total interest: the same $30,000 at 6.5% costs $223.67 a month over 20 years, but $23,681.27 in interest — more than double the 10-year figure.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the calculator include fees or a grace period?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ student loan repayment calculator assumes repayment starts at once at one fixed rate, with no fees and no grace period. If interest built up while you studied, add it to the loan amount first — the balance you start repaying is the amount borrowed plus that interest.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the monthly-payment formula, the common loan amounts and the extra-payment figures follow the worked examples published by the leading student loan calculators; every figure on this page was checked against FreeonTools’ student loan repayment calculator. FreeonTools’ student loan repayment calculator assumes one fixed rate for the whole term &mdash; it does not model income-driven plans or grace periods.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

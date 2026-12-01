@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online net worth calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' personal net worth calculator adds up your assets, subtracts what you owe and shows your net worth, totals and debt ratio — free, in your browser." name="description"/>
 <meta content="net worth calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Net Worth Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online net worth calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' personal net worth calculator adds up your assets, subtracts what you owe and shows your net worth, totals and debt ratio — free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/net-worth-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Net Worth Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online net worth calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' personal net worth calculator adds up your assets, subtracts what you owe and shows your net worth, totals and debt ratio — free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -59,7 +59,87 @@
 }
 </script>
 
-
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net worth is everything you own minus everything you owe. FreeonTools’ calculator adds both lists and subtracts liabilities from assets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to calculate net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "List every asset at today’s value and every debt at the amount still owed, then subtract. FreeonTools’ calculator does the sums — you only type the two lists."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I include my home and car?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, at what they would sell for today. FreeonTools’ calculator counts a home at its selling price and a car at resale value, with the loans on the other side."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good net worth for my age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single good number — it depends on income, age and where you live. Compare your figure with your own number from six months ago."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ calculator is free, with no sign-up and no limit on use. Your numbers stay in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the net worth formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Net worth = total assets − total liabilities. FreeonTools’ net worth calculator adds the Assets list, adds the Liabilities list, then subtracts the second total from the first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is liquid net worth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Liquid net worth is the part of your net worth you could turn into cash quickly — bank balances, savings and investments you can sell — minus what you owe. FreeonTools’ net worth calculator gives the full total; leave your home and car out of the Assets list to see the liquid figure instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my net worth be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ net worth calculator shows a minus figure when your debts are bigger than your assets, which is common early in a career when a mortgage or student loan outweighs savings. It is a starting point: every payment that cuts a debt raises the number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good debt-to-assets ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Debt-to-assets is total liabilities divided by total assets, and FreeonTools’ net worth calculator shows it under the result. Under 50% means you own more than half of what you have outright; above 50% means most of it is borrowed, so paying down debt moves the ratio fastest."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Reset default styles */
@@ -690,6 +770,20 @@ gtag('config', 'G-0JHCW4E0ET');
      Add Liability
     </button>
 </div>
+<div class="section" id="benchmark">
+<h2>
+     Your benchmark (optional)
+    </h2>
+<div class="row">
+<label for="annual-income" style="flex: 0 0 150px; font-size: 1rem;">Annual income ($)</label>
+<input aria-label="Annual Income" class="benchmark-value" id="annual-income" min="0" placeholder="e.g., 60000" type="number"/>
+</div>
+<div class="row">
+<label for="user-age" style="flex: 0 0 150px; font-size: 1rem;">Your age</label>
+<input aria-label="Your Age" class="benchmark-value" id="user-age" max="120" min="0" placeholder="e.g., 35" type="number"/>
+</div>
+<p style="font-size: 0.9rem; color: #555; margin-top: 5px;">FreeonTools&rsquo; net worth calculator uses these two figures only to show your net worth in years of income and a rule-of-thumb target. Leave them blank for just the net worth.</p>
+</div>
 <div id="result">
     Net Worth: $0
    </div>
@@ -740,7 +834,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // Function: attachInputListeners
         function attachInputListeners() {
         // DOM element manipulation
-            const inputs = document.querySelectorAll('.asset-value, .liability-value');
+            const inputs = document.querySelectorAll('.asset-value, .liability-value, #annual-income, #user-age');
             inputs.forEach(input => {
                 input.removeEventListener('input', calculateNetWorth); // Prevent duplicate listeners
         // Event listener for user interactions
@@ -785,8 +879,29 @@ gtag('config', 'G-0JHCW4E0ET');
             errorMessage.style.display = isValid ? 'none' : 'block';
 
             const netWorth = totalAssets - totalLiabilities;
+            const fmt = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            let resultHtml = `Net Worth: ${fmt(netWorth)}`;
+            resultHtml += `<br><span style="font-size: 1rem; font-weight: 400;">Total assets: ${fmt(totalAssets)} &nbsp;&middot;&nbsp; Total liabilities: ${fmt(totalLiabilities)}</span>`;
+            if (totalAssets > 0) {
+                const debtRatio = totalLiabilities / totalAssets * 100;
+                resultHtml += `<br><span style="font-size: 1rem; font-weight: 400;">Debt-to-assets ratio: ${debtRatio.toFixed(1)}%</span>`;
+            }
+            const income = parseFloat(document.getElementById('annual-income').value) || 0;
+            const age = parseFloat(document.getElementById('user-age').value) || 0;
+            if (income > 0) {
+                const yearsOfIncome = netWorth / income;
+                resultHtml += `<br><span style="font-size: 1rem; font-weight: 400;">Net worth in years of income: ${yearsOfIncome.toFixed(2)} years</span>`;
+                if (age > 0) {
+                    const target = age * income / 10;
+                    const diff = netWorth - target;
+                    const verdict = diff >= 0
+                        ? `${fmt(diff)} above the rule-of-thumb target`
+                        : `${fmt(Math.abs(diff))} below the rule-of-thumb target`;
+                    resultHtml += `<br><span style="font-size: 1rem; font-weight: 400;">Rule-of-thumb target at age ${Math.round(age)} (age &times; income &divide; 10): ${fmt(target)} — ${verdict}</span>`;
+                }
+            }
         // DOM element manipulation
-            document.getElementById('result').textContent = `Net Worth: $${netWorth.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('result').innerHTML = resultHtml;
         }
 
         // Initialize listeners
@@ -920,6 +1035,41 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- How-To 2: What counts as an asset or a liability -->
+    <section class="sp-howto-card" aria-label="What Counts as an Asset or a Liability">
+        <div class="sp-howto-left">
+            <h2>What counts as an asset or a liability</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>List cash and bank balances at today&rsquo;s balance, and savings and deposits at what is in the account now.</span></li>
+                <li><span class="sp-step-num">2</span><span>List investments and retirement accounts at today&rsquo;s market value, not what you paid for them.</span></li>
+                <li><span class="sp-step-num">3</span><span>List your home at the price it would sell for today, and your car at its resale value — the loans on them go on the other side.</span></li>
+                <li><span class="sp-step-num">4</span><span>List every loan and card balance at the amount still owed, not the amount originally borrowed.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Value each item at today&rsquo;s figure</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Net Worth Calculator What to Include">
+                <thead>
+                    <tr><th>Item</th><th>Value to use</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Cash and bank accounts</td><td>Today&rsquo;s balance</td></tr>
+                    <tr><td>Savings and deposits</td><td>Today&rsquo;s balance</td></tr>
+                    <tr><td>Investments and retirement accounts</td><td>Today&rsquo;s market value</td></tr>
+                    <tr><td>Your home</td><td>Selling price today</td></tr>
+                    <tr><td>Your car</td><td>Resale value today</td></tr>
+                    <tr><td>Other valuables</td><td>Resale value today</td></tr>
+                    <tr><td>Mortgage</td><td>Balance still owed</td></tr>
+                    <tr><td>Car loan</td><td>Balance still owed</td></tr>
+                    <tr><td>Student loan</td><td>Balance still owed</td></tr>
+                    <tr><td>Personal loans and credit cards</td><td>Balance still owed</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Net Worth Calculator Workflow">
@@ -1066,7 +1216,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ calculator is free, with no sign-up and no limit on use. Your numbers stay in your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the net worth formula?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Net worth = total assets &minus; total liabilities. FreeonTools&rsquo; net worth calculator adds the Assets list, adds the Liabilities list, then subtracts the second total from the first.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is liquid net worth?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Liquid net worth is the part of your net worth you could turn into cash quickly &mdash; bank balances, savings and investments you can sell &mdash; minus what you owe. FreeonTools&rsquo; net worth calculator gives the full total; leave your home and car out of the Assets list to see the liquid figure instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can my net worth be negative?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools&rsquo; net worth calculator shows a minus figure when your debts are bigger than your assets, which is common early in a career when a mortgage or student loan outweighs savings. It is a starting point: every payment that cuts a debt raises the number.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a good debt-to-assets ratio?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Debt-to-assets is total liabilities divided by total assets, and FreeonTools&rsquo; net worth calculator shows it under the result. Under 50% means you own more than half of what you have outright; above 50% means most of it is borrowed, so paying down debt moves the ratio fastest.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p style="color:#64748b;font-size:.85rem;text-align:center;margin:0 0 40px;">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

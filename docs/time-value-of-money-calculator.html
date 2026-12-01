@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online time value of money calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' time value of money calculator solves for present value, future value, rate, years or payment — formulas and schedule included, free." name="description"/>
 <meta content="time value of money calculator, time value of money calculator online free, time value of money compound interest, money value depreciation calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Time Value of Money Calculator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online time value of money calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' time value of money calculator solves for present value, future value, rate, years or payment — formulas and schedule included, free." property="og:description">
 <meta content="https://www.freeontools.com/time-value-of-money-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Time Value of Money Calculator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online time value of money calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' time value of money calculator solves for present value, future value, rate, years or payment — formulas and schedule included, free." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 
@@ -59,6 +59,87 @@
 }
 </script>
 
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the time value of money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Money available today is worth more than the same sum later, because today’s money can earn interest. FreeonTools’ calculator puts a number on that difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between present value and future value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Present value is what a future sum is worth today; future value is what a sum today becomes later. FreeonTools’ calculator solves for either one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the time value of money formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a lump sum with no payments, future value = present value × (1 + rate)^years. FreeonTools’ calculator extends that formula for payments and faster compounding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it to calculate loan payments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter the loan amount as present value, set future value to 0, enter the rate and years, and solve for payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator account for inflation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ calculator uses the interest rate you enter and does not adjust for inflation, tax or fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between an ordinary annuity and an annuity due?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In an ordinary annuity each payment falls at the end of the period; in an annuity due it falls at the start, so each payment earns one extra period of interest. FreeonTools’ time value of money calculator has a Payment Timing selector for both — choose Beginning of Period for an annuity due, End of Period for an ordinary annuity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does compounding frequency change the answer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The same 6% grows $10,000 to $17,908.48 in ten years compounded annually, but to $18,193.97 compounded monthly, because interest starts earning interest sooner. FreeonTools’ time value of money calculator compounds annually, semi-annually, quarterly, monthly or daily — pick the frequency your bank or loan actually uses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the effective annual rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The effective annual rate is the yearly rate after compounding: (1 + r)^m − 1, where r is the per-period rate and m is the periods per year. FreeonTools’ time value of money calculator shows it with every future value result, so a 6% rate compounded monthly reads as 6.17% a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the calculator solve for the interest rate or the number of years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ time value of money calculator solves for any of the five values — present value, future value, rate, years or payment. Pick Solve for Rate or Solve for Years, fill in the other four boxes and click Calculate."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
    :root {
@@ -856,6 +937,43 @@ gtag('config', 'G-0JHCW4E0ET');
             return c;
         }
 
+        // Helpers for the result breakdown (added 1 Dec 2026): money formatting,
+        // the year-by-year schedule for a future-value solve, and the worked-out
+        // formula line for the other solve directions. All use the same maths
+        // as the branches below, so the numbers always agree with the answer.
+        function tvmMoney(n) {
+            return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function tvmSchedule(pv, pmt, r, m, years, timing) {
+            const whole = Math.floor(years);
+            const remPeriods = Math.round((years - whole) * m);
+            const showYears = Math.min(whole, 50);
+            let bal = pv;
+            let rows = '';
+            for (let y = 1; y <= showYears; y++) {
+                const start = bal;
+                let interest = 0;
+                for (let p = 0; p < m; p++) {
+                    if (timing === 'beginning') { bal += pmt; const i = bal * r; interest += i; bal += i; }
+                    else { const i = bal * r; interest += i; bal += i; bal += pmt; }
+                }
+                const paid = pmt * m;
+                rows += `<tr><td>${y}</td><td>${tvmMoney(start)}</td><td>${tvmMoney(paid)}</td><td>${tvmMoney(interest)}</td><td>${tvmMoney(bal)}</td></tr>`;
+            }
+            if (remPeriods > 0 && whole < 50) {
+                const start = bal;
+                let interest = 0;
+                for (let p = 0; p < remPeriods; p++) {
+                    if (timing === 'beginning') { bal += pmt; const i = bal * r; interest += i; bal += i; }
+                    else { const i = bal * r; interest += i; bal += i; bal += pmt; }
+                }
+                rows += `<tr><td>${whole + 1} (partial)</td><td>${tvmMoney(start)}</td><td>${tvmMoney(pmt * remPeriods)}</td><td>${tvmMoney(interest)}</td><td>${tvmMoney(bal)}</td></tr>`;
+            }
+            let note = '';
+            if (whole > 50) { note = `<p style="font-size: 0.9rem; margin: 8px 0 0;">Schedule shows the first 50 of ${whole} years.</p>`; }
+            return `<div style="overflow-x:auto; margin-top: 14px;"><table class="sp-ref-table" aria-label="Year by year balance schedule"><thead><tr><th>Year</th><th>Start balance</th><th>Payments</th><th>Interest</th><th>End balance</th></tr></thead><tbody>${rows}</tbody></table></div>${note}`;
+        }
+
         // Event listener for user interactions
         document.getElementById('tvm-form').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -898,9 +1016,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 } else {
                     result = fv / Math.pow(1 + r, n) + pmt * (1 - Math.pow(1 + r, -n)) / r * (1 + r);
                 }
+                const pvNum = parseFloat(result.toFixed(2));
                 result = result.toFixed(2);
         // DOM element manipulation
-                document.getElementById('result').innerHTML = `Present Value (PV): $${result}`;
+                document.getElementById('result').innerHTML = `Present Value (PV): $${result}`
+                    + `<div style="text-align: left; font-size: 1rem; margin-top: 12px;">`
+                    + `<p style="margin: 4px 0;">Worked out as: PV = ${tvmMoney(fv)} &divide; (1 + ${(rate / periods_per_year).toFixed(4)}%)^${(years * periods_per_year).toFixed(0)} + ${tvmMoney(pmt)} &times; (1 &minus; (1 + ${(rate / periods_per_year).toFixed(4)}%)^&minus;${(years * periods_per_year).toFixed(0)}) &divide; ${(rate / periods_per_year).toFixed(4)}% = ${tvmMoney(pvNum)}</p>`
+                    + `<p style="margin: 4px 0;">Per-period rate ${(rate / periods_per_year).toFixed(4)}% over ${(years * periods_per_year).toFixed(0)} periods (${frequency}, ${payment_timing === 'beginning' ? 'payments at the start' : 'payments at the end'} of each period).</p>`
+                    + `</div>`;
             } else if (solve_for === 'fv') {
                 const r = rate / 100 / periods_per_year;
                 const n = years * periods_per_year;
@@ -911,9 +1034,19 @@ gtag('config', 'G-0JHCW4E0ET');
                 } else {
                     result = pv * Math.pow(1 + r, n) + pmt * (Math.pow(1 + r, n) - 1) / r * (1 + r);
                 }
+                const fvNum = parseFloat(result.toFixed(2));
+                const nPeriods = years * periods_per_year;
+                const totalPaid = pv + pmt * nPeriods;
+                const totalInterest = fvNum - totalPaid;
+                const effRate = (Math.pow(1 + r, periods_per_year) - 1) * 100;
                 result = result.toFixed(2);
         // DOM element manipulation
-                document.getElementById('result').innerHTML = `Future Value (FV): $${result}`;
+                document.getElementById('result').innerHTML = `Future Value (FV): $${result}`
+                    + `<div style="text-align: left; font-size: 1rem; margin-top: 12px;">`
+                    + `<p style="margin: 4px 0;">Total contributions: ${tvmMoney(totalPaid)} (${tvmMoney(pv)} starting amount + ${tvmMoney(pmt)} &times; ${nPeriods} payments)</p>`
+                    + `<p style="margin: 4px 0;">Total interest earned: ${tvmMoney(totalInterest)}</p>`
+                    + `<p style="margin: 4px 0;">Effective annual rate: ${effRate.toFixed(2)}% (${rate}% nominal, compounded ${frequency})</p>`
+                    + `</div>` + tvmSchedule(pv, pmt, r, periods_per_year, years, payment_timing);
             } else if (solve_for === 'pmt') {
                 const r = rate / 100 / periods_per_year;
                 const n = years * periods_per_year;
@@ -931,9 +1064,14 @@ gtag('config', 'G-0JHCW4E0ET');
                     const denominator = (1 - Math.pow(1 + r, -n)) / r * (1 + r);
                     result = (fv / Math.pow(1 + r, n) - pv) / denominator;
                 }
+                const pmtNum = parseFloat(result.toFixed(2));
                 result = result.toFixed(2);
         // DOM element manipulation
-                document.getElementById('result').innerHTML = `Payment (PMT): $${result}`;
+                document.getElementById('result').innerHTML = `Payment (PMT): $${result}`
+                    + `<div style="text-align: left; font-size: 1rem; margin-top: 12px;">`
+                    + `<p style="margin: 4px 0;">Worked out as: PMT = (${tvmMoney(fv)} &divide; (1 + ${(rate / periods_per_year).toFixed(4)}%)^${(years * periods_per_year).toFixed(0)} &minus; ${tvmMoney(pv)}) &divide; ((1 &minus; (1 + ${(rate / periods_per_year).toFixed(4)}%)^&minus;${(years * periods_per_year).toFixed(0)}) &divide; ${(rate / periods_per_year).toFixed(4)}%) = ${tvmMoney(pmtNum)} per period</p>`
+                    + `<p style="margin: 4px 0;">${(years * periods_per_year).toFixed(0)} payments of ${tvmMoney(pmtNum)}, ${frequency}, ${payment_timing === 'beginning' ? 'at the start' : 'at the end'} of each period.</p>`
+                    + `</div>`;
             } else if (solve_for === 'rate') {
                 const n = years * periods_per_year;
                 const func = (r) => {
@@ -979,7 +1117,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     const annual_rate = r * periods_per_year * 100;
                     result = annual_rate.toFixed(4);
         // DOM element manipulation
-                    document.getElementById('result').innerHTML = `Annual Interest Rate: ${result}%`;
+                    document.getElementById('result').innerHTML = `Annual Interest Rate: ${result}%`
+                    + `<div style="text-align: left; font-size: 1rem; margin-top: 12px;">`
+                    + `<p style="margin: 4px 0;">Solved by iteration from the same five-variable equation &mdash; there is no closed form for the rate when payments are involved. Per-period rate ${(r * 100).toFixed(4)}% over ${(years * periods_per_year).toFixed(0)} periods (${frequency}).</p>`
+                    + `</div>`;
                 } catch (e) {
         // DOM element manipulation
                     document.getElementById('result').innerHTML = 'Unable to calculate the interest rate.';
@@ -1010,7 +1151,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     }
                 }
         // DOM element manipulation
-                document.getElementById('result').innerHTML = `Number of Years: ${result}`;
+                document.getElementById('result').innerHTML = `Number of Years: ${result}`
+                    + (pmt === 0 && r !== 0
+                        ? `<div style="text-align: left; font-size: 1rem; margin-top: 12px;"><p style="margin: 4px 0;">Worked out as: years = ln(${tvmMoney(fv)} &divide; ${tvmMoney(pv)}) &divide; ln(1 + ${(rate / periods_per_year).toFixed(4)}%) &divide; ${periods_per_year} periods per year.</p></div>`
+                        : `<div style="text-align: left; font-size: 1rem; margin-top: 12px;"><p style="margin: 4px 0;">Solved by iteration from the same five-variable equation, at ${(rate / periods_per_year).toFixed(4)}% per period over ${frequency} compounding.</p></div>`);
             }
         // DOM element manipulation
             document.getElementById('result').classList.add('show');
@@ -1152,6 +1296,37 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- How-To 2: Time value of money formulas -->
+    <section class="sp-howto-card" aria-label="Time Value of Money Formulas">
+        <div class="sp-howto-left">
+            <h2>Time value of money formulas</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Turn the annual rate into a per-period rate: divide it by the periods per year &mdash; 12 for monthly, 4 for quarterly, 365 for daily.</span></li>
+                <li><span class="sp-step-num">2</span><span>Count the periods: years &times; periods per year. Ten years of monthly payments is 120 periods.</span></li>
+                <li><span class="sp-step-num">3</span><span>Pick the formula for the value you are solving for &mdash; the table lists all five, as FreeonTools&rsquo; time value of money calculator applies them.</span></li>
+                <li><span class="sp-step-num">4</span><span>For the rate and the number of years there is no closed form when payments are involved, so the calculator solves those two by iteration instead.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Solve for each value</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Time Value of Money Formulas">
+                <thead>
+                    <tr><th>Solve for</th><th>Formula</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Future value (FV)</td><td>FV = PV &times; (1 + r)^n + PMT &times; ((1 + r)^n &minus; 1) &divide; r</td></tr>
+                    <tr><td>Present value (PV)</td><td>PV = FV &divide; (1 + r)^n + PMT &times; (1 &minus; (1 + r)^&minus;n) &divide; r</td></tr>
+                    <tr><td>Payment (PMT)</td><td>PMT = (FV &divide; (1 + r)^n &minus; PV) &divide; ((1 &minus; (1 + r)^&minus;n) &divide; r)</td></tr>
+                    <tr><td>Effective annual rate</td><td>(1 + r)^m &minus; 1, where m is periods per year</td></tr>
+                    <tr><td>Total interest</td><td>FV &minus; PV &minus; PMT &times; n</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p style="font-size: 0.9rem; color: #475569; margin-top: 12px;">r is the per-period rate, n is the number of periods, and payments at the start of a period (annuity due) multiply the payment part by (1 + r).</p>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Time Value of Money Calculator Workflow">
@@ -1298,7 +1473,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. FreeonTools’ calculator uses the interest rate you enter and does not adjust for inflation, tax or fees.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between an ordinary annuity and an annuity due?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">In an ordinary annuity each payment falls at the end of the period; in an annuity due it falls at the start, so each payment earns one extra period of interest. FreeonTools&rsquo; time value of money calculator has a Payment Timing selector for both &mdash; choose Beginning of Period for an annuity due, End of Period for an ordinary annuity.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does compounding frequency change the answer?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The same 6% grows $10,000 to $17,908.48 in ten years compounded annually, but to $18,193.97 compounded monthly, because interest starts earning interest sooner. FreeonTools&rsquo; time value of money calculator compounds annually, semi-annually, quarterly, monthly or daily &mdash; pick the frequency your bank or loan actually uses.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the effective annual rate?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The effective annual rate is the yearly rate after compounding: (1 + r)^m &minus; 1, where r is the per-period rate and m is the periods per year. FreeonTools&rsquo; time value of money calculator shows it with every future value result, so a 6% rate compounded monthly reads as 6.17% a year.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can the calculator solve for the interest rate or the number of years?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools&rsquo; time value of money calculator solves for any of the five values &mdash; present value, future value, rate, years or payment. Pick Solve for Rate or Solve for Years, fill in the other four boxes and click Calculate.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p style="color:#64748b;font-size:.85rem;text-align:center;margin:0 0 40px;">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

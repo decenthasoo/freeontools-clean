@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our age calculator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' age calculator online free shows your exact age in years, months and days, total days lived and days to your next birthday — free, in your browser." name="description"/>
 <meta content="age calculator online free, 401k age calculator, roth ira calculator by age, ira age calculator, savings by age calculator, 401k balance by age calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Age Calculator Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our age calculator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' age calculator online free shows your exact age in years, months and days, total days lived and days to your next birthday — free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/age-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Age Calculator Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our age calculator online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' age calculator online free shows your exact age in years, months and days, total days lived and days to your next birthday — free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -60,7 +60,87 @@
 }
 </script>
 
-
+<!-- FAQPage Schema (matches visible FAQs) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the age calculator calculate age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ calculator subtracts your birth date from today, counting full years first, then whole months, then leftover days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I calculate age for a future birthdate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ calculator counts age as of today, and a future date of birth is rejected with a warning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the age calculator account for leap years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ calculator counts real calendar days, so 29 February is included whenever it falls in the span."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it to calculate the age of someone who has died?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set “Age as of” to the date of death and FreeonTools’ calculator works out the exact age on that date, in years, months and days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this age calculator online free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ calculator is free, with no sign-up and no limit on use. Your birth date stays in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I calculate my age on a past or future date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set “Age as of” to any date — a past date for the age of someone who has died, or a future date for an age on a form deadline — and FreeonTools’ age calculator works out the exact age on that date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What day of the week was I born?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ age calculator shows it under the result — “Born on a Tuesday”, for example — worked out from the date of birth you enter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is my zodiac sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ age calculator shows your zodiac sign from your birth date — Aries for 21 March to 19 April, Taurus for 20 April to 20 May, and so on through the twelve signs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I was born on 29 February?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ age calculator counts real calendar days, so every leap day in your life is included in the total days lived. In a non-leap year the next birthday falls on 1 March, which is how the calculator counts it."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Reset default styles */
@@ -665,6 +745,12 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <input id="dob" required="" type="date"/>
 </div>
+<div class="input-group">
+<label for="asof">
+       Age as of
+      </label>
+<input id="asof" type="date"/>
+</div>
 <button type="submit">
      Calculate Age
     </button>
@@ -679,6 +765,10 @@ gtag('config', 'G-0JHCW4E0ET');
 </p>
 <p id="nextBirthday">
 </p>
+<p id="bornDetails">
+</p>
+<p id="nextBirthdays">
+</p>
 <button onclick="resetForm()">
      Reset
     </button>
@@ -687,6 +777,10 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
+        // Default "Age as of" to today; the user changes it to work out an
+        // age on any other date (added 1 Dec 2026).
+        document.getElementById('asof').valueAsDate = new Date();
+
         // Event listener for user interactions
    document.getElementById('ageForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -700,11 +794,18 @@ gtag('config', 'G-0JHCW4E0ET');
             if (!dobInput) return;
 
             const dob = new Date(dobInput);
-            const today = new Date();
+            const asofInput = document.getElementById('asof').value;
+            let today;
+            if (asofInput) {
+                const parts = asofInput.split('-');
+                today = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+            } else {
+                today = new Date();
+            }
 
             // Validate date
             if (dob > today) {
-                alert('Date of birth cannot be in the future!');
+                alert('Date of birth cannot be after the age-as-of date!');
                 return;
             }
 
@@ -761,7 +862,33 @@ gtag('config', 'G-0JHCW4E0ET');
                 Total: ${totalDays} Days (~${totalHours} Hours, ~${totalMinutes} Minutes)
             `;
         // DOM element manipulation
-            document.getElementById('nextBirthday').textContent = `Days until next birthday: ${daysToBirthday}`;
+            document.getElementById('nextBirthday').textContent = `Days until next birthday: ${daysToBirthday} (${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][nextBirthday.getDay()]}, ${nextBirthday.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })})`;
+
+            // Weekday born on, zodiac sign and the next three birthdays.
+            const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+            const bornWeekday = weekdays[dob.getDay()];
+            const zodiac = (function(m, d) {
+                if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return 'Aries';
+                if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return 'Taurus';
+                if ((m === 5 && d >= 21) || (m === 6 && d <= 20)) return 'Gemini';
+                if ((m === 6 && d >= 21) || (m === 7 && d <= 22)) return 'Cancer';
+                if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) return 'Leo';
+                if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return 'Virgo';
+                if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) return 'Libra';
+                if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) return 'Scorpio';
+                if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) return 'Sagittarius';
+                if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return 'Capricorn';
+                if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return 'Aquarius';
+                return 'Pisces';
+            })(dob.getMonth() + 1, dob.getDate());
+        // DOM element manipulation
+            document.getElementById('bornDetails').textContent = `Born on a ${bornWeekday} · Zodiac sign: ${zodiac}`;
+            const upcoming = [0, 1, 2].map(function(k) {
+                const b = new Date(nextBirthday.getFullYear() + k, dob.getMonth(), dob.getDate());
+                return `${weekdays[b.getDay()]}, ${b.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} (turning ${b.getFullYear() - dob.getFullYear()})`;
+            });
+        // DOM element manipulation
+            document.getElementById('nextBirthdays').textContent = 'Next birthdays: ' + upcoming.join(' · ');
 
             // Show result
         // DOM element manipulation
@@ -772,6 +899,7 @@ gtag('config', 'G-0JHCW4E0ET');
         function resetForm() {
         // DOM element manipulation
             document.getElementById('ageForm').reset();
+            document.getElementById('asof').valueAsDate = new Date();
         // DOM element manipulation
             document.getElementById('result').classList.add('hidden');
         }
@@ -825,7 +953,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to calculate age from date of birth</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Pick your date of birth in the Date of Birth box.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Calculate Age. FreeonTools’ calculator works out your age as of today.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Calculate Age. FreeonTools’ calculator works out your age as of the date in the Age as of box &mdash; today, unless you change it.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read your age in years, then the months, days, hours, minutes and seconds underneath.</span></li>
                 <li><span class="sp-step-num">4</span><span>Check the total days lived and the days until your next birthday below the age. Click Reset to start again.</span></li>
             </ol>
@@ -904,6 +1032,36 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- How-To 2: Age on any date, not just today -->
+    <section class="sp-howto-card" aria-label="Age on Any Date">
+        <div class="sp-howto-left">
+            <h2>Age on any date, not just today</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Pick your date of birth in the Date of Birth box, as usual.</span></li>
+                <li><span class="sp-step-num">2</span><span>Set Age as of to the date you need &mdash; leave it on today for your age right now, or change it for a form, a cut-off date or a past date.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Calculate Age. FreeonTools&rsquo; age calculator counts the calendar gap to that date, in years, months and days.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the totals underneath: days lived, the weekday you were born on, your zodiac sign and the next three birthdays.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <h3>What FreeonTools&rsquo; age calculator shows</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Age Calculator Results">
+                <thead>
+                    <tr><th>Figure</th><th>What it means</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Exact age</td><td>Whole years, then whole months, then days, on the date you picked</td></tr>
+                    <tr><td>Total days lived</td><td>Real calendar days from birth to the date you picked, leap days included</td></tr>
+                    <tr><td>Weekday born</td><td>The day of the week your date of birth fell on</td></tr>
+                    <tr><td>Zodiac sign</td><td>Your sign from your birth month and day</td></tr>
+                    <tr><td>Next birthday</td><td>The date, the weekday and how many days away it is</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Age Calculator Workflow">
@@ -1041,7 +1199,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I use it to calculate the age of someone who has died?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not as this page used to suggest. FreeonTools’ calculator counts every age as of today, with no box for a second date.</div>
+            <div class="sp-faq-ans">Yes. Set &ldquo;Age as of&rdquo; to the date of death and FreeonTools&rsquo; calculator works out the exact age on that date, in years, months and days.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1050,7 +1208,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ calculator is free, with no sign-up and no limit on use. Your birth date stays in your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I calculate my age on a past or future date?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Set &ldquo;Age as of&rdquo; to any date &mdash; a past date for the age of someone who has died, or a future date for an age on a form deadline &mdash; and FreeonTools&rsquo; age calculator works out the exact age on that date.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What day of the week was I born?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools&rsquo; age calculator shows it under the result &mdash; &ldquo;Born on a Tuesday&rdquo;, for example &mdash; worked out from the date of birth you enter.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is my zodiac sign?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools&rsquo; age calculator shows your zodiac sign from your birth date &mdash; Aries for 21 March to 19 April, Taurus for 20 April to 20 May, and so on through the twelve signs.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What if I was born on 29 February?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools&rsquo; age calculator counts real calendar days, so every leap day in your life is included in the total days lived. In a non-leap year the next birthday falls on 1 March, which is how the calculator counts it.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p style="color:#64748b;font-size:.85rem;text-align:center;margin:0 0 40px;">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

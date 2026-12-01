@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our budget planner online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' budget planner online free is a monthly budget planner: track income and expenses, check your savings rate and the 50/30/20 split, download as CSV." name="description"/>
 <meta content="budget planner online free, budget planner" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Budget Planner Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our budget planner online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="FreeonTools' budget planner online free is a monthly budget planner: track income and expenses, check your savings rate and the 50/30/20 split, download as CSV." property="og:description">
 <meta content="https://www.freeontools.com/budget-planner-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Budget Planner Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our budget planner online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' budget planner online free is a monthly budget planner: track income and expenses, check your savings rate and the 50/30/20 split, download as CSV." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <script type="application/ld+json">
 {
@@ -54,6 +54,86 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I use the Budget Planner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add each income with a label and an amount, then each expense the same way. FreeonTools' budget planner adds both columns and shows the balance in the Summary box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I customize the categories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' budget planner has no fixed categories: the label on each entry is yours, so type Rent, Groceries, Pet food or Coffee runs. There is no category total, though."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include savings goals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' budget planner sets no savings goals; it shows the balance left after spending. To turn that balance into a dated target, use FreeonTools' savings goal calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for irregular income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add income on the day it arrives, in any order, and FreeonTools' budget planner updates the totals each time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Budget Planner free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' budget planner online free is free with no signup and no download. Your entries stay in your browser and are never uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 50/30/20 budget rule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 50/30/20 budget rule splits take-home pay into 50% needs, 30% wants and 20% saving. FreeonTools' budget planner shows the rule in its guide section: on $3,200 a month that is $1,600 for needs, $960 for wants and $640 for saving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good savings rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aim for 20% of take-home pay — the saving slice of the 50/30/20 budget rule. FreeonTools' budget planner shows your savings rate in the Summary box: balance divided by total income, so you can see at once whether the month hit 20%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my expenses are more than my income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' budget planner shows a red balance and a warning in the Summary box when spending passes income. Start by cutting wants — eating out, shopping, subscriptions — then look at fixed needs like rent or loan payments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download my budget as a spreadsheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Download CSV under the Summary box and FreeonTools' budget planner saves every entry — label, income or expense, and amount — as a CSV file you can open in any spreadsheet."
+      }
+    }
+  ]
 }
 </script>
 
@@ -661,6 +741,18 @@ gtag('config', 'G-0JHCW4E0ET');
         0.00
        </span>
 </p>
+<p>
+       Savings Rate:
+       <span id="savings-rate">
+        —
+       </span>
+</p>
+<p id="deficit-note" style="display:none;color:red;">
+       Spending is higher than income this month — trim the wants first.
+      </p>
+<button id="download-csv" type="button" style="display:block;margin:10px auto 0;">
+        Download CSV
+       </button>
 </div>
 </div>
 <!-- Content Container -->
@@ -683,6 +775,12 @@ gtag('config', 'G-0JHCW4E0ET');
         const totalExpensesSpan = document.getElementById('total-expenses');
         // DOM element manipulation
         const balanceSpan = document.getElementById('balance');
+        // DOM element manipulation
+        const savingsRateSpan = document.getElementById('savings-rate');
+        // DOM element manipulation
+        const deficitNote = document.getElementById('deficit-note');
+        // DOM element manipulation
+        const downloadCsvBtn = document.getElementById('download-csv');
 
         // Transaction Storage
         let transactions = [];
@@ -723,7 +821,26 @@ gtag('config', 'G-0JHCW4E0ET');
             totalExpensesSpan.textContent = totalExpenses.toFixed(2);
             balanceSpan.textContent = balance.toFixed(2);
             balanceSpan.style.color = balance >= 0 ? 'green' : 'red';
+            savingsRateSpan.textContent = totalIncome > 0 ? ((balance / totalIncome) * 100).toFixed(1) + '%' : '—';
+            deficitNote.style.display = balance < 0 ? 'block' : 'none';
         }
+
+        // Download the budget as a CSV file (fibub / premiumtools gap: export)
+        // Function: downloadBudgetCsv
+        function downloadBudgetCsv() {
+            const rows = [['Description', 'Type', 'Amount']];
+            transactions.forEach(t => rows.push([t.description, t.type, t.amount.toFixed(2)]));
+            const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'budget-planner.csv';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        // Event listener for user interactions
+        downloadCsvBtn.addEventListener('click', downloadBudgetCsv);
 
         // Income Form Submission
         // Event listener for user interactions
@@ -783,12 +900,16 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>The 50/30/20 budget rule splits take-home pay into 50% needs, 30% wants and 20% saving. On $3,200 a month that is $1,600, $960 and $640 — FreeonTools' <a href="https://www.freeontools.com/compound-interest-calculator">compound interest calculator</a> shows what $640 grows into.</p>
         </div>
         <div class="sp-feature-item">
+            <h3><i class="fas fa-calendar-alt"></i> Set money aside for yearly bills</h3>
+            <p>Some bills land once a year — car insurance, a subscription, a holiday — and they still come out of a monthly budget. FreeonTools' budget planner handles them one way: divide the yearly bill by 12 and add that slice as a monthly expense, so the money is there when the bill arrives.</p>
+        </div>
+        <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Irregular pay fits too</h3>
             <p>Freelancers rarely earn the same amount twice. FreeonTools' budget planner lets you add income whenever it arrives, and the balance updates each time.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Nothing is saved — and that is the point</h3>
-            <p>FreeonTools' budget planner stores nothing: every entry lives only in the open tab, so closing it clears the list. Note the totals down first, because there is no way back.</p>
+            <p>FreeonTools' budget planner stores nothing: every entry lives only in the open tab, so closing it clears the list. Note the totals down first, or press Download CSV to save them, because there is no way back.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, with no limit on entries</h3>
@@ -806,6 +927,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">3</span><span>Switch to the Add Expense box and add each bill the same way.</span></li>
                 <li><span class="sp-step-num">4</span><span>Read the list as it grows: income in green, expenses in red.</span></li>
                 <li><span class="sp-step-num">5</span><span>Check the balance in the Summary box — green means money left over.</span></li>
+                <li><span class="sp-step-num">6</span><span>Press Download CSV under the Summary box to save the month as a spreadsheet.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1028,7 +1150,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' budget planner online free is free with no signup and no download. Your entries stay in your browser and are never uploaded.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the 50/30/20 budget rule?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The 50/30/20 budget rule splits take-home pay into 50% needs, 30% wants and 20% saving. FreeonTools' budget planner shows the rule in its guide section: on $3,200 a month that is $1,600 for needs, $960 for wants and $640 for saving.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a good savings rate?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Aim for 20% of take-home pay — the saving slice of the 50/30/20 budget rule. FreeonTools' budget planner shows your savings rate in the Summary box: balance divided by total income, so you can see at once whether the month hit 20%.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What if my expenses are more than my income?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools' budget planner shows a red balance and a warning in the Summary box when spending passes income. Start by cutting wants — eating out, shopping, subscriptions — then look at fixed needs like rent or loan payments.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download my budget as a spreadsheet?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Download CSV under the Summary box and FreeonTools' budget planner saves every entry — label, income or expense, and amount — as a CSV file you can open in any spreadsheet.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="gpa-note">Sources: the 50/30/20 budget rule is a widely used budgeting guideline; FreeonTools' budget planner applies it to the totals you enter.</p>
+    <p class="gpa-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

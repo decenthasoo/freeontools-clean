@@ -11,18 +11,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online retirement savings calculator vanguard. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="See what your retirement savings could grow to — monthly compounding, a year-by-year table and the 4% rule — free in your browser, no signup." name="description"/>
 <meta content="retirement savings calculator vanguard, thrift savings plan retirement calculator, retirement savings growth calculator, fidelity retirement savings calculator, retirement savings calculator, retirement savings account calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Retirement Savings Calculator Vanguard — Free | FreeonTools" property="og:title"/>
-<meta content="Free online retirement savings calculator vanguard. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="See what your retirement savings could grow to — monthly compounding, a year-by-year table and the 4% rule — free in your browser, no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/retirement-savings-calculator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Retirement Savings Calculator Vanguard — Free | FreeonTools" name="twitter:title"/>
-<meta content="Free online retirement savings calculator vanguard. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="See what your retirement savings could grow to — monthly compounding, a year-by-year table and the 4% rule — free in your browser, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -220,6 +220,15 @@
             transform: translateY(-2px);
         }
 
+        .ret-yearly-wrap {
+            max-height: 340px;
+            overflow: auto;
+            margin-top: 12px;
+        }
+        .ret-yearly-wrap table {
+            margin-top: 0;
+        }
+
         #result {
             margin-top: 20px;
             padding: 15px;
@@ -354,6 +363,7 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It is as accurate as the numbers you type in — one flat return projected forward. Use this retirement planning calculator to compare plans."}}, {"@type": "Question", "name": "Is this Vanguard’s own calculator?", "acceptedAnswer": {"@type": "Answer", "text": "No — FreeonTools’ Retirement Savings Calculator is independent, not Vanguard’s. The retirement savings calculator vanguard phrase is what many people search for; this page gives the same projection, free."}}, {"@type": "Question", "name": "Can I include Social Security or a pension?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly — FreeonTools’ Retirement Savings Calculator has no box for them. Work out what they pay separately, then add it to the pot shown."}}, {"@type": "Question", "name": "How much do I need to retire?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what you spend: the common rule is 25 times your annual expenses — the same maths as the 4% rule. Use FreeonTools’ Savings Goal Calculator to work backwards."}}, {"@type": "Question", "name": "Does it adjust for inflation?", "acceptedAnswer": {"@type": "Answer", "text": "No — the figure is in future dollars, not today’s spending power. Run the same years through FreeonTools’ Inflation Calculator to see what the pot will actually buy."}}, {"@type": "Question", "name": "What is the 4% rule in retirement?", "acceptedAnswer": {"@type": "Answer", "text": "The 4% rule says you can withdraw 4% of your pot in the first year of retirement, then adjust that amount for inflation each year after. A $694,709 pot pays about $27,788 in year one — roughly $2,316 a month. FreeonTools’ Retirement Savings Calculator builds the pot; the 4% rule turns it into income."}}, {"@type": "Question", "name": "What is a nest egg?", "acceptedAnswer": {"@type": "Answer", "text": "A nest egg is the total sum of money saved and invested for retirement. FreeonTools’ Retirement Savings Calculator is a nest egg calculator: it projects how your current savings and monthly contributions grow, with compounding, into the pot you retire on."}}, {"@type": "Question", "name": "What return should I assume for retirement planning?", "acceptedAnswer": {"@type": "Answer", "text": "No return is guaranteed, so treat the figure as a planning estimate. Long-run averages of 6–8% a year after inflation are often used as a baseline for stock-heavy retirement savings. Try 5%, 7% and 9% in FreeonTools’ Retirement Savings Calculator and compare the three results."}}, {"@type": "Question", "name": "Can I see my savings grow year by year?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After you click Calculate, FreeonTools’ Retirement Savings Calculator shows a year-by-year table under the result: your age, what you paid in that year, the growth that year and the balance at the end of the year."}}]}</script>
 </head>
 <body class="sp-clean-page">
 <div class="header-container">
@@ -747,7 +757,24 @@ gtag('config', 'G-0JHCW4E0ET');
 
             const resultDiv = document.getElementById('result');
             resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `By age ${retirementAge}, your savings could grow to <strong>$${Math.round(futureValue).toLocaleString()}</strong> based on your inputs.`;
+            // Year-by-year breakdown: replay the same monthly compounding
+            // (contribution added at the start of each month) year by year.
+            let yearlyRows = '';
+            let simBalance = currentSavings;
+            for (let y = 1; y <= years; y++) {
+                const startBalance = simBalance;
+                let yearContrib = 0;
+                for (let m = 0; m < 12; m++) {
+                    simBalance = (simBalance + monthlyContribution) * (1 + monthlyRate);
+                    yearContrib += monthlyContribution;
+                }
+                const yearGrowth = simBalance - startBalance - yearContrib;
+                yearlyRows += `<tr><td>${currentAge + y}</td><td>$${Math.round(yearContrib).toLocaleString()}</td><td>$${Math.round(yearGrowth).toLocaleString()}</td><td>$${Math.round(simBalance).toLocaleString()}</td></tr>`;
+            }
+            const totalPutIn = currentSavings + monthlyContribution * months;
+            const totalGrowth = futureValue - totalPutIn;
+            resultDiv.innerHTML = `By age ${retirementAge}, your savings could grow to <strong>$${Math.round(futureValue).toLocaleString()}</strong> based on your inputs.<br>You put in $${Math.round(totalPutIn).toLocaleString()} in total — $${Math.round(totalGrowth).toLocaleString()} of the final figure is growth.`
+                + `<div class="ret-yearly-wrap"><table class="sp-ref-table" aria-label="Retirement savings growth year by year"><thead><tr><th>Age</th><th>Paid in</th><th>Growth</th><th>Balance</th></tr></thead><tbody>${yearlyRows}</tbody></table></div>`;
         }
     </script>
  <!-- Footer -->
@@ -985,6 +1012,18 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Extra Content: How Much to Retire + The Formula -->
+    <section class="sp-features-grid" aria-label="Retirement Savings Calculator Planning Guide">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-bullseye"></i> How much do I need to retire? The 25&times; rule</h3>
+            <p>Take what you plan to spend in a year and multiply it by 25 — that is the pot the 4% rule needs. Spend $40,000 a year and the target is $1,000,000; spend $60,000 and it is $1,500,000. FreeonTools&rsquo; Retirement Savings Calculator builds the pot; the 4% rule turns it into yearly income.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-square-root-alt"></i> The formula behind the figure</h3>
+            <p>FreeonTools&rsquo; Retirement Savings Calculator compounds monthly: future value = P(1+r)<sup>n</sup> + PMT &times; [((1+r)<sup>n</sup> &minus; 1) &divide; r] &times; (1+r), where P is your current savings, PMT is the monthly contribution, r is the annual return &divide; 12 and n is the number of months. Each contribution goes in at the start of its month, so it earns growth from the month it is paid.</p>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Retirement Savings Calculator FAQs">
         <h2>Retirement Savings Calculator FAQs</h2>
@@ -1023,7 +1062,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No — the figure is in future dollars, not today’s spending power. Run the same years through FreeonTools’ <a href="https://www.freeontools.com/inflation-calculator-simple">Inflation Calculator</a> to see what the pot will actually buy.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the 4% rule in retirement?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The 4% rule says you can withdraw 4% of your pot in the first year of retirement, then adjust that amount for inflation each year after. A $694,709 pot pays about $27,788 in year one — roughly $2,316 a month. FreeonTools&rsquo; Retirement Savings Calculator builds the pot; the 4% rule turns it into income.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a nest egg?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A nest egg is the total sum of money saved and invested for retirement. FreeonTools&rsquo; Retirement Savings Calculator is a nest egg calculator: it projects how your current savings and monthly contributions grow, with compounding, into the pot you retire on.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What return should I assume for retirement planning?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No return is guaranteed, so treat the figure as a planning estimate. Long-run averages of 6–8% a year after inflation are often used as a baseline for stock-heavy retirement savings. Try 5%, 7% and 9% in FreeonTools&rsquo; Retirement Savings Calculator and compare the three results.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I see my savings grow year by year?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. After you click Calculate, FreeonTools&rsquo; Retirement Savings Calculator shows a year-by-year table under the result: your age, what you paid in that year, the growth that year and the balance at the end of the year.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the 4% rule is the withdrawal rule from retirement research (the Trinity study); long-run return ranges are planning assumptions, not forecasts. Figures are projections, not guarantees.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
