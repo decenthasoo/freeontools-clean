@@ -800,8 +800,10 @@ gtag('config', 'G-0JHCW4E0ET');
             transactions.forEach(transaction => {
                 const li = document.createElement('li');
                 const sign = transaction.type === 'income' ? '+' : '-';
-                li.textContent = `${transaction.description}: ${sign} ${transaction.amount.toFixed(2)}`;
-                li.style.color = transaction.type === 'income' ? 'green' : 'red';
+                const span = document.createElement('span');
+                span.textContent = `${transaction.description}: ${sign} ${transaction.amount.toFixed(2)}`;
+                span.style.color = transaction.type === 'income' ? 'green' : 'red';
+                li.appendChild(span);
                 transactionList.appendChild(li);
             });
         }

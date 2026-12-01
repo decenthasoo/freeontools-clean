@@ -258,6 +258,10 @@ margin: 0 auto;
       gap: 20px;
     }
 
+    .radio-option { display: flex; align-items: center; gap: 6px; }
+    .radio-option input[type="radio"] { flex: none; width: auto; margin: 0; }
+    .radio-option label { display: inline; margin-bottom: 0; }
+
     button {
       background-color: #f28c38;
       color: white;
@@ -691,14 +695,14 @@ gtag('config', 'G-0JHCW4E0ET');
        Discount Type
       </label>
 <div class="radio-group">
-<input checked="" id="percentage" name="discount-type" type="radio" value="percentage"/>
+<span class="radio-option"><input checked="" id="percentage" name="discount-type" type="radio" value="percentage"/>
 <label for="percentage">
         Percentage (%)
-       </label>
-<input id="fixed" name="discount-type" type="radio" value="fixed"/>
+       </label></span>
+<span class="radio-option"><input id="fixed" name="discount-type" type="radio" value="fixed"/>
 <label for="fixed">
         Fixed Amount ($)
-       </label>
+       </label></span>
 </div>
 </div>
 <div class="form-group">

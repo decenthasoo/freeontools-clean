@@ -819,6 +819,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     months += 1;
                 }
                 const saved = totalInterest - interestPaid;
+                // With an extra payment the loan ends sooner, so the headline
+                // totals are the actual amounts paid, not the no-extra figures.
+                totalPaymentSpan.textContent = '$' + (loanAmount + interestPaid).toFixed(2);
+                totalInterestSpan.textContent = '$' + interestPaid.toFixed(2);
                 const extraYears = Math.floor(months / 12);
                 const extraMonths = months % 12;
                 document.getElementById('extra-summary').textContent = extraYears + ' years ' + extraMonths + ' months (' + months + ' months)';
