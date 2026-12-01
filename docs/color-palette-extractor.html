@@ -330,15 +330,18 @@
 
         .palette-actions {
             display: flex;
-            gap: 8px;
+            gap: 12px;
             flex-wrap: wrap;
             align-items: center;
+            justify-content: center;
             margin-top: 12px;
         }
 
         .palette-count-label {
             font-size: 14px;
             color: #333;
+            flex-basis: 100%;
+            text-align: center;
         }
 
         .palette-count-label select {
@@ -642,6 +645,10 @@ button { background-color: #f28c38; }
     text-align: center;
     box-sizing: border-box;
 }
+
+        /* Copy as CSS sits left, Copy All Hex just to its right, on one centred row. */
+        #copyCssBtn { order: 1; }
+        #copyAllHexBtn { order: 2; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

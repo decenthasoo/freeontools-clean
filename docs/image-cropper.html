@@ -181,6 +181,12 @@ button { background-color: #f28c38; }
 
 
         input[type="range"] { accent-color: #f28c38; }
+
+        /* Dashed orange dropzone, like the Base64 converter's upload box. */
+        .image-section .tpl-dropzone { border-color: #f28c38; background: #fff; }
+        .image-section .tpl-dropzone p { color: #7f8c8d; font-weight: 400; }
+        .image-section .tpl-dropzone .upload-btn { margin-top: 0.5rem; padding: 0.75rem 1.5rem; background: #f28c38; color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease; }
+        .image-section .tpl-dropzone .upload-btn:hover { background: #d97a2f; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -540,7 +546,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="container tpl-card">
 <div class="cropper-wrapper">
 <div class="image-section">
-<div class="tpl-dropzone" id="cropper-empty"><i class="fas fa-image"></i><p>Upload an image to start cropping</p><span>Supports JPG, PNG, WebP and GIF — or drag &amp; drop a file here</span></div>
+<div class="tpl-dropzone" id="cropper-empty"><i class="fas fa-image"></i><p>Drag &amp; Drop your images here or click the button below</p><button type="button" class="upload-btn" id="dropzoneUploadBtn">Upload Images</button><span>Supports JPG, PNG, WebP and GIF</span></div>
 <img alt="Image to be cropped" id="image" src=""/>
 </div>
 <div class="controls tpl-actions">
@@ -654,6 +660,7 @@ gtag('config', 'G-0JHCW4E0ET');
             const outputFormat = document.getElementById('outputFormat');
             const cropSize = document.getElementById('cropSize');
             const cropperEmpty = document.getElementById('cropper-empty');
+            const dropzoneUploadBtn = document.getElementById('dropzoneUploadBtn');
             const imageSection = document.querySelector('.image-section');
             let cropper = null;
             let flipped = false;
@@ -723,6 +730,16 @@ gtag('config', 'G-0JHCW4E0ET');
             imageUpload.addEventListener('change', (e) => {
                 loadFile(e.target.files[0]);
             });
+
+        // The dashed dropzone opens the file picker, like the Upload Images button.
+        // Event listener for user interactions
+        dropzoneUploadBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            imageUpload.click();
+        });
+        cropperEmpty.addEventListener('click', (e) => {
+            if (e.target !== dropzoneUploadBtn) imageUpload.click();
+        });
 
         // Drag & drop onto the image area loads the file the same way.
             imageSection.addEventListener('dragover', (e) => {

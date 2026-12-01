@@ -222,18 +222,15 @@ margin-right: auto;
         }
 
         .upload-box {
-            background: #fff;
-            border-radius: 8px;
-            padding: 10px;
-            margin: 20px auto;
-            max-width: 200px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border: 2px dashed #f28c38;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
             cursor: pointer;
-            transition: box-shadow 0.3s;
-            position: relative;
+            transition: border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .upload-box:hover {
@@ -259,57 +256,17 @@ margin-right: auto;
             border-color: #ff9f5a;
         }
 
-        .upload-box button::after {
-            content: '▼';
-            font-size: 0.8rem;
-            margin-left: 8px;
-        }
+        
 
         input[type="file"] {
             display: none;
         }
 
-        .upload-options {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: #fff;
-            border-radius: 5px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            z-index: 10;
-            text-align: left;
-        }
 
-        .upload-options.active {
-            display: block;
-        }
 
-        .upload-option {
-            display: flex;
-            align-items: center;
-            padding: 10px 15px;
-            color: #333;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
 
-        .upload-option:hover {
-            background: #f5f5f5;
-        }
 
-        .upload-option-icon {
-            width: 20px;
-            height: 20px;
-            margin-right: 10px;
-            background-size: contain;
-            background-repeat: no-repeat;
-        }
 
-        .device-icon {
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="%23333"><path d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zm352 352c8.8 0 16-7.2 16-16s-7.2-16-16-16H160c-8.8 0-16 7.2-16 16s7.2 16 16 16H352z"/></svg>');
-        }
 
         .dropbox-icon {
             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="%23333"><path d="M256 32L128 96l128 64 128-64L256 32zm0 96L128 192l128 64 128-64L256 128zm0 96L128 288l128 64 128-64L256 224zm0 96L128 384l128 64 128-64L256 320z"/></svg>');
@@ -319,9 +276,6 @@ margin-right: auto;
             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="%23333"><path d="M256 32l-224 128 224 128 224-128L256 32zm-224 256l224 128 224-128-224-128L32 288z"/></svg>');
         }
 
-        .url-icon {
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="%23333"><path d="M326.6 185.4c-37.5-37.5-98.3-37.5-135.8 0l-45.3 45.3c-37.5 37.5-37.5 98.3 0 135.8 18.8 18.8 43.3 28.1 67.9 28.1s49.1-9.4 67.9-28.1l22.6-22.6c7.8-7.8 7.8-20.5 0-28.3s-20.5-7.8-28.3 0l-22.6 22.6c-12.5 12.5-32.8 12.5-45.3 0-12.5-12.5-12.5-32.8 0-45.3l45.3-45.3c12.5-12.5 32.8-12.5 45.3 0 12.5 12.5 12.5 32.8 0 45.3l-22.6 22.6c-7.8 7.8-7.8 20.5 0 28.3s20.5 7.8 28.3 0l22.6-22.6c37.5-37.5 37.5-98.3 0-135.8zM185.4 326.6c37.5 37.5 98.3 37.5 135.8 0l45.3-45.3c37.5-37.5 azalt37.5-98.3 0-135.8-18.8-18.8-43.3-28.1-67.9-28.1s-49.1 9.4-67.9 28.1l-22.6 22.6c-7.8 7.8-7.8 20.5 0 28.3s20.5 7.8 28.3 0l22.6-22.6c12.5-12.5 32.8-12.5 45.3 0 12.5 12.5 12.5 32.8 0 45.3l-45.3 45.3c-12.5 12.5-32.8 12.5-45.3 0-12.5-12.5-12.5-32.8 0-45.3l22.6-22.6c7.8-7.8 7.8-20.5 0-28.3s-20.5-7.8-28.3 0l-22.6 22.6c-37.5 37.5-37.5 98.3 0 135.8z"/></svg>');
-        }
 
         .preview {
             margin: 20px 0;
@@ -502,9 +456,7 @@ margin-right: auto;
             }
 
             .upload-box {
-                max-width: 180px;
-                height: 36px;
-                padding: 8px;
+                padding: 1.25rem;
             }
 
             .upload-box button {
@@ -596,6 +548,11 @@ margin-right: auto;
         }
 
         input[type="range"] { accent-color: #f28c38; }
+
+        .upload-box p { font-size: 1.1rem; color: #7f8c8d; margin: 0 0 0.5rem; }
+        .upload-btn { margin-top: 1rem; padding: 0.75rem 1.5rem; background: #f28c38; color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease; }
+        .upload-btn:hover { background: #d97a2f; }
+        .upload-box .from-url-link { display: block; margin: 0.75rem auto 0; background: none; border: none; color: #f28c38; font-size: 0.9rem; cursor: pointer; text-decoration: underline; padding: 0; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -955,26 +912,11 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="image-icon">
 </div>
 <div class="upload-box" id="uploadBox">
-<button id="uploadOptionsBtn">
-      Select Images
-     </button>
-<input accept="image/*" id="imageInput" type="file"/>
-<div class="upload-options" id="uploadOptions">
-<div class="upload-option" data-option="device">
-<div class="upload-option-icon device-icon">
+<p>Drag &amp; Drop your images here or click the button below</p>
+<input accept="image/*" id="imageInput" type="file" hidden/>
+<button class="upload-btn" id="uploadOptionsBtn" type="button">Upload Images</button>
+<a href="#" class="from-url-link" id="fromUrlBtn">or load from a URL</a>
 </div>
-       From Device
-      </div>
-<div class="upload-option" data-option="url">
-<div class="upload-option-icon url-icon">
-</div>
-       From URL
-      </div>
-</div>
-</div>
-<div class="drag-text">
-     or, drag and drop images here
-    </div>
 <div class="preview" id="preview">
 <img alt="Image Preview" id="previewImage"/>
 </div>
@@ -1030,7 +972,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
         const uploadOptionsBtn = document.getElementById('uploadOptionsBtn');
         // DOM element manipulation
-        const uploadOptions = document.getElementById('uploadOptions');
+        const fromUrlBtn = document.getElementById('fromUrlBtn');
         // DOM element manipulation
         const preview = document.getElementById('preview');
         // DOM element manipulation
@@ -1069,55 +1011,45 @@ gtag('config', 'G-0JHCW4E0ET');
             return bytes + ' bytes';
         }
 
-        // Toggle upload options dropdown
+        // Upload Images button opens the file picker directly
         // Event listener for user interactions
         uploadOptionsBtn.addEventListener('click', (e) => {
-            e.stopPropagation(); // Prevent triggering uploadBox click
-            uploadOptions.classList.toggle('active');
+            e.stopPropagation();
+            imageInput.click();
         });
 
-        // Handle clicking the upload box (excluding dropdown)
+        // "or load from a URL" keeps the From URL way in
+        // Event listener for user interactions
+        fromUrlBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+const url = prompt('Enter image URL:');
+        if (url) {
+            originalImage = new Image();
+            originalImage.crossOrigin = 'Anonymous';
+            originalImage.src = url;
+            originalImage.onload = () => {
+                previewImage.src = url;
+                preview.style.display = 'block';
+                options.style.display = 'flex';
+                resizeBtn.style.display = 'inline-block';
+                clearBtn.style.display = 'inline-block';
+                widthInput.value = originalImage.width;
+                heightInput.value = originalImage.height;
+                sizeInfo.textContent = 'Original: ' + originalImage.width + ' \u00d7 ' + originalImage.height;
+            };
+            originalImage.onerror = () => {
+                alert('Failed to load image from URL.');
+            };
+        }
+        });
+
+        // Clicking the dashed box (not the buttons) opens the file picker too
         // Event listener for user interactions
         uploadBox.addEventListener('click', (e) => {
-            if (!uploadOptions.contains(e.target) && e.target !== uploadOptionsBtn) {
+            if (e.target !== uploadOptionsBtn && e.target !== fromUrlBtn) {
                 imageInput.click();
             }
-        });
-
-        // Handle upload option selection
-        // DOM element manipulation
-        document.querySelectorAll('.upload-option').forEach(option => {
-        // Event listener for user interactions
-            option.addEventListener('click', (e) => {
-                const selectedOption = e.currentTarget.dataset.option;
-                uploadOptions.classList.remove('active');
-                
-                if (selectedOption === 'device') {
-                    imageInput.click();
-                } else if (selectedOption === 'url') {
-                    const url = prompt('Enter image URL:');
-                    if (url) {
-                        originalImage = new Image();
-                        originalImage.crossOrigin = 'Anonymous';
-                        originalImage.src = url;
-                        originalImage.onload = () => {
-                            previewImage.src = url;
-                            preview.style.display = 'block';
-                            options.style.display = 'flex';
-                            resizeBtn.style.display = 'inline-block';
-                            clearBtn.style.display = 'inline-block';
-                            widthInput.value = originalImage.width;
-                            heightInput.value = originalImage.height;
-                            sizeInfo.textContent = 'Original: ' + originalImage.width + ' \u00d7 ' + originalImage.height;
-                        };
-                        originalImage.onerror = () => {
-                            alert('Failed to load image from URL.');
-                        };
-                    }
-                } else {
-                    alert(`Upload from ${selectedOption} is not implemented in this demo.`);
-                }
-            });
         });
 
         // Handle file upload
@@ -1289,14 +1221,6 @@ gtag('config', 'G-0JHCW4E0ET');
                 link.href = resizedImage;
                 link.download = 'resized-image.' + resizedImageExt;
                 link.click();
-            }
-        });
-
-        // Close dropdown when clicking outside
-        // Event listener for user interactions
-        document.addEventListener('click', (e) => {
-            if (!uploadBox.contains(e.target)) {
-                uploadOptions.classList.remove('active');
             }
         });
    </script>

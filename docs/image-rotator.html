@@ -130,12 +130,12 @@ margin-right: auto;
             height: 300px;
             margin-bottom: 20px;
             overflow: hidden;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            border: 2px dashed #f28c38;
+            border-radius: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #fafafa;
+            background-color: #fff;
         }
 
         #preview {
@@ -379,6 +379,11 @@ margin-right: auto;
     text-align: center;
     box-sizing: border-box;
 }
+
+        .rotator-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 1rem; }
+        .rotator-empty p { font-size: 1.1rem; color: #7f8c8d; margin: 0; }
+        .rotator-empty .upload-btn { padding: 0.75rem 1.5rem; background: #f28c38; color: #fff; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease; }
+        .rotator-empty .upload-btn:hover { background: #d97a2f; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -819,6 +824,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="container">
 <div class="image-container">
 <img alt="Image preview" id="preview" src="#" style="display: none;"/>
+<div class="rotator-empty" id="rotatorEmpty"><p>Drag &amp; Drop your images here or click the button below</p><button type="button" class="upload-btn" id="rotatorUploadBtn">Upload Images</button></div>
 </div>
 <div class="controls">
 <div class="main-controls">
@@ -873,6 +879,8 @@ gtag('config', 'G-0JHCW4E0ET');
         const preview = document.getElementById('preview');
         // DOM element manipulation
         const imageInput = document.getElementById('imageInput');
+        const rotatorEmpty = document.getElementById('rotatorEmpty');
+        const rotatorUploadBtn = document.getElementById('rotatorUploadBtn');
         let currentImageData = null;
 
         // Function: updatePreview — rotation and flips shown together
@@ -887,6 +895,7 @@ gtag('config', 'G-0JHCW4E0ET');
             reader.onload = (event) => {
                 preview.src = event.target.result;
                 preview.style.display = 'block';
+                rotatorEmpty.style.display = 'none';
                 currentImageData = event.target.result;
                 currentAngle = 0;
                 flipH = false;
@@ -899,6 +908,15 @@ gtag('config', 'G-0JHCW4E0ET');
         // Event listener for user interactions
         imageInput.addEventListener('change', (e) => {
             loadRotatorFile(e.target.files[0]);
+        });
+
+        // The dashed box opens the file picker, like the Upload Images button.
+        rotatorUploadBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            imageInput.click();
+        });
+        rotatorEmpty.addEventListener('click', (e) => {
+            if (e.target !== rotatorUploadBtn) imageInput.click();
         });
 
         // Drag & drop onto the preview box
@@ -943,6 +961,7 @@ gtag('config', 'G-0JHCW4E0ET');
         function clearImage() {
             preview.src = '#';
             preview.style.display = 'none';
+            rotatorEmpty.style.display = 'flex';
             currentImageData = null;
             currentAngle = 0;
             flipH = false;
