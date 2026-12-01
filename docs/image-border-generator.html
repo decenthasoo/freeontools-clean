@@ -114,6 +114,11 @@ margin-right: auto;
             margin-bottom: 20px;
         }
 
+        @media (min-width: 769px) {
+            .controls .upload-col { grid-column: span 2; }
+            .controls .presets-col { grid-column: span 3; }
+        }
+
         .control-group {
             display: flex;
             flex-direction: column;
@@ -192,8 +197,10 @@ margin-right: auto;
         }
 
         .color-picker-wrapper input[type="color"] {
-            padding-right: 30px; /* Space for icon */
+            width: 44px; height: 44px; padding: 2px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; flex: none;
         }
+
+        .color-picker-wrapper i { display: none; }
 
         /* New content container styles */
         .content-container {
@@ -693,7 +700,7 @@ gtag('config', 'G-0JHCW4E0ET');
       </label>
 <input id="borderRadius" max="100" min="0" type="range" value="0"/>
 </div>
-<div class="control-group">
+<div class="control-group upload-col">
 <label for="imageUpload">
        Upload Image
       </label>
@@ -701,7 +708,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <button id="sampleBtn" type="button" style="margin-top: 10px;">Try a sample photo</button>
 <span class="size-note">No file handy? The sample photo is drawn in your browser, so you can test every control first.</span>
 </div>
-<div class="control-group">
+<div class="control-group presets-col">
 <label>
        One-tap presets
       </label>
@@ -720,7 +727,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div id="cssExportBox" style="margin-top: 16px; text-align: left;">
 <p style="font-size: 14px; color: #333333; margin-bottom: 8px;"><strong>Use the same border on your website</strong> — copy the CSS and paste it into your stylesheet.</p>
 <pre id="cssOutput" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 12px; font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-all;"></pre>
-<button id="copyCssBtn" type="button" style="margin-top: 10px;">Copy CSS</button>
+<button id="copyCssBtn" type="button" style="margin: 10px auto 0; display: block;">Copy CSS</button>
 </div>
 <div class="download-section">
 <button id="downloadBtn">

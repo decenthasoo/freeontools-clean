@@ -148,7 +148,7 @@ margin-right: auto;
 
         .ft-note { color: #64748b; font-size: 13px; margin: 4px 0 16px; }
 
-        #posGrid { display: grid; grid-template-columns: repeat(3, auto) !important; gap: 6px; justify-content: start; }
+        #posGrid { display: grid; grid-template-columns: repeat(3, auto) !important; gap: 6px; justify-content: center; }
         #posGrid button { padding: 8px 10px !important; font-size: 0.85rem !important; white-space: nowrap; background: #fff; color: #333; border: 1px solid #ccc; border-radius: 5px; }
         .pos-grid button.active { background: #f28c38; color: #fff; border-color: #f28c38; }
         input[type="color"] { width: 60px; height: 40px; padding: 2px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; }
@@ -181,9 +181,11 @@ margin-right: auto;
         #preview {
             max-width: 100%;
             border-radius: 8px;
-            margin-top: 20px;
+            margin: 20px auto 0;
             display: none;
         }
+
+        #textColor { width: 44px; height: 44px; padding: 2px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
 
         .download-section {
             text-align: center;
@@ -829,12 +831,14 @@ gtag('config', 'G-0JHCW4E0ET');
 <input id="imageOpacity" max="1" min="0" step="0.1" type="range" value="0.8"/>
 </div>
 </div>
+<div style="text-align: center; margin-top: 20px;">
 <button id="applyWatermark">
      Apply Watermark
     </button>
 <button id="clearBtn">
      Clear
     </button>
+</div>
 <img alt="Watermarked Image Preview" id="preview"/>
 <div class="download-section" style="display: none;">
 <button id="downloadBtn">
