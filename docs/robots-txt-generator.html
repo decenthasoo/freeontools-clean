@@ -127,6 +127,14 @@
         "@type": "Answer",
         "text": "Open yourdomain.com/robots.txt in a browser: it should show plain text starting with User-agent and return HTTP 200, not an error page. Then check the robots.txt report in Google Search Console to see which URLs Google reads as blocked or allowed."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI crawlers can I block with the Robots.txt Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool writes a group for each AI crawler you set to Allowed or Refused: GPTBot, OAI-SearchBot and ChatGPT-User from OpenAI; ClaudeBot, Claude-SearchBot and Claude-User from Anthropic; Google-Extended for Gemini training; PerplexityBot and Perplexity-User; CCBot from Common Crawl; Applebot-Extended; Meta-ExternalAgent; Bytespider; DuckAssistBot and Amazonbot. Blocking a training crawler such as GPTBot opts your pages out of AI training, while blocking a search crawler such as OAI-SearchBot can remove your pages from that assistant's answers."
+      }
     }
   ]
 }
@@ -832,6 +840,223 @@ gtag('config', 'G-0JHCW4E0ET');
 </label>
 </div>
 </div>
+<div class="input-group">
+<label>
+      AI Crawlers:
+     </label>
+<div class="options">
+<label>
+       GPTBot (OpenAI training):
+       <select id="gptbot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       OAI-SearchBot (OpenAI search):
+       <select id="oaisearchbot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       ChatGPT-User (OpenAI fetch):
+       <select id="chatgptuser">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       ClaudeBot (Anthropic training):
+       <select id="claudebot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Claude-SearchBot (Anthropic search):
+       <select id="claudesearchbot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Claude-User (Anthropic fetch):
+       <select id="claudeuser">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Google-Extended (Gemini training):
+       <select id="googleextended">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       PerplexityBot (Perplexity search):
+       <select id="perplexitybot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Perplexity-User (Perplexity fetch):
+       <select id="perplexityuser">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       CCBot (Common Crawl):
+       <select id="ccbot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Applebot-Extended (Apple training):
+       <select id="applebotextended">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Meta-ExternalAgent (Meta AI):
+       <select id="metaexternalagent">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Bytespider (ByteDance):
+       <select id="bytespider">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       DuckAssistBot (DuckDuckGo AI):
+       <select id="duckassistbot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+<label>
+       Amazonbot (Amazon training):
+       <select id="amazonbot">
+<option value="default">
+         Default
+        </option>
+<option value="allowed">
+         Allowed
+        </option>
+<option value="refused">
+         Refused
+        </option>
+</select>
+</label>
+</div>
+</div>
 <div class="button-group">
 <button onclick="generateRobotsTxt()">
       Generate
@@ -889,6 +1114,36 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             const semrushbot = document.getElementById('semrushbot').value;
         // DOM element manipulation
+            const gptbot = document.getElementById('gptbot').value;
+        // DOM element manipulation
+            const oaisearchbot = document.getElementById('oaisearchbot').value;
+        // DOM element manipulation
+            const chatgptuser = document.getElementById('chatgptuser').value;
+        // DOM element manipulation
+            const claudebot = document.getElementById('claudebot').value;
+        // DOM element manipulation
+            const claudesearchbot = document.getElementById('claudesearchbot').value;
+        // DOM element manipulation
+            const claudeuser = document.getElementById('claudeuser').value;
+        // DOM element manipulation
+            const googleextended = document.getElementById('googleextended').value;
+        // DOM element manipulation
+            const perplexitybot = document.getElementById('perplexitybot').value;
+        // DOM element manipulation
+            const perplexityuser = document.getElementById('perplexityuser').value;
+        // DOM element manipulation
+            const ccbot = document.getElementById('ccbot').value;
+        // DOM element manipulation
+            const applebotextended = document.getElementById('applebotextended').value;
+        // DOM element manipulation
+            const metaexternalagent = document.getElementById('metaexternalagent').value;
+        // DOM element manipulation
+            const bytespider = document.getElementById('bytespider').value;
+        // DOM element manipulation
+            const duckassistbot = document.getElementById('duckassistbot').value;
+        // DOM element manipulation
+            const amazonbot = document.getElementById('amazonbot').value;
+        // DOM element manipulation
             const resultDiv = document.getElementById('result');
 
             let robotsTxt = '';
@@ -932,6 +1187,32 @@ gtag('config', 'G-0JHCW4E0ET');
                 { name: 'SemrushBot', value: semrushbot }
             ];
             backlinkBots.forEach(bot => {
+                if (bot.value !== 'default') {
+                    robotsTxt += `\nUser-agent: ${bot.name}\n`;
+                    if (bot.value === 'refused') robotsTxt += 'Disallow: /\n';
+                    if (bot.value === 'allowed') robotsTxt += 'Allow: /\n';
+                }
+            });
+
+            // Specific AI Crawler Robots
+            const aiBots = [
+                { name: 'GPTBot', value: gptbot },
+                { name: 'OAI-SearchBot', value: oaisearchbot },
+                { name: 'ChatGPT-User', value: chatgptuser },
+                { name: 'ClaudeBot', value: claudebot },
+                { name: 'Claude-SearchBot', value: claudesearchbot },
+                { name: 'Claude-User', value: claudeuser },
+                { name: 'Google-Extended', value: googleextended },
+                { name: 'PerplexityBot', value: perplexitybot },
+                { name: 'Perplexity-User', value: perplexityuser },
+                { name: 'CCBot', value: ccbot },
+                { name: 'Applebot-Extended', value: applebotextended },
+                { name: 'Meta-ExternalAgent', value: metaexternalagent },
+                { name: 'Bytespider', value: bytespider },
+                { name: 'DuckAssistBot', value: duckassistbot },
+                { name: 'Amazonbot', value: amazonbot },
+            ];
+            aiBots.forEach(bot => {
                 if (bot.value !== 'default') {
                     robotsTxt += `\nUser-agent: ${bot.name}\n`;
                     if (bot.value === 'refused') robotsTxt += 'Disallow: /\n';
@@ -1004,6 +1285,36 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('mj12bot').value = 'default';
         // DOM element manipulation
             document.getElementById('semrushbot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('gptbot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('oaisearchbot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('chatgptuser').value = 'default';
+        // DOM element manipulation
+            document.getElementById('claudebot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('claudesearchbot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('claudeuser').value = 'default';
+        // DOM element manipulation
+            document.getElementById('googleextended').value = 'default';
+        // DOM element manipulation
+            document.getElementById('perplexitybot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('perplexityuser').value = 'default';
+        // DOM element manipulation
+            document.getElementById('ccbot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('applebotextended').value = 'default';
+        // DOM element manipulation
+            document.getElementById('metaexternalagent').value = 'default';
+        // DOM element manipulation
+            document.getElementById('bytespider').value = 'default';
+        // DOM element manipulation
+            document.getElementById('duckassistbot').value = 'default';
+        // DOM element manipulation
+            document.getElementById('amazonbot').value = 'default';
         // DOM element manipulation
             document.getElementById('result').innerHTML = '';
         // DOM element manipulation
@@ -1192,8 +1503,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Perplexity&apos;s crawler. Block PerplexityBot to keep your pages out of Perplexity training, or allow it to be cited in Perplexity answers.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-plus"></i> Add the AI group by hand</h3>
-            <p>FreeonTools&apos; online robots txt generator writes the search and backlink groups for you; add the AI groups by hand after generating, one group per bot: <code>User-agent: GPTBot<br>Disallow: /</code></p>
+            <h3><i class="fas fa-robot"></i> User-triggered fetchers</h3>
+            <p>ChatGPT-User, Claude-User and Perplexity-User visit a page only when a person asks a question. Several vendors say robots.txt may not apply to these, so blocking them is not a guarantee.</p>
         </div>
     </section>
 
@@ -1370,12 +1681,19 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Open yourdomain.com/robots.txt in a browser: it should show plain text starting with User-agent and return HTTP 200, not an error page. Then check the robots.txt report in Google Search Console to see which URLs Google reads as blocked or allowed.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which AI crawlers can I block with the Robots.txt Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The tool writes a group for each AI crawler you set to Allowed or Refused: GPTBot, OAI-SearchBot and ChatGPT-User from OpenAI; ClaudeBot, Claude-SearchBot and Claude-User from Anthropic; Google-Extended for Gemini training; PerplexityBot and Perplexity-User; CCBot from Common Crawl; Applebot-Extended; Meta-ExternalAgent; Bytespider; DuckAssistBot and Amazonbot. Blocking a training crawler such as GPTBot opts your pages out of AI training, while blocking a search crawler such as OAI-SearchBot can remove your pages from that assistant's answers.</div>
+        </div>
     </section>
 
 
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the four directives, the wildcard patterns and the crawl-delay note follow Google&apos;s robots.txt documentation; the AI crawler names and the training-versus-citation trade-off follow the published crawler documentation of OpenAI, Anthropic, Google, Common Crawl and Perplexity. FreeonTools&apos; online robots txt generator writes the search and backlink bot groups &mdash; it does not write AI crawler groups, upload the file, or check the live file.</p>
-    <p class="wc-note">Last Updated: 30 November 2026</p>
+    <p class="wc-note">Sources: the four directives, the wildcard patterns and the crawl-delay note follow Google&apos;s robots.txt documentation; the AI crawler names and the training-versus-citation trade-off follow the published crawler documentation of OpenAI, Anthropic, Google, Common Crawl, Perplexity, Apple, Meta, ByteDance, DuckDuckGo and Amazon. FreeonTools&apos; online robots txt generator writes the search, backlink and AI crawler groups &mdash; it does not upload the file or check the live file.</p>
+    <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
