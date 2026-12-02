@@ -10,17 +10,17 @@
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Free online personality quiz maker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build a free personality quiz online with FreeonTools’ personality quiz maker. Write your questions, share the link, and see the result — no signup." name="description"/>
 <meta content="personality quiz maker" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Personality Quiz Maker — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online personality quiz maker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="Build a free personality quiz online with FreeonTools’ personality quiz maker. Write your questions, share the link, and see the result — no signup." property="og:description"/>
 <meta content="https://www.freeontools.com/personality-quiz-maker-simple" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Personality Quiz Maker — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online personality quiz maker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build a free personality quiz online with FreeonTools’ personality quiz maker. Write your questions, share the link, and see the result — no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -267,7 +267,7 @@
             #shareOptions .button-group {
                 display: flex;
                 flex-direction: column;
-                gap: 0.5rem;
+                gap: 1rem;
             }
 
             #shareOptions button {
@@ -308,7 +308,7 @@
 
             .button-group {
                 flex-direction: column;
-                gap: 0.5rem;
+                gap: 1rem;
             }
 
             button {
@@ -319,7 +319,7 @@
 
             #shareOptions .button-group {
                 flex-direction: column;
-                gap: 0.5rem;
+                gap: 1rem;
             }
 
             #shareOptions button {
@@ -348,7 +348,9 @@
                 margin-right: 0.5rem;
             }
         }
-    </style>
+    /* Sources / Last Updated line: left-aligned full-width, like the developer pages. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -708,6 +710,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="button-group">
 <button onclick="addQuestion()">Add Question</button>
+<button onclick="loadSampleQuiz()">Load Sample Quiz</button>
 <button onclick="previewQuiz()">Preview Quiz</button>
 <button onclick="resetForm()">Reset</button>
 </div>
@@ -758,6 +761,37 @@ gtag('config', 'G-0JHCW4E0ET');
                 <textarea class="options" placeholder="Enter options (one per line)" rows="4" required></textarea>
             `;
             questionsDiv.appendChild(newQuestion);
+        }
+
+
+        // Sample quiz: a ready-made starting point (options run introvert -> extrovert,
+        // so the existing score-to-result mapping stays honest).
+        const SAMPLE_QUIZ = {
+            title: 'Are You an Introvert or an Extrovert?',
+            questions: [
+                { q: 'Your ideal Friday night is…', options: ['A quiet night in with a book', 'Dinner with one close friend', 'A small get-together at home', 'A big night out with a crowd'] },
+                { q: 'At a party, you usually…', options: ['Find a quiet corner for one good conversation', 'Stick with the people I came with', 'Float between a few small groups', 'Work the room and meet everyone'] },
+                { q: 'After a busy week, you recharge by…', options: ['Spending time completely alone', 'Taking a long walk on my own', 'Having coffee with a friend', 'Filling the weekend with plans'] },
+                { q: 'In a group chat, you are the one who…', options: ['Reads everything and rarely replies', 'Replies when I have something to say', 'Keeps the conversation going', 'Starts most of the conversations'] },
+                { q: 'Your perfect holiday is…', options: ['A cabin in the woods, just me', 'A quiet beach with one friend', 'A city break with a small group', 'A festival with thousands of people'] }
+            ]
+        };
+
+        function loadSampleQuiz() {
+            document.getElementById('quizTitle').value = SAMPLE_QUIZ.title;
+            const questionsDiv = document.getElementById('questions');
+            questionsDiv.innerHTML = '';
+            SAMPLE_QUIZ.questions.forEach((item) => {
+                const newQuestion = document.createElement('div');
+                newQuestion.className = 'question';
+                newQuestion.innerHTML = `
+                <input type="text" class="questionText" placeholder="Enter question" required>
+                <textarea class="options" placeholder="Enter options (one per line)" rows="4" required></textarea>
+            `;
+                newQuestion.querySelector('.questionText').value = item.q;
+                newQuestion.querySelector('.options').value = item.options.join('\n');
+                questionsDiv.appendChild(newQuestion);
+            });
         }
 
         function previewQuiz() {
@@ -1058,7 +1092,7 @@ function copyQuizLink() {
         <div class="sp-howto-left">
             <h2>How to make your own personality quiz</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Give your quiz a title — something catchy, like “Which Spicy Snack Are You?”</span></li>
+                <li><span class="sp-step-num">1</span><span>Give your quiz a title — something catchy, like “Which Spicy Snack Are You?” — or click Load Sample Quiz to start from a ready-made quiz and edit it.</span></li>
                 <li><span class="sp-step-num">2</span><span>Write a question, then list its multiple-choice answers one per line — each question needs at least two options.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Add Question for every extra question — add as many as you like.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Preview Quiz, answer every question, then Submit Quiz to see your result and score.</span></li>
@@ -1248,6 +1282,87 @@ function copyQuizLink() {
         </div>
     </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I write my own result types, like “You are a Cactus”?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in this simple version. FreeonTools’ personality quiz maker gives one of three fixed results — Introverted, Balanced, or Extroverted Personality — based on your score."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many questions can I add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As many as you like — FreeonTools’ quiz maker puts no limit on questions. Five to ten questions keeps a quiz quick enough that people finish it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share my quiz when it is done?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can share the page — the share buttons send the quiz title and a link to the maker. The quiz itself is not saved or sent, so anyone who opens the link starts with a blank maker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create a quiz with images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — this version is text only. FreeonTools’ personality quiz maker has no image upload, so write questions and answers that work in words alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it mobile-friendly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ personality quiz maker runs in any browser on any phone, tablet, or computer, and there is nothing to install. Taking a quiz works fine on a phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the personality quiz maker free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ personality quiz maker is free with no signup, no download and no limit on questions — everything on the page is included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the scoring work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every answer scores by its position: the first option scores 0, the next 1, and so on. The total becomes a percentage — under 33% is Introverted Personality, 33–66% is Balanced Personality, and over 66% is Extroverted Personality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I try a sample quiz before writing my own?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Load Sample Quiz and the maker fills in a ready-made quiz — “Are You an Introvert or an Extrovert?” with five questions. Preview it, take it, then change any question or answer to make it yours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I print my quiz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Build the quiz, click Preview Quiz, then Print Quiz — it opens a clean copy you can print for a classroom or a party."
+      }
+    }
+  ]
+}
+</script>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Personality Quiz Maker (Simple) FAQs">
         <h2>Personality Quiz Maker (Simple) FAQs</h2>
@@ -1286,7 +1401,38 @@ function copyQuizLink() {
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ personality quiz maker runs in any browser on any phone, tablet, or computer, and there is nothing to install. Taking a quiz works fine on a phone.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is the personality quiz maker free?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ personality quiz maker is free with no signup, no download and no limit on questions — everything on the page is included.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does the scoring work?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Every answer scores by its position: the first option scores 0, the next 1, and so on. The total becomes a percentage — under 33% is Introverted Personality, 33–66% is Balanced Personality, and over 66% is Extroverted Personality.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I try a sample quiz before writing my own?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Load Sample Quiz and the maker fills in a ready-made quiz — “Are You an Introvert or an Extrovert?” with five questions. Preview it, take it, then change any question or answer to make it yours.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I print my quiz?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Build the quiz, click Preview Quiz, then Print Quiz — it opens a clean copy you can print for a classroom or a party.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the sample quiz, the scoring explanation and the share-and-print flow follow the leading online personality quiz makers compared for this page. Last Updated: 2 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

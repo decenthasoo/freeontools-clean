@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random number generator for games. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Pick a random number for your game with FreeonTools’ random number generator for games — dice, coin and D20 presets, up to 10 numbers, no repeats. Free." name="description"/>
 <meta content="random number generator for games, random number generator, random number generator online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Random Number Generator for Games — Free | FreeonTools" property="og:title"/>
-<meta content="Free online random number generator for games. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Pick a random number for your game with FreeonTools’ random number generator for games — dice, coin and D20 presets, up to 10 numbers, no repeats. Free." property="og:description">
 <meta content="https://www.freeontools.com/random-number-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Random Number Generator for Games — Free | FreeonTools" name="twitter:title"/>
-<meta content="Free online random number generator for games. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Pick a random number for your game with FreeonTools’ random number generator for games — dice, coin and D20 presets, up to 10 numbers, no repeats. Free." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="@freeontools" name="twitter:creator"/>
 <script type="application/ld+json">
@@ -139,6 +139,33 @@ margin-right: auto;
             border-color: #f28c38;
         }
 
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .unique-row {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .unique-row label {
+            display: inline;
+            font-size: 1rem;
+            color: #444;
+            cursor: pointer;
+        }
+
+        .unique-row input[type="checkbox"] {
+            accent-color: #f28c38;
+            width: 18px;
+            height: 18px;
+            vertical-align: middle;
+        }
+
         .buttons {
             display: flex;
             flex-wrap: wrap;
@@ -165,6 +192,10 @@ margin-right: auto;
 
         button:active {
             transform: scale(0.98);
+        }
+
+        #result:empty, #history:empty {
+            display: none;
         }
 
         #result {
@@ -303,7 +334,7 @@ margin-right: auto;
                 font-size: 1.8rem;
             }
 
-            .buttons {
+            .buttons, .preset-row {
                 flex-direction: column;
             }
 
@@ -320,6 +351,14 @@ margin-right: auto;
     text-align: center;
     box-sizing: border-box;
 }
+/* --- Gap fill 2 Dec 2026: info-section alignment (same rules as developer pages) --- */
+.sp-info-section > p { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.sp-info-section { margin-bottom: 56px !important; }
+.sp-info-section a { color: #f28c38; }
+.sp-info-section a:hover { color: #f28c38; text-decoration: underline; }
+.sp-info-section h2 + p { margin-top: 14px !important; }
+/* Sources / Last Updated line: left-aligned full-width, like the developer pages. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -675,6 +714,12 @@ gtag('config', 'G-0JHCW4E0ET');
 </header>
 <!-- Main content container -->
 <div class="container">
+<div class="preset-row" aria-label="Quick picks">
+<button type="button" onclick="setPreset(1, 6, 1)">Dice (1&ndash;6)</button>
+<button type="button" onclick="setPreset(1, 2, 1)">Coin (1&ndash;2)</button>
+<button type="button" onclick="setPreset(1, 20, 1)">D20 (1&ndash;20)</button>
+<button type="button" onclick="setPreset(1, 100, 1)">1&ndash;100</button>
+</div>
 <div class="input-group">
 <label for="min">
      Minimum Value
@@ -693,6 +738,9 @@ gtag('config', 'G-0JHCW4E0ET');
     </label>
 <input id="count" max="10" min="1" placeholder="Enter number of results" type="number" value="1"/>
 </div>
+<div class="unique-row">
+<label><input id="unique" type="checkbox"/> No repeats (unique numbers only)</label>
+</div>
 <div class="buttons">
 <button onclick="generateNumbers()">
      Generate
@@ -703,18 +751,40 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="clearHistory()">
      Clear History
     </button>
+<button onclick="copyResults()">
+     Copy Results
+    </button>
 </div>
-<div id="result">
-</div>
-<div id="history">
-</div>
+<div id="result"></div>
+<div id="history"></div>
 </div>
 <!-- New Content Container -->
 <!-- Informational content container -->
 
 <script>
+        // Quick picks: fill a common range (dice, coin, D20, 1-100)
+        function setPreset(min, max, count) {
+            document.getElementById('min').value = min;
+            document.getElementById('max').value = max;
+            document.getElementById('count').value = count;
+            document.getElementById('result').innerText = '';
+            lastResults = [];
+        }
+
+        // Numbers from the latest draw, for Copy Results
+        let lastResults = [];
+        function copyResults() {
+            if (!lastResults.length) {
+                document.getElementById('result').innerText = 'Generate a number first, then copy it.';
+                return;
+            }
+            navigator.clipboard.writeText(lastResults.join(', '));
+        }
+
         // Function: generateNumbers
    function generateNumbers() {
+        // DOM element manipulation
+            lastResults = [];
         // DOM element manipulation
             const min = parseInt(document.getElementById('min').value);
         // DOM element manipulation
@@ -738,13 +808,31 @@ gtag('config', 'G-0JHCW4E0ET');
                 document.getElementById('result').innerText = 'Number of results must be between 1 and 10.';
                 return;
             }
+            const unique = document.getElementById('unique').checked;
+            if (unique && count > (max - min + 1)) {
+        // DOM element manipulation
+                document.getElementById('result').innerText = 'For unique numbers, the count cannot be more than the numbers in your range.';
+                return;
+            }
 
             // Generate random numbers
             const results = [];
-            for (let i = 0; i < count; i++) {
-                const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
-                results.push(randomNum);
+            if (unique) {
+                const seen = new Set();
+                while (results.length < count) {
+                    const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                    if (!seen.has(randomNum)) {
+                        seen.add(randomNum);
+                        results.push(randomNum);
+                    }
+                }
+            } else {
+                for (let i = 0; i < count; i++) {
+                    const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                    results.push(randomNum);
+                }
             }
+            lastResults = results;
 
             // Display result
         // DOM element manipulation
@@ -761,6 +849,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // Function: resetInputs
         function resetInputs() {
         // DOM element manipulation
+            lastResults = [];
             document.getElementById('min').value = 1;
         // DOM element manipulation
             document.getElementById('max').value = 100;
@@ -806,8 +895,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>One click can draw up to 10 numbers — set Number of Results to however many you need. For dice that add up to one total, the <a href="https://www.freeontools.com/dice-roller">dice roller</a> does the adding.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> Repeats are allowed — on purpose</h3>
-            <p>Every number is drawn fresh, so the same number can appear twice in one batch. FreeonTools' random number generator has no no-repeats switch: if you need five different winners, draw five numbers and draw again for any duplicate.</p>
+            <h3><i class="fas fa-shield-alt"></i> Repeats are allowed — or switched off</h3>
+            <p>Every number is drawn fresh, so the same number can appear twice in one batch. Tick No repeats and FreeonTools' random number generator draws each number only once — the count cannot be more than the numbers in your range.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Fair for raffles and giveaways</h3>
@@ -824,11 +913,11 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to generate a random number for games</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type your lowest number in Minimum Value (starts at 1).</span></li>
+                <li><span class="sp-step-num">1</span><span>Type your lowest number in Minimum Value (starts at 1) — or tap a quick pick like Dice (1–6) to fill the range for you.</span></li>
                 <li><span class="sp-step-num">2</span><span>Type your highest number in Maximum Value (starts at 100).</span></li>
-                <li><span class="sp-step-num">3</span><span>Set Number of Results to how many numbers you want, from 1 to 10.</span></li>
+                <li><span class="sp-step-num">3</span><span>Set Number of Results to how many numbers you want, from 1 to 10. Tick No repeats if every number must be different.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Generate. Your numbers appear below the buttons, and the draw joins the history.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Generate again for a new draw, or Reset to return to 1 to 100.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Generate again for a new draw, Copy Results to copy the numbers, or Reset to return to 1 to 100.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1013,6 +1102,104 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Worked Examples (gap fill, 2 Dec 2026) -->
+    <section class="sp-info-section" aria-label="Random number generator worked examples">
+        <h2>Worked examples: a die, a class game, a raffle</h2>
+        <p>Three draws FreeonTools’ random number generator for games handles every day. Each one uses the same three boxes — lowest, highest, how many — and the same Generate button.</p>
+        <table class="sp-ref-table" aria-label="Random number generator worked examples">
+            <thead>
+                <tr><th>Example</th><th>Range and count</th><th>What to expect</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Roll a die</td><td>1 to 6, 1 number</td><td>One number from 1 to 6, with each face having the same 1-in-6 chance.</td></tr>
+                <tr><td>Five numbers for a class game</td><td>1 to 100, 5 numbers</td><td>Five numbers from 1 to 100. A repeat can appear — about one draw in ten has one — so switch on No repeats if every number must be different.</td></tr>
+                <tr><td>Raffle draw</td><td>1 to 500, 1 number</td><td>One ticket number from 1 to 500, drawn in front of everyone and listed in the history.</td></tr>
+            </tbody>
+        </table>
+        <p>With No repeats on, the count cannot be more than the numbers in the range — five unique numbers need a range of at least five.</p>
+    </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use it as a random number generator 1-100?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — 1 to 100 is the starting range, and both ends count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate more than one number at a time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, up to 10 at once. By default each number is drawn separately, so repeats can appear — tick No repeats if every number must be different."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the number really random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for games. Each number is a fresh draw from your browser’s built-in random number generator, so every whole number in your range has the same chance. FreeonTools' random number generator for games is not a certified lottery device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get decimals or negative numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Negative numbers, yes — set the lowest number below zero. Decimals, no: every result is a whole number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it in a classroom or a live event?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' random number generator draws in front of the room and keeps a history of every draw. Press Clear History to empty it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I draw numbers with no repeats?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick No repeats before you click Generate, and FreeonTools' random number generator draws each number only once. The count cannot be more than the numbers in your range — five unique numbers need a range of at least five."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the preset buttons do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They fill in a common range for you: Dice sets 1 to 6, Coin sets 1 to 2, D20 sets 1 to 20, and 1–100 sets the classic range. Change any box after tapping one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy the results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Copy Results after a draw and the numbers are copied as a comma-separated list, ready to paste into a chat, a sheet or a document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for a lottery draw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a practice draw or a raffle, yes — every number in the range has the same chance, and the history lists every draw. It is not a certified lottery device, so official draws still need an audited process."
+      }
+    }
+  ]
+}
+</script>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Random Number Generator FAQs">
         <h2>Random Number Generator FAQs</h2>
@@ -1028,7 +1215,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I generate more than one number at a time?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, up to 10 at once — FreeonTools' random number generator draws each number separately, so repeats can appear.</div>
+            <div class="sp-faq-ans">Yes, up to 10 at once. By default each number is drawn separately, so repeats can appear — tick No repeats if every number must be different.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1051,7 +1238,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' random number generator draws in front of the room and keeps a history of every draw. Press Clear History to empty it.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I draw numbers with no repeats?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Tick No repeats before you click Generate, and FreeonTools' random number generator draws each number only once. The count cannot be more than the numbers in your range — five unique numbers need a range of at least five.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the preset buttons do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">They fill in a common range for you: Dice sets 1 to 6, Coin sets 1 to 2, D20 sets 1 to 20, and 1–100 sets the classic range. Change any box after tapping one.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy the results?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Copy Results after a draw and the numbers are copied as a comma-separated list, ready to paste into a chat, a sheet or a document.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use it for a lottery draw?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">For a practice draw or a raffle, yes — every number in the range has the same chance, and the history lists every draw. It is not a certified lottery device, so official draws still need an audited process.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the dice, coin, D20 and 1–100 presets, the no-repeats option, Copy Results and the worked examples follow the leading online random number generators compared for this page. Last Updated: 2 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

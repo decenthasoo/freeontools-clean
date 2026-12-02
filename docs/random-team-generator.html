@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random team generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Split names into random teams free — name your teams, pick a captain and balance the sizes. Copy or download the split. No signup." name="description"/>
 <meta content="random team generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Random Team Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random team generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Split names into random teams free — name your teams, pick a captain and balance the sizes. Copy or download the split. No signup." property="og:description">
 <meta content="https://www.freeontools.com/random-team-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Random Team Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random team generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Split names into random teams free — name your teams, pick a captain and balance the sizes. Copy or download the split. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I add more than 20 people?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' random team generator has no set limit on names — paste in a whole class list or a full league roster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the teams aren’t even?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They stay within one person of each other. With Balance Teams ticked, 10 names in 3 teams split 4, 3 and 3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I name the teams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type your team names in the Team names box, one per line, before you click Generate Teams. FreeonTools’ random team generator uses them in order — the first name for the first team, and so on. Leave a line out and that team keeps its number, like Team 3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it balance teams by skill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' random team generator evens out team sizes only — it does not rate players or balance skill levels, so a strong team can still land together by chance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it save my team lists?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nothing is stored — refresh the page and the teams are gone. Click Download Teams first if you want to keep them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pick a captain for each team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick ‘Pick a captain for each team’ before you click Generate Teams. FreeonTools’ random team generator picks one member of each team at random and marks them (Captain) — the captain shows in the list and in the download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy the teams instead of downloading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After you generate the teams, click Copy Teams. FreeonTools’ random team generator copies the same list the download saves — team names and captains included — ready to paste anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many teams can I make?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As many as you have names — the number of teams cannot exceed the number of names. With 2 names you can make 2 teams of 1; with 30 names you can make up to 30 teams."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make teams by size instead of by count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch Team Formation to Members per Team and type the size — for example 5 for five-a-side. FreeonTools’ random team generator works out how many teams that makes and deals the names out."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -214,6 +294,25 @@
             gap: 1rem;
             flex-wrap: wrap;
             margin-top: 1rem;
+        }
+
+        #team-names {
+            min-height: 72px;
+        }
+
+        #copy-note {
+            align-self: center;
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
 
         #results {
@@ -651,7 +750,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Random Team Generator
    </h1>
 <p class="intro-text">
-    Split names into teams with FreeonTools' random team generator — paste a list, choose teams or team size, and get fair, balanced teams in one click. Free, no signup, nothing to install.
+    Split names into teams with FreeonTools' random team generator — paste a list, name your teams, pick a captain if you want one, and get fair, balanced teams in one click. Free, no signup, nothing to install.
    </p>
 </header>
 <!-- Main content container -->
@@ -696,6 +795,20 @@ Jane Smith
       Balance Teams (equal or near-equal sizes)
      </label>
 </div>
+<div class="form-group">
+<label for="team-names">
+      Team names (optional, one per line):
+     </label>
+<textarea id="team-names" placeholder="Red Dragons
+Blue Sharks
+..." rows="3"></textarea>
+</div>
+<div class="form-group">
+<label>
+<input id="pick-captain" type="checkbox"/>
+      Pick a captain for each team
+     </label>
+</div>
 <div class="btn-group">
 <button class="btn" onclick="generateTeams()">
       Generate Teams
@@ -706,6 +819,10 @@ Jane Smith
 <button class="btn" id="download-btn" onclick="downloadTeams()" style="display: none;">
       Download Teams
      </button>
+<button class="btn" id="copy-btn" onclick="copyTeams()" style="display: none;">
+      Copy Teams
+     </button>
+<span id="copy-note" style="display: none;">Copied to clipboard!</span>
 </div>
 <div class="error" id="error-message">
 </div>
@@ -748,6 +865,65 @@ Jane Smith
             return array;
         }
 
+        // Names picked at generate time, used by the display, download and copy
+        // so all three always agree.
+        let generatedTeamNames = [];
+
+        // First `count` names from the Team names box, falling back to Team N.
+        function getTeamNames(count) {
+            const typed = document.getElementById('team-names').value
+                .split('\n').map(function (n) { return n.trim(); })
+                .filter(function (n) { return n; });
+            const out = [];
+            for (let i = 0; i < count; i++) {
+                out.push(typed[i] || ('Team ' + (i + 1)));
+            }
+            return out;
+        }
+
+        // The exact text the download saves and the copy button copies.
+        function buildTeamsText() {
+            const teams = Array.from(document.querySelectorAll('.team'));
+            if (!teams.length) { return ''; }
+            return teams.map(function (team, index) {
+                const names = Array.from(team.querySelectorAll('li'))
+                    .map(function (li) { return li.textContent; });
+                const label = generatedTeamNames[index] || ('Team ' + (index + 1));
+                return label + ':\n' + names.join('\n');
+            }).join('\n\n');
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+        }
+
+        // Copy Teams
+        // Function: copyTeams
+        function copyTeams() {
+            const text = buildTeamsText();
+            if (!text) { return; }
+            const note = document.getElementById('copy-note');
+            function done() {
+                note.style.display = 'inline';
+                setTimeout(function () { note.style.display = 'none'; }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function () {
+                    fallbackCopy(text, done);
+                });
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
         // Generate Teams
         // Function: generateTeams
         function generateTeams() {
@@ -759,6 +935,7 @@ Jane Smith
             const teamValue = parseInt(document.getElementById('team-value').value);
         // DOM element manipulation
             const balanceTeams = document.getElementById('balance-teams').checked;
+            const pickCaptain = document.getElementById('pick-captain').checked;
         // DOM element manipulation
             const errorMessage = document.getElementById('error-message');
         // DOM element manipulation
@@ -822,11 +999,14 @@ Jane Smith
             }
 
             // Display teams
+            generatedTeamNames = getTeamNames(teams.length);
             teams.forEach((team, index) => {
                 if (team.length > 0) {
+                    const captainIdx = pickCaptain
+                        ? Math.floor(Math.random() * team.length) : -1;
                     const teamDiv = document.createElement('div');
                     teamDiv.className = 'team';
-                    teamDiv.innerHTML = `<h3>Team ${index + 1}</h3><ul>${team.map(name => `<li>${name}</li>`).join('')}</ul>`;
+                    teamDiv.innerHTML = `<h3>${generatedTeamNames[index]}</h3><ul>${team.map((name, mi) => `<li>${name}${mi === captainIdx ? ' (Captain)' : ''}</li>`).join('')}</ul>`;
                     teamList.appendChild(teamDiv);
                 }
             });
@@ -834,6 +1014,7 @@ Jane Smith
             results.style.display = 'block';
         // DOM element manipulation
             document.getElementById('download-btn').style.display = 'inline-block';
+            document.getElementById('copy-btn').style.display = 'inline-block';
         }
 
         // Clear Inputs
@@ -847,12 +1028,16 @@ Jane Smith
             document.getElementById('team-option').value = 'num-teams';
         // DOM element manipulation
             document.getElementById('balance-teams').checked = true;
+            document.getElementById('team-names').value = '';
+            document.getElementById('pick-captain').checked = false;
+            document.getElementById('copy-note').style.display = 'none';
         // DOM element manipulation
             document.getElementById('results').style.display = 'none';
         // DOM element manipulation
             document.getElementById('error-message').style.display = 'none';
         // DOM element manipulation
             document.getElementById('download-btn').style.display = 'none';
+            document.getElementById('copy-btn').style.display = 'none';
         // DOM element manipulation
             document.getElementById('file-input').value = '';
         }
@@ -861,15 +1046,8 @@ Jane Smith
         // Function: downloadTeams
         function downloadTeams() {
         // DOM element manipulation
-            const teamList = document.getElementById('team-list').innerHTML;
-            if (!teamList) return;
-
-        // DOM element manipulation
-            const teams = Array.from(document.querySelectorAll('.team')).map((team, index) => {
-        // DOM element manipulation
-                const names = Array.from(team.querySelectorAll('li')).map(li => li.textContent);
-                return `Team ${index + 1}:\n${names.join('\n')}`;
-            }).join('\n\n');
+            const teams = buildTeamsText();
+            if (!teams) return;
 
             const blob = new Blob([teams], { type: 'text/plain' });
             const url = URL.createObjectURL(blob);
@@ -914,8 +1092,8 @@ Jane Smith
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Random Team Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Fair by shuffle, not by captains</h3>
-            <p>FreeonTools' random team generator shuffles every name with a Fisher-Yates shuffle before dealing them out, so every name has the same chance of landing on any team. No captains, no favourites, no arguments.</p>
+            <h3><i class="fas fa-bolt"></i> Fair by shuffle, captains optional</h3>
+            <p>FreeonTools' random team generator shuffles every name with a Fisher-Yates shuffle before dealing them out, so every name has the same chance of landing on any team. No favourites, no arguments — and if you want a captain, tick the box and one member of each team is picked at random and marked (Captain).</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Two ways to split</h3>
@@ -931,7 +1109,7 @@ Jane Smith
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Your names stay on your device</h3>
-            <p>FreeonTools' random team generator runs entirely in your browser — no account, no upload, nothing saved. Refresh the page and the lists are gone, so download the teams as a text file if you want to keep them.</p>
+            <p>FreeonTools' random team generator runs entirely in your browser — no account, no upload, nothing saved. Refresh the page and the lists are gone, so download the teams as a text file, or copy them, if you want to keep them.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Redo it in one click</h3>
@@ -947,8 +1125,8 @@ Jane Smith
                 <li><span class="sp-step-num">1</span><span>Paste or type your names in the box, one per line — or upload a .txt file with one name per line.</span></li>
                 <li><span class="sp-step-num">2</span><span>Choose Number of Teams or Members per Team, then type the number.</span></li>
                 <li><span class="sp-step-num">3</span><span>Leave Balance Teams ticked to keep sizes within one person — or untick it for a plain deal.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Generate Teams and read your teams, labelled Team 1, Team 2 and so on.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Download Teams to save the split as a text file, or click Generate Teams again for a fresh shuffle.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Generate Teams and read your teams — with your own names if you typed any, and a (Captain) next to one member of each team if you ticked the box.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Download Teams to save the split as a text file, or Copy Teams to copy it — or click Generate Teams again for a fresh shuffle.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1087,7 +1265,7 @@ Jane Smith
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Random Team Generator</h2>
-            <p>Customize Random Team Generator using built-in options such as Number of Teams, Members per Team to match your exact task without switching tools.</p>
+            <p>Customize Random Team Generator using built-in options such as Number of Teams, Members per Team, team names and a captain pick to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1134,9 +1312,36 @@ Jane Smith
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Random Team Generator FAQs">
+    <!-- How teams split up -->
+    <section class="sp-howto-card" aria-label="Team size reference">
+        <div class="sp-howto-left">
+            <h2>How teams split up</h2>
+            <p style="text-align:left">FreeonTools' random team generator shuffles the names first, then deals them out one by one, round-robin style — the first name to Team 1, the second to Team 2, and so on until the list is empty. With Balance Teams ticked, the sizes never differ by more than one person: 10 names into 3 teams always come out 4, 3 and 3, never 6, 2 and 2.</p>
+            <p style="text-align:left">Untick Balance Teams and the same deal applies, but the last team can come out short — for example 10 names split by 4 per team make teams of 4, 4 and 2. Either way every name appears exactly once, and a fresh click shuffles everything again.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Balanced sizes, worked out</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Team sizes for balanced splits">
+                <thead>
+                    <tr><th>People</th><th>Teams</th><th>Team sizes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10 people</td><td>2 teams</td><td>5, 5</td></tr>
+                    <tr><td>10 people</td><td>3 teams</td><td>4, 3, 3</td></tr>
+                    <tr><td>10 people</td><td>4 teams</td><td>3, 3, 2, 2</td></tr>
+                    <tr><td>12 people</td><td>3 teams</td><td>4, 4, 4</td></tr>
+                    <tr><td>12 people</td><td>4 teams</td><td>3, 3, 3, 3</td></tr>
+                    <tr><td>15 people</td><td>4 teams</td><td>4, 4, 4, 3</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Random Team Generator FAQs">
         <h2>Random Team Generator FAQs</h2>
-                <div class="sp-faq-item open">
+        <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I add more than 20 people?</span>
                 <i class="fas fa-chevron-down"></i>
@@ -1155,7 +1360,7 @@ Jane Smith
                 <span>Can I name the teams?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not in the tool — teams come out labelled Team 1, Team 2 and so on. Download the list and rename them, or write the names on the board.</div>
+            <div class="sp-faq-ans">Yes. Type your team names in the Team names box, one per line, before you click Generate Teams. FreeonTools’ random team generator uses them in order — the first name for the first team, and so on. Leave a line out and that team keeps its number, like Team 3.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1171,9 +1376,41 @@ Jane Smith
             </button>
             <div class="sp-faq-ans">No. Nothing is stored — refresh the page and the teams are gone. Click Download Teams first if you want to keep them.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I pick a captain for each team?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Tick ‘Pick a captain for each team’ before you click Generate Teams. FreeonTools’ random team generator picks one member of each team at random and marks them (Captain) — the captain shows in the list and in the download.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy the teams instead of downloading?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. After you generate the teams, click Copy Teams. FreeonTools’ random team generator copies the same list the download saves — team names and captains included — ready to paste anywhere.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many teams can I make?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">As many as you have names — the number of teams cannot exceed the number of names. With 2 names you can make 2 teams of 1; with 30 names you can make up to 30 teams.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I make teams by size instead of by count?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Switch Team Formation to Members per Team and type the size — for example 5 for five-a-side. FreeonTools’ random team generator works out how many teams that makes and deals the names out.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: team names, the captain pick and the copy button follow the leading random team generators compared for this page; the balanced sizes in the table (for example 10 people into 3 teams = 4, 3, 3) follow the page’s own round-robin deal with Balance Teams on, and the 10-into-3 example matches the split already described on this page. FreeonTools' Random Team Generator balances team sizes only — it does not rate players or balance skill levels, and it offers no keep-together / keep-apart rules or shareable links.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

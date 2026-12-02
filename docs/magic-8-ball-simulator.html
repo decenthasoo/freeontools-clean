@@ -14,16 +14,16 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online magic 8 ball simulator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Ask the magic 8 ball online: free magic 8 ball simulator with all 20 classic answers. Type a yes-or-no question, shake the ball, and read the answer." name="description"/>
 <meta content="magic 8 ball simulator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Magic 8 Ball Simulator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online magic 8 ball simulator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Ask the magic 8 ball online: free magic 8 ball simulator with all 20 classic answers. Type a yes-or-no question, shake the ball, and read the answer." property="og:description">
 <meta content="https://www.freeontools.com/magic-8-ball-simulator" property="og:url">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="website" property="og:type"/>
 <meta content="Magic 8 Ball Simulator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online magic 8 ball simulator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Ask the magic 8 ball online: free magic 8 ball simulator with all 20 classic answers. Type a yes-or-no question, shake the ball, and read the answer." name="twitter:description"/>
 <meta content="https://www.freeontools.com/magic-8-ball-simulator" name="twitter:url"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
@@ -100,6 +100,7 @@ margin-top: 40px !important;
         }
 
         .magic-ball {
+            cursor: pointer;
             width: 200px;
             height: 200px;
             background: radial-gradient(circle at 30% 30%, #333, #000);
@@ -317,6 +318,8 @@ margin-right: auto;
     text-align: center;
     box-sizing: border-box;
 }
+/* Sources / Last Updated line: left-aligned full-width, like the developer pages. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -707,7 +710,7 @@ gtag('config', 'G-0JHCW4E0ET');
             "My sources say no.",
             "Outlook not so good.",
             "Very doubtful.",
-            "No way."
+            "It is decidedly so."
         ];
 
         // DOM element manipulation
@@ -752,6 +755,9 @@ gtag('config', 'G-0JHCW4E0ET');
             });
         }
 
+        // Clicking the ball itself shakes it too
+        ball.addEventListener('click', shakeBall);
+
         // Accessibility: Allow Enter key to shake the ball
         // Event listener for user interactions
         questionInput.addEventListener('keypress', (e) => {
@@ -783,7 +789,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> 20 answers, and you can count them</h3>
-            <p>Every shake of FreeonTools’ magic 8 ball simulator draws one of 20 fixed answers: 9 yes, 5 maybe, and 6 no, so any single answer has a 1-in-20 chance. Your question never changes the odds.</p>
+            <p>Every shake of FreeonTools’ magic 8 ball simulator draws one of 20 fixed answers: 10 yes, 5 maybe, and 5 no, so any single answer has a 1-in-20 chance. Your question never changes the odds.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Settles silly debates in seconds</h3>
@@ -809,7 +815,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to ask the magic 8 ball online</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type a yes-or-no question in the box — “Should I send the email today?” works, “What should I have for dinner?” does not.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Shake the Ball to ask magic 8 ball — or just press Enter.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Shake the Ball, tap the ball itself, or just press Enter to ask magic 8 ball.</span></li>
                 <li><span class="sp-step-num">3</span><span>Wait half a second while the ball shakes, then read the answer in the window.</span></li>
                 <li><span class="sp-step-num">4</span><span>Shake again for a fresh answer — asking twice can give two different answers.</span></li>
                 <li><span class="sp-step-num">5</span><span>On your phone, type the question, then give the phone a hard shake instead of tapping.</span></li>
@@ -953,6 +959,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>Built for Fast Results with Magic 8-Ball Simulator</h2>
             <p>Use Magic 8-Ball Simulator with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
+            <p>The toy behind it is older than the internet: Albert Carter and Abe Bookman invented the magic 8 ball in 1946, Brunswick Billiards reshaped it into a billiard ball in 1950, and Mattel has made it since 1971 — with the same 20 answers all along.</p>
         </div>
     </section>
 
@@ -997,6 +1004,87 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the magic 8 ball answers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ magic 8 ball simulator draws from the same 20 answers as the classic toy: 10 yes, 5 maybe, and 5 no — ‘It is decidedly so.’ included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the magic 8 ball simulator actually random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ magic 8 ball simulator picks one of the 20 answers with your browser’s built-in random number generator, so every answer has the same 1-in-20 chance. The ball never reads your question — your words cannot change the result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I ask magic 8 ball the same question twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — shake as many times as you like. Each shake is a new draw, so the same question can come back yes, then no."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it just for fun?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, completely. FreeonTools’ magic 8 ball simulator is entertainment — never use it to decide anything that matters, like money, health, or relationships."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ magic 8 ball runs in any browser on any phone, tablet, or computer — nothing to install, and shaking the phone works too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I click the ball itself to shake it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tap the black ball, click Shake the Ball, or press Enter — all three ask the question. On your phone you can also give the phone a hard shake once you have typed a question."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the magic 8 ball remember my questions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ magic 8 ball simulator keeps nothing: your question is checked, then cleared, and nothing is sent to a server or saved on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I keep getting the same answer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because each shake is a fresh draw: every answer has the same 1-in-20 chance, so the same answer can come up twice in a row. A run of similar answers is normal random luck, not a fault."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who invented the magic 8 ball?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Albert Carter and Abe Bookman invented it in 1946. Brunswick Billiards reshaped it into a billiard ball in 1950, and Mattel has made it since 1971 — with the same 20 answers throughout."
+      }
+    }
+  ]
+}
+</script>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Magic 8-Ball Simulator FAQs">
         <h2>Magic 8-Ball Simulator FAQs</h2>
@@ -1005,7 +1093,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What are the magic 8 ball answers?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ magic 8 ball simulator draws from 20 fixed answers: 9 yes, 5 maybe, and 6 no. Nineteen match the classic toy — the one change is ‘No way.’, which stands in for ‘It is decidedly so.’</div>
+            <div class="sp-faq-ans">FreeonTools’ magic 8 ball simulator draws from the same 20 answers as the classic toy: 10 yes, 5 maybe, and 5 no — ‘It is decidedly so.’ included.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1035,7 +1123,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ magic 8 ball runs in any browser on any phone, tablet, or computer — nothing to install, and shaking the phone works too.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I click the ball itself to shake it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Tap the black ball, click Shake the Ball, or press Enter — all three ask the question. On your phone you can also give the phone a hard shake once you have typed a question.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the magic 8 ball remember my questions?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ magic 8 ball simulator keeps nothing: your question is checked, then cleared, and nothing is sent to a server or saved on your device.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why do I keep getting the same answer?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Because each shake is a fresh draw: every answer has the same 1-in-20 chance, so the same answer can come up twice in a row. A run of similar answers is normal random luck, not a fault.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Who invented the magic 8 ball?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Albert Carter and Abe Bookman invented it in 1946. Brunswick Billiards reshaped it into a billiard ball in 1950, and Mattel has made it since 1971 — with the same 20 answers throughout.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the classic 20-answer set, the 1946 origin of the toy and the click-the-ball interaction follow the leading online magic 8 ball simulators compared for this page. Last Updated: 2 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online truth or dare generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Play truth or dare with 200 prompts — tap Truth, Dare or Random, skip any card, and never see a repeat until the bank reshuffles. Free, no signup." name="description"/>
 <meta content="truth or dare generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Truth or Dare Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online truth or dare generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Play truth or dare with 200 prompts — tap Truth, Dare or Random, skip any card, and never see a repeat until the bank reshuffles. Free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/truth-or-dare-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Truth or Dare Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online truth or dare generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Play truth or dare with 200 prompts — tap Truth, Dare or Random, skip any card, and never see a repeat until the bank reshuffles. Free, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -148,7 +148,7 @@ margin-top: 20px;
             font-size: clamp(1.1rem, 3vw, 1.3rem);
             color: #333;
             min-height: 60px;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
             opacity: 0;
@@ -159,6 +159,114 @@ margin-top: 20px;
         #result.show {
             opacity: 1;
             transform: scale(1);
+        }
+
+
+        /* Result type pill + turn counter (added 2 Dec 2026) */
+        #result-type {
+            display: none;
+            margin-top: 4px;
+            background: #f28c38;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .tod-counter {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        /* Add-your-own-prompt form */
+        .tod-custom {
+            margin-top: 24px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            text-align: left;
+        }
+        .tod-custom h3 {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .tod-custom-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .tod-custom-row input {
+            flex: 1;
+            min-width: 180px;
+            height: 46px;
+            padding: 0 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #333;
+        }
+        .tod-custom-row select {
+            height: 46px;
+            padding: 0 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background-color: #fff;
+            color: #333;
+        }
+        .tod-custom-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .tod-custom-remove {
+            background: none;
+            color: #94a3b8;
+            padding: 2px 10px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            box-shadow: none;
+            transform: none;
+        }
+        .tod-custom-remove:hover {
+            color: #dc2626;
+            background: #fef2f2;
+            box-shadow: none;
+            transform: none;
+        }
+        .tod-custom-note {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+        .tod-note {
+            text-align: left;
+            max-width: 1120px;
+            margin: 0 auto 8px;
+            padding: 0 24px;
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .tod-turns p {
+            text-align: left !important;
+            margin-bottom: 14px;
+        }
+        .tod-turns h2 {
+            margin-bottom: 14px !important;
+        }
+        .tod-turns .sp-ref-table {
+            margin-top: 20px;
+            margin-bottom: 20px;
         }
 
         /* Container styling */
@@ -222,11 +330,23 @@ margin-top: 20px;
         @media (max-width: 600px) {
             .button-group {
                 flex-direction: column;
-                gap: 10px;
+                align-items: center;
+                gap: 16px;
             }
 
-            button {
+            .button-group button {
+                width: auto;
+                min-width: 220px;
+            }
+            .tod-custom-row {
+                flex-direction: column;
+            }
+            .tod-custom-row select {
                 width: 100%;
+            }
+            .tod-custom-row button {
+                align-self: center;
+                min-width: 220px;
             }
 
         /* Container styling */
@@ -614,8 +734,29 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="generate('dare')">
      Dare
     </button>
+<button onclick="generate('random')">
+     Random
+    </button>
+<button onclick="skipPrompt()">
+     Skip
+    </button>
 </div>
+<div id="result-type"></div>
 <div id="result">
+</div>
+<div id="todCounter" class="tod-counter"></div>
+<div class="tod-custom">
+<h3>Add your own prompt</h3>
+<div class="tod-custom-row">
+<input type="text" id="custom-input" placeholder="Type your own truth or dare..." maxlength="200">
+<select id="custom-type">
+<option value="truth">Truth</option>
+<option value="dare">Dare</option>
+</select>
+<button type="button" id="custom-add" onclick="addCustom()">Add</button>
+</div>
+<div id="custom-list"></div>
+<p class="tod-custom-note">Your prompts are saved in your browser, mixed into the decks, and never sent anywhere.</p>
 </div>
 </div>
 <!-- Informational content container -->
@@ -827,21 +968,111 @@ gtag('config', 'G-0JHCW4E0ET');
             "End the game with a toast like you're at a fancy party."
         ];
 
-        // Function: generate
-        function generate(type) {
-        // DOM element manipulation
+        // Truth or Dare: no-repeat shuffled decks, turn counter, custom prompts
+        const TOD_KEY = 'todCustomPrompts';
+        function todLoadCustom() {
+            try {
+                const v = JSON.parse(localStorage.getItem(TOD_KEY) || '[]');
+                return Array.isArray(v) ? v.filter(x => x && (x.type === 'truth' || x.type === 'dare') && typeof x.text === 'string' && x.text.trim()) : [];
+            } catch (e) { return []; }
+        }
+        function todSaveCustom(list) { try { localStorage.setItem(TOD_KEY, JSON.stringify(list)); } catch (e) {} }
+        let todCustom = todLoadCustom();
+        let todDeckTruth = [], todDeckDare = [], todTurn = 0, todLastType = null;
+        function todShuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+            }
+            return arr;
+        }
+        function todBuildDecks() {
+            todDeckTruth = todShuffle(truths.map(t => ({ type: 'truth', text: t, custom: false })).concat(todCustom.filter(c => c.type === 'truth').map(c => ({ type: 'truth', text: c.text, custom: true }))));
+            todDeckDare = todShuffle(dares.map(t => ({ type: 'dare', text: t, custom: false })).concat(todCustom.filter(c => c.type === 'dare').map(c => ({ type: 'dare', text: c.text, custom: true }))));
+        }
+        function todUpdateCounter() {
+            const turnPart = todTurn ? 'Turn ' + todTurn + ' \u00b7 ' : '';
+            document.getElementById('todCounter').textContent = turnPart + 'Truths left: ' + todDeckTruth.length + ' \u00b7 Dares left: ' + todDeckDare.length + (todCustom.length ? ' \u00b7 Your prompts: ' + todCustom.length : '');
+        }
+        function todShow(item, type) {
             const resultDiv = document.getElementById('result');
+            const typeDiv = document.getElementById('result-type');
+            resultDiv.style.display = 'flex';
             resultDiv.classList.remove('show');
-            
-            // Simulate loading
             resultDiv.textContent = 'Generating...';
+            typeDiv.style.display = 'none';
             setTimeout(() => {
-                const items = type === 'truth' ? truths : dares;
-                const randomItem = items[Math.floor(Math.random() * items.length)];
-                resultDiv.textContent = randomItem;
+                todTurn++;
+                todLastType = type;
+                resultDiv.textContent = item.text;
+                typeDiv.textContent = type === 'truth' ? 'TRUTH' : 'DARE';
+                typeDiv.style.display = 'inline-block';
                 resultDiv.classList.add('show');
+                todUpdateCounter();
             }, 500);
         }
+        function todDraw(type) {
+            let deck = type === 'truth' ? todDeckTruth : todDeckDare;
+            if (!deck.length) { todBuildDecks(); deck = type === 'truth' ? todDeckTruth : todDeckDare; }
+            return deck.shift();
+        }
+        function generate(type) {
+            if (type === 'random') type = Math.random() < 0.5 ? 'truth' : 'dare';
+            todShow(todDraw(type), type);
+        }
+        function skipPrompt() {
+            const type = todLastType || (Math.random() < 0.5 ? 'truth' : 'dare');
+            todShow(todDraw(type), type);
+        }
+        function todRenderCustomList() {
+            const list = document.getElementById('custom-list');
+            list.innerHTML = '';
+            todCustom.forEach((c, i) => {
+                const row = document.createElement('div');
+                row.className = 'tod-custom-item';
+                const span = document.createElement('span');
+                span.textContent = (c.type === 'truth' ? 'Truth: ' : 'Dare: ') + c.text;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tod-custom-remove';
+                btn.textContent = '\u00d7';
+                btn.setAttribute('aria-label', 'Remove this prompt');
+                btn.addEventListener('click', () => todRemoveCustom(i));
+                row.appendChild(span); row.appendChild(btn);
+                list.appendChild(row);
+            });
+        }
+        function addCustom() {
+            const input = document.getElementById('custom-input');
+            const type = document.getElementById('custom-type').value;
+            const text = input.value.trim();
+            if (!text) { input.focus(); return; }
+            todCustom.push({ type: type, text: text });
+            todSaveCustom(todCustom);
+            const deck = type === 'truth' ? todDeckTruth : todDeckDare;
+            deck.splice(Math.floor(Math.random() * (deck.length + 1)), 0, { type: type, text: text, custom: true });
+            input.value = '';
+            todRenderCustomList();
+            todUpdateCounter();
+            const btn = document.getElementById('custom-add');
+            btn.textContent = 'Added!';
+            setTimeout(() => { btn.textContent = 'Add'; }, 2000);
+        }
+        function todRemoveCustom(i) {
+            const removed = todCustom[i];
+            todCustom.splice(i, 1);
+            todSaveCustom(todCustom);
+            if (removed) {
+                const deck = removed.type === 'truth' ? todDeckTruth : todDeckDare;
+                const j = deck.findIndex(x => x.custom && x.text === removed.text);
+                if (j !== -1) deck.splice(j, 1);
+            }
+            todRenderCustomList();
+            todUpdateCounter();
+        }
+        todBuildDecks();
+        todRenderCustomList();
+        todUpdateCounter();
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -850,7 +1081,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Truth or Dare Generator Overview">
-        <p class="sp-summary-text">Someone’s turn comes round, nobody knows what to ask, and the room goes quiet. FreeonTools' truth or dare generator ends that pause: one tap draws a truth or dare question from 200 prompts — 100 truths and 100 dares — for friends at a party, a sleepover, or game night. No app, no setup — just the game.</p>
+        <p class="sp-summary-text">Someone’s turn comes round, nobody knows what to ask, and the room goes quiet. FreeonTools' truth or dare generator ends that pause: one tap draws a truth or dare question from 200 prompts — 100 truths and 100 dares — for friends at a party, a sleepover, or game night. Tap Random when nobody wants to choose, Skip when a card does not suit you, and add your own prompts for inside jokes. No app, no setup — just the game.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -861,12 +1092,12 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Truth or Dare Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Two buttons, no setup</h3>
-            <p>Truth draws a question to answer out loud; Dare draws something to do in front of the group. FreeonTools' truth or dare generator needs no account, no download, and no explaining — everyone already knows the game.</p>
+            <h3><i class="fas fa-bolt"></i> Four buttons, no setup</h3>
+            <p>Truth draws a question to answer out loud; Dare draws something to do in front of the group; Random flips a coin between the two; Skip draws another of the same kind. FreeonTools' truth or dare generator needs no account, no download, and no explaining — everyone already knows the game.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> 200 prompts in the bank</h3>
-            <p>FreeonTools' truth or dare generator holds 100 truths and 100 dares. Each tap is a fresh random pick, so a prompt you have already seen can turn up again.</p>
+            <p>FreeonTools' truth or dare generator holds 100 truths and 100 dares. Each prompt is dealt once — no repeats until its deck is finished and reshuffled. Prompts you add yourself join the decks too.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> What a turn looks like</h3>
@@ -874,7 +1105,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Anyone can pass</h3>
-            <p>There is no skip button, but tapping Truth or Dare again draws a different prompt — that is the pass. Agree before you start that anyone can pass on a prompt they do not like.</p>
+            <p>Tap Skip and a new prompt of the same kind appears — the pass is built into the game. Agree before you start that anyone can pass on a prompt they do not like.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Made for friends, not little kids</h3>
@@ -892,10 +1123,11 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to play truth or dare online</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Gather the group and pass the phone round the circle.</span></li>
-                <li><span class="sp-step-num">2</span><span>On your turn, tap Truth for a question or Dare for a challenge.</span></li>
+                <li><span class="sp-step-num">2</span><span>On your turn, tap Truth for a question, Dare for a challenge, or Random to let the coin decide.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read the prompt out loud so everyone hears it.</span></li>
-                <li><span class="sp-step-num">4</span><span>Answer honestly, or do the dare — or pass and tap again for a new one.</span></li>
-                <li><span class="sp-step-num">5</span><span>Pass the phone to the next player and keep going.</span></li>
+                <li><span class="sp-step-num">4</span><span>Answer honestly, or do the dare — or tap Skip for a new prompt of the same kind.</span></li>
+                <li><span class="sp-step-num">5</span><span>Add your own prompts below the card for inside jokes — they join the decks and stay in your browser.</span></li>
+                <li><span class="sp-step-num">6</span><span>Pass the phone to the next player and keep going.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -967,6 +1199,10 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Prompts</td><td>200 (100 truths &middot; 100 dares)</td></tr>
+                    <tr><td>Buttons</td><td>Truth &middot; Dare &middot; Random &middot; Skip</td></tr>
+                    <tr><td>Repeats</td><td>None until a deck is finished</td></tr>
+                    <tr><td>Custom prompts</td><td>Saved in your browser</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1080,6 +1316,29 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- How a turn works -->
+    <section class="sp-info-section tod-turns" aria-label="How a Turn Works in the Truth or Dare Generator">
+        <h2>How a turn works</h2>
+        <p>FreeonTools' truth or dare generator runs the game with four buttons and one rule: anyone can pass, no questions asked. Pick a button, read the card out loud, and pass the phone to the next player.</p>
+        <table class="sp-ref-table" aria-label="Truth or Dare Generator Buttons">
+            <thead>
+                <tr><th>Button</th><th>What it does</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Truth</td><td>Draws a question to answer honestly</td></tr>
+                <tr><td>Dare</td><td>Draws something to do in front of the group</td></tr>
+                <tr><td>Random</td><td>Flips a coin, then draws a truth or a dare</td></tr>
+                <tr><td>Skip</td><td>Draws another prompt of the same kind</td></tr>
+            </tbody>
+        </table>
+        <p>House rules that keep the night fun: read every dare before you do it, and skip anything unsafe, embarrassing, or that drags someone else in. Dares stay in the room — nothing that needs leaving the house, and nothing posted without the person's say-so. The counter under the card shows the turn number and how many truths and dares are left before each deck reshuffles.</p>
+    </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="tod-note">Sources: FreeonTools' truth or dare generator draws from a bank of 200 prompts written for this page — 100 truths and 100 dares — plus any prompts you add yourself, which are stored only in your browser.</p>
+    <p class="tod-note">Last Updated: 2 December 2026</p>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Truth or Dare Generator FAQs">
         <h2>Truth or Dare Generator FAQs</h2>
@@ -1088,7 +1347,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How many truths and dares are there?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">200 in total: 100 truths and 100 dares. Each tap draws one at random, and because FreeonTools' truth or dare generator picks fresh every time, a prompt can repeat.</div>
+            <div class="sp-faq-ans">200 in total: 100 truths and 100 dares. FreeonTools&#x27; truth or dare generator deals each prompt once — a truth or dare you have seen will not come up again until its deck is finished and reshuffled. Prompts you add yourself join the decks and count on top of the 200.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1102,7 +1361,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is there a way to skip a prompt?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">There is no skip button. Tap Truth or Dare again and FreeonTools' truth or dare generator draws a different prompt — and the group should agree that passing is always allowed.</div>
+            <div class="sp-faq-ans">Yes — tap Skip and FreeonTools&#x27; truth or dare generator draws another prompt of the same kind: another truth after a truth, another dare after a dare. Passing is always allowed, and the group should agree on that before the first turn.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1118,8 +1377,118 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Most are silly performances you do in front of the group. A few ask you to eat hot sauce or text someone from your phone — read the dare first, and skip anything unsafe, embarrassing, or that drags someone else in.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does Random do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Random flips a coin for FreeonTools&#x27; truth or dare generator: half the time you get a truth, half the time a dare. It is the honest way to play, because nobody picks the easy option every turn — the card also tells you which one it drew.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I add my own truths and dares?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type a prompt in the Add your own prompt box under the card, pick Truth or Dare, and tap Add. FreeonTools&#x27; truth or dare generator saves your prompts in your browser, mixes them into the decks, and shows them with a × so you can remove any of them. Nothing you type leaves your device.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does the turn counter work?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Every card FreeonTools&#x27; truth or dare generator deals counts as a turn. The counter under the card shows the turn number and how many truths and dares are left before each deck reshuffles — so you can see at a glance how far through the bank the group is.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is the truth or dare generator free?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — free to use with no signup, no download and no limit on how many prompts you draw.</div>
+        </div>
     </section>
 
+
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many truths and dares are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "200 in total: 100 truths and 100 dares. FreeonTools' truth or dare generator deals each prompt once — a truth or dare you have seen will not come up again until its deck is finished and reshuffled. Prompts you add yourself join the decks and count on top of the 200."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this truth or dare generator for teens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the prompts are written for teens and adults at parties and sleepovers. They are not for young children: there is no kids filter, and some truths ask about crushes and dating."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a way to skip a prompt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — tap Skip and FreeonTools' truth or dare generator draws another prompt of the same kind: another truth after a truth, another dare after a dare. Passing is always allowed, and the group should agree on that before the first turn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play truth or dare with a large group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works for two players or a whole crew — pass the phone round, one prompt per turn. If the group wants a quieter round afterwards, try a random trivia question."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the dares safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most are silly performances you do in front of the group. A few ask you to eat hot sauce or text someone from your phone — read the dare first, and skip anything unsafe, embarrassing, or that drags someone else in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Random do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Random flips a coin for FreeonTools' truth or dare generator: half the time you get a truth, half the time a dare. It is the honest way to play, because nobody picks the easy option every turn — the card also tells you which one it drew."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add my own truths and dares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type a prompt in the Add your own prompt box under the card, pick Truth or Dare, and tap Add. FreeonTools' truth or dare generator saves your prompts in your browser, mixes them into the decks, and shows them with a × so you can remove any of them. Nothing you type leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the turn counter work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every card FreeonTools' truth or dare generator deals counts as a turn. The counter under the card shows the turn number and how many truths and dares are left before each deck reshuffles — so you can see at a glance how far through the bank the group is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the truth or dare generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free to use with no signup, no download and no limit on how many prompts you draw."
+      }
+    }
+  ]
+}
+</script>
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">

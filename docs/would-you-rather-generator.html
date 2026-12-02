@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online would you rather generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Play Would You Rather free with FreeonTools: 666 questions, one at a time, for parties, classrooms, road trips and video calls. No signup, nothing to install." name="description"/>
 <meta content="would you rather generator, how much money would you need to retire, how much would you need to retire" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Would You Rather Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online would you rather generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Play Would You Rather free with FreeonTools: 666 questions, one at a time, for parties, classrooms, road trips and video calls. No signup, nothing to install." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/would-you-rather-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Would You Rather Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online would you rather generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Play Would You Rather free with FreeonTools: 666 questions, one at a time, for parties, classrooms, road trips and video calls. No signup, nothing to install." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,86 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I choose categories like funny or serious?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' would you rather generator has no category filter; every question comes from the same mixed bank of 666. Funny would you rather questions, serious ones and deep ones all appear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the questions OK for kids?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly. Most of the 666 questions are light and silly, but a couple mention death or alcohol, so this is not a set of would you rather questions for kids on its own — let an adult click and read each question first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share the questions with friends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — read one out loud, screenshot it, or paste it into your group chat. There is no copy button, so select the question text to copy it. For a different round, try the random trivia question generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it repeat questions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not until you have seen all 666. FreeonTools’ would you rather generator deals questions from a shuffled deck, so every question appears once before any repeats. Clear History only wipes the list under the tool — the deck keeps dealing new questions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I submit my own would-you-rather questions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' would you rather generator only shows questions from its own bank of 666, and there is no way to add yours. If you think of a good one, ask it out loud instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many would you rather questions are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "666, and FreeonTools’ would you rather generator shows one at a time. That is enough for a long game night or a road trip without running dry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play it on a video call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — share your screen so everyone sees the question, or read it aloud and let everyone answer on camera or in the chat. It works the same way on Zoom, Meet or Teams."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play it on my own?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick a side and defend it to yourself, or use the question as a journal prompt — write down which option you would pick and why."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a question does not suit the group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Generate Question again for a new one. There is no category filter, so skip any question that does not fit the room — with 666 to draw from, the next one is one click away."
+      }
+    }
+  ]
 }
 </script>
 
@@ -1298,11 +1378,21 @@ gtag('config', 'G-0JHCW4E0ET');
         ];
 
         let history = [];
+        let deck = [];
+
+        // Shuffled deck: every question appears once before any repeats.
+        function shuffleDeck() {
+            deck = questions.map((_, i) => i);
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+        }
 
         // Function: generateQuestion
         function generateQuestion() {
-            const randomIndex = Math.floor(Math.random() * questions.length);
-            const question = questions[randomIndex];
+            if (deck.length === 0) shuffleDeck();
+            const question = questions[deck.pop()];
             
         // DOM element manipulation
             document.getElementById('questionBox').textContent = question;
@@ -1465,6 +1555,31 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- How to Play Would You Rather With a Group -->
+    <section class="sp-howto-card" aria-label="How to Play Would You Rather With a Group">
+        <div class="sp-howto-left">
+            <h2>How to play Would You Rather with a group</h2>
+            <p style="text-align:left">Would You Rather is a forced-choice game: every question offers two options and everyone has to pick one — there is no right answer, only the funniest defence. FreeonTools&apos; would you rather generator holds 666 questions and shows one at a time, so the game is just: read it out loud, make everyone choose, and let the arguing begin.</p>
+            <p style="text-align:left">The reasons are the point, not the pick. After everyone chooses, ask two or three people why — the smaller side speaks first, because defending the unpopular choice is where the game gets funny. Then click Generate Question for the next one. If a question does not fit the room, skip it and click again.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Where it works</h3>
+            <div style="overflow-x:auto">
+<table class="sp-ref-table" aria-label="Where to Play Would You Rather">
+                <thead>
+                    <tr><th>Occasion</th><th>How to run it</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Party or game night</td><td>One phone, read the question aloud, everyone picks at the same time.</td></tr>
+                    <tr><td>Classroom</td><td>The teacher reads the question; pupils vote with hands, then defend their side.</td></tr>
+                    <tr><td>Road trip</td><td>The driver answers first so eyes stay on the road; passengers argue next.</td></tr>
+                    <tr><td>Video call</td><td>Share your screen or read the question aloud; everyone answers on camera or in chat.</td></tr>
+                    <tr><td>Work icebreaker</td><td>Open a meeting with one light question; keep it to two minutes.</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Would You Rather Generator Workflow">
@@ -1602,7 +1717,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does it repeat questions?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It can. Each click is a fresh random pick from the 666 questions, so a repeat is possible over a long session. With 666 to draw from, repeats are uncommon.</div>
+            <div class="sp-faq-ans">Not until you have seen all 666. FreeonTools’ would you rather generator deals questions from a shuffled deck, so every question appears once before any repeats. Clear History only wipes the list under the tool — the deck keeps dealing new questions.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1611,7 +1726,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No — FreeonTools' would you rather generator only shows questions from its own bank of 666, and there is no way to add yours. If you think of a good one, ask it out loud instead.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many would you rather questions are there?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">666, and FreeonTools’ would you rather generator shows one at a time. That is enough for a long game night or a road trip without running dry.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I play it on a video call?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — share your screen so everyone sees the question, or read it aloud and let everyone answer on camera or in the chat. It works the same way on Zoom, Meet or Teams.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I play it on my own?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick a side and defend it to yourself, or use the question as a journal prompt — write down which option you would pick and why.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What if a question does not suit the group?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click Generate Question again for a new one. There is no category filter, so skip any question that does not fit the room — with 666 to draw from, the next one is one click away.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the group-play guidance on this page follows how the leading would-you-rather generators describe the game — read the question aloud, everyone picks, the reasons are the point. The 666-question count and the no-repeat dealing were checked against FreeonTools&apos; would you rather generator.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

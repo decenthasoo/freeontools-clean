@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random joke generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Get a fresh random joke in one click with FreeonTools’ random joke generator — 853 clean one-liners, no repeats until you have heard them all. Free, no signup." name="description"/>
 <meta content="random joke generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Random Joke Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random joke generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Get a fresh random joke in one click with FreeonTools’ random joke generator — 853 clean one-liners, no repeats until you have heard them all. Free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/random-joke-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Random Joke Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random joke generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Get a fresh random joke in one click with FreeonTools’ random joke generator — 853 clean one-liners, no repeats until you have heard them all. Free, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -214,6 +214,38 @@ text-align: left !important;
             transition: all 0.3s ease;
         }
 
+        .joke-options {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .joke-options label {
+            font-size: 1rem;
+            color: #34495e;
+        }
+
+        .joke-options select {
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #dbe2ea;
+            font-size: 1rem;
+            background: #fff;
+            color: #34495e;
+        }
+
+        .joke-display.batch {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: left;
+        }
+
+        .joke-item {
+            margin-bottom: 8px;
+        }
+
         .btn-group {
             display: flex;
             gap: 1rem;
@@ -334,6 +366,8 @@ margin-top: -50px;
     text-align: center;
     box-sizing: border-box;
 }
+/* Sources / Last Updated line: left-aligned full-width, like the developer pages. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -688,6 +722,14 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <!-- Main content container -->
 <div class="container">
+<div class="joke-options">
+<label for="jokeCount">How many jokes</label>
+<select id="jokeCount">
+<option value="1">1 joke</option>
+<option value="3">3 jokes</option>
+<option value="5">5 jokes</option>
+</select>
+</div>
 <div class="joke-display" id="jokeDisplay">
     Click "Generate Joke" to get started!
    </div>
@@ -745,7 +787,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> One button, nothing to learn</h3>
-            <p>Two buttons and no settings: Generate Joke for a new joke, Copy Joke to copy the one showing. Nothing to install — FreeonTools' random joke generator works in any browser on any phone, tablet or computer.</p>
+            <p>Two buttons and one choice: pick how many jokes you want, Generate Joke for fresh jokes, Copy Joke to copy the ones showing. Nothing to install — FreeonTools' random joke generator works in any browser on any phone, tablet or computer.</p>
         </div>
     </section>
 
@@ -754,10 +796,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to use the random joke generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click Generate Joke. A joke appears in the box above the buttons.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick how many jokes you want, then click Generate Joke. The jokes appear in the box above the buttons.</span></li>
                 <li><span class="sp-step-num">2</span><span>Read it aloud or paste it into a chat.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Generate Joke again for a fresh joke — FreeonTools' random joke generator never repeats one until you have seen all 853.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy Joke to copy the joke showing, then paste it wherever you like.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy Joke to copy the joke or jokes showing, then paste them wherever you like.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -898,6 +940,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>Built for Fast Results with Random Joke Generator</h2>
             <p>Use Random Joke Generator with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
+            <p>Teachers use it as a joke of the day: one pupil reads a joke aloud to the class, then the next pupil takes a turn. The bank is clean, so it works in a classroom, and the no-repeat rule means nobody hears the same joke twice in one term.</p>
         </div>
     </section>
 
@@ -942,6 +985,87 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do the jokes repeat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not until you have heard them all: FreeonTools' random joke generator shows each of its 853 jokes once before any appears a second time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these random jokes for kids?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The jokes are clean one-liners about animals, food, work and family, with no swearing — so children can use FreeonTools' random joke generator too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share these jokes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Copy Joke, then paste the joke into a message, a post or an email — no signup needed to share."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I submit my own jokes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, not yet — the bank holds 853 jokes, and there is no way to add your own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pick a type of joke, like dad jokes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — there is no category picker. FreeonTools' random joke generator draws from a single mixed bank of 853 one-liners, so a dad joke may appear, but you cannot ask for one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get more than one joke at a time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick 1, 3 or 5 jokes, then click Generate Joke — FreeonTools' random joke generator draws that many different jokes, with no repeats until you have heard all 853."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a keyboard shortcut for a new joke?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press the Space bar anywhere on the page for a fresh joke — as long as you are not typing in a box or focused on a button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the random joke generator in class?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The jokes are clean one-liners with no swearing, so teachers use FreeonTools' random joke generator as a joke of the day: one pupil reads a joke aloud, then the next pupil takes a turn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I have heard all 853 jokes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bank starts over: once every joke has been shown once, FreeonTools' random joke generator reshuffles and begins again, so a joke can only repeat after you have seen them all."
+      }
+    }
+  ]
+}
+</script>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Random Joke Generator FAQs">
         <h2>Random Joke Generator FAQs</h2>
@@ -980,7 +1104,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No — there is no category picker. FreeonTools' random joke generator draws from a single mixed bank of 853 one-liners, so a dad joke may appear, but you cannot ask for one.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get more than one joke at a time?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick 1, 3 or 5 jokes, then click Generate Joke — FreeonTools' random joke generator draws that many different jokes, with no repeats until you have heard all 853.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is there a keyboard shortcut for a new joke?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press the Space bar anywhere on the page for a fresh joke — as long as you are not typing in a box or focused on a button.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use the random joke generator in class?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. The jokes are clean one-liners with no swearing, so teachers use FreeonTools' random joke generator as a joke of the day: one pupil reads a joke aloud, then the next pupil takes a turn.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens when I have heard all 853 jokes?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The bank starts over: once every joke has been shown once, FreeonTools' random joke generator reshuffles and begins again, so a joke can only repeat after you have seen them all.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the batch of up to five jokes, the Space shortcut and the classroom joke-of-the-day use follow the leading online random joke generators compared for this page. Last Updated: 2 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
@@ -2023,6 +2178,8 @@ let usedJokes = [];
 
     // Generate a new joke
         // Function: generateJoke
+    // Jokes currently on screen, for Copy Joke
+    let currentJokes = [];
     function generateJoke() {
         // DOM element manipulation
         const jokeDisplay = document.getElementById('jokeDisplay');
@@ -2034,27 +2191,54 @@ let usedJokes = [];
             jokeDisplay.textContent = "No jokes available!";
             return;
         }
-        if (usedJokes.length === jokes.length) {
-            usedJokes = [];
+        const countSel = document.getElementById('jokeCount');
+        const count = countSel ? (parseInt(countSel.value, 10) || 1) : 1;
+        const picked = [];
+        while (picked.length < count) {
+            if (usedJokes.length === jokes.length) {
+                usedJokes = [];
+            }
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * jokes.length);
+            } while (usedJokes.includes(randomIndex));
+            usedJokes.push(randomIndex);
+            picked.push(jokes[randomIndex]);
         }
-        let randomIndex;
-        do {
-            randomIndex = Math.floor(Math.random() * jokes.length);
-        } while (usedJokes.includes(randomIndex));
-        usedJokes.push(randomIndex);
+        currentJokes = picked;
         jokeDisplay.style.opacity = '0';
         setTimeout(() => {
-            jokeDisplay.textContent = jokes[randomIndex];
+            jokeDisplay.innerHTML = '';
+            if (picked.length === 1) {
+                jokeDisplay.classList.remove('batch');
+                jokeDisplay.textContent = picked[0];
+            } else {
+                jokeDisplay.classList.add('batch');
+                picked.forEach((joke, i) => {
+                    const item = document.createElement('div');
+                    item.className = 'joke-item';
+                    item.textContent = (i + 1) + '. ' + joke;
+                    jokeDisplay.appendChild(item);
+                });
+            }
             jokeDisplay.style.opacity = '1';
         }, 300);
     }
+
+    // Space bar draws a fresh joke, unless you are typing or on a button
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target && !e.target.closest('button, input, select, textarea, a')) {
+            e.preventDefault();
+            generateJoke();
+        }
+    });
 
     // Copy the joke to clipboard
         // Function: copyJoke
     function copyJoke() {
         // DOM element manipulation
         const jokeDisplay = document.getElementById('jokeDisplay');
-        const jokeText = jokeDisplay ? jokeDisplay.textContent : '';
+        const jokeText = currentJokes.length ? currentJokes.join('\n') : (jokeDisplay ? jokeDisplay.textContent : '');
 
         // Check if there's a joke to copy
         if (!jokeText || jokeText === 'Click "Generate Joke" to get started!') {

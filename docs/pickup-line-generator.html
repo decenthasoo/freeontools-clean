@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online pickup line generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Get a free pickup line in 20 languages with FreeonTools’ pickup line generator. Pick a tone — funny, romantic, cheesy or bold — and copy your line." name="description"/>
 <meta content="pickup line generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Pickup Line Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online pickup line generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Get a free pickup line in 20 languages with FreeonTools’ pickup line generator. Pick a tone — funny, romantic, cheesy or bold — and copy your line." property="og:description">
 <meta content="https://www.freeontools.com/pickup-line-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Pickup Line Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online pickup line generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Get a free pickup line in 20 languages with FreeonTools’ pickup line generator. Pick a tone — funny, romantic, cheesy or bold — and copy your line." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -202,6 +202,15 @@ line-height: 1.6;
             opacity: 1;
         }
 
+        .pickup-line:empty {
+            display: none;
+        }
+
+        .pickup-line-item {
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
         .hidden {
             display: none;
         }
@@ -276,6 +285,14 @@ line-height: 1.6;
     text-align: center;
     box-sizing: border-box;
 }
+/* --- Gap fill 2 Dec 2026: info-section alignment (same rules as developer pages) --- */
+.sp-info-section > p { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.sp-info-section { margin-bottom: 56px !important; }
+.sp-info-section a { color: #f28c38; }
+.sp-info-section a:hover { color: #f28c38; text-decoration: underline; }
+.sp-info-section h2 + p { margin-top: 14px !important; }
+/* Sources / Last Updated line: left-aligned full-width, like the developer pages. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -710,12 +727,18 @@ gtag('config', 'G-0JHCW4E0ET');
       Bold
      </option>
 </select>
+<select id="count" aria-label="How many lines">
+<option value="1">1 line</option>
+<option value="2">2 lines</option>
+<option value="3">3 lines</option>
+<option value="4">4 lines</option>
+<option value="5">5 lines</option>
+</select>
 <button id="generate-btn">
      Generate Pickup Line
     </button>
 </div>
-<div class="pickup-line" id="pickup-line">
-</div>
+<div class="pickup-line" id="pickup-line"></div>
 <button class="hidden" id="copy-btn">
     Copy to Clipboard
    </button>
@@ -3199,14 +3222,32 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
         const toneSelect = document.getElementById('tone');
 
+        // Lines currently on screen, for Copy to Clipboard
+        let currentLines = [];
         // Event listener for user interactions
         generateBtn.addEventListener('click', () => {
             const language = languageSelect.value;
             const tone = toneSelect.value;
             const lines = pickupLines[language][tone];
-            const randomLine = lines[Math.floor(Math.random() * lines.length)];
+            const count = Math.min(parseInt(document.getElementById('count').value, 10) || 1, lines.length);
+            // Draw without repeats inside one batch
+            const pool = lines.slice();
+            currentLines = [];
+            while (currentLines.length < count && pool.length) {
+                currentLines.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+            }
 
-            pickupLineDiv.textContent = randomLine;
+            pickupLineDiv.innerHTML = '';
+            if (currentLines.length === 1) {
+                pickupLineDiv.textContent = currentLines[0];
+            } else {
+                currentLines.forEach((line, i) => {
+                    const item = document.createElement('div');
+                    item.className = 'pickup-line-item';
+                    item.textContent = (i + 1) + '. ' + line;
+                    pickupLineDiv.appendChild(item);
+                });
+            }
             pickupLineDiv.classList.remove('show');
             setTimeout(() => pickupLineDiv.classList.add('show'), 10);
             copyBtn.classList.remove('hidden');
@@ -3214,7 +3255,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Event listener for user interactions
         copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(pickupLineDiv.textContent);
+            navigator.clipboard.writeText(currentLines.length ? currentLines.join('\n') : pickupLineDiv.textContent);
             copyBtn.textContent = 'Copied!';
             setTimeout(() => {
                 copyBtn.textContent = 'Copy to Clipboard';
@@ -3228,7 +3269,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Pickup Line Generator Overview">
-        <p class="sp-summary-text">Need an opener for a dating app, a party, or a text that has been sitting unsent for an hour? FreeonTools’ pickup line generator gives you one line at a time from a bank of 2,400 — pick a language, pick a tone, and read what comes up.</p>
+        <p class="sp-summary-text">Need an opener for a dating app, a party, or a text that has been sitting unsent for an hour? FreeonTools’ pickup line generator gives you one line — or up to five at a time — from a bank of 2,400. Pick a language, pick a tone, and read what comes up.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -3255,8 +3296,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Read a line out loud at a party or drop one in the group chat — FreeonTools’ pickup line generator is the warm-up act, not the whole night. For a bigger party game, start a round of <a href="https://www.freeontools.com/truth-or-dare-generator">truth or dare</a> or ask a <a href="https://www.freeontools.com/would-you-rather-generator">would you rather</a> question next.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> One line, one click, copy it</h3>
-            <p>FreeonTools’ pickup line generator shows one line at a time — generate again for a new one, as many times as you like. When a line is worth keeping, Copy to Clipboard copies it for pasting into a text or a dating app.</p>
+            <h3><i class="fas fa-mobile-alt"></i> One line or five, one click, copy them</h3>
+            <p>Pick how many lines you want — from one to five — and FreeonTools’ pickup line generator draws that many without repeating one in the same batch. When a line is worth keeping, Copy to Clipboard copies the whole batch for pasting into a text or a dating app.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free forever, no signup</h3>
@@ -3271,8 +3312,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Pick a language — English is selected first, with 19 more to choose from.</span></li>
                 <li><span class="sp-step-num">2</span><span>Pick a tone: Funny, Romantic, Cheesy, or Bold.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Generate Pickup Line and read your line.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy it with Copy to Clipboard, or click again for a new line.</span></li>
+                <li><span class="sp-step-num">3</span><span>Pick how many lines you want, then click Generate Pickup Line and read your lines.</span></li>
+                <li><span class="sp-step-num">4</span><span>Copy them with Copy to Clipboard, or click again for a fresh batch.</span></li>
                 <li><span class="sp-step-num">5</span><span>Try another tone if the first line is not your style.</span></li>
             </ol>
         </div>
@@ -3350,6 +3391,23 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Tones Reference (gap fill, 2 Dec 2026) -->
+    <section class="sp-info-section" aria-label="What each pickup line tone sounds like">
+        <h2>What each tone sounds like</h2>
+        <p>FreeonTools’ pickup line generator has four tones, and each one plays differently. Pick the tone that fits the moment before you generate.</p>
+        <table class="sp-ref-table" aria-label="Pickup line tones">
+            <thead>
+                <tr><th>Tone</th><th>What it sounds like</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Funny</td><td>Puns and wordplay where the joke is on the line itself — the safest tone for a first message or a group chat.</td></tr>
+                <tr><td>Romantic</td><td>Softer, sweeter lines with no punchline — better saved for someone you already know.</td></tr>
+                <tr><td>Cheesy</td><td>The classic groaners everyone has heard — meant to make both of you laugh at how bad they are.</td></tr>
+                <tr><td>Bold</td><td>Confident, forward lines that skip the joke — the most direct tone, so use it only when you are feeling brave.</td></tr>
+            </tbody>
+        </table>
+    </section>
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
     <section class="sp-showcase" aria-label="Pickup Line Generator Workflow">
@@ -3458,6 +3516,87 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use the lines for real life?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — for a laugh, an icebreaker, or a first message on a dating app. No line guarantees a reply, so use one that sounds like you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the lines serious or just for fun?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly for fun. FreeonTools’ pickup line generator is built for laughs and icebreakers — if a line gets a smile, it did its job."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get more than one line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick how many lines you want (up to five) and one click draws that many, with no repeats in the same batch. Click again for a fresh batch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate pickup lines for specific situations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not exactly — FreeonTools’ pickup line generator gives random lines, not lines written for one situation. Pick a tone that fits the moment, and generate again until one feels right."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the lines family-friendly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly — the lines are written to stay light and playful. Bold is the most forward tone, so stick to Funny or Romantic if you want to play it completely safe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the lines repeat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not inside one batch: every batch draws different lines from the 30 in your language and tone. Across batches a line can come up again, because each draw is random."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get pickup lines in Hindi or Spanish?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ pickup line generator works in 20 languages, including Hindi, Urdu, Spanish, French and German. Every language has its own 30 lines per tone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the lines the same in every language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — every language has its own set of lines, written for that language rather than translated word for word. The four tones stay the same in all 20 languages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do pickup lines actually work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As openers, almost never on their own — a line is a joke, not a strategy. What works is showing up, being kind, and asking a real question. Use a line to break the ice, then talk like yourself."
+      }
+    }
+  ]
+}
+</script>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Pickup Line Generator FAQs">
         <h2>Pickup Line Generator FAQs</h2>
@@ -3480,7 +3619,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I get more than one line?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — click Generate Pickup Line again for a fresh line, as many times as you like. Every click picks one line at random from the 30 in your language and tone.</div>
+            <div class="sp-faq-ans">Yes — pick how many lines you want (up to five) and one click draws that many, with no repeats in the same batch. Click again for a fresh batch.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -3496,7 +3635,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Mostly — the lines are written to stay light and playful. Bold is the most forward tone, so stick to Funny or Romantic if you want to play it completely safe.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do the lines repeat?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not inside one batch: every batch draws different lines from the 30 in your language and tone. Across batches a line can come up again, because each draw is random.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get pickup lines in Hindi or Spanish?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ pickup line generator works in 20 languages, including Hindi, Urdu, Spanish, French and German. Every language has its own 30 lines per tone.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Are the lines the same in every language?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — every language has its own set of lines, written for that language rather than translated word for word. The four tones stay the same in all 20 languages.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do pickup lines actually work?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">As openers, almost never on their own — a line is a joke, not a strategy. What works is showing up, being kind, and asking a real question. Use a line to break the ice, then talk like yourself.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the batch of up to five lines, the no-repeats-in-a-batch rule and the per-tone descriptions follow the leading online pickup line generators compared for this page. Last Updated: 2 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

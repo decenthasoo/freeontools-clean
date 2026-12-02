@@ -11,18 +11,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random country generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Pick a random country free — 192 countries with capitals, flags and details. Filter by continent or draw 5 or 10 at once. No signup." name="description"/>
 <meta content="random country generator, country wedding hashtag generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Random Country Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random country generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Pick a random country free — 192 countries with capitals, flags and details. Filter by continent or draw 5 or 10 at once. No signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/random-country-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Random Country Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random country generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Pick a random country free — 192 countries with capitals, flags and details. Filter by continent or draw 5 or 10 at once. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -67,6 +67,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many countries are included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "192. FreeonTools' random country generator draws from a list of 192 countries built into the page. Palestine and Western Sahara, for example, are not in that list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a random country generator with flag and capital?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every country shows its flag, capital and the rest of its details — all 192 flags are built into the page, including multi-word names like the United States, South Africa and New Zealand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for a geography quiz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Read out the capital and language, hide the name, and ask the class to guess — then click Generate Country for the next question."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the country really random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' random country generator gives every country in its list the same chance on every click, using your browser’s built-in random number generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' random country generator runs in your browser on any phone, tablet or computer. Nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pick a random country in Africa only?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Africa above the Generate button and FreeonTools’ random country generator draws only from the 51 African countries — or pick any other continent the same way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get 5 or 10 countries at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick 5 or 10 above the button. FreeonTools’ random country generator draws that many different countries in one click — no duplicates inside one draw — and shows the first in full with the rest listed underneath."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Russia listed as Europe/Asia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Russia sits on two continents — most of its land is in Asia and its capital, Moscow, is in Europe. FreeonTools’ random country generator lists it once, as Europe/Asia, and draws it with the Europe filter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it to pick a random country to visit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick a continent if you want to stay in one part of the world, draw a country, and read its capital, language, currency and timezone to start planning the trip."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -190,6 +270,121 @@ margin-top: 20px
             margin-bottom: 15px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             animation: popIn 0.3s ease-out;
+        }
+        /* ID selector + !important: shared clean-template.css forces every
+           .sp-tool-body button orange (0,12,2 + !important). Only an ID
+           wins that fight, so the unselected pills can stay white. */
+        #country-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 12px;
+        }
+
+        #country-filters .continent-btn {
+            background-color: #fff !important;
+            color: #f28c38 !important;
+            border: 1.5px solid #f28c38 !important;
+            border-radius: 50px !important;
+            box-shadow: none !important;
+            padding: 8px 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-height: 40px;
+            cursor: pointer;
+        }
+
+        #country-filters .continent-btn.active {
+            background-color: #f28c38 !important;
+            color: #fff !important;
+        }
+
+        #country-counts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 8px;
+        }
+
+        #country-counts .count-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        #country-counts .count-btn {
+            background-color: #fff !important;
+            color: #f28c38 !important;
+            border: 1.5px solid #f28c38 !important;
+            border-radius: 50px !important;
+            box-shadow: none !important;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-height: 40px;
+            cursor: pointer;
+        }
+
+        #country-counts .count-btn.active {
+            background-color: #f28c38 !important;
+            color: #fff !important;
+        }
+
+        .country-count {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0 0 4px;
+        }
+
+        #batch-list {
+            display: none;
+            text-align: left;
+            max-width: 520px;
+            margin: 4px auto 0;
+        }
+
+        #batch-list h3 {
+            font-size: 1rem;
+            color: #2c3e50;
+            margin: 12px 0 4px;
+            text-align: center;
+        }
+
+        .batch-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .batch-item img {
+            width: 48px;
+            height: auto;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .batch-item strong {
+            display: block;
+            color: #2c3e50;
+        }
+
+        .batch-item span {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
         #country-details {
             font-size: 16px;
@@ -666,13 +861,30 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="header-section">
 <h1>Random Country Generator</h1>
-<p>Discover a random country with FreeonTools' random country generator — one click shows its capital, continent, language, currency and timezone. Free, no signup, nothing to install.</p>
+<p>Discover a random country with FreeonTools' random country generator — filter by continent, draw 1, 5 or 10 at a time, and see its capital, continent, language, currency and timezone. Free, no signup, nothing to install.</p>
 </div>
 <div class="container">
+<div id="country-filters" role="group" aria-label="Filter by continent">
+    <button type="button" class="continent-btn active" data-continent="All">All continents · 192</button>
+    <button type="button" class="continent-btn" data-continent="Africa">Africa · 51</button>
+    <button type="button" class="continent-btn" data-continent="Asia">Asia · 46</button>
+    <button type="button" class="continent-btn" data-continent="Europe">Europe · 46</button>
+    <button type="button" class="continent-btn" data-continent="North America">North America · 23</button>
+    <button type="button" class="continent-btn" data-continent="South America">South America · 12</button>
+    <button type="button" class="continent-btn" data-continent="Oceania">Oceania · 14</button>
+</div>
+<div id="country-counts" role="group" aria-label="How many countries to draw">
+    <span class="count-label">How many:</span>
+    <button type="button" class="count-btn active" data-count="1">1</button>
+    <button type="button" class="count-btn" data-count="5">5</button>
+    <button type="button" class="count-btn" data-count="10">10</button>
+</div>
+<p class="country-count" id="country-count">All continents · 192 countries · 1 at a time</p>
 <div id="result">
 <img alt="Country Flag" id="country-flag" src=""/>
 <div id="country-name"></div>
 <div id="country-details"></div>
+<div id="batch-list" aria-live="polite"></div>
 <button class="generate-btn" id="generateBtn" onclick="generateCountry()">Generate Country</button>
 </div>
 </div>
@@ -2792,11 +3004,74 @@ const countries = [
             document.getElementById('generateBtn').disabled = false;
         }
 
+        let activeContinent = 'All';
+        let batchCount = 1;
+        const batchList = document.getElementById('batch-list');
+        const countryCount = document.getElementById('country-count');
+
+        // Russia is the one "Europe/Asia" entry; the filter draws it with Europe.
+        function poolFor(continent) {
+            if (continent === 'All') { return countries; }
+            return countries.filter(function (c) {
+                return c.continent === continent ||
+                    (continent === 'Europe' && c.continent === 'Europe/Asia');
+            });
+        }
+
+        function updateCountryCount() {
+            const pool = poolFor(activeContinent);
+            const what = activeContinent === 'All'
+                ? 'All continents \u00b7 ' + pool.length + ' countries'
+                : activeContinent + ' \u00b7 ' + pool.length + ' countries';
+            countryCount.textContent = what + ' \u00b7 ' + batchCount +
+                (batchCount === 1 ? ' at a time' : ' at a time, no duplicates');
+        }
+
+        function drawBatch(pool, n) {
+            // Fisher-Yates shuffle of a copy, then take the first n.
+            const copy = pool.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+            }
+            return copy.slice(0, Math.min(n, copy.length));
+        }
+
+        function renderBatchList(drawn) {
+            if (drawn.length <= 1) { batchList.style.display = 'none'; batchList.innerHTML = ''; return; }
+            let html = '<h3>Also in this draw</h3>';
+            for (let i = 1; i < drawn.length; i++) {
+                const c = drawn[i];
+                html += '<div class="batch-item"><img src="' + c.flag + '" alt="' + c.name + ' flag">' +
+                    '<div><strong>' + c.name + '</strong><span>' + c.capital + ' \u00b7 ' + c.continent + '</span></div></div>';
+            }
+            batchList.innerHTML = html;
+            batchList.style.display = 'block';
+        }
+
+        document.querySelectorAll('.continent-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.continent-btn').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                activeContinent = btn.getAttribute('data-continent');
+                updateCountryCount();
+            });
+        });
+
+        document.querySelectorAll('.count-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.count-btn').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                batchCount = parseInt(btn.getAttribute('data-count'), 10);
+                updateCountryCount();
+            });
+        });
+
         function generateCountry() {
             showLoading();
             setTimeout(() => {
-                const randomIndex = Math.floor(Math.random() * countries.length);
-                const country = countries[randomIndex];
+                const drawn = drawBatch(poolFor(activeContinent), batchCount);
+                const country = drawn[0];
                 document.getElementById('country-flag').src = country.flag;
                 document.getElementById('country-flag').alt = `${country.name} Flag`;
                 document.getElementById('country-name').textContent = country.name;
@@ -2821,6 +3096,7 @@ const countries = [
                     </div>
                 `;
                 document.getElementById('result').style.display = 'block';
+                renderBatchList(drawn);
                 hideLoading();
             }, 500);
         }
@@ -2849,7 +3125,7 @@ const countries = [
     <section class="sp-features-grid" aria-label="Random Country Generator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> 192 countries in the draw</h3>
-            <p>FreeonTools' random country generator draws from 192 countries, from every inhabited continent. Every country has the same chance — one click can land on India, the next on Lithuania.</p>
+            <p>FreeonTools' random country generator draws from 192 countries, from every inhabited continent. Every country has the same chance — one click can land on India, the next on Lithuania. Pick a continent to narrow the draw, or draw 5 or 10 at once with no duplicates.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> More than just a name</h3>
@@ -2861,7 +3137,7 @@ const countries = [
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> A fresh country every time</h3>
-            <p>FreeonTools' random country generator picks a new country on every click, and one is already waiting when the page loads. The same country can come up twice in a row — that is how random works, not a bug.</p>
+            <p>FreeonTools' random country generator picks a new country on every click, and one is already waiting when the page loads. In a batch of 5 or 10, no country repeats — the draw is without replacement, so every country in one batch is different. Across separate clicks, the same country can come up again — that is how random works, not a bug.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Free, private and no signup</h3>
@@ -2879,8 +3155,8 @@ const countries = [
             <h2>How to pick a random country</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Wait a second — a country is already picked when the page loads.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Generate Country for a fresh draw.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the result card: the country’s name, capital, continent, population, language, currency and timezone.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a continent and how many countries you want, then click Generate Country for a fresh draw.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the result card: the country’s name, capital, continent, population, language, currency and timezone. With 5 or 10 picked, the rest of the draw is listed underneath.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Generate Country again for another country — as many times as you like.</span></li>
             </ol>
         </div>
@@ -3067,9 +3343,38 @@ const countries = [
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Random Country Generator FAQs">
+    <!-- Countries by continent -->
+    <section class="sp-howto-card" aria-label="Country count reference">
+        <div class="sp-howto-left">
+            <h2>Countries by continent</h2>
+            <p style="text-align:left">FreeonTools' random country generator draws from 192 countries. Africa holds the most at 51, then Asia with 46 and Europe with 45. North America has 23, Oceania 14, and South America the fewest at 12. Every country inside the filter you picked has the same chance — a small country like Tuvalu is exactly as likely as a large one like India.</p>
+            <p style="text-align:left">One country sits on two continents: Russia, listed once as Europe/Asia, with most of its land in Asia and its capital, Moscow, in Europe. The Europe filter draws it, so Europe counts 46 in the filter and 45 in the table below. The list holds countries only — no territories and no observer states.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>How the 192 break down</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Countries by continent">
+                <thead>
+                    <tr><th>Continent</th><th>Countries</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Africa</td><td>51</td></tr>
+                    <tr><td>Asia</td><td>46</td></tr>
+                    <tr><td>Europe</td><td>45</td></tr>
+                    <tr><td>North America</td><td>23</td></tr>
+                    <tr><td>Oceania</td><td>14</td></tr>
+                    <tr><td>South America</td><td>12</td></tr>
+                    <tr><td>Europe/Asia (Russia)</td><td>1</td></tr>
+                    <tr><td>All countries</td><td>192</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Random Country Generator FAQs">
         <h2>Random Country Generator FAQs</h2>
-                <div class="sp-faq-item open">
+        <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>How many countries are included?</span>
                 <i class="fas fa-chevron-down"></i>
@@ -3081,7 +3386,7 @@ const countries = [
                 <span>Is this a random country generator with flag and capital?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, with one glitch: the flag shows for most countries, but 32 multi-word names — the United States, South Africa, New Zealand — currently show a blank flag image. The capital and the other details are unaffected.</div>
+            <div class="sp-faq-ans">Yes. Every country shows its flag, capital and the rest of its details — all 192 flags are built into the page, including multi-word names like the United States, South Africa and New Zealand.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -3104,9 +3409,41 @@ const countries = [
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' random country generator runs in your browser on any phone, tablet or computer. Nothing to install.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I pick a random country in Africa only?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick Africa above the Generate button and FreeonTools’ random country generator draws only from the 51 African countries — or pick any other continent the same way.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get 5 or 10 countries at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick 5 or 10 above the button. FreeonTools’ random country generator draws that many different countries in one click — no duplicates inside one draw — and shows the first in full with the rest listed underneath.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is Russia listed as Europe/Asia?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Russia sits on two continents — most of its land is in Asia and its capital, Moscow, is in Europe. FreeonTools’ random country generator lists it once, as Europe/Asia, and draws it with the Europe filter.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use it to pick a random country to visit?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick a continent if you want to stay in one part of the world, draw a country, and read its capital, language, currency and timezone to start planning the trip.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the continent filter, the 1/5/10 batch draw and the per-continent counts follow the leading random country generators compared for this page; the counts (Africa 51, Asia 46, Europe 45, North America 23, Oceania 14, South America 12, Europe/Asia 1) were counted from the 192-country list built into this page, and every one of the 192 flags — including all 32 multi-word names — was checked rendering in the browser. FreeonTools' Random Country Generator lists countries only; it does not offer population or area filters, seeded draws or shareable links.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

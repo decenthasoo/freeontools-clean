@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random animal generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Meet a random animal free — 182 animals with photos. Filter by mammals, birds, reptiles or sea life, no repeats. No signup." name="description"/>
 <meta content="random animal generator, journal of animal science citation generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Random Animal Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random animal generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Meet a random animal free — 182 animals with photos. Filter by mammals, birds, reptiles or sea life, no repeats. No signup." property="og:description">
 <meta content="https://www.freeontools.com/random-animal-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Random Animal Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random animal generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Meet a random animal free — 182 animals with photos. Filter by mammals, birds, reptiles or sea life, no repeats. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -51,6 +51,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of animals can I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any of the 182 animals in the list — household pets, wild animals, sea creatures and rare ones like the Quokka and the Pangolin. Every one is real: no dragons, no unicorns, nothing made up. Pick a group above the button to draw only mammals, birds, reptiles or sea life."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get an extinct animal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All 182 animals are living species — no dinosaurs, no dodos. If you want a dinosaur, that is a different kind of generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the random animal generator show pictures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every animal comes with its own photo, so you see what it looks like — useful if you are drawing it or showing it to a child."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it good for kids?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' random animal generator is family-friendly and free. Kids love meeting animals they have never heard of, and teachers use it to start lessons about wildlife."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I see the same animal twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not until you have seen every animal in the group you picked. FreeonTools' random animal generator keeps track of what it has shown you, and only repeats an animal after the whole group has been shown — switch groups and the count starts over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get only birds or only sea animals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Birds, Reptiles, Sea life or Mammals above the Generate Animal button and FreeonTools’ random animal generator draws only from that group — with no repeats until you have seen every animal in the group."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many mammals are in the generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "139 of the 182 animals are mammals — from the Lion and the Koala to the Quokka and the Pangolin. The other groups are 21 birds, 10 reptiles and 12 sea animals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I have seen all 182 animals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ random animal generator starts over from the beginning and can show animals again. Click Reset any time to start the list over yourself — or pick a group to meet a fresh set."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the random animal generator pick?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It draws from the list with your browser’s built-in random number generator. Every animal in the group you picked has the same chance, and each draw is independent of the last — an animal that has not come up yet is no more likely to come next."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
         * {
@@ -156,6 +236,48 @@
         /* Add spacing between buttons */
         #generate-btn {
             margin-right: 15px;
+        }
+
+        /* ID selector + !important: shared clean-template.css forces every
+           .sp-tool-body button orange (0,12,2 + !important). Only an ID
+           wins that fight, so the unselected pills can stay white. */
+        #animal-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 16px;
+        }
+
+        #animal-filters .animal-filter-btn {
+            background-color: #fff !important;
+            color: #f28c38 !important;
+            border: 1.5px solid #f28c38 !important;
+            border-radius: 50px !important;
+            box-shadow: none !important;
+            padding: 8px 14px;
+            font-size: 0.95rem;
+        }
+
+        #animal-filters .animal-filter-btn.active {
+            background-color: #f28c38 !important;
+            color: #fff !important;
+        }
+
+        .filter-count {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0 0 16px;
+        }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
 
         /* Container styling */
@@ -592,199 +714,207 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <header>
 <h1>Random Animal Generator</h1>
-<p>Meet a new animal with every click on FreeonTools' random animal generator — each one with its own photo. Free, no signup, fun for all ages.</p>
+<p>Meet a new animal with every click on FreeonTools' random animal generator — each one with its own photo. Filter by mammals, birds, reptiles or sea life. Free, no signup, fun for all ages.</p>
 </header>
 <div class="container">
 <div id="animal-display">Click the button to generate an animal!</div>
 <img alt="Random Animal" id="animal-image" src=""/>
+<div id="animal-filters" role="group" aria-label="Filter animals by group">
+    <button type="button" class="animal-filter-btn active" data-group="All">All animals · 182</button>
+    <button type="button" class="animal-filter-btn" data-group="Mammals">Mammals · 139</button>
+    <button type="button" class="animal-filter-btn" data-group="Birds">Birds · 21</button>
+    <button type="button" class="animal-filter-btn" data-group="Reptiles">Reptiles · 10</button>
+    <button type="button" class="animal-filter-btn" data-group="Sea life">Sea life · 12</button>
+</div>
+<p class="filter-count" id="filter-count">All animals · 182 in the draw · 182 still to meet</p>
 <button id="generate-btn" onclick="generateAnimal()">Generate Animal</button>
 <button id="reset-btn" onclick="resetGenerator()">Reset</button>
 </div>
 
 <script>
     const animals = [
-        { name: "Lion", image: "https://www.freeontools.com/images/random_animal_images/lion.jpg" },
-        { name: "Tiger", image: "https://www.freeontools.com/images/random_animal_images/tiger.jpg" },
-        { name: "Elephant", image: "https://www.freeontools.com/images/random_animal_images/elephant.jpg" },
-        { name: "Zebra", image: "https://www.freeontools.com/images/random_animal_images/zebra.jpg" },
-        { name: "Giraffe", image: "https://www.freeontools.com/images/random_animal_images/giraffe.jpg" },
-        { name: "Rhinoceros", image: "https://www.freeontools.com/images/random_animal_images/rhinoceros.jpg" },
-        { name: "Hippopotamus", image: "https://www.freeontools.com/images/random_animal_images/hippopotamus.jpg" },
-        { name: "Leopard", image: "/images/random_animal_images/leopard.jpg" },
-        { name: "Cheetah", image: "https://www.freeontools.com/images/random_animal_images/cheetah.jpg" },
-        { name: "Gorilla", image: "https://www.freeontools.com/images/random_animal_images/gorilla.jpg" },
-        { name: "Chimpanzee", image: "https://www.freeontools.com/images/random_animal_images/chimpanzee.jpg" },
-        { name: "Panda", image: "https://www.freeontools.com/images/random_animal_images/panda.jpg" },
-        { name: "Koala", image: "https://www.freeontools.com/images/random_animal_images/koala.jpg" },
-        { name: "Kangaroo", image: "https://www.freeontools.com/images/random_animal_images/kangaroo.jpg" },
-        { name: "Wolf", image: "https://www.freeontools.com/images/random_animal_images/wolf.jpg" },
-        { name: "Fox", image: "https://www.freeontools.com/images/random_animal_images/fox.jpg" },
-        { name: "Bear", image: "https://www.freeontools.com/images/random_animal_images/bear.jpg" },
-        { name: "Deer", image: "https://www.freeontools.com/images/random_animal_images/deer.jpg" },
-        { name: "Moose", image: "https://www.freeontools.com/images/random_animal_images/moose.jpg" },
-        { name: "Eagle", image: "https://www.freeontools.com/images/random_animal_images/eagle.jpg" },
-        { name: "Hawk", image: "https://www.freeontools.com/images/random_animal_images/hawk.jpg" },
-        { name: "Owl", image: "https://www.freeontools.com/images/random_animal_images/owl.jpg" },
-        { name: "Parrot", image: "https://www.freeontools.com/images/random_animal_images/parrot.jpg" },
-        { name: "Penguin", image: "https://www.freeontools.com/images/random_animal_images/penguin.jpg" },
-        { name: "Dolphin", image: "https://www.freeontools.com/images/random_animal_images/dolphin.jpg" },
-        { name: "Whale", image: "https://www.freeontools.com/images/random_animal_images/whale.jpg" },
-        { name: "Shark", image: "https://www.freeontools.com/images/random_animal_images/shark.jpg" },
-        { name: "Crocodile", image: "https://www.freeontools.com/images/random_animal_images/crocodile.jpg" },
-        { name: "Alligator", image: "https://www.freeontools.com/images/random_animal_images/alligator.jpg" },
-        { name: "Python", image: "https://www.freeontools.com/images/random_animal_images/python.jpg" },
-        { name: "Cobra", image: "https://www.freeontools.com/images/random_animal_images/cobra.jpg" },
-        { name: "Rattlesnake", image: "https://www.freeontools.com/images/random_animal_images/rattlesnake.jpg" },
-        { name: "Tortoise", image: "https://www.freeontools.com/images/random_animal_images/tortoise.jpg" },
-        { name: "Turtle", image: "https://www.freeontools.com/images/random_animal_images/turtle.jpg" },
-        { name: "Iguana", image: "https://www.freeontools.com/images/random_animal_images/iguana.jpg" },
-        { name: "Chameleon", image: "https://www.freeontools.com/images/random_animal_images/chameleon.jpg" },
-        { name: "Gecko", image: "https://www.freeontools.com/images/random_animal_images/gecko.jpg" },
-        { name: "Flamingo", image: "https://www.freeontools.com/images/random_animal_images/flamingo.jpg" },
-        { name: "Peacock", image: "https://www.freeontools.com/images/random_animal_images/peacock.jpg" },
-        { name: "Swan", image: "https://www.freeontools.com/images/random_animal_images/swan.jpg" },
-        { name: "Crane", image: "https://www.freeontools.com/images/random_animal_images/crane.jpg" },
-        { name: "Stork", image: "https://www.freeontools.com/images/random_animal_images/stork.jpg" },
-        { name: "Pelican", image: "https://www.freeontools.com/images/random_animal_images/pelican.jpg" },
-        { name: "Albatross", image: "https://www.freeontools.com/images/random_animal_images/albatross.jpg" },
-        { name: "Seagull", image: "https://www.freeontools.com/images/random_animal_images/seagull.jpg" },
-        { name: "Raven", image: "https://www.freeontools.com/images/random_animal_images/raven.jpg" },
-        { name: "Sparrow", image: "https://www.freeontools.com/images/random_animal_images/sparrow.jpg" },
-        { name: "Hummingbird", image: "https://www.freeontools.com/images/random_animal_images/hummingbird.jpg" },
-        { name: "Ostrich", image: "https://www.freeontools.com/images/random_animal_images/ostrich.jpg" },
-        { name: "Emu", image: "https://www.freeontools.com/images/random_animal_images/emu.jpg" },
-        { name: "Cassowary", image: "https://www.freeontools.com/images/random_animal_images/cassowary.jpg" },
-        { name: "Vulture", image: "https://www.freeontools.com/images/random_animal_images/vulture.jpg" },
-        { name: "Condor", image: "https://www.freeontools.com/images/random_animal_images/condor.jpg" },
-        { name: "Jaguar", image: "https://www.freeontools.com/images/random_animal_images/jaguar.jpg" },
-        { name: "Puma", image: "https://www.freeontools.com/images/random_animal_images/puma.jpg" },
-        { name: "Lynx", image: "https://www.freeontools.com/images/random_animal_images/lynx.jpg" },
-        { name: "Bobcat", image: "https://www.freeontools.com/images/random_animal_images/bobcat.jpg" },
-        { name: "Hyena", image: "https://www.freeontools.com/images/random_animal_images/hyena.jpg" },
-        { name: "Jackal", image: "https://www.freeontools.com/images/random_animal_images/jackal.jpg" },
-        { name: "Wildebeest", image: "https://www.freeontools.com/images/random_animal_images/wildebeest.jpg" },
-        { name: "Gazelle", image: "https://www.freeontools.com/images/random_animal_images/gazelle.jpg" },
-        { name: "Impala", image: "https://www.freeontools.com/images/random_animal_images/impala.jpg" },
-        { name: "Buffalo", image: "https://www.freeontools.com/images/random_animal_images/buffalo.jpg" },
-        { name: "Bison", image: "https://www.freeontools.com/images/random_animal_images/bison.jpg" },
-        { name: "Yak", image: "https://www.freeontools.com/images/random_animal_images/yak.jpg" },
-        { name: "Llama", image: "https://www.freeontools.com/images/random_animal_images/llama.jpg" },
-        { name: "Alpaca", image: "https://www.freeontools.com/images/random_animal_images/alpaca.jpg" },
-        { name: "Camel", image: "https://www.freeontools.com/images/random_animal_images/camel.jpg" },
-        { name: "Dromedary", image: "https://www.freeontools.com/images/random_animal_images/dromedary.jpg" },
-        { name: "Sloth", image: "https://www.freeontools.com/images/random_animal_images/sloth.jpg" },
-        { name: "Anteater", image: "/images/random_animal_images/anteater.jpg" },
-        { name: "Armadillo", image: "https://www.freeontools.com/images/random_animal_images/armadillo.jpg" },
-        { name: "Porcupine", image: "https://www.freeontools.com/images/random_animal_images/porcupine.jpg" },
-        { name: "Hedgehog", image: "https://www.freeontools.com/images/random_animal_images/hedgehog.jpg" },
-        { name: "Rabbit", image: "https://www.freeontools.com/images/random_animal_images/rabbit.jpg" },
-        { name: "Hare", image: "https://www.freeontools.com/images/random_animal_images/hare.jpg" },
-        { name: "Squirrel", image: "https://www.freeontools.com/images/random_animal_images/squirrel.jpg" },
-        { name: "Beaver", image: "https://www.freeontools.com/images/random_animal_images/beaver.jpg" },
-        { name: "Otter", image: "https://www.freeontools.com/images/random_animal_images/otter.jpg" },
-        { name: "Seal", image: "https://www.freeontools.com/images/random_animal_images/seal.jpg" },
-        { name: "Walrus", image: "https://www.freeontools.com/images/random_animal_images/walrus.jpg" },
-        { name: "Manatee", image: "https://www.freeontools.com/images/random_animal_images/manatee.jpg" },
-        { name: "Orangutan", image: "https://www.freeontools.com/images/random_animal_images/orangutan.jpg" },
-        { name: "Baboon", image: "https://www.freeontools.com/images/random_animal_images/baboon.jpg" },
-        { name: "Mandrill", image: "https://www.freeontools.com/images/random_animal_images/mandrill.jpg" },
-        { name: "Lemur", image: "https://www.freeontools.com/images/random_animal_images/lemur.jpg" },
-        { name: "Meerkat", image: "https://www.freeontools.com/images/random_animal_images/meerkat.jpg" },
-        { name: "Mongoose", image: "https://www.freeontools.com/images/random_animal_images/mongoose.jpg" },
-        { name: "Badger", image: "https://www.freeontools.com/images/random_animal_images/badger.jpg" },
-        { name: "Wolverine", image: "https://www.freeontools.com/images/random_animal_images/wolverine.jpg" },
-        { name: "Skunk", image: "https://www.freeontools.com/images/random_animal_images/skunk.jpg" },
-        { name: "Raccoon", image: "https://www.freeontools.com/images/random_animal_images/raccoon.jpg" },
-        { name: "Coyote", image: "https://www.freeontools.com/images/random_animal_images/coyote.jpg" },
-        { name: "Dingo", image: "https://www.freeontools.com/images/random_animal_images/dingo.jpg" },
-        { name: "Platypus", image: "https://www.freeontools.com/images/random_animal_images/platypus.jpg" },
-        { name: "Echidna", image: "https://www.freeontools.com/images/random_animal_images/echidna.jpg" },
-        { name: "Wallaby", image: "https://www.freeontools.com/images/random_animal_images/wallaby.jpg" },
-        { name: "Snow Leopard", image: "https://www.freeontools.com/images/random_animal_images/snow-leopard.jpg" },
-        { name: "Caracal", image: "https://www.freeontools.com/images/random_animal_images/caracal.jpg" },
-        { name: "Serval", image: "https://www.freeontools.com/images/random_animal_images/serval.jpg" },
-        { name: "Ocelot", image: "https://www.freeontools.com/images/random_animal_images/ocelot.jpg" },
-        { name: "Tapir", image: "https://www.freeontools.com/images/random_animal_images/tapir.jpg" },
-        { name: "Okapi", image: "https://www.freeontools.com/images/random_animal_images/okapi.jpg" },
-        { name: "Bongo", image: "https://www.freeontools.com/images/random_animal_images/bongo.jpg" },
-        { name: "Kudu", image: "https://www.freeontools.com/images/random_animal_images/kudu.jpg" },
-        { name: "Oryx", image: "https://www.freeontools.com/images/random_animal_images/oryx.jpg" },
-        { name: "Eland", image: "https://www.freeontools.com/images/random_animal_images/eland.jpg" },
-        { name: "Hartebeest", image: "https://www.freeontools.com/images/random_animal_images/hartebeest.jpg" },
-        { name: "Pronghorn", image: "https://www.freeontools.com/images/random_animal_images/pronghorn.jpg" },
-        { name: "Takin", image: "https://www.freeontools.com/images/random_animal_images/takin.jpg" },
-        { name: "Gaur", image: "https://www.freeontools.com/images/random_animal_images/gaur.jpg" },
-        { name: "Ibex", image: "https://www.freeontools.com/images/random_animal_images/ibex.jpg" },
-        { name: "Chamois", image: "https://www.freeontools.com/images/random_animal_images/chamois.jpg" },
-        { name: "Tahr", image: "https://www.freeontools.com/images/random_animal_images/tahr.jpg" },
-        { name: "Markhor", image: "https://www.freeontools.com/images/random_animal_images/markhor.jpg" },
-        { name: "Argali", image: "https://www.freeontools.com/images/random_animal_images/argali.jpg" },
-        { name: "Mouflon", image: "https://www.freeontools.com/images/random_animal_images/mouflon.jpg" },
-        { name: "Bharal", image: "https://www.freeontools.com/images/random_animal_images/bharal.jpg" },
-        { name: "Addax", image: "https://www.freeontools.com/images/random_animal_images/addax.jpg" },
-        { name: "Sable", image: "https://www.freeontools.com/images/random_animal_images/sable.jpg" },
-        { name: "Roan", image: "https://www.freeontools.com/images/random_animal_images/roan.jpg" },
-        { name: "Nyala", image: "https://www.freeontools.com/images/random_animal_images/nyala.jpg" },
-        { name: "Bushbuck", image: "https://www.freeontools.com/images/random_animal_images/bushbuck.jpg" },
-        { name: "Sitatunga", image: "https://www.freeontools.com/images/random_animal_images/sitatunga.jpg" },
-        { name: "Duiker", image: "https://www.freeontools.com/images/random_animal_images/duiker.jpg" },
-        { name: "Klipspringer", image: "https://www.freeontools.com/images/random_animal_images/klipspringer.jpg" },
-        { name: "Steenbok", image: "https://www.freeontools.com/images/random_animal_images/steenbok.jpg" },
-        { name: "Dikdik", image: "https://www.freeontools.com/images/random_animal_images/dikdik.jpg" },
-        { name: "Muntjac", image: "https://www.freeontools.com/images/random_animal_images/muntjac.jpg" },
-        { name: "Pudu", image: "https://www.freeontools.com/images/random_animal_images/pudu.jpg" },
-        { name: "Chital", image: "https://www.freeontools.com/images/random_animal_images/chital.jpg" },
-        { name: "Sambar", image: "https://www.freeontools.com/images/random_animal_images/sambar.jpg" },
-        { name: "Barasingha", image: "https://www.freeontools.com/images/random_animal_images/barasingha.jpg" },
-        { name: "Eld", image: "https://www.freeontools.com/images/random_animal_images/eld.jpg" },
-        { name: "Rusa", image: "https://www.freeontools.com/images/random_animal_images/rusa.jpg" },
-        { name: "Hog Deer", image: "/images/random_animal_images/hog-deer.jpg" },
-        { name: "Tufted Deer", image: "https://www.freeontools.com/images/random_animal_images/tufted-deer.jpg" },
-        { name: "Fallow Deer", image: "https://www.freeontools.com/images/random_animal_images/fallow-deer.jpg" },
-        { name: "Musk Deer", image: "/images/random_animal_images/musk-deer.jpg" },
-        { name: "Water Deer", image: "/images/random_animal_images/water-deer.jpg" },
-        { name: "Orca", image: "https://www.freeontools.com/images/random_animal_images/orca.jpg" },
-        { name: "Porpoise", image: "https://www.freeontools.com/images/random_animal_images/porpoise.jpg" },
-        { name: "Vaquita", image: "/images/random_animal_images/vaquita.jpg" },
-        { name: "Dugong", image: "https://www.freeontools.com/images/random_animal_images/dugong.jpg" },
-        { name: "Sea Lion", image: "/images/random_animal_images/sea-lion.jpg" },
-        { name: "Fur Seal", image: "https://www.freeontools.com/images/random_animal_images/fur-seal.jpg" },
-        { name: "Aardvark", image: "https://www.freeontools.com/images/random_animal_images/aardvark.jpg" },
-        { name: "Pangolin", image: "https://www.freeontools.com/images/random_animal_images/pangolin.jpg" },
-        { name: "Aardwolf", image: "https://www.freeontools.com/images/random_animal_images/aardwolf.jpg" },
-        { name: "Bat", image: "https://www.freeontools.com/images/random_animal_images/bat.jpg" },
-        { name: "Mole", image: "https://www.freeontools.com/images/random_animal_images/mole.jpg" },
-        { name: "Bandicoot", image: "https://www.freeontools.com/images/random_animal_images/bandicoot.jpg" },
-        { name: "Quokka", image: "https://www.freeontools.com/images/random_animal_images/quokka.jpg" },
-        { name: "Pademelon", image: "https://www.freeontools.com/images/random_animal_images/pademelon.jpg" },
-        { name: "Bettong", image: "https://www.freeontools.com/images/random_animal_images/bettong.jpg" },
-        { name: "Numbat", image: "https://www.freeontools.com/images/random_animal_images/numbat.jpg" },
-        { name: "Potoroo", image: "https://www.freeontools.com/images/random_animal_images/potoroo.jpg" },
-        { name: "Quoll", image: "https://www.freeontools.com/images/random_animal_images/quoll.jpg" },
-        { name: "Binturong", image: "https://www.freeontools.com/images/random_animal_images/binturong.jpg" },
-        { name: "Fossa", image: "https://www.freeontools.com/images/random_animal_images/fossa.jpg" },
-        { name: "Civet", image: "https://www.freeontools.com/images/random_animal_images/civet.jpg" },
-        { name: "Genet", image: "https://www.freeontools.com/images/random_animal_images/genet.jpg" },
-        { name: "Suricate", image: "https://www.freeontools.com/images/random_animal_images/suricate.jpg" },
-        { name: "Tamarin", image: "https://www.freeontools.com/images/random_animal_images/tamarin.jpg" },
-        { name: "Capuchin", image: "https://www.freeontools.com/images/random_animal_images/capuchin.jpg" },
-        { name: "Howler", image: "https://www.freeontools.com/images/random_animal_images/howler.jpg" },
-        { name: "Spider Monkey", image: "https://www.freeontools.com/images/random_animal_images/spider-monkey.jpg" },
-        { name: "Marmoset", image: "https://www.freeontools.com/images/random_animal_images/marmoset.jpg" },
-        { name: "Gibbon", image: "https://www.freeontools.com/images/random_animal_images/gibbon.jpg" },
-        { name: "Siamang", image: "https://www.freeontools.com/images/random_animal_images/siamang.jpg" },
-        { name: "Langur", image: "https://www.freeontools.com/images/random_animal_images/langur.jpg" },
-        { name: "Macaque", image: "https://www.freeontools.com/images/random_animal_images/macaque.jpg" },
-        { name: "Proboscis", image: "https://www.freeontools.com/images/random_animal_images/proboscis.jpg" },
-        { name: "Colobus", image: "https://www.freeontools.com/images/random_animal_images/colobus.jpg" },
-        { name: "Guenon", image: "https://www.freeontools.com/images/random_animal_images/guenon.jpg" },
-        { name: "Vervet", image: "https://www.freeontools.com/images/random_animal_images/vervet.jpg" },
-        { name: "Gelada", image: "https://www.freeontools.com/images/random_animal_images/gelada.jpg" },
-        { name: "Hamadryas", image: "https://www.freeontools.com/images/random_animal_images/hamadryas.jpg" },
-        { name: "Tarsier", image: "https://www.freeontools.com/images/random_animal_images/tarsier.jpg" },
-        { name: "Loris", image: "https://www.freeontools.com/images/random_animal_images/loris.jpg" },
-        { name: "Galago", image: "https://www.freeontools.com/images/random_animal_images/galago.jpg" },
-        { name: "Aye Aye", image: "https://www.freeontools.com/images/random_animal_images/aye-aye.jpg" }
+        { name: "Lion", image: "https://www.freeontools.com/images/random_animal_images/lion.jpg", group: "Mammals" },
+        { name: "Tiger", image: "https://www.freeontools.com/images/random_animal_images/tiger.jpg", group: "Mammals" },
+        { name: "Elephant", image: "https://www.freeontools.com/images/random_animal_images/elephant.jpg", group: "Mammals" },
+        { name: "Zebra", image: "https://www.freeontools.com/images/random_animal_images/zebra.jpg", group: "Mammals" },
+        { name: "Giraffe", image: "https://www.freeontools.com/images/random_animal_images/giraffe.jpg", group: "Mammals" },
+        { name: "Rhinoceros", image: "https://www.freeontools.com/images/random_animal_images/rhinoceros.jpg", group: "Mammals" },
+        { name: "Hippopotamus", image: "https://www.freeontools.com/images/random_animal_images/hippopotamus.jpg", group: "Mammals" },
+        { name: "Leopard", image: "/images/random_animal_images/leopard.jpg", group: "Mammals" },
+        { name: "Cheetah", image: "https://www.freeontools.com/images/random_animal_images/cheetah.jpg", group: "Mammals" },
+        { name: "Gorilla", image: "https://www.freeontools.com/images/random_animal_images/gorilla.jpg", group: "Mammals" },
+        { name: "Chimpanzee", image: "https://www.freeontools.com/images/random_animal_images/chimpanzee.jpg", group: "Mammals" },
+        { name: "Panda", image: "https://www.freeontools.com/images/random_animal_images/panda.jpg", group: "Mammals" },
+        { name: "Koala", image: "https://www.freeontools.com/images/random_animal_images/koala.jpg", group: "Mammals" },
+        { name: "Kangaroo", image: "https://www.freeontools.com/images/random_animal_images/kangaroo.jpg", group: "Mammals" },
+        { name: "Wolf", image: "https://www.freeontools.com/images/random_animal_images/wolf.jpg", group: "Mammals" },
+        { name: "Fox", image: "https://www.freeontools.com/images/random_animal_images/fox.jpg", group: "Mammals" },
+        { name: "Bear", image: "https://www.freeontools.com/images/random_animal_images/bear.jpg", group: "Mammals" },
+        { name: "Deer", image: "https://www.freeontools.com/images/random_animal_images/deer.jpg", group: "Mammals" },
+        { name: "Moose", image: "https://www.freeontools.com/images/random_animal_images/moose.jpg", group: "Mammals" },
+        { name: "Eagle", image: "https://www.freeontools.com/images/random_animal_images/eagle.jpg", group: "Birds" },
+        { name: "Hawk", image: "https://www.freeontools.com/images/random_animal_images/hawk.jpg", group: "Birds" },
+        { name: "Owl", image: "https://www.freeontools.com/images/random_animal_images/owl.jpg", group: "Birds" },
+        { name: "Parrot", image: "https://www.freeontools.com/images/random_animal_images/parrot.jpg", group: "Birds" },
+        { name: "Penguin", image: "https://www.freeontools.com/images/random_animal_images/penguin.jpg", group: "Birds" },
+        { name: "Dolphin", image: "https://www.freeontools.com/images/random_animal_images/dolphin.jpg", group: "Sea life" },
+        { name: "Whale", image: "https://www.freeontools.com/images/random_animal_images/whale.jpg", group: "Sea life" },
+        { name: "Shark", image: "https://www.freeontools.com/images/random_animal_images/shark.jpg", group: "Sea life" },
+        { name: "Crocodile", image: "https://www.freeontools.com/images/random_animal_images/crocodile.jpg", group: "Reptiles" },
+        { name: "Alligator", image: "https://www.freeontools.com/images/random_animal_images/alligator.jpg", group: "Reptiles" },
+        { name: "Python", image: "https://www.freeontools.com/images/random_animal_images/python.jpg", group: "Reptiles" },
+        { name: "Cobra", image: "https://www.freeontools.com/images/random_animal_images/cobra.jpg", group: "Reptiles" },
+        { name: "Rattlesnake", image: "https://www.freeontools.com/images/random_animal_images/rattlesnake.jpg", group: "Reptiles" },
+        { name: "Tortoise", image: "https://www.freeontools.com/images/random_animal_images/tortoise.jpg", group: "Reptiles" },
+        { name: "Turtle", image: "https://www.freeontools.com/images/random_animal_images/turtle.jpg", group: "Reptiles" },
+        { name: "Iguana", image: "https://www.freeontools.com/images/random_animal_images/iguana.jpg", group: "Reptiles" },
+        { name: "Chameleon", image: "https://www.freeontools.com/images/random_animal_images/chameleon.jpg", group: "Reptiles" },
+        { name: "Gecko", image: "https://www.freeontools.com/images/random_animal_images/gecko.jpg", group: "Reptiles" },
+        { name: "Flamingo", image: "https://www.freeontools.com/images/random_animal_images/flamingo.jpg", group: "Birds" },
+        { name: "Peacock", image: "https://www.freeontools.com/images/random_animal_images/peacock.jpg", group: "Birds" },
+        { name: "Swan", image: "https://www.freeontools.com/images/random_animal_images/swan.jpg", group: "Birds" },
+        { name: "Crane", image: "https://www.freeontools.com/images/random_animal_images/crane.jpg", group: "Birds" },
+        { name: "Stork", image: "https://www.freeontools.com/images/random_animal_images/stork.jpg", group: "Birds" },
+        { name: "Pelican", image: "https://www.freeontools.com/images/random_animal_images/pelican.jpg", group: "Birds" },
+        { name: "Albatross", image: "https://www.freeontools.com/images/random_animal_images/albatross.jpg", group: "Birds" },
+        { name: "Seagull", image: "https://www.freeontools.com/images/random_animal_images/seagull.jpg", group: "Birds" },
+        { name: "Raven", image: "https://www.freeontools.com/images/random_animal_images/raven.jpg", group: "Birds" },
+        { name: "Sparrow", image: "https://www.freeontools.com/images/random_animal_images/sparrow.jpg", group: "Birds" },
+        { name: "Hummingbird", image: "https://www.freeontools.com/images/random_animal_images/hummingbird.jpg", group: "Birds" },
+        { name: "Ostrich", image: "https://www.freeontools.com/images/random_animal_images/ostrich.jpg", group: "Birds" },
+        { name: "Emu", image: "https://www.freeontools.com/images/random_animal_images/emu.jpg", group: "Birds" },
+        { name: "Cassowary", image: "https://www.freeontools.com/images/random_animal_images/cassowary.jpg", group: "Birds" },
+        { name: "Vulture", image: "https://www.freeontools.com/images/random_animal_images/vulture.jpg", group: "Birds" },
+        { name: "Condor", image: "https://www.freeontools.com/images/random_animal_images/condor.jpg", group: "Birds" },
+        { name: "Jaguar", image: "https://www.freeontools.com/images/random_animal_images/jaguar.jpg", group: "Mammals" },
+        { name: "Puma", image: "https://www.freeontools.com/images/random_animal_images/puma.jpg", group: "Mammals" },
+        { name: "Lynx", image: "https://www.freeontools.com/images/random_animal_images/lynx.jpg", group: "Mammals" },
+        { name: "Bobcat", image: "https://www.freeontools.com/images/random_animal_images/bobcat.jpg", group: "Mammals" },
+        { name: "Hyena", image: "https://www.freeontools.com/images/random_animal_images/hyena.jpg", group: "Mammals" },
+        { name: "Jackal", image: "https://www.freeontools.com/images/random_animal_images/jackal.jpg", group: "Mammals" },
+        { name: "Wildebeest", image: "https://www.freeontools.com/images/random_animal_images/wildebeest.jpg", group: "Mammals" },
+        { name: "Gazelle", image: "https://www.freeontools.com/images/random_animal_images/gazelle.jpg", group: "Mammals" },
+        { name: "Impala", image: "https://www.freeontools.com/images/random_animal_images/impala.jpg", group: "Mammals" },
+        { name: "Buffalo", image: "https://www.freeontools.com/images/random_animal_images/buffalo.jpg", group: "Mammals" },
+        { name: "Bison", image: "https://www.freeontools.com/images/random_animal_images/bison.jpg", group: "Mammals" },
+        { name: "Yak", image: "https://www.freeontools.com/images/random_animal_images/yak.jpg", group: "Mammals" },
+        { name: "Llama", image: "https://www.freeontools.com/images/random_animal_images/llama.jpg", group: "Mammals" },
+        { name: "Alpaca", image: "https://www.freeontools.com/images/random_animal_images/alpaca.jpg", group: "Mammals" },
+        { name: "Camel", image: "https://www.freeontools.com/images/random_animal_images/camel.jpg", group: "Mammals" },
+        { name: "Dromedary", image: "https://www.freeontools.com/images/random_animal_images/dromedary.jpg", group: "Mammals" },
+        { name: "Sloth", image: "https://www.freeontools.com/images/random_animal_images/sloth.jpg", group: "Mammals" },
+        { name: "Anteater", image: "/images/random_animal_images/anteater.jpg", group: "Mammals" },
+        { name: "Armadillo", image: "https://www.freeontools.com/images/random_animal_images/armadillo.jpg", group: "Mammals" },
+        { name: "Porcupine", image: "https://www.freeontools.com/images/random_animal_images/porcupine.jpg", group: "Mammals" },
+        { name: "Hedgehog", image: "https://www.freeontools.com/images/random_animal_images/hedgehog.jpg", group: "Mammals" },
+        { name: "Rabbit", image: "https://www.freeontools.com/images/random_animal_images/rabbit.jpg", group: "Mammals" },
+        { name: "Hare", image: "https://www.freeontools.com/images/random_animal_images/hare.jpg", group: "Mammals" },
+        { name: "Squirrel", image: "https://www.freeontools.com/images/random_animal_images/squirrel.jpg", group: "Mammals" },
+        { name: "Beaver", image: "https://www.freeontools.com/images/random_animal_images/beaver.jpg", group: "Mammals" },
+        { name: "Otter", image: "https://www.freeontools.com/images/random_animal_images/otter.jpg", group: "Mammals" },
+        { name: "Seal", image: "https://www.freeontools.com/images/random_animal_images/seal.jpg", group: "Sea life" },
+        { name: "Walrus", image: "https://www.freeontools.com/images/random_animal_images/walrus.jpg", group: "Sea life" },
+        { name: "Manatee", image: "https://www.freeontools.com/images/random_animal_images/manatee.jpg", group: "Sea life" },
+        { name: "Orangutan", image: "https://www.freeontools.com/images/random_animal_images/orangutan.jpg", group: "Mammals" },
+        { name: "Baboon", image: "https://www.freeontools.com/images/random_animal_images/baboon.jpg", group: "Mammals" },
+        { name: "Mandrill", image: "https://www.freeontools.com/images/random_animal_images/mandrill.jpg", group: "Mammals" },
+        { name: "Lemur", image: "https://www.freeontools.com/images/random_animal_images/lemur.jpg", group: "Mammals" },
+        { name: "Meerkat", image: "https://www.freeontools.com/images/random_animal_images/meerkat.jpg", group: "Mammals" },
+        { name: "Mongoose", image: "https://www.freeontools.com/images/random_animal_images/mongoose.jpg", group: "Mammals" },
+        { name: "Badger", image: "https://www.freeontools.com/images/random_animal_images/badger.jpg", group: "Mammals" },
+        { name: "Wolverine", image: "https://www.freeontools.com/images/random_animal_images/wolverine.jpg", group: "Mammals" },
+        { name: "Skunk", image: "https://www.freeontools.com/images/random_animal_images/skunk.jpg", group: "Mammals" },
+        { name: "Raccoon", image: "https://www.freeontools.com/images/random_animal_images/raccoon.jpg", group: "Mammals" },
+        { name: "Coyote", image: "https://www.freeontools.com/images/random_animal_images/coyote.jpg", group: "Mammals" },
+        { name: "Dingo", image: "https://www.freeontools.com/images/random_animal_images/dingo.jpg", group: "Mammals" },
+        { name: "Platypus", image: "https://www.freeontools.com/images/random_animal_images/platypus.jpg", group: "Mammals" },
+        { name: "Echidna", image: "https://www.freeontools.com/images/random_animal_images/echidna.jpg", group: "Mammals" },
+        { name: "Wallaby", image: "https://www.freeontools.com/images/random_animal_images/wallaby.jpg", group: "Mammals" },
+        { name: "Snow Leopard", image: "https://www.freeontools.com/images/random_animal_images/snow-leopard.jpg", group: "Mammals" },
+        { name: "Caracal", image: "https://www.freeontools.com/images/random_animal_images/caracal.jpg", group: "Mammals" },
+        { name: "Serval", image: "https://www.freeontools.com/images/random_animal_images/serval.jpg", group: "Mammals" },
+        { name: "Ocelot", image: "https://www.freeontools.com/images/random_animal_images/ocelot.jpg", group: "Mammals" },
+        { name: "Tapir", image: "https://www.freeontools.com/images/random_animal_images/tapir.jpg", group: "Mammals" },
+        { name: "Okapi", image: "https://www.freeontools.com/images/random_animal_images/okapi.jpg", group: "Mammals" },
+        { name: "Bongo", image: "https://www.freeontools.com/images/random_animal_images/bongo.jpg", group: "Mammals" },
+        { name: "Kudu", image: "https://www.freeontools.com/images/random_animal_images/kudu.jpg", group: "Mammals" },
+        { name: "Oryx", image: "https://www.freeontools.com/images/random_animal_images/oryx.jpg", group: "Mammals" },
+        { name: "Eland", image: "https://www.freeontools.com/images/random_animal_images/eland.jpg", group: "Mammals" },
+        { name: "Hartebeest", image: "https://www.freeontools.com/images/random_animal_images/hartebeest.jpg", group: "Mammals" },
+        { name: "Pronghorn", image: "https://www.freeontools.com/images/random_animal_images/pronghorn.jpg", group: "Mammals" },
+        { name: "Takin", image: "https://www.freeontools.com/images/random_animal_images/takin.jpg", group: "Mammals" },
+        { name: "Gaur", image: "https://www.freeontools.com/images/random_animal_images/gaur.jpg", group: "Mammals" },
+        { name: "Ibex", image: "https://www.freeontools.com/images/random_animal_images/ibex.jpg", group: "Mammals" },
+        { name: "Chamois", image: "https://www.freeontools.com/images/random_animal_images/chamois.jpg", group: "Mammals" },
+        { name: "Tahr", image: "https://www.freeontools.com/images/random_animal_images/tahr.jpg", group: "Mammals" },
+        { name: "Markhor", image: "https://www.freeontools.com/images/random_animal_images/markhor.jpg", group: "Mammals" },
+        { name: "Argali", image: "https://www.freeontools.com/images/random_animal_images/argali.jpg", group: "Mammals" },
+        { name: "Mouflon", image: "https://www.freeontools.com/images/random_animal_images/mouflon.jpg", group: "Mammals" },
+        { name: "Bharal", image: "https://www.freeontools.com/images/random_animal_images/bharal.jpg", group: "Mammals" },
+        { name: "Addax", image: "https://www.freeontools.com/images/random_animal_images/addax.jpg", group: "Mammals" },
+        { name: "Sable", image: "https://www.freeontools.com/images/random_animal_images/sable.jpg", group: "Mammals" },
+        { name: "Roan", image: "https://www.freeontools.com/images/random_animal_images/roan.jpg", group: "Mammals" },
+        { name: "Nyala", image: "https://www.freeontools.com/images/random_animal_images/nyala.jpg", group: "Mammals" },
+        { name: "Bushbuck", image: "https://www.freeontools.com/images/random_animal_images/bushbuck.jpg", group: "Mammals" },
+        { name: "Sitatunga", image: "https://www.freeontools.com/images/random_animal_images/sitatunga.jpg", group: "Mammals" },
+        { name: "Duiker", image: "https://www.freeontools.com/images/random_animal_images/duiker.jpg", group: "Mammals" },
+        { name: "Klipspringer", image: "https://www.freeontools.com/images/random_animal_images/klipspringer.jpg", group: "Mammals" },
+        { name: "Steenbok", image: "https://www.freeontools.com/images/random_animal_images/steenbok.jpg", group: "Mammals" },
+        { name: "Dikdik", image: "https://www.freeontools.com/images/random_animal_images/dikdik.jpg", group: "Mammals" },
+        { name: "Muntjac", image: "https://www.freeontools.com/images/random_animal_images/muntjac.jpg", group: "Mammals" },
+        { name: "Pudu", image: "https://www.freeontools.com/images/random_animal_images/pudu.jpg", group: "Mammals" },
+        { name: "Chital", image: "https://www.freeontools.com/images/random_animal_images/chital.jpg", group: "Mammals" },
+        { name: "Sambar", image: "https://www.freeontools.com/images/random_animal_images/sambar.jpg", group: "Mammals" },
+        { name: "Barasingha", image: "https://www.freeontools.com/images/random_animal_images/barasingha.jpg", group: "Mammals" },
+        { name: "Eld", image: "https://www.freeontools.com/images/random_animal_images/eld.jpg", group: "Mammals" },
+        { name: "Rusa", image: "https://www.freeontools.com/images/random_animal_images/rusa.jpg", group: "Mammals" },
+        { name: "Hog Deer", image: "/images/random_animal_images/hog-deer.jpg", group: "Mammals" },
+        { name: "Tufted Deer", image: "https://www.freeontools.com/images/random_animal_images/tufted-deer.jpg", group: "Mammals" },
+        { name: "Fallow Deer", image: "https://www.freeontools.com/images/random_animal_images/fallow-deer.jpg", group: "Mammals" },
+        { name: "Musk Deer", image: "/images/random_animal_images/musk-deer.jpg", group: "Mammals" },
+        { name: "Water Deer", image: "/images/random_animal_images/water-deer.jpg", group: "Mammals" },
+        { name: "Orca", image: "https://www.freeontools.com/images/random_animal_images/orca.jpg", group: "Sea life" },
+        { name: "Porpoise", image: "https://www.freeontools.com/images/random_animal_images/porpoise.jpg", group: "Sea life" },
+        { name: "Vaquita", image: "/images/random_animal_images/vaquita.jpg", group: "Sea life" },
+        { name: "Dugong", image: "https://www.freeontools.com/images/random_animal_images/dugong.jpg", group: "Sea life" },
+        { name: "Sea Lion", image: "/images/random_animal_images/sea-lion.jpg", group: "Sea life" },
+        { name: "Fur Seal", image: "https://www.freeontools.com/images/random_animal_images/fur-seal.jpg", group: "Sea life" },
+        { name: "Aardvark", image: "https://www.freeontools.com/images/random_animal_images/aardvark.jpg", group: "Mammals" },
+        { name: "Pangolin", image: "https://www.freeontools.com/images/random_animal_images/pangolin.jpg", group: "Mammals" },
+        { name: "Aardwolf", image: "https://www.freeontools.com/images/random_animal_images/aardwolf.jpg", group: "Mammals" },
+        { name: "Bat", image: "https://www.freeontools.com/images/random_animal_images/bat.jpg", group: "Mammals" },
+        { name: "Mole", image: "https://www.freeontools.com/images/random_animal_images/mole.jpg", group: "Mammals" },
+        { name: "Bandicoot", image: "https://www.freeontools.com/images/random_animal_images/bandicoot.jpg", group: "Mammals" },
+        { name: "Quokka", image: "https://www.freeontools.com/images/random_animal_images/quokka.jpg", group: "Mammals" },
+        { name: "Pademelon", image: "https://www.freeontools.com/images/random_animal_images/pademelon.jpg", group: "Mammals" },
+        { name: "Bettong", image: "https://www.freeontools.com/images/random_animal_images/bettong.jpg", group: "Mammals" },
+        { name: "Numbat", image: "https://www.freeontools.com/images/random_animal_images/numbat.jpg", group: "Mammals" },
+        { name: "Potoroo", image: "https://www.freeontools.com/images/random_animal_images/potoroo.jpg", group: "Mammals" },
+        { name: "Quoll", image: "https://www.freeontools.com/images/random_animal_images/quoll.jpg", group: "Mammals" },
+        { name: "Binturong", image: "https://www.freeontools.com/images/random_animal_images/binturong.jpg", group: "Mammals" },
+        { name: "Fossa", image: "https://www.freeontools.com/images/random_animal_images/fossa.jpg", group: "Mammals" },
+        { name: "Civet", image: "https://www.freeontools.com/images/random_animal_images/civet.jpg", group: "Mammals" },
+        { name: "Genet", image: "https://www.freeontools.com/images/random_animal_images/genet.jpg", group: "Mammals" },
+        { name: "Suricate", image: "https://www.freeontools.com/images/random_animal_images/suricate.jpg", group: "Mammals" },
+        { name: "Tamarin", image: "https://www.freeontools.com/images/random_animal_images/tamarin.jpg", group: "Mammals" },
+        { name: "Capuchin", image: "https://www.freeontools.com/images/random_animal_images/capuchin.jpg", group: "Mammals" },
+        { name: "Howler", image: "https://www.freeontools.com/images/random_animal_images/howler.jpg", group: "Mammals" },
+        { name: "Spider Monkey", image: "https://www.freeontools.com/images/random_animal_images/spider-monkey.jpg", group: "Mammals" },
+        { name: "Marmoset", image: "https://www.freeontools.com/images/random_animal_images/marmoset.jpg", group: "Mammals" },
+        { name: "Gibbon", image: "https://www.freeontools.com/images/random_animal_images/gibbon.jpg", group: "Mammals" },
+        { name: "Siamang", image: "https://www.freeontools.com/images/random_animal_images/siamang.jpg", group: "Mammals" },
+        { name: "Langur", image: "https://www.freeontools.com/images/random_animal_images/langur.jpg", group: "Mammals" },
+        { name: "Macaque", image: "https://www.freeontools.com/images/random_animal_images/macaque.jpg", group: "Mammals" },
+        { name: "Proboscis", image: "https://www.freeontools.com/images/random_animal_images/proboscis.jpg", group: "Mammals" },
+        { name: "Colobus", image: "https://www.freeontools.com/images/random_animal_images/colobus.jpg", group: "Mammals" },
+        { name: "Guenon", image: "https://www.freeontools.com/images/random_animal_images/guenon.jpg", group: "Mammals" },
+        { name: "Vervet", image: "https://www.freeontools.com/images/random_animal_images/vervet.jpg", group: "Mammals" },
+        { name: "Gelada", image: "https://www.freeontools.com/images/random_animal_images/gelada.jpg", group: "Mammals" },
+        { name: "Hamadryas", image: "https://www.freeontools.com/images/random_animal_images/hamadryas.jpg", group: "Mammals" },
+        { name: "Tarsier", image: "https://www.freeontools.com/images/random_animal_images/tarsier.jpg", group: "Mammals" },
+        { name: "Loris", image: "https://www.freeontools.com/images/random_animal_images/loris.jpg", group: "Mammals" },
+        { name: "Galago", image: "https://www.freeontools.com/images/random_animal_images/galago.jpg", group: "Mammals" },
+        { name: "Aye Aye", image: "https://www.freeontools.com/images/random_animal_images/aye-aye.jpg", group: "Mammals" }
     ];
 
     const animalDisplay = document.getElementById('animal-display');
@@ -794,6 +924,42 @@ gtag('config', 'G-0JHCW4E0ET');
     let remainingAnimals = [...animals];
     let usedAnimals = [];
 
+    let activeGroup = 'All';
+    const filterCount = document.getElementById('filter-count');
+
+    function poolFor(group) {
+        return group === 'All' ? animals : animals.filter(function (a) { return a.group === group; });
+    }
+
+    function updateFilterCount() {
+        const pool = poolFor(activeGroup);
+        const what = activeGroup === 'All' ? 'All animals \u00b7 ' + pool.length + ' in the draw'
+            : activeGroup + ' \u00b7 ' + pool.length + ' in the group';
+        filterCount.textContent = what + ' \u00b7 ' + remainingAnimals.length + ' still to meet';
+    }
+
+    function setGroup(group) {
+        activeGroup = group;
+        document.querySelectorAll('.animal-filter-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-group') === group);
+        });
+        remainingAnimals = [...poolFor(group)];
+        usedAnimals = [];
+        animalDisplay.textContent = 'Click the button to generate an animal!';
+        animalImage.style.display = 'none';
+        // Clear the stale onerror first: setting src='' fires an error event,
+        // and the old handler would overwrite the prompt with
+        // "<last animal> (Image not available)".
+        animalImage.onerror = null;
+        animalImage.src = '';
+        updateFilterCount();
+    }
+
+    document.querySelectorAll('.animal-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setGroup(btn.getAttribute('data-group')); });
+    });
+    updateFilterCount();
+
     function generateAnimal() {
         console.log('Generate Animal clicked');
         
@@ -801,7 +967,8 @@ gtag('config', 'G-0JHCW4E0ET');
         if (remainingAnimals.length === 0) {
             remainingAnimals = [...usedAnimals];
             usedAnimals = [];
-            animalDisplay.textContent = "All animals shown! Starting over...";
+            updateFilterCount();
+            animalDisplay.textContent = (activeGroup === 'All' ? 'All animals' : 'All ' + activeGroup.toLowerCase()) + ' shown! Starting over...';
             animalDisplay.classList.add('animate');
             setTimeout(() => animalDisplay.classList.remove('animate'), 300);
             return;
@@ -813,6 +980,7 @@ gtag('config', 'G-0JHCW4E0ET');
         // Move the selected animal from remaining to used
         remainingAnimals.splice(randomIndex, 1);
         usedAnimals.push(selectedAnimal);
+        updateFilterCount();
 
         animalDisplay.textContent = selectedAnimal.name;
         animalDisplay.classList.add('animate');
@@ -836,13 +1004,18 @@ gtag('config', 'G-0JHCW4E0ET');
         animalDisplay.textContent = 'Click the button to generate an animal!';
         animalDisplay.classList.remove('animate');
         animalImage.style.display = 'none';
+        // Clear the stale onerror first: setting src='' fires an error event,
+        // and the old handler would overwrite the prompt with
+        // "<last animal> (Image not available)".
+        animalImage.onerror = null;
         animalImage.src = '';
         animalImage.alt = '';
         animalImage.style.opacity = '0';
         
-        // Reset the animal tracking lists
-        remainingAnimals = [...animals];
+        // Reset the animal tracking lists for the active group
+        remainingAnimals = [...poolFor(activeGroup)];
         usedAnimals = [];
+        updateFilterCount();
     }
 </script>
  <!-- Footer -->
@@ -863,11 +1036,11 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Random Animal Generator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> 182 animals, each with a photo</h3>
-            <p>The list holds 182 real animals, from a Lion to a Quokka, and every one comes with a photo. One click might give you a Pangolin, the next an Okapi, the next a Takin.</p>
+            <p>The list holds 182 real animals, from a Lion to a Quokka, and every one comes with a photo. One click might give you a Pangolin, the next an Okapi, the next a Takin. Pick a group first — mammals, birds, reptiles or sea life — and the draw comes only from that group.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> No repeats until you’ve seen them all</h3>
-            <p>The tool never shows you the same animal twice until you have seen all 182. When the list runs out, it starts over from the beginning.</p>
+            <p>The tool never shows you the same animal twice until you have seen every animal in the group you picked. When the group runs out, it starts over from the beginning.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Good for drawing</h3>
@@ -892,9 +1065,9 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to get a random animal</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click Generate Animal.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a group above the button — All animals, Mammals, Birds, Reptiles or Sea life — then click Generate Animal.</span></li>
                 <li><span class="sp-step-num">2</span><span>Read the animal’s name and look at its photo.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click again for a new animal — no repeats until you have seen all 182.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click again for a new animal — no repeats until you have seen every animal in your group.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Reset to start the list over from the beginning.</span></li>
                 <li><span class="sp-step-num">5</span><span>Keep going — there are 182 animals to meet.</span></li>
             </ol>
@@ -1082,14 +1255,40 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Random Animal Generator FAQs">
+    <!-- Animals by group -->
+    <section class="sp-howto-card" aria-label="Animal group reference">
+        <div class="sp-howto-left">
+            <h2>Animals by group</h2>
+            <p style="text-align:left">The 182 animals in FreeonTools' random animal generator fall into four groups. Mammals are by far the biggest group at 139 — everything from the Lion and the Elephant to the Quokka and the Aye Aye. Birds number 21, reptiles 10, and sea life 12, from the Dolphin and the Whale to the Shark and the Manatee.</p>
+            <p style="text-align:left">The filter only narrows the draw: every animal inside the group you picked still has the same chance, and the no-repeats rule works per group. Switch groups and the count starts over for that group, so a classroom can meet all 21 birds in one round and all 12 sea animals in the next.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>What is in each group</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Animal groups">
+                <thead>
+                    <tr><th>Group</th><th>Animals</th><th>Examples</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Mammals</td><td>139</td><td>Lion, Koala, Quokka</td></tr>
+                    <tr><td>Birds</td><td>21</td><td>Penguin, Owl, Flamingo</td></tr>
+                    <tr><td>Reptiles</td><td>10</td><td>Python, Chameleon, Tortoise</td></tr>
+                    <tr><td>Sea life</td><td>12</td><td>Dolphin, Whale, Shark</td></tr>
+                    <tr><td>All animals</td><td>182</td><td>All four groups</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Random Animal Generator FAQs">
         <h2>Random Animal Generator FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>What kind of animals can I get?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Any of the 182 animals in the list — household pets, wild animals, sea creatures and rare ones like the Quokka and the Pangolin. Every one is real: no dragons, no unicorns, nothing made up.</div>
+            <div class="sp-faq-ans">Any of the 182 animals in the list — household pets, wild animals, sea creatures and rare ones like the Quokka and the Pangolin. Every one is real: no dragons, no unicorns, nothing made up. Pick a group above the button to draw only mammals, birds, reptiles or sea life.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1117,11 +1316,43 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Will I see the same animal twice?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not until you have seen all 182. FreeonTools' random animal generator keeps track of what it has shown you, and only repeats an animal after the whole list has been shown.</div>
+            <div class="sp-faq-ans">Not until you have seen every animal in the group you picked. FreeonTools' random animal generator keeps track of what it has shown you, and only repeats an animal after the whole group has been shown — switch groups and the count starts over.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get only birds or only sea animals?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick Birds, Reptiles, Sea life or Mammals above the Generate Animal button and FreeonTools’ random animal generator draws only from that group — with no repeats until you have seen every animal in the group.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many mammals are in the generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">139 of the 182 animals are mammals — from the Lion and the Koala to the Quokka and the Pangolin. The other groups are 21 birds, 10 reptiles and 12 sea animals.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens when I have seen all 182 animals?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ random animal generator starts over from the beginning and can show animals again. Click Reset any time to start the list over yourself — or pick a group to meet a fresh set.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does the random animal generator pick?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It draws from the list with your browser’s built-in random number generator. Every animal in the group you picked has the same chance, and each draw is independent of the last — an animal that has not come up yet is no more likely to come next.</div>
         </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the group filter and per-group counts follow the leading random animal generators compared for this page; the four groups and their counts (139 mammals, 21 birds, 10 reptiles, 12 sea animals) were counted from the 182-animal list built into this page. FreeonTools' Random Animal Generator shows living species only — no dinosaurs, no mythical creatures — and it does not give scientific names, habitats or conservation status for each animal.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

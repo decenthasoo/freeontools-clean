@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online riddle generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Get a random riddle with its answer hidden — filter 76 classic riddles by difficulty and type, take a hint, then reveal the answer. Free, no signup." name="description"/>
 <meta content="riddle generator, riddle generator online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Riddle Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online riddle generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Get a random riddle with its answer hidden — filter 76 classic riddles by difficulty and type, take a hint, then reveal the answer. Free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/riddle-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Riddle Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online riddle generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Get a random riddle with its answer hidden — filter 76 classic riddles by difficulty and type, take a hint, then reveal the answer. Free, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -211,6 +211,70 @@ margin-top: 20px !important;
             outline-offset: 2px;
         }
 
+
+        /* Filter controls (added 2 Dec 2026) */
+        .rg-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+        .rg-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+        .rg-field label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .rg-field select {
+            height: 46px;
+            min-width: 170px;
+            padding: 0 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #333;
+        }
+        .rg-hint-output {
+            margin: 10px 0;
+            font-size: 1rem;
+            font-style: italic;
+            color: #c2410c;
+            display: none;
+        }
+        .rg-status {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        .rg-note {
+            text-align: left;
+            max-width: 1120px;
+            margin: 0 auto 8px;
+            padding: 0 24px;
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .rg-sorted p {
+            text-align: left !important;
+            margin-bottom: 14px;
+        }
+        .rg-sorted h2 {
+            margin-bottom: 14px !important;
+        }
+        .rg-sorted .sp-ref-table {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
         /* Animations */
         @keyframes fadeIn {
             from { opacity: 0; }
@@ -279,13 +343,21 @@ margin-top: 20px !important;
 
             .button-group {
                 flex-direction: column; /* Stack buttons vertically on mobile */
-                gap: 10px; /* Vertical spacing between buttons */
+                align-items: center;
+                gap: 16px; /* Vertical spacing between buttons */
             }
 
-            button {
-                width: 100%;
+            .button-group button {
+                width: auto;
+                min-width: 220px;
                 padding: 10px 20px;
                 font-size: 0.9rem;
+            }
+            .rg-controls {
+                flex-direction: column;
+            }
+            .rg-field select {
+                width: 100%;
             }
         }
 
@@ -644,111 +716,162 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>Riddle Generator</h1>
 <p>Get a random riddle with its answer hidden until you are ready — FreeonTools' riddle generator is free, with no signup and nothing to download.</p>
 <div class="container">
+<div class="rg-controls">
+<div class="rg-field">
+<label for="difficulty-select">Difficulty</label>
+<select id="difficulty-select">
+<option value="all" selected>All difficulties</option>
+<option value="Easy">Easy</option>
+<option value="Medium">Medium</option>
+<option value="Hard">Hard</option>
+</select>
+</div>
+<div class="rg-field">
+<label for="category-select">Category</label>
+<select id="category-select">
+<option value="all" selected>All categories</option>
+<option value="Wordplay">Wordplay</option>
+<option value="Logic">Logic</option>
+<option value="Classic">Classic</option>
+</select>
+</div>
+</div>
 <div class="riddle-output" id="riddleOutput">Click "Generate Riddle" to start!</div>
 <div class="answer-output" id="answerOutput">Answer: Hidden</div>
+<div class="rg-hint-output" id="hintOutput"></div>
 <div class="button-group">
 <button onclick="generateRiddle()">Generate Riddle</button>
 <button onclick="showAnswer()">Show Answer</button>
-<button onclick="copyRiddle()">Copy Riddle</button>
+<button onclick="showHint()">Show Hint</button>
+<button onclick="copyRiddle()" id="copy-btn">Copy Riddle</button>
 </div>
+<div class="rg-status" id="rgStatus"></div>
 </div>
 
 <script>
         const riddles = [
-            { riddle: "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?", answer: "An echo" },
-            { riddle: "What has keys but can't open locks?", answer: "A piano" },
-            { riddle: "What can travel around the world while staying in a corner?", answer: "A stamp" },
-            { riddle: "The more you take, the more you leave behind. What am I?", answer: "Footprints" },
-            { riddle: "What has a heart that doesn’t beat?", answer: "An artichoke" },
-            { riddle: "What has to be broken before you can use it?", answer: "An egg" },
-            { riddle: "I’m tall when I’m young, and short when I’m old. What am I?", answer: "A candle" },
-            { riddle: "What month of the year has 28 days?", answer: "All of them" },
-            { riddle: "What is full of holes but still holds water?", answer: "A sponge" },
-            { riddle: "What question can you never answer yes to?", answer: "Are you asleep?" },
-            { riddle: "What is always in front of you but can’t be seen?", answer: "The future" },
-            { riddle: "What goes up but never comes down?", answer: "Your age" },
-            { riddle: "What has a head, a tail, but no body?", answer: "A coin" },
-            { riddle: "What can you break, even if you never pick it up or touch it?", answer: "A promise" },
-            { riddle: "I’m light as a feather, yet the strongest person can’t hold me for long. What am I?", answer: "Breath" },
-            { riddle: "What gets wet while drying?", answer: "A towel" },
-            { riddle: "What can you hold in your right hand but not in your left?", answer: "Your left elbow" },
-            { riddle: "What has many teeth but can’t bite?", answer: "A comb" },
-            { riddle: "What begins with T, ends with T, and has T in it?", answer: "A teapot" },
-            { riddle: "What has words but never speaks?", answer: "A book" },
-            { riddle: "What runs around a whole yard without moving?", answer: "A fence" },
-            { riddle: "What has a neck but no head?", answer: "A bottle" },
-            { riddle: "What has one eye but can’t see?", answer: "A needle" },
-            { riddle: "What belongs to you but others use it more than you?", answer: "Your name" },
-            { riddle: "What gets bigger the more you take away from it?", answer: "A hole" },
-            { riddle: "What is always coming but never arrives?", answer: "Tomorrow" },
-            { riddle: "What can fill a room but takes up no space?", answer: "Light" },
-            { riddle: "If you feed it, it lives; if you give it water, it dies. What is it?", answer: "Fire" },
-            { riddle: "What has hands but can’t clap?", answer: "A clock" },
-            { riddle: "What can you catch but not throw?", answer: "A cold" },
-            { riddle: "What goes through cities and fields but never moves?", answer: "A road" },
-            { riddle: "What has a thumb and four fingers but isn’t alive?", answer: "A glove" },
-            { riddle: "What can you keep after giving it to someone?", answer: "Your word" },
-            { riddle: "What has legs but doesn’t walk?", answer: "A chair" },
-            { riddle: "What is so fragile that saying its name breaks it?", answer: "Silence" },
-            { riddle: "What has a bottom at the top?", answer: "Your legs" },
-            { riddle: "What has a ring but no finger?", answer: "A telephone" },
-            { riddle: "What is black when you buy it, red when you use it, and gray when you throw it away?", answer: "Charcoal" },
-            { riddle: "What is easy to get into but hard to get out of?", answer: "Trouble" },
-            { riddle: "What can be cracked, made, told, and played?", answer: "A joke" },
-            { riddle: "What has no beginning, end, or middle?", answer: "A doughnut" },
-            { riddle: "What kind of room has no doors or windows?", answer: "A mushroom" },
-            { riddle: "What gets sharper the more you use it?", answer: "Your brain" },
-            { riddle: "What has a bark but no bite?", answer: "A tree" },
-            { riddle: "What has a tongue but can’t talk?", answer: "A shoe" },
-            { riddle: "What has a spine but no bones?", answer: "A book" },
-            { riddle: "What falls but never breaks, and what breaks but never falls?", answer: "Night and day" },
-            { riddle: "What can you make but not see?", answer: "Noise" },
-            { riddle: "What has a foot but no legs?", answer: "A snail" },
-            { riddle: "What can you hear but not touch or see?", answer: "Your voice" },
-            { riddle: "What is bought by the yard but worn by the foot?", answer: "Carpet" },
-            { riddle: "What has a bed but never sleeps, a mouth but never eats?", answer: "A river" },
-            { riddle: "What can run but never walks, has a mouth but never talks?", answer: "A river" },
-            { riddle: "What has four wheels and flies?", answer: "A garbage truck" },
-            { riddle: "What has a face that doesn’t frown, hands that don’t wave, but moves at a steady pace?", answer: "A clock" },
-            { riddle: "What can fly without wings?", answer: "Time" },
-            { riddle: "What can you serve but never eat?", answer: "A tennis ball" },
-            { riddle: "What has a neck but no head, two arms but no hands?", answer: "A shirt" },
-            { riddle: "What can you see once in a minute, twice in a moment, but never in a thousand years?", answer: "The letter 'M'" },
-            { riddle: "What is always old and sometimes new, never sad, sometimes blue?", answer: "The moon" },
-            { riddle: "What is the only place where today comes before yesterday?", answer: "The dictionary" },
-            { riddle: "What has a thousand needles but doesn’t sew?", answer: "A porcupine" },
-            { riddle: "What can you put in a bucket to make it weigh less?", answer: "A hole" },
-            { riddle: "What has a head but never weeps, has a bed but never sleeps?", answer: "A river" },
-            { riddle: "What can go up and down without moving?", answer: "Stairs" },
-            { riddle: "What can be given but not kept?", answer: "Advice" },
-            { riddle: "What can be opened but never closed?", answer: "An egg" },
-            { riddle: "What can be caught but not thrown?", answer: "A cold" },
-            { riddle: "What can be stolen but never leaves?", answer: "Your heart" },
-            { riddle: "What can you find at the end of a rainbow?", answer: "The letter 'W'" },
-            { riddle: "What grows when it eats but dies when it drinks?", answer: "Fire" },
-            { riddle: "What is always behind time?", answer: "The back of a clock" },
-            { riddle: "What has a thousand eyes but can’t see?", answer: "A potato" },
-            { riddle: "What has no legs, but can run for miles?", answer: "A river" },
-            { riddle: "What gets smaller the more you add to it?", answer: "A hole" },
-            { riddle: "What has a face but no mouth?", answer: "A clock" }
+            { riddle: "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?", answer: "An echo", d: "Medium", c: "Classic" },
+            { riddle: "What has keys but can't open locks?", answer: "A piano", d: "Easy", c: "Wordplay" },
+            { riddle: "What can travel around the world while staying in a corner?", answer: "A stamp", d: "Medium", c: "Logic" },
+            { riddle: "The more you take, the more you leave behind. What am I?", answer: "Footprints", d: "Medium", c: "Logic" },
+            { riddle: "What has a heart that doesn\u2019t beat?", answer: "An artichoke", d: "Hard", c: "Wordplay" },
+            { riddle: "What has to be broken before you can use it?", answer: "An egg", d: "Easy", c: "Classic" },
+            { riddle: "I\u2019m tall when I\u2019m young, and short when I\u2019m old. What am I?", answer: "A candle", d: "Easy", c: "Classic" },
+            { riddle: "What month of the year has 28 days?", answer: "All of them", d: "Easy", c: "Logic" },
+            { riddle: "What is full of holes but still holds water?", answer: "A sponge", d: "Easy", c: "Classic" },
+            { riddle: "What question can you never answer yes to?", answer: "Are you asleep?", d: "Medium", c: "Logic" },
+            { riddle: "What is always in front of you but can\u2019t be seen?", answer: "The future", d: "Easy", c: "Logic" },
+            { riddle: "What goes up but never comes down?", answer: "Your age", d: "Easy", c: "Logic" },
+            { riddle: "What has a head, a tail, but no body?", answer: "A coin", d: "Easy", c: "Wordplay" },
+            { riddle: "What can you break, even if you never pick it up or touch it?", answer: "A promise", d: "Medium", c: "Logic" },
+            { riddle: "I\u2019m light as a feather, yet the strongest person can\u2019t hold me for long. What am I?", answer: "Breath", d: "Medium", c: "Classic" },
+            { riddle: "What gets wet while drying?", answer: "A towel", d: "Easy", c: "Classic" },
+            { riddle: "What can you hold in your right hand but not in your left?", answer: "Your left elbow", d: "Medium", c: "Logic" },
+            { riddle: "What has many teeth but can\u2019t bite?", answer: "A comb", d: "Easy", c: "Classic" },
+            { riddle: "What begins with T, ends with T, and has T in it?", answer: "A teapot", d: "Medium", c: "Wordplay" },
+            { riddle: "What has words but never speaks?", answer: "A book", d: "Easy", c: "Classic" },
+            { riddle: "What runs around a whole yard without moving?", answer: "A fence", d: "Medium", c: "Logic" },
+            { riddle: "What has a neck but no head?", answer: "A bottle", d: "Easy", c: "Classic" },
+            { riddle: "What has one eye but can\u2019t see?", answer: "A needle", d: "Easy", c: "Classic" },
+            { riddle: "What belongs to you but others use it more than you?", answer: "Your name", d: "Medium", c: "Logic" },
+            { riddle: "What gets bigger the more you take away from it?", answer: "A hole", d: "Easy", c: "Logic" },
+            { riddle: "What is always coming but never arrives?", answer: "Tomorrow", d: "Easy", c: "Logic" },
+            { riddle: "What can fill a room but takes up no space?", answer: "Light", d: "Medium", c: "Classic" },
+            { riddle: "If you feed it, it lives; if you give it water, it dies. What is it?", answer: "Fire", d: "Easy", c: "Classic" },
+            { riddle: "What has hands but can\u2019t clap?", answer: "A clock", d: "Easy", c: "Classic" },
+            { riddle: "What can you catch but not throw?", answer: "A cold", d: "Medium", c: "Wordplay" },
+            { riddle: "What goes through cities and fields but never moves?", answer: "A road", d: "Medium", c: "Classic" },
+            { riddle: "What has a thumb and four fingers but isn\u2019t alive?", answer: "A glove", d: "Easy", c: "Classic" },
+            { riddle: "What can you keep after giving it to someone?", answer: "Your word", d: "Medium", c: "Logic" },
+            { riddle: "What has legs but doesn\u2019t walk?", answer: "A chair", d: "Easy", c: "Classic" },
+            { riddle: "What is so fragile that saying its name breaks it?", answer: "Silence", d: "Medium", c: "Logic" },
+            { riddle: "What has a bottom at the top?", answer: "Your legs", d: "Hard", c: "Wordplay" },
+            { riddle: "What has a ring but no finger?", answer: "A telephone", d: "Easy", c: "Classic" },
+            { riddle: "What is black when you buy it, red when you use it, and gray when you throw it away?", answer: "Charcoal", d: "Hard", c: "Logic" },
+            { riddle: "What is easy to get into but hard to get out of?", answer: "Trouble", d: "Medium", c: "Logic" },
+            { riddle: "What can be cracked, made, told, and played?", answer: "A joke", d: "Medium", c: "Wordplay" },
+            { riddle: "What has no beginning, end, or middle?", answer: "A doughnut", d: "Medium", c: "Wordplay" },
+            { riddle: "What kind of room has no doors or windows?", answer: "A mushroom", d: "Medium", c: "Wordplay" },
+            { riddle: "What gets sharper the more you use it?", answer: "Your brain", d: "Easy", c: "Logic" },
+            { riddle: "What has a bark but no bite?", answer: "A tree", d: "Easy", c: "Wordplay" },
+            { riddle: "What has a tongue but can\u2019t talk?", answer: "A shoe", d: "Easy", c: "Wordplay" },
+            { riddle: "What has a spine but no bones?", answer: "A book", d: "Easy", c: "Wordplay" },
+            { riddle: "What falls but never breaks, and what breaks but never falls?", answer: "Night and day", d: "Hard", c: "Logic" },
+            { riddle: "What can you make but not see?", answer: "Noise", d: "Medium", c: "Classic" },
+            { riddle: "What has a foot but no legs?", answer: "A snail", d: "Medium", c: "Wordplay" },
+            { riddle: "What can you hear but not touch or see?", answer: "Your voice", d: "Medium", c: "Logic" },
+            { riddle: "What is bought by the yard but worn by the foot?", answer: "Carpet", d: "Medium", c: "Wordplay" },
+            { riddle: "What has a bed but never sleeps, a mouth but never eats?", answer: "A river", d: "Easy", c: "Classic" },
+            { riddle: "What can run but never walks, has a mouth but never talks?", answer: "A river", d: "Easy", c: "Classic" },
+            { riddle: "What has four wheels and flies?", answer: "A garbage truck", d: "Medium", c: "Wordplay" },
+            { riddle: "What has a face that doesn\u2019t frown, hands that don\u2019t wave, but moves at a steady pace?", answer: "A clock", d: "Medium", c: "Classic" },
+            { riddle: "What can fly without wings?", answer: "Time", d: "Easy", c: "Logic" },
+            { riddle: "What can you serve but never eat?", answer: "A tennis ball", d: "Medium", c: "Wordplay" },
+            { riddle: "What has a neck but no head, two arms but no hands?", answer: "A shirt", d: "Easy", c: "Classic" },
+            { riddle: "What can you see once in a minute, twice in a moment, but never in a thousand years?", answer: "The letter 'M'", d: "Medium", c: "Wordplay" },
+            { riddle: "What is always old and sometimes new, never sad, sometimes blue?", answer: "The moon", d: "Hard", c: "Wordplay" },
+            { riddle: "What is the only place where today comes before yesterday?", answer: "The dictionary", d: "Medium", c: "Wordplay" },
+            { riddle: "What has a thousand needles but doesn\u2019t sew?", answer: "A porcupine", d: "Medium", c: "Classic" },
+            { riddle: "What can you put in a bucket to make it weigh less?", answer: "A hole", d: "Medium", c: "Logic" },
+            { riddle: "What has a head but never weeps, has a bed but never sleeps?", answer: "A river", d: "Easy", c: "Classic" },
+            { riddle: "What can go up and down without moving?", answer: "Stairs", d: "Easy", c: "Classic" },
+            { riddle: "What can be given but not kept?", answer: "Advice", d: "Medium", c: "Logic" },
+            { riddle: "What can be opened but never closed?", answer: "An egg", d: "Easy", c: "Classic" },
+            { riddle: "I have cities but no houses, forests but no trees, and rivers but no water. What am I?", answer: "A map", d: "Medium", c: "Logic" },
+            { riddle: "What can be stolen but never leaves?", answer: "Your heart", d: "Hard", c: "Logic" },
+            { riddle: "What can you find at the end of a rainbow?", answer: "The letter 'W'", d: "Medium", c: "Wordplay" },
+            { riddle: "What grows when it eats but dies when it drinks?", answer: "Fire", d: "Easy", c: "Classic" },
+            { riddle: "What is always behind time?", answer: "The back of a clock", d: "Hard", c: "Wordplay" },
+            { riddle: "What has a thousand eyes but can\u2019t see?", answer: "A potato", d: "Medium", c: "Classic" },
+            { riddle: "What has no legs, but can run for miles?", answer: "A river", d: "Easy", c: "Classic" },
+            { riddle: "What gets smaller the more you add to it?", answer: "A hole", d: "Medium", c: "Logic" },
+            { riddle: "What has a face but no mouth?", answer: "A clock", d: "Easy", c: "Classic" }
         ];
 
+        // No-repeat deck: each riddle in the filtered set is shown once, then reshuffled.
+        let rgDeck = [], rgPos = 0, rgTotal = 0, rgCurrent = null;
+        function rgFiltered() {
+            const d = document.getElementById('difficulty-select').value;
+            const c = document.getElementById('category-select').value;
+            const out = [];
+            for (let i = 0; i < riddles.length; i++) {
+                if ((d === 'all' || riddles[i].d === d) && (c === 'all' || riddles[i].c === c)) out.push(i);
+            }
+            return out;
+        }
+        function rgShuffleDeck() {
+            rgDeck = rgFiltered();
+            for (let i = rgDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const t = rgDeck[i]; rgDeck[i] = rgDeck[j]; rgDeck[j] = t;
+            }
+            rgPos = 0;
+            rgTotal = rgDeck.length;
+        }
+        function rgUpdateStatus() {
+            const left = rgDeck.length - rgPos;
+            document.getElementById('rgStatus').textContent = rgTotal + ' riddles in this set \u00b7 ' + left + ' left before the bank repeats';
+        }
         function generateRiddle() {
-            const randomRiddle = riddles[Math.floor(Math.random() * riddles.length)];
+            if (!rgDeck.length || rgPos >= rgDeck.length) rgShuffleDeck();
+            const idx = rgDeck[rgPos++];
+            rgCurrent = riddles[idx];
             const riddleOutput = document.getElementById('riddleOutput');
             const answerOutput = document.getElementById('answerOutput');
-
-            riddleOutput.textContent = randomRiddle.riddle;
-            answerOutput.textContent = `Answer: ${randomRiddle.answer}`;
+            const hintOutput = document.getElementById('hintOutput');
+            riddleOutput.textContent = rgCurrent.riddle;
+            answerOutput.textContent = 'Answer: ' + rgCurrent.answer;
             answerOutput.style.display = 'none';
-
+            hintOutput.textContent = '';
+            hintOutput.style.display = 'none';
+            rgUpdateStatus();
             riddleOutput.style.animation = 'fadeIn 0.5s';
             setTimeout(() => {
                 riddleOutput.style.animation = '';
             }, 500);
         }
-
         function showAnswer() {
+            if (!rgCurrent) return;
             const answerOutput = document.getElementById('answerOutput');
             answerOutput.style.display = 'block';
             answerOutput.style.animation = 'slideIn 0.5s';
@@ -756,42 +879,44 @@ gtag('config', 'G-0JHCW4E0ET');
                 answerOutput.style.animation = '';
             }, 500);
         }
-
+        function showHint() {
+            if (!rgCurrent) return;
+            const ans = rgCurrent.answer;
+            const letters = ans.replace(/[^A-Za-z]/g, '').length;
+            const words = ans.replace(/[^A-Za-z' ]/g, '').trim().split(/\s+/).length;
+            const hintOutput = document.getElementById('hintOutput');
+            hintOutput.textContent = 'Hint: the answer has ' + words + (words === 1 ? ' word' : ' words') + ' and ' + letters + ' letters.';
+            hintOutput.style.display = 'block';
+        }
         function copyRiddle() {
-            const riddleText = document.getElementById('riddleOutput').textContent;
+            if (!rgCurrent) return;
+            const riddleText = rgCurrent.riddle;
+            const btn = document.getElementById('copy-btn');
+            function done(ok) {
+                btn.textContent = ok ? 'Copied!' : 'Copy failed';
+                setTimeout(function () { btn.textContent = 'Copy Riddle'; }, 2000);
+            }
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(riddleText)
-                    .then(() => {
-                        alert('Riddle copied to clipboard!');
-                    })
-                    .catch(() => {
-                        const textarea = document.createElement('textarea');
-                        textarea.value = riddleText;
-                        document.body.appendChild(textarea);
-                        textarea.select();
-                        try {
-                            document.execCommand('copy');
-                            alert('Riddle copied to clipboard!');
-                        } catch (err) {
-                            alert('Failed to copy riddle. Please copy it manually.');
-                        }
-                        document.body.removeChild(textarea);
-                    });
+                navigator.clipboard.writeText(riddleText).then(function () { done(true); }).catch(function () {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = riddleText;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    try { document.execCommand('copy'); done(true); } catch (err) { done(false); }
+                    document.body.removeChild(textarea);
+                });
             } else {
                 const textarea = document.createElement('textarea');
                 textarea.value = riddleText;
                 document.body.appendChild(textarea);
                 textarea.select();
-                try {
-                    document.execCommand('copy');
-                    alert('Riddle copied to clipboard!');
-                } catch (err) {
-                    alert('Failed to copy riddle. Please copy it manually.');
-                }
+                try { document.execCommand('copy'); done(true); } catch (err) { done(false); }
                 document.body.removeChild(textarea);
             }
         }
-
+        document.getElementById('difficulty-select').addEventListener('change', function () { rgShuffleDeck(); generateRiddle(); });
+        document.getElementById('category-select').addEventListener('change', function () { rgShuffleDeck(); generateRiddle(); });
+        rgShuffleDeck();
         generateRiddle();
     </script>
  <!-- Footer -->
@@ -800,7 +925,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Riddle Generator Overview">
-        <p class="sp-summary-text">Stuck for something to ask at a party, in class, or on a long drive? FreeonTools' riddle generator picks one of 76 classic riddles at random. Read it out, let everyone guess, then tap Show Answer to settle it — a quick brain teaser with no setup and no waiting.</p>
+        <p class="sp-summary-text">Stuck for something to ask at a party, in class, or on a long drive? FreeonTools' riddle generator picks one of 76 classic riddles at random — filter by difficulty or type, take a hint if you are stuck, and tap Show Answer to settle it. Every riddle is shown once before any repeats, so the bank never feels stale.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -816,11 +941,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> The answer stays hidden</h3>
-            <p>Every riddle arrives with its answer kept out of sight. Guess first, argue a little, then tap Show Answer — the answer stays hidden until you ask for it.</p>
+            <p>Every riddle arrives with its answer kept out of sight. Guess first, argue a little, then tap Show Answer — the answer stays hidden until you ask for it. Stuck? Tap Show Hint to learn how many words and letters the answer has before you give up.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> 76 classic riddles</h3>
-            <p>FreeonTools' riddle generator draws from a bank of 76 riddles, picked at random each time. A repeat can turn up, so if you have seen one before, click again for another.</p>
+            <p>FreeonTools' riddle generator draws from a bank of 76 riddles, picked at random each time. Filter by difficulty — 34 easy, 35 medium, 7 hard — or by type: wordplay, logic or classic. Each riddle is shown once before the bank reshuffles, so a repeat only turns up after you have seen the whole set.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Try this one</h3>
@@ -832,7 +957,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Copy it and share it</h3>
-            <p>Tap Copy Riddle and FreeonTools' riddle generator copies the riddle text — not the answer — ready to paste into a chat or a quiz. For a lighter round afterwards, try a <a href="https://www.freeontools.com/random-joke-generator">random joke</a>.</p>
+            <p>Tap Copy Riddle and the button says Copied! — FreeonTools' riddle generator copies the riddle text, not the answer, ready to paste into a chat or a quiz. For a lighter round afterwards, try a <a href="https://www.freeontools.com/random-joke-generator">random joke</a>.</p>
         </div>
     </section>
 
@@ -841,11 +966,12 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to use the riddle generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click Generate Riddle to draw a riddle from the bank of 76.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a difficulty and a category first — or leave both on All — then click Generate Riddle to draw from the bank of 76.</span></li>
                 <li><span class="sp-step-num">2</span><span>Read it aloud and let everyone guess — no peeking at the answer.</span></li>
-                <li><span class="sp-step-num">3</span><span>Tap Show Answer when the group gives up or agrees on a guess.</span></li>
-                <li><span class="sp-step-num">4</span><span>Tap Copy Riddle to save the riddle text and share it elsewhere.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Generate Riddle again for a fresh one — a repeat can turn up.</span></li>
+                <li><span class="sp-step-num">3</span><span>Stuck? Tap Show Hint to learn how many words and letters the answer has.</span></li>
+                <li><span class="sp-step-num">4</span><span>Tap Show Answer when the group gives up or agrees on a guess.</span></li>
+                <li><span class="sp-step-num">5</span><span>Tap Copy Riddle to save the riddle text and share it elsewhere.</span></li>
+                <li><span class="sp-step-num">6</span><span>Click Generate Riddle again for a fresh one — no repeats until the whole set has been shown.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -917,6 +1043,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Riddles in bank</td><td>76</td></tr>
+                    <tr><td>Filters</td><td>Difficulty (Easy / Medium / Hard) &middot; Category (Wordplay / Logic / Classic)</td></tr>
+                    <tr><td>Repeats</td><td>None until the whole set is shown</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1030,6 +1159,38 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- How the riddles are sorted -->
+    <section class="sp-info-section rg-sorted" aria-label="How the Riddle Generator Riddles Are Sorted">
+        <h2>How the 76 riddles are sorted</h2>
+        <p>FreeonTools' riddle generator sorts every riddle in its bank by difficulty and by type, so you can deal a round that fits the room. Easy riddles are quick classics most people get in seconds; medium riddles need a moment of thought; hard riddles are the seven that most groups miss. Wordplay riddles turn on a word or a letter, logic riddles need a twist in your thinking, and classic riddles describe a familiar thing.</p>
+        <table class="sp-ref-table" aria-label="Riddle Generator Riddles by Difficulty">
+            <thead>
+                <tr><th>Difficulty</th><th>Riddles</th><th>What to expect</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Easy</td><td>34</td><td>Quick classics, solved in seconds</td></tr>
+                <tr><td>Medium</td><td>35</td><td>Needs a moment of thought</td></tr>
+                <tr><td>Hard</td><td>7</td><td>The ones most groups miss</td></tr>
+            </tbody>
+        </table>
+        <table class="sp-ref-table" aria-label="Riddle Generator Riddles by Category">
+            <thead>
+                <tr><th>Category</th><th>Riddles</th><th>What it means</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Wordplay</td><td>21</td><td>The answer turns on a word or a letter</td></tr>
+                <tr><td>Logic</td><td>25</td><td>The answer needs a twist in your thinking</td></tr>
+                <tr><td>Classic</td><td>30</td><td>The clues describe a familiar thing</td></tr>
+            </tbody>
+        </table>
+        <p>Pick a difficulty, a category, or both before you press Generate Riddle, and FreeonTools' riddle generator deals only from that set — each riddle once, then the set reshuffles.</p>
+    </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="rg-note">Sources: the 76 riddles in FreeonTools' riddle generator are classic word riddles from the public tradition, collected on this page; the difficulty and type labels were set for each riddle when the bank was sorted on 2 December 2026.</p>
+    <p class="rg-note">Last Updated: 2 December 2026</p>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Riddle Generator FAQs">
         <h2>Riddle Generator FAQs</h2>
@@ -1038,14 +1199,42 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is this a riddle generator with answers?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. All 76 riddles in FreeonTools' riddle generator come with their answer stored alongside them, and the answer stays hidden until you tap Show Answer.</div>
+            <div class="sp-faq-ans">Yes. All 76 riddles in FreeonTools&#x27; riddle generator come with their answer stored alongside them, and the answer stays hidden until you tap Show Answer.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I filter riddles by difficulty?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools&#x27; riddle generator lets you pick Easy (34 riddles), Medium (35) or Hard (7) before you draw — or leave it on All difficulties for the whole bank of 76.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I filter riddles by type?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools&#x27; riddle generator sorts its riddles into Wordplay (21), Logic (25) and Classic (30). Wordplay riddles turn on a word or a letter, logic riddles need a twist in your thinking, and classic riddles describe a familiar thing.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Are the riddles hard?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Some are quick — “What has keys but can't open locks?” is a piano — and some take longer to crack. There is no difficulty setting: FreeonTools' riddle generator draws at random, so an easy riddle can follow a hard one.</div>
+            <div class="sp-faq-ans">It depends on the setting. On Easy, FreeonTools&#x27; riddle generator deals quick classics like the piano with keys that open no locks. On Hard, only 7 riddles wait — including the artichoke with a heart that never beats. Pick the difficulty that fits your group.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the hint tell me?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Tap Show Hint and FreeonTools&#x27; riddle generator tells you how many words and letters the answer has — for example, 2 words and 6 letters for an echo. It never gives away the answer itself.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will I see the same riddle twice?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not until you have seen the whole set. FreeonTools&#x27; riddle generator deals each riddle once, then reshuffles the bank — so inside one difficulty or type, a repeat only turns up after every riddle in that set has been shown.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1056,20 +1245,102 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Can I use FreeonTools' riddle generator for parties or games?</span>
+                <span>Can I use FreeonTools&#x27; riddle generator for parties or games?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes. Read a riddle aloud, let the group guess, and keep score if you like — one point per riddle solved. Afterwards, test the group with a <a href="https://www.freeontools.com/random-trivia-question">random trivia question</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
-                <span>Will I see the same riddle twice?</span>
+                <span>Is the riddle generator free?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Possibly. Each click is a fresh random pick from the 76 riddles, and FreeonTools' riddle generator keeps no memory of what it showed before, so repeats happen — just click again.</div>
+            <div class="sp-faq-ans">Yes — free to use with no signup, no download and no limit on how many riddles you draw.</div>
         </div>
     </section>
 
+
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this a riddle generator with answers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All 76 riddles in FreeonTools' riddle generator come with their answer stored alongside them, and the answer stays hidden until you tap Show Answer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter riddles by difficulty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' riddle generator lets you pick Easy (34 riddles), Medium (35) or Hard (7) before you draw — or leave it on All difficulties for the whole bank of 76."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter riddles by type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' riddle generator sorts its riddles into Wordplay (21), Logic (25) and Classic (30). Wordplay riddles turn on a word or a letter, logic riddles need a twist in your thinking, and classic riddles describe a familiar thing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the riddles hard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the setting. On Easy, FreeonTools' riddle generator deals quick classics like the piano with keys that open no locks. On Hard, only 7 riddles wait — including the artichoke with a heart that never beats. Pick the difficulty that fits your group."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the hint tell me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap Show Hint and FreeonTools' riddle generator tells you how many words and letters the answer has — for example, 2 words and 6 letters for an echo. It never gives away the answer itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I see the same riddle twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not until you have seen the whole set. FreeonTools' riddle generator deals each riddle once, then reshuffles the bank — so inside one difficulty or type, a repeat only turns up after every riddle in that set has been shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it as a riddle generator for kids?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bank holds classic word riddles with nothing rude or scary in them, so older children enjoy them. There is no kids-only filter, so for younger children, read the riddle first before sharing it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' riddle generator for parties or games?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Read a riddle aloud, let the group guess, and keep score if you like — one point per riddle solved. Afterwards, test the group with a random trivia question."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the riddle generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free to use with no signup, no download and no limit on how many riddles you draw."
+      }
+    }
+  ]
+}
+</script>
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">

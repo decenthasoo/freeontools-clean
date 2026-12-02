@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Use our dice roller online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="description"/>
+<meta content="Roll dice online free — D4 to D100, up to 10 dice, a modifier, roll history and dice notation like 3d6+2. Fair crypto-random rolls, no signup." name="description"/>
 <meta content="dice roller online free, dice roller random generator, dice roller for games, dice roller" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Dice Roller Online Free — Tool | FreeonTools" property="og:title"/>
-<meta content="Use our dice roller online free tool. Fast, accurate, browser-based utility with no signup or downloads required." property="og:description">
+<meta content="Roll dice online free — D4 to D100, up to 10 dice, a modifier, roll history and dice notation like 3d6+2. Fair crypto-random rolls, no signup." property="og:description">
 <meta content="https://www.freeontools.com/dice-roller" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Dice Roller Online Free — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Use our dice roller online free tool. Fast, accurate, browser-based utility with no signup or downloads required." name="twitter:description"/>
+<meta content="Roll dice online free — D4 to D100, up to 10 dice, a modifier, roll history and dice notation like 3d6+2. Fair crypto-random rolls, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -163,6 +163,61 @@ margin-top: -20px;
             left: -1rem;
         }
 
+
+        /* Dice notation row (added 2 Dec 2026) */
+        .dice-notation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .dice-notation label {
+            margin-bottom: 0;
+        }
+        .dice-notation input[type="text"] {
+            width: 220px;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fafafa;
+        }
+        .dice-notation input[type="text"]:focus {
+            border-color: #f28c38;
+            box-shadow: 0 0 8px rgba(242, 140, 56, 0.3);
+            outline: none;
+        }
+        .notation-error {
+            display: none;
+            width: 100%;
+            text-align: center;
+            color: #dc2626;
+            font-size: 0.95rem;
+        }
+        .dr-note {
+            text-align: left;
+            max-width: 1120px;
+            margin: 0 auto 8px;
+            padding: 0 24px;
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .dr-odds p {
+            text-align: left !important;
+            margin-bottom: 14px;
+        }
+        .dr-odds h2 {
+            margin-bottom: 14px !important;
+        }
+        .dr-odds .sp-ref-table {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
         .dice-options {
             display: flex;
             flex-wrap: wrap;
@@ -205,7 +260,7 @@ margin-top: -20px;
             background-color:#f28c38;
             color: #fff;
             border: none;
-            padding: 0.9rem 2rem;
+            padding: 0.75rem 2rem;
             border-radius: 8px;
             font-size: 1.1rem;
             font-weight: 600;
@@ -343,16 +398,17 @@ margin-top: -30px;
 
             .dice-options {
                 flex-direction: column;
-                align-items: stretch;
+                align-items: center;
             }
 
             .dice-type, .dice-quantity, .modifier {
                 min-width: 100%;
             }
 
-            button {
-                width: 100%;
-                padding: 0.8rem;
+            .dice-options button, .dice-notation button {
+                width: auto;
+                min-width: 220px;
+                padding: 0.8rem 2rem;
             }
 
             .dice {
@@ -851,6 +907,12 @@ gtag('config', 'G-0JHCW4E0ET');
       Roll Dice
      </button>
 </div>
+<div class="dice-notation">
+<label for="notation-input">Or type a roll:</label>
+<input type="text" id="notation-input" placeholder="e.g. 3d6+2" autocomplete="off" spellcheck="false">
+<button type="button" class="notation-btn" id="notation-btn">Roll it</button>
+<div class="notation-error" id="notation-error"></div>
+</div>
 <div class="dice-container" id="dice-container">
 </div>
 <div class="result">
@@ -901,9 +963,61 @@ gtag('config', 'G-0JHCW4E0ET');
 
             let history = [];
 
+            // Fair rolls: crypto.getRandomValues with rejection sampling, so every
+            // face has exactly the same chance (no rounding edge for low faces).
+            function secureDie(sides) {
+                if (window.crypto && window.crypto.getRandomValues) {
+                    const range = Math.floor(4294967296 / sides) * sides;
+                    const buf = new Uint32Array(1);
+                    let v;
+                    do { window.crypto.getRandomValues(buf); v = buf[0]; } while (v >= range);
+                    return (v % sides) + 1;
+                }
+                return Math.floor(Math.random() * sides) + 1;
+            }
+
+            // Dice notation: NdX+M, e.g. 3d6+2, 1d20+5, 4d6-1. Only the seven die
+            // types this roller supports, 1-10 dice, optional modifier.
+            const notationInput = document.getElementById('notation-input');
+            const notationBtn = document.getElementById('notation-btn');
+            const notationError = document.getElementById('notation-error');
+            function parseNotation(text) {
+                const m = /^\s*(\d{1,2})d(4|6|8|10|12|20|100)\s*([+-]\s*\d{1,3})?\s*$/i.exec(text);
+                if (!m) return null;
+                const count = parseInt(m[1], 10);
+                if (count < 1 || count > 10) return null;
+                return { count: count, sides: parseInt(m[2], 10), modifier: m[3] ? parseInt(m[3].replace(/\s+/g, ''), 10) : 0 };
+            }
+            function rollNotation() {
+                const parsed = parseNotation(notationInput.value);
+                if (!parsed) {
+                    notationError.textContent = 'Try a roll like 3d6+2 \u2014 1 to 10 dice, D4, D6, D8, D10, D12, D20 or D100, with an optional + or \u2212 number.';
+                    notationError.style.display = 'block';
+                    return;
+                }
+                notationError.style.display = 'none';
+                diceTypeSelect.value = String(parsed.sides);
+                diceQuantityInput.value = parsed.count;
+                modifierInput.value = parsed.modifier;
+                rollBtn.click();
+            }
+            notationBtn.addEventListener('click', rollNotation);
+            notationInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); rollNotation(); }
+            });
+
+            // Space bar rolls (unless typing in a field)
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && !/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(document.activeElement ? document.activeElement.tagName : '')) {
+                    e.preventDefault();
+                    rollBtn.click();
+                }
+            });
+
             // Roll Dice Logic
         // Event listener for user interactions
             rollBtn.addEventListener('click', () => {
+                notationError.style.display = 'none';
                 const diceType = parseInt(diceTypeSelect.value);
                 let quantity = parseInt(diceQuantityInput.value);
                 const modifier = parseInt(modifierInput.value) || 0;
@@ -918,7 +1032,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 let total = 0;
 
                 for (let i = 0; i < quantity; i++) {
-                    const roll = Math.floor(Math.random() * diceType) + 1;
+                    const roll = secureDie(diceType);
                     results.push(roll);
                     total += roll;
                 }
@@ -929,7 +1043,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 animateDice(quantity, results, () => {
                     // Display results exactly when animation ends
                     diceResult.textContent = `Total: ${total}`;
-                    detailedResults.textContent = `Rolls: [${results.join(', ')}] ${modifier !== 0 ? `+ ${modifier}` : ''}`;
+                    detailedResults.textContent = `Rolls: [${results.join(', ')}]` + (modifier > 0 ? ` + ${modifier}` : (modifier < 0 ? ` \u2212 ${-modifier}` : ''));
                 });
 
                 // Update history
@@ -985,13 +1099,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 setTimeout(() => {
         // DOM element manipulation
                     const diceElements = document.querySelectorAll('.dice');
+                    let callbackDone = false;
                     diceElements.forEach(dice => {
                         dice.classList.add('rolling');
                         // Remove rolling class after animation
                         setTimeout(() => {
                             dice.classList.remove('rolling');
-                            // Call callback to show results exactly when animation ends
-                            if (callback) callback();
+                            // Call callback once to show results exactly when animation ends
+                            if (callback && !callbackDone) { callbackDone = true; callback(); }
                         }, 1000);
                     });
                 }, 50);
@@ -1018,7 +1133,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Dice Roller Overview">
-        <p class="sp-summary-text">FreeonTools' free dice roller online for game night, D&D and the classroom: pick a die from D4 to D100, choose how many, add a modifier, and roll. Every face has the same chance, and the result shows each die and the total.</p>
+        <p class="sp-summary-text">FreeonTools' free dice roller online for game night, D&D and the classroom: pick a die from D4 to D100, choose how many, add a modifier, and roll — or type a roll like 3d6+2, or press the space bar. Every die is drawn with your browser's cryptographic random generator, so every face has exactly the same chance, and the result shows each die and the total.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1050,7 +1165,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> D4 to D100</h3>
-            <p>D4, D6, D8, D10, D12, D20, even D100 — and you can roll up to 10 of the same kind at once. Roll 2d6+3 and you might get 4 and 5, plus 3: a total of 12. For a plain number instead, the <a href="https://www.freeontools.com/random-number-generator">random number generator</a> does the same job.</p>
+            <p>D4, D6, D8, D10, D12, D20, even D100 — and you can roll up to 10 of the same kind at once. Roll 2d6+3 and you might get 4 and 5, plus 3: a total of 12. Or type 3d6+2 in the notation box and roll that instead — and press the space bar to roll again. For a plain number instead, the <a href="https://www.freeontools.com/random-number-generator">random number generator</a> does the same job.</p>
         </div>
     </section>
 
@@ -1064,6 +1179,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">3</span><span>Add a modifier if your game needs one, like +5.</span></li>
                 <li><span class="sp-step-num">4</span><span>Hit Roll Dice.</span></li>
                 <li><span class="sp-step-num">5</span><span>Read the result — each die and the total. Past rolls stay in the history until you clear it.</span></li>
+                <li><span class="sp-step-num">6</span><span>In a hurry? Type a roll like 3d6+2 in the notation box and hit Roll it — or just press the space bar to roll again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1135,6 +1251,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Built-In Options</td><td>7 selectable options</td></tr>
+                    <tr><td>Random source</td><td>crypto.getRandomValues (rejection sampling)</td></tr>
+                    <tr><td>Notation</td><td>NdX&plusmn;M, e.g. 3d6+2</td></tr>
+                    <tr><td>Keyboard</td><td>Space bar rolls</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1248,6 +1367,32 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Average roll by die -->
+    <section class="sp-info-section dr-odds" aria-label="Average Roll by Die in the Dice Roller">
+        <h2>Average roll by die</h2>
+        <p>FreeonTools' dice roller draws every face with the same chance, so the average roll of one die is always halfway between 1 and its top face. The table below shows the average and the chance of rolling the top face for each die this roller supports.</p>
+        <table class="sp-ref-table" aria-label="Dice Roller Average Roll by Die">
+            <thead>
+                <tr><th>Die</th><th>Faces</th><th>Average roll</th><th>Chance of the top face</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>D4</td><td>1&ndash;4</td><td>2.5</td><td>1 in 4</td></tr>
+                <tr><td>D6</td><td>1&ndash;6</td><td>3.5</td><td>1 in 6</td></tr>
+                <tr><td>D8</td><td>1&ndash;8</td><td>4.5</td><td>1 in 8</td></tr>
+                <tr><td>D10</td><td>1&ndash;10</td><td>5.5</td><td>1 in 10</td></tr>
+                <tr><td>D12</td><td>1&ndash;12</td><td>6.5</td><td>1 in 12</td></tr>
+                <tr><td>D20</td><td>1&ndash;20</td><td>10.5</td><td>1 in 20</td></tr>
+                <tr><td>D100</td><td>1&ndash;100</td><td>50.5</td><td>1 in 100</td></tr>
+            </tbody>
+        </table>
+        <p>Two six-sided dice average 7 &mdash; the most likely total on 2d6 &mdash; and a natural 20 on a D20 comes up once in every 20 rolls on average. Every roll is independent: a bad run of rolls does not make a good one more likely next time.</p>
+    </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="dr-note">Sources: FreeonTools' dice roller draws each die with the browser's cryptographic random generator (crypto.getRandomValues) with rejection sampling, so every face has exactly the same chance. The averages in the table above are the exact mean of each die's faces.</p>
+    <p class="dr-note">Last Updated: 2 December 2026</p>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Dice Roller FAQs">
         <h2>Dice Roller FAQs</h2>
@@ -1270,24 +1415,134 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is the randomness legit?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, for games. Each die is a fresh draw from your browser’s built-in random number generator, so every face has the same chance. FreeonTools' dice roller is not a certified gambling device.</div>
+            <div class="sp-faq-ans">Yes, for games. Each die is a fresh draw from your browser&#x27;s cryptographic random generator (crypto.getRandomValues) with rejection sampling, so every face has exactly the same chance and no face gets a rounding edge. FreeonTools&#x27; dice roller is not a certified gambling device.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I use this for D&amp;D?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, for a basic D&D roll: pick D20, add your modifier, and roll — that covers attacks, saving throws and skill checks in D&D 5e. FreeonTools' dice roller doesn’t do advantage or disadvantage, or dice notation like 2d20kh1.</div>
+            <div class="sp-faq-ans">Yes, for a basic D&amp;D roll: pick D20, add your modifier, and roll — that covers attacks, saving throws and skill checks in D&amp;D 5e. FreeonTools&#x27; dice roller now also takes dice notation like 3d6+2. It still does not do advantage or disadvantage, or keep-highest rolls like 2d20kh1.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Do I need to install anything?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' dice roller runs in your browser on any phone, laptop or tablet. Nothing to install, nothing to sign up for.</div>
+            <div class="sp-faq-ans">No. FreeonTools&#x27; dice roller runs in your browser on any phone, laptop or tablet. Nothing to install, nothing to sign up for.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I roll with the keyboard?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press the space bar and FreeonTools&#x27; dice roller rolls again with the same dice, quantity and modifier. It works whenever you are not typing in a field — click the page first if you have just been typing in the notation box.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What rolls can I type in the notation box?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools&#x27; dice roller takes the standard shorthand NdX±M: how many dice, which die, and an optional modifier. 2d6 rolls two six-sided dice, 1d20+5 rolls one twenty-sided die and adds 5, 4d6-1 rolls four six-sided dice and subtracts 1. Only the seven die types on the page work — D4, D6, D8, D10, D12, D20 and D100 — and at most 10 dice at once.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it keep a history of my rolls?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools&#x27; dice roller keeps your last 50 rolls, newest first, with the dice, the modifier and the total for each one. Tap Clear History to wipe the list. The history lives only on this page — reload and it starts empty.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is the dice roller free?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — free to use with no signup, no download and no limit on how many times you roll.</div>
         </div>
     </section>
 
+
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I roll different kinds of dice at the same time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — one kind at a time. Pick a die type, roll up to 10 of them, then change the type and roll again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What’s the highest dice type it supports?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "D100. Pick D4, D6, D8, D10, D12, D20 or D100 — a D100 gives you any number from 1 to 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the randomness legit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for games. Each die is a fresh draw from your browser's cryptographic random generator (crypto.getRandomValues) with rejection sampling, so every face has exactly the same chance and no face gets a rounding edge. FreeonTools' dice roller is not a certified gambling device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for D&D?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for a basic D&D roll: pick D20, add your modifier, and roll — that covers attacks, saving throws and skill checks in D&D 5e. FreeonTools' dice roller now also takes dice notation like 3d6+2. It still does not do advantage or disadvantage, or keep-highest rolls like 2d20kh1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' dice roller runs in your browser on any phone, laptop or tablet. Nothing to install, nothing to sign up for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I roll with the keyboard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press the space bar and FreeonTools' dice roller rolls again with the same dice, quantity and modifier. It works whenever you are not typing in a field — click the page first if you have just been typing in the notation box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What rolls can I type in the notation box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' dice roller takes the standard shorthand NdX±M: how many dice, which die, and an optional modifier. 2d6 rolls two six-sided dice, 1d20+5 rolls one twenty-sided die and adds 5, 4d6-1 rolls four six-sided dice and subtracts 1. Only the seven die types on the page work — D4, D6, D8, D10, D12, D20 and D100 — and at most 10 dice at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it keep a history of my rolls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' dice roller keeps your last 50 rolls, newest first, with the dice, the modifier and the total for each one. Tap Clear History to wipe the list. The history lives only on this page — reload and it starts empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the dice roller free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free to use with no signup, no download and no limit on how many times you roll."
+      }
+    }
+  ]
+}
+</script>
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">

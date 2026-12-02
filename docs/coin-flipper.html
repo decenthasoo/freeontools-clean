@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online coin flipper. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Flip a coin online free — one coin, or 10 or 100 at once. Fair 50/50 heads or tails with a live tally, streaks and flip history. No signup." name="description"/>
 <meta content="coin flipper" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Coin Flipper — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online coin flipper. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Flip a coin online free — one coin, or 10 or 100 at once. Fair 50/50 heads or tails with a live tally, streaks and flip history. No signup." property="og:description">
 <meta content="https://www.freeontools.com/coin-flipper" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Coin Flipper — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online coin flipper. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Flip a coin online free — one coin, or 10 or 100 at once. Fair 50/50 heads or tails with a live tally, streaks and flip history. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Coin Flipper really random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every flip is a fresh 50/50 draw — heads and tails have exactly the same chance, and one flip never affects the next. FreeonTools’ coin flipper draws each result from your browser’s built-in secure random number generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I flip a coin 100 times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick 100 above the FLIP COIN button and FreeonTools’ coin flipper flips 100 coins in one click, then shows the heads and tails counts with percentages. Pick 1 to flip a single coin, or press FLIP COIN again for each new flip — the counter keeps your running total either way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I flip a coin to decide yes or no?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call one side yes and the other no before you flip — heads means yes, tails means no. FreeonTools' coin flipper is the fastest way to settle a two-way choice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' coin flipper runs in any browser on any phone, tablet or computer. Nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything I flip saved or uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every flip happens in your browser and nothing leaves your device. Refresh the page and the counter starts again from zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Coin flipper vs dice roller — which should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use FreeonTools' coin flipper when the choice has two options — heads or tails, yes or no, who goes first. Use the dice roller when you need more than two options, or a number from 1 to 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I flip 10 or 100 coins at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick 10 or 100 above the FLIP COIN button. FreeonTools’ coin flipper flips the whole batch in one click and shows the heads and tails counts with percentages — handy for a quick probability check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the longest streak of heads I can get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no limit — every flip is a fresh 50/50 draw, so a run can keep going. Ten heads in a row happens about once in every 1,024 sets of ten flips. The streak line under the counter shows your longest run in this session."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is flipping 100 coins at once the same as flipping one coin 100 times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each coin in the batch is its own independent 50/50 draw, exactly like 100 single flips. The batch only saves you the clicking — the tally adds the results up the same way."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -164,6 +244,74 @@
 
         .flip-btn:active {
             transform: translateY(0);
+        }
+
+        .flip-count {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 1.25rem;
+        }
+
+        .flip-count-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ID selector + !important: shared clean-template.css forces every
+           .sp-tool-body button orange (0,12,2 + !important). Only an ID
+           wins that fight, so the unselected pills can stay white. */
+        #flip-count .flip-count-btn {
+            background-color: #fff !important;
+            color: #f28c38 !important;
+            border: 1.5px solid #f28c38 !important;
+            border-radius: 50px !important;
+            box-shadow: none !important;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-weight: 600;
+            min-height: 40px;
+        }
+
+        #flip-count .flip-count-btn.active {
+            background-color: #f28c38 !important;
+            color: #fff !important;
+        }
+
+        .batch-result {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .streak-line {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .flip-history {
+            display: none;
+            text-align: center;
+            margin-top: 0.75rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
 
         .result {
@@ -642,7 +790,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Coin Flipper
    </h1>
 <p class="description">
-    Flip a coin online with our free coin flipper. Get a heads or tails result in one click — no signup, nothing to download.
+    Flip a coin online with our free coin flipper. Get a heads or tails result in one click — or flip 10 or 100 coins at once and watch the tally. No signup, nothing to download.
    </p>
 </header>
 <!-- Main content container -->
@@ -655,11 +803,19 @@ gtag('config', 'G-0JHCW4E0ET');
      TAILS
     </div>
 </div>
+<div class="flip-count" id="flip-count" role="group" aria-label="How many coins to flip">
+    <span class="flip-count-label">Flip</span>
+    <button type="button" class="flip-count-btn active" data-count="1">1 coin</button>
+    <button type="button" class="flip-count-btn" data-count="10">10 coins</button>
+    <button type="button" class="flip-count-btn" data-count="100">100 coins</button>
+    <span class="flip-count-label">at once</span>
+</div>
 <button class="flip-btn" onclick="flipCoin()">
     FLIP COIN
    </button>
 <div class="result" id="result">
 </div>
+<div class="batch-result" id="batch-result" aria-live="polite"></div>
 <div class="stats" id="stats">
 <div class="stat-box">
 <h3>
@@ -686,6 +842,8 @@ gtag('config', 'G-0JHCW4E0ET');
      </p>
 </div>
 </div>
+<div class="streak-line" id="streak-line" aria-live="polite"></div>
+<div class="flip-history" id="flip-history" aria-label="Recent flips"></div>
 </div>
 <!-- Informational content container -->
 
@@ -693,43 +851,119 @@ gtag('config', 'G-0JHCW4E0ET');
         let totalFlips = 0;
         let headsCount = 0;
         let tailsCount = 0;
+        let flipCount = 1;
+        let currentStreak = 0;
+        let currentStreakSide = '';
+        let longestStreak = 0;
+        let longestStreakSide = '';
+        let recentFlips = [];
         const coin = document.querySelector('.coin');
         const result = document.getElementById('result');
         const stats = document.getElementById('stats');
         const flipBtn = document.querySelector('.flip-btn');
+        const batchResult = document.getElementById('batch-result');
+        const streakLine = document.getElementById('streak-line');
+        const flipHistory = document.getElementById('flip-history');
 
-        function flipCoin() {
-            flipBtn.disabled = true;
-            coin.classList.add('flipping');
-            result.style.opacity = '0';
-            stats.style.opacity = '0';
+        document.querySelectorAll('.flip-count-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.flip-count-btn').forEach(function (b) {
+                    b.classList.remove('active');
+                });
+                btn.classList.add('active');
+                flipCount = parseInt(btn.getAttribute('data-count'), 10);
+            });
+        });
 
-            const isHeads = Math.random() > 0.5;
-            const resultText = isHeads ? 'Heads!' : 'Tails!';
+        // One fair 50/50 draw: a single random bit. crypto.getRandomValues
+        // returns uniform bytes, so an even/odd byte is exactly unbiased.
+        function drawSide() {
+            if (window.crypto && window.crypto.getRandomValues) {
+                const buf = new Uint8Array(1);
+                window.crypto.getRandomValues(buf);
+                return buf[0] % 2 === 0;
+            }
+            return Math.random() > 0.5;
+        }
 
-            setTimeout(() => {
-                coin.classList.remove('flipping');
-                // Force correct final rotation
-                coin.style.transition = 'none';
-                coin.style.transform = `rotateY(${isHeads ? 0 : 180}deg)`;
-                void coin.offsetWidth; // Trigger reflow
-                coin.style.transition = '';
-                
-                result.textContent = `Result: ${resultText}`;
-                result.style.opacity = '1';
-                updateStats();
-                stats.style.opacity = '1';
-                flipBtn.disabled = false;
-            }, 2500);
-
+        function recordFlip(isHeads) {
             totalFlips++;
-            isHeads ? headsCount++ : tailsCount++;
+            if (isHeads) { headsCount++; } else { tailsCount++; }
+            const side = isHeads ? 'H' : 'T';
+            if (side === currentStreakSide) { currentStreak++; }
+            else { currentStreakSide = side; currentStreak = 1; }
+            if (currentStreak > longestStreak) {
+                longestStreak = currentStreak;
+                longestStreakSide = side;
+            }
+            recentFlips.push(side);
+            if (recentFlips.length > 12) { recentFlips.shift(); }
         }
 
         function updateStats() {
             document.getElementById('total').textContent = totalFlips;
             document.getElementById('heads').textContent = headsCount;
             document.getElementById('tails').textContent = tailsCount;
+        }
+
+        function renderAfterFlip() {
+            updateStats();
+            const streakWord = currentStreakSide === 'H' ? 'heads' : 'tails';
+            const longestWord = longestStreakSide === 'H' ? 'heads' : 'tails';
+            streakLine.textContent = 'Current streak: ' + currentStreak + ' ' + streakWord +
+                ' in a row \u00b7 Longest streak: ' + longestStreak + ' ' + longestWord;
+            streakLine.style.display = 'block';
+            flipHistory.textContent = 'Recent flips: ' + recentFlips.join(' ');
+            flipHistory.style.display = 'block';
+            stats.style.opacity = '1';
+        }
+
+        function setCoinSide(isHeads) {
+            coin.style.transition = 'none';
+            coin.style.transform = 'rotateY(' + (isHeads ? 0 : 180) + 'deg)';
+            void coin.offsetWidth;
+            coin.style.transition = '';
+        }
+
+        function flipCoin() {
+            if (flipCount === 1) {
+                flipBtn.disabled = true;
+                coin.classList.add('flipping');
+                result.style.opacity = '0';
+                stats.style.opacity = '0';
+                batchResult.style.display = 'none';
+
+                const isHeads = drawSide();
+                const resultText = isHeads ? 'Heads!' : 'Tails!';
+
+                setTimeout(function () {
+                    coin.classList.remove('flipping');
+                    setCoinSide(isHeads);
+                    result.textContent = 'Result: ' + resultText;
+                    result.style.opacity = '1';
+                    recordFlip(isHeads);
+                    renderAfterFlip();
+                    flipBtn.disabled = false;
+                }, 2500);
+            } else {
+                let batchHeads = 0;
+                let lastHeads = false;
+                for (let i = 0; i < flipCount; i++) {
+                    lastHeads = drawSide();
+                    if (lastHeads) { batchHeads++; }
+                    recordFlip(lastHeads);
+                }
+                const batchTails = flipCount - batchHeads;
+                coin.classList.remove('flipping');
+                setCoinSide(lastHeads);
+                result.textContent = 'Result: ' + (lastHeads ? 'Heads!' : 'Tails!');
+                result.style.opacity = '1';
+                batchResult.textContent = flipCount + ' flips: ' + batchHeads + ' heads (' +
+                    Math.round(batchHeads / flipCount * 100) + '%) \u00b7 ' + batchTails +
+                    ' tails (' + Math.round(batchTails / flipCount * 100) + '%)';
+                batchResult.style.display = 'block';
+                renderAfterFlip();
+            }
         }
     </script>
 <!-- Placeholder for dynamic content -->
@@ -767,7 +1001,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> A fair 50/50 result</h3>
-            <p>FreeonTools' coin flipper gives a fair result, instantly, and nobody can claim the flip was rigged. Each flip is a fresh 50/50 draw — heads and tails have the same chance every time, and one flip never affects the next. If you need a number instead of a side, the <a href="https://www.freeontools.com/random-number-generator">random number generator</a> picks one for you.</p>
+            <p>FreeonTools' coin flipper gives a fair result, instantly, and nobody can claim the flip was rigged. Each flip is a fresh 50/50 draw — heads and tails have the same chance every time, and one flip never affects the next. Flip 10 or 100 coins at once and the tally shows the split as counts and percentages. If you need a number instead of a side, the <a href="https://www.freeontools.com/random-number-generator">random number generator</a> picks one for you.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Private by design</h3>
@@ -780,8 +1014,8 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to flip a coin online</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click FLIP COIN. The coin lands on heads or tails.</span></li>
-                <li><span class="sp-step-num">2</span><span>Read your result. The counter below keeps your running total of heads and tails.</span></li>
+                <li><span class="sp-step-num">1</span><span>Choose 1, 10 or 100 coins above the button, then click FLIP COIN. One coin spins and lands on heads or tails; a batch flips instantly.</span></li>
+                <li><span class="sp-step-num">2</span><span>Read your result. The counter below keeps your running total of heads and tails, the streak line shows your longest run, and a batch shows the split as a percentage.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click again for another flip — as many times as you like.</span></li>
                 <li><span class="sp-step-num">4</span><span>Refresh the page to reset the counter to zero.</span></li>
             </ol>
@@ -969,21 +1203,46 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Coin Flipper FAQs">
+    <!-- How the odds work -->
+    <section class="sp-howto-card" aria-label="Coin flip odds reference">
+        <div class="sp-howto-left">
+            <h2>How the odds work with Coin Flipper</h2>
+            <p style="text-align:left">Every flip on this page is a fresh 50/50 draw: the coin has no memory, so a run of heads makes tails no more likely next time. Ten flips landing 6 heads and 4 tails is normal — a fair coin only evens out over many flips. Flip 100 coins at once and the heads share lands much closer to 50% than ten flips do, because the misses cancel out as the total grows.</p>
+            <p style="text-align:left">Runs happen by chance, not by design. Ten heads in a row feels impossible when you see it, but it is a normal rare event: about one in every 1,024 sets of ten flips comes out all heads. The streak line under the counter keeps your longest run in this session, so you can watch the odds play out for yourself.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>All heads in a row — the odds</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Coin flip odds">
+                <thead>
+                    <tr><th>Flips in a row</th><th>Chance of all heads</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2</td><td>1 in 4 (25%)</td></tr>
+                    <tr><td>3</td><td>1 in 8 (12.5%)</td></tr>
+                    <tr><td>5</td><td>1 in 32 (3.1%)</td></tr>
+                    <tr><td>10</td><td>1 in 1,024 (about 0.1%)</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Coin Flipper FAQs">
         <h2>Coin Flipper FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Is the Coin Flipper really random?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Every flip is a fresh 50/50 draw — heads and tails have exactly the same chance, and one flip never affects the next. FreeonTools' coin flipper uses your browser’s built-in random number generator.</div>
+            <div class="sp-faq-ans">Yes. Every flip is a fresh 50/50 draw — heads and tails have exactly the same chance, and one flip never affects the next. FreeonTools’ coin flipper draws each result from your browser’s built-in secure random number generator.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I flip a coin 100 times?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not in one click — this coin flipper flips one coin at a time. Press FLIP COIN again for each new flip, and the counter keeps your running total of heads and tails.</div>
+            <div class="sp-faq-ans">Yes — pick 100 above the FLIP COIN button and FreeonTools’ coin flipper flips 100 coins in one click, then shows the heads and tails counts with percentages. Pick 1 to flip a single coin, or press FLIP COIN again for each new flip — the counter keeps your running total either way.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1013,9 +1272,34 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Use FreeonTools' coin flipper when the choice has two options — heads or tails, yes or no, who goes first. Use the <a href="https://www.freeontools.com/dice-roller">dice roller</a> when you need more than two options, or a number from 1 to 100.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I flip 10 or 100 coins at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick 10 or 100 above the FLIP COIN button. FreeonTools’ coin flipper flips the whole batch in one click and shows the heads and tails counts with percentages — handy for a quick probability check.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the longest streak of heads I can get?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">There is no limit — every flip is a fresh 50/50 draw, so a run can keep going. Ten heads in a row happens about once in every 1,024 sets of ten flips. The streak line under the counter shows your longest run in this session.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is flipping 100 coins at once the same as flipping one coin 100 times?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Each coin in the batch is its own independent 50/50 draw, exactly like 100 single flips. The batch only saves you the clicking — the tally adds the results up the same way.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the batch flip, tally, streak and flip-history features follow the leading coin flippers compared for this page; the 50.8% same-side figure comes from the 2023 study of 350,757 real coin flips already cited on this page; every flip on this page is drawn with your browser&apos;s built-in secure random number generator. FreeonTools&apos; Coin Flipper flips 1, 10 or 100 coins — it does not offer custom side names or verifiable seeded draws.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

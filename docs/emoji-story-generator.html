@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online emoji story generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Create a random emoji story free — pick a theme (adventure, romance, comedy, chaos), choose 3, 5 or 7 emojis, then copy it to share. No signup." name="description"/>
 <meta content="emoji story generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Emoji Story Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online emoji story generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Create a random emoji story free — pick a theme (adventure, romance, comedy, chaos), choose 3, 5 or 7 emojis, then copy it to share. No signup." property="og:description">
 <meta content="https://www.freeontools.com/emoji-story-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Emoji Story Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online emoji story generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Create a random emoji story free — pick a theme (adventure, romance, comedy, chaos), choose 3, 5 or 7 emojis, then copy it to share. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -190,6 +190,13 @@ select option {
 input[type="text"]::placeholder {
     color: #ccc;
 }
+
+
+/* Emoji story gap fill: theme row + clickable emoji row */
+.button-container button { padding: 0.6rem 1.2rem; }
+.emojis span { cursor: pointer; }
+.emojis span:hover { transform: scale(1.2); display: inline-block; }
+.es-themes p { text-align: left !important; }
 
 /* Button container for horizontal layout */
 .button-container {
@@ -689,6 +696,13 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="container">
 <div class="emojis" id="emojis"></div>
 <div class="story-output" id="storyOutput"></div>
+<select aria-label="Select story theme" id="storyTheme">
+<option value="random">Random mix (any theme)</option>
+<option value="adventure">Adventure</option>
+<option value="romance">Romance</option>
+<option value="comedy">Comedy</option>
+<option value="chaos">Chaos</option>
+</select>
 <select aria-label="Select story length" id="storyLength">
 <option value="short">Short (3 emojis)</option>
 <option value="medium">Medium (5 emojis)</option>
@@ -700,6 +714,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="generateStory()">Generate Story</button>
 <button onclick="copyStory()">Copy Story</button>
 <button onclick="saveFavorite()">Save to Favorites</button>
+<button onclick="toggleSentence()" id="hideSentenceBtn">Hide Sentence</button>
 </div>
 <div class="copied" id="copied">Story copied to clipboard!</div>
 <div class="favorites">
@@ -711,8 +726,43 @@ gtag('config', 'G-0JHCW4E0ET');
 <script>
 const emojiPool = [
     '😺', '🐶', '🦁', '🐘', '🐳', '🌟', '🚀', '🌈', '🍎', '🍕',
-    '🎉', '🎸', '🏰', '🪄', '⚡', '🌍', '⏰', '📚', '🔥', '❄️'
+    '🎉', '🎸', '🏰', '🪄', '⚡', '🌍', '⏰', '📚', '🔥', '❄️',
+    '👩', '🧑', '👨', '🦄', '🐙', '🦋', '🌙', '☀️', '🌧️', '⛄',
+    '🎃', '🎄', '🏖️', '🏔️', '🚗', '✈️', '🚲', '🎁', '🎈', '🎨',
+    '🎬', '📖', '🗝️', '💎', '🍦', '🍩', '☕', '🎂'
 ];
+
+// One emoji set per theme — a theme story only draws from its own set.
+const genrePools = {
+    adventure: ['🗺️', '🧭', '⛰️', '🏰', '🐉', '⚔️', '🛡️', '🚀', '🌋', '🗝️', '🏴', '🧗', '⛺', '🦅'],
+    romance: ['❤️', '🌹', '💌', '💍', '💑', '🌅', '🎶', '🕯️', '💐', '🦢', '💒', '✨', '💖', '🌙'],
+    comedy: ['😂', '🤣', '😜', '🙃', '🎭', '🤡', '🍌', '🩲', '🎉', '🥳', '🫣', '😹', '🤪', '🎪'],
+    chaos: ['🌪️', '🌀', '👽', '🛸', '🦄', '🍕', '💥', '🎲', '🔮', '👾', '🦠', '🎩', '🧪', '🌈']
+};
+
+// One extra sentence per theme per length, added to the three set sentences.
+const genreTemplates = {
+    adventure: {
+        short: [(emojis) => `${emojis[0]} grabbed ${emojis[1]} and set off for ${emojis[2]} — no map, no plan, just courage.`],
+        medium: [(emojis) => `${emojis[0]} followed ${emojis[1]} past ${emojis[2]}, traded ${emojis[3]} for safe passage, and reached ${emojis[4]} by nightfall.`],
+        long: [(emojis) => `${emojis[0]} and ${emojis[1]} left ${emojis[2]} at dawn, crossed ${emojis[3]}, outran ${emojis[4]}, found ${emojis[5]}, and raised ${emojis[6]} over the kingdom.`]
+    },
+    romance: {
+        short: [(emojis) => `${emojis[0]} gave ${emojis[1]} to ${emojis[2]} and hoped it meant forever.`],
+        medium: [(emojis) => `${emojis[0]} met ${emojis[1]} under ${emojis[2]}, and by the time ${emojis[3]} arrived, ${emojis[4]} had already said yes.`],
+        long: [(emojis) => `${emojis[0]} wrote ${emojis[1]} a letter at ${emojis[2]}, carried it through ${emojis[3]} and ${emojis[4]}, and finally handed ${emojis[5]} to ${emojis[6]} — who had been waiting all along.`]
+    },
+    comedy: {
+        short: [(emojis) => `${emojis[0]} tried to impress ${emojis[1]} with ${emojis[2]} and it went exactly as badly as you'd expect.`],
+        medium: [(emojis) => `${emojis[0]} invited ${emojis[1]} to ${emojis[2]}, forgot ${emojis[3]}, tripped over ${emojis[4]}, and blamed it all on the dog.`],
+        long: [(emojis) => `${emojis[0]} planned the perfect day with ${emojis[1]} at ${emojis[2]}, but ${emojis[3]} showed up, ${emojis[4]} fell over, ${emojis[5]} ran away, and ${emojis[6]} took the photo anyway.`]
+    },
+    chaos: {
+        short: [(emojis) => `${emojis[0]} plus ${emojis[1]} plus ${emojis[2]} equals nobody knows what happened, but everyone is still talking about it.`],
+        medium: [(emojis) => `${emojis[0]} woke up as ${emojis[1]}, married ${emojis[2]}, lost ${emojis[3]} in a bet, and blamed ${emojis[4]} for all of it.`],
+        long: [(emojis) => `${emojis[0]} opened ${emojis[1]} and out came ${emojis[2]}, ${emojis[3]}, ${emojis[4]}, ${emojis[5]} and ${emojis[6]} — the neighbours still haven't recovered.`]
+    }
+};
 
 const storyTemplates = {
     short: [
@@ -735,6 +785,7 @@ const storyTemplates = {
 const emojisDiv = document.getElementById('emojis');
 const storyOutput = document.getElementById('storyOutput');
 const storyLength = document.getElementById('storyLength');
+const storyTheme = document.getElementById('storyTheme');
 const customEmoji = document.getElementById('customEmoji');
 const customStory = document.getElementById('customStory');
 const copied = document.getElementById('copied');
@@ -744,12 +795,48 @@ let favoriteStories = JSON.parse(localStorage.getItem('favoriteStories')) || [];
 renderFavorites();
 
 function getRandomEmojis(count, customEmojis) {
-    const pool = customEmojis.length ? [...customEmojis, ...emojiPool] : emojiPool;
+    const theme = storyTheme.value;
+    const base = theme === 'random' ? emojiPool : genrePools[theme];
+    const pool = customEmojis.length ? [...customEmojis, ...base] : base;
     const selected = [];
     for (let i = 0; i < count; i++) {
         selected.push(pool[Math.floor(Math.random() * pool.length)]);
     }
     return selected;
+}
+
+// Render the emoji row as clickable spans — tap one emoji to copy just that emoji.
+function renderEmojis(emojis) {
+    emojisDiv.innerHTML = '';
+    emojis.forEach((e, i) => {
+        const span = document.createElement('span');
+        span.textContent = e;
+        span.title = 'Click to copy this emoji';
+        span.addEventListener('click', () => copySingleEmoji(e));
+        emojisDiv.appendChild(span);
+        if (i < emojis.length - 1) emojisDiv.appendChild(document.createTextNode(' '));
+    });
+}
+
+function copySingleEmoji(emoji) {
+    const done = () => {
+        copied.textContent = 'Copied ' + emoji + '!';
+        copied.style.color = '#0f0';
+        copied.classList.add('show');
+        setTimeout(() => copied.classList.remove('show'), 2000);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(emoji).then(done).catch(() => fallbackCopy(emoji, done));
+    } else {
+        fallbackCopy(emoji, done);
+    }
+}
+
+// Party mode: hide the sentence so friends guess it from the emojis alone.
+function toggleSentence() {
+    const hidden = storyOutput.style.display === 'none';
+    storyOutput.style.display = hidden ? '' : 'none';
+    document.getElementById('hideSentenceBtn').textContent = hidden ? 'Hide Sentence' : 'Show Sentence';
 }
 
 function generateStory() {
@@ -767,11 +854,15 @@ function generateStory() {
             story = story.replace(`{${i}}`, emojis[i]);
         }
     } else {
-        const templates = storyTemplates[length];
+        const templates = storyTemplates[length].slice();
+        const theme = storyTheme.value;
+        if (theme !== 'random' && genreTemplates[theme]) {
+            templates.push(...genreTemplates[theme][length]);
+        }
         story = templates[Math.floor(Math.random() * templates.length)](emojis);
     }
 
-    emojisDiv.textContent = emojis.join(' ');
+    renderEmojis(emojis);
     storyOutput.textContent = story;
     storyOutput.classList.add('visible');
 }
@@ -809,7 +900,7 @@ function copyStory() {
     }
 }
 
-function fallbackCopy(text) {
+function fallbackCopy(text, onDone) {
     try {
         // Create a temporary textarea to copy text
         const textarea = document.createElement('textarea');
@@ -821,6 +912,7 @@ function fallbackCopy(text) {
         document.execCommand('copy');
         document.body.removeChild(textarea);
         
+        if (onDone) { onDone(); return; }
         copied.textContent = 'Story copied to clipboard!';
         copied.style.color = '#0f0';
         copied.classList.add('show');
@@ -852,14 +944,17 @@ function saveFavorite() {
 
 function renderFavorites() {
     favorites.innerHTML = '';
+    document.querySelector('.favorites').style.display = favoriteStories.length ? '' : 'none';
     favoriteStories.forEach(story => {
         const div = document.createElement('div');
         div.className = 'favorite-story';
         div.setAttribute('aria-label', 'Favorite story');
         div.textContent = `${story.emojis} ${story.text}`;
         div.addEventListener('click', () => {
-            emojisDiv.textContent = story.emojis;
+            renderEmojis(story.emojis.trim().split(/\s+/));
             storyOutput.textContent = story.text;
+            storyOutput.style.display = '';
+            document.getElementById('hideSentenceBtn').textContent = 'Hide Sentence';
             storyOutput.classList.add('visible');
         });
         favorites.appendChild(div);
@@ -886,7 +981,7 @@ generateStory();
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Emoji Story Generator Overview">
-        <p class="sp-summary-text">FreeonTools' emoji story generator is a random emoji story generator with a twist: it picks 3, 5 or 7 emojis, shows them in a row, and slots them into a short English sentence. You get a story with emojis you can read out, copy, or paste as a caption.</p>
+        <p class="sp-summary-text">FreeonTools' emoji story generator is a random emoji story generator with a twist: pick a theme — adventure, romance, comedy or chaos — and it draws 3, 5 or 7 emojis from that theme's own set, shows them in a row, and slots them into a short English sentence. Tap any emoji to copy just that one, or hide the sentence and let friends guess it before you show it.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -902,11 +997,11 @@ generateStory();
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> What a story looks like</h3>
-            <p>A short story follows one of three set sentences — for example: “Once, 😺 found 🍕 and they explored 🚀 together.” The emojis change every time; the sentence shapes stay the same, and there are three per length.</p>
+            <p>A short story follows one of three set sentences — for example: “Once, 😺 found 🍕 and they explored 🚀 together.” The emojis change every time; the sentence shapes stay the same, and there are three per length, plus one more sentence for each theme you pick.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Add your own emojis</h3>
-            <p>Type emojis into the custom emoji box and FreeonTools' emoji story generator adds them to its pool of 20, so your favorites can turn up in the next story. Leave the box empty and the story uses the pool alone.</p>
+            <p>Type emojis into the custom emoji box and FreeonTools' emoji story generator adds them to its pool of 48, so your favorites can turn up in the next story. Leave the box empty and the story uses the pool alone.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Write your own sentence</h3>
@@ -918,7 +1013,7 @@ generateStory();
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Stuck for emoji story ideas?</h3>
-            <p>Use a story as a caption, a party game, or a writing prompt: read the emojis aloud and let everyone guess the sentence before you show it. When the stories run out, start a round of <a href="https://www.freeontools.com/would-you-rather-generator">would you rather</a>.</p>
+            <p>Use a story as a caption, a party game, or a writing prompt: tap Hide Sentence, read the emojis aloud, and let everyone guess the sentence before you show it. When the stories run out, start a round of <a href="https://www.freeontools.com/would-you-rather-generator">would you rather</a>.</p>
         </div>
     </section>
 
@@ -927,10 +1022,11 @@ generateStory();
         <div class="sp-howto-left">
             <h2>How to make an emoji story</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Pick a length — Short (3 emojis), Medium (5) or Long (7).</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a theme — Random mix, Adventure, Romance, Comedy or Chaos — then a length: Short (3 emojis), Medium (5) or Long (7).</span></li>
                 <li><span class="sp-step-num">2</span><span>Optional: add your own emojis, or write your own sentence with {0}, {1} placeholders.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Generate Story and read the emojis and the sentence.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click again for a new story.</span></li>
+                <li><span class="sp-step-num">4</span><span>Playing a party game? Tap Hide Sentence, let everyone guess from the emojis, then tap Show Sentence.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Generate Story again for a new story, or Save to Favorites to keep this one.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1001,7 +1097,9 @@ generateStory();
                     <tr><td>Category</td><td>Fun &amp; Entertainment Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>3 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>4 selectable options</td></tr>
+                    <tr><td>Themes</td><td>Random mix, Adventure, Romance, Comedy, Chaos</td></tr>
+                    <tr><td>Emoji pool</td><td>48 emojis (14 per theme)</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1069,7 +1167,7 @@ generateStory();
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Emoji Story Generator</h2>
-            <p>Customize Emoji Story Generator using built-in options such as Short (3 emojis), Medium (5 emojis), Long (7 emojis) to match your exact task without switching tools.</p>
+            <p>Customize Emoji Story Generator using built-in options such as Short (3 emojis), Medium (5 emojis), Long (7 emojis) and four story themes — Adventure, Romance, Comedy and Chaos — to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1115,6 +1213,24 @@ generateStory();
         </div>
     </section>
 
+    <!-- Stories by theme -->
+    <section class="es-themes" aria-label="Emoji story themes">
+        <h2>Stories by theme</h2>
+        <p>Each theme draws only from its own emoji set, so an adventure story reads like an adventure and a romance story reads like a romance. Random mix draws from all 48 emojis in the pool. The chains below are examples — every story the generator makes is different.</p>
+        <table class="sp-ref-table" aria-label="Emoji story themes">
+            <thead>
+                <tr><th>Theme</th><th>What it draws from</th><th>Example chain</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Adventure</td><td>Maps, mountains, castles, dragons and swords</td><td>🗺️ 🧭 ⛰️ 🐉 ⚔️ 🏰</td></tr>
+                <tr><td>Romance</td><td>Hearts, roses, letters, rings and sunsets</td><td>❤️ 🌹 💌 💍 💑 🌅</td></tr>
+                <tr><td>Comedy</td><td>Laughing faces, clowns, bananas and party hats</td><td>😂 🤣 😜 🍌 🎭 🤡</td></tr>
+                <tr><td>Chaos</td><td>Tornadoes, aliens, unicorns, dice and potions</td><td>🌪️ 🌀 👽 🛸 🦄 💥</td></tr>
+            </tbody>
+        </table>
+        <p>For a classroom or a party, Chaos works best as a guessing game: the emojis have no obvious order, so every guess is a different story. Adventure and Romance are the easiest to read out loud, because the emojis already follow a quest or a love story.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Emoji Story Generator FAQs">
         <h2>Emoji Story Generator FAQs</h2>
@@ -1123,7 +1239,7 @@ generateStory();
                 <span>Can I choose the emojis it uses?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not directly. FreeonTools' emoji story generator draws at random from a pool of 20 emojis — animals, food, places, and objects — plus any emojis you type into the custom emoji box.</div>
+            <div class="sp-faq-ans">Not directly. FreeonTools' emoji story generator draws at random from a pool of 48 emojis — animals, food, places, and objects — plus any emojis you type into the custom emoji box. Picking a theme narrows the draw to that theme's own set of 14.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1153,7 +1269,54 @@ generateStory();
             </button>
             <div class="sp-faq-ans">The built-in stories are one clean sentence each, with nothing rude in them. But your own custom template is whatever you type, so check a story before showing it to a child.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the themes do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Each theme draws only from its own emoji set — Adventure from maps, mountains, castles, dragons and swords; Romance from hearts, roses and rings; Comedy from laughing faces and clowns; Chaos from tornadoes, aliens and unicorns. Random mix draws from all 48 emojis, and every theme also gets one extra sentence of its own.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I play guess the story with friends?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Generate a story, then tap Hide Sentence so only the row of emojis shows. Everyone says what they think happened, then tap Show Sentence to reveal the real sentence. Chaos is the hardest theme to guess, because its emojis have no obvious order.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy just one emoji from a story?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Tap any emoji in the row and only that emoji is copied, ready to paste anywhere. Copy Story copies the whole row and the sentence together.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Where are my favourite stories saved?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">In this browser only — FreeonTools' emoji story generator saves favourites on your device and never uploads them. Click a saved story to bring it back, and it stays saved until you clear this browser's data.</div>
+        </div>
     </section>
+    <p class="sp-sources">Sources: the theme sets, the 48-emoji pool and the sentence shapes on this page are FreeonTools' own; the emoji characters come from the Unicode emoji set your device renders. Emoji art can look different on different phones and computers.</p>
+    <p class="sp-last-updated">Last Updated: 2 December 2026</p>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Can I choose the emojis it uses?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. FreeonTools' emoji story generator draws at random from a pool of 48 emojis — animals, food, places, and objects — plus any emojis you type into the custom emoji box. Picking a theme narrows the draw to that theme's own set of 14."}},
+        {"@type": "Question", "name": "Is the story only emojis?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every result is one English sentence with emojis slotted into it, and the row of emojis shows above the sentence."}},
+        {"@type": "Question", "name": "How long can a story get?", "acceptedAnswer": {"@type": "Answer", "text": "One sentence, with at most 7 emojis on the Long setting. There is no multi-sentence or chapter mode — for a longer tale, generate a few stories and string them together yourself."}},
+        {"@type": "Question", "name": "Can I use this emoji story maker for captions or social media posts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy Story copies the emojis and the sentence together, ready to paste as a caption. For a different kind of post, try a random joke instead."}},
+        {"@type": "Question", "name": "Is it safe for kids?", "acceptedAnswer": {"@type": "Answer", "text": "The built-in stories are one clean sentence each, with nothing rude in them. But your own custom template is whatever you type, so check a story before showing it to a child."}},
+        {"@type": "Question", "name": "What do the themes do?", "acceptedAnswer": {"@type": "Answer", "text": "Each theme draws only from its own emoji set — Adventure from maps, mountains, castles, dragons and swords; Romance from hearts, roses and rings; Comedy from laughing faces and clowns; Chaos from tornadoes, aliens and unicorns. Random mix draws from all 48 emojis, and every theme also gets one extra sentence of its own."}},
+        {"@type": "Question", "name": "How do I play guess the story with friends?", "acceptedAnswer": {"@type": "Answer", "text": "Generate a story, then tap Hide Sentence so only the row of emojis shows. Everyone says what they think happened, then tap Show Sentence to reveal the real sentence. Chaos is the hardest theme to guess, because its emojis have no obvious order."}},
+        {"@type": "Question", "name": "Can I copy just one emoji from a story?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap any emoji in the row and only that emoji is copied, ready to paste anywhere. Copy Story copies the whole row and the sentence together."}},
+        {"@type": "Question", "name": "Where are my favourite stories saved?", "acceptedAnswer": {"@type": "Answer", "text": "In this browser only — FreeonTools' emoji story generator saves favourites on your device and never uploads them. Click a saved story to bring it back, and it stays saved until you clear this browser's data."}}
+      ]
+    }
+    </script>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

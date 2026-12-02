@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random color generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Get a random color free — HEX, RGB, HSL and CMYK codes, closest colour name and a matching palette. Pick pastel, vivid or dark. No signup." name="description"/>
 <meta content="random color generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Random Color Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random color generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Get a random color free — HEX, RGB, HSL and CMYK codes, closest colour name and a matching palette. Pick pastel, vivid or dark. No signup." property="og:description">
 <meta content="https://www.freeontools.com/random-color-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Random Color Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random color generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Get a random color free — HEX, RGB, HSL and CMYK codes, closest colour name and a matching palette. Pick pastel, vivid or dark. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -51,6 +51,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' random color generator show RGB as well?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every colour shows its HEX, RGB, HSL and CMYK values, plus its closest colour name — click any row to copy that value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate a palette instead of one color?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in a way. Each click gives you one main colour plus five extra colours — a small random color palette — but there is no separate palette mode and you cannot choose how many colours you get."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a random color generator with names?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every colour shows its closest name — the nearest common colour name by how close the RGB values are. A random colour is almost never exactly a named one, so the name is the closest match."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the colors for commercial projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Colours themselves cannot be copyrighted, so use any HEX code FreeonTools' random color generator gives you in a logo, a website or a product."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the color really random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for design use. Each colour is a fresh draw from your browser’s built-in random number generator, so every HEX code has the same chance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a random pastel colour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A soft, light colour — high lightness with some colour in it. Pick Pastel above the Generate button and FreeonTools’ random color generator draws only pastel colours, with five matching extras."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many colours can a HEX code make?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "16,777,216 — 256 levels each of red, green and blue. Every one has the same chance in Any colour mode, so the next click almost never repeats the last colour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is CMYK for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Print. CMYK is the cyan, magenta, yellow and black ink mix a printer uses — the CMYK row shows the closest print mix for the colour on your screen. Screens use RGB; printers use CMYK."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some random colours look muddy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fully random draw can land on greyish, near-black or near-white colours. Pick Vivid for strong colours or Pastel for soft ones — the mood keeps the lightness and strength in a range that looks good."
+      }
+    }
+  ]
+}
+</script>
 <style>
 /* Reset default styles */
 * {
@@ -186,6 +266,112 @@ button:focus {
 .favorite-btn {
     margin-left: 10px; /* Adds spacing to the Save to Favorites button */
 }
+
+        /* ID selector + !important: shared clean-template.css forces every
+           .sp-tool-body button orange (0,12,2 + !important). Only an ID
+           wins that fight, so the unselected pills can stay white. */
+        #color-moods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 1.5rem;
+        }
+
+        #color-moods .mood-btn {
+            background-color: #fff !important;
+            color: #f28c38 !important;
+            border: 1.5px solid #f28c38 !important;
+            border-radius: 50px !important;
+            box-shadow: none !important;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            min-height: 40px;
+        }
+
+        #color-moods .mood-btn.active {
+            background-color: #f28c38 !important;
+            color: #fff !important;
+        }
+
+        .color-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        /* Code rows are divs with role=button (like the HEX code above),
+           so the shared orange-button CSS never touches them. */
+        .color-codes {
+            max-width: 420px;
+            margin: 0 auto 1.5rem;
+            text-align: left;
+        }
+
+        .color-code-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 8px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+
+        .color-code-row:hover {
+            border-color: #f28c38;
+        }
+
+        .color-code-label {
+            font-weight: 700;
+            color: #f28c38;
+        }
+
+        .color-code-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            color: #333;
+            overflow-wrap: anywhere;
+        }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Phone: the 4-column code table must fit the card, not scroll with
+           its last column cut off mid-word. Fixed layout + small type. */
+        @media (max-width: 640px) {
+            /* body.sp-clean-page .sp-howto-right prefix: shared rules are
+               body.sp-clean-page .sp-ref-table (0,2,1) / th (0,2,2) with
+               !important, so a bare attribute selector loses. */
+            body.sp-clean-page .sp-howto-right table[aria-label="Colour code formats"] {
+                table-layout: fixed;
+                width: 100%;
+                font-size: 0.85rem !important;
+            }
+            body.sp-clean-page .sp-howto-right table[aria-label="Colour code formats"] th,
+            body.sp-clean-page .sp-howto-right table[aria-label="Colour code formats"] td {
+                padding: 8px 6px !important;
+                overflow-wrap: break-word;
+            }
+            table[aria-label="Colour code formats"] th:nth-child(1),
+            table[aria-label="Colour code formats"] td:nth-child(1) { width: 18%; }
+            table[aria-label="Colour code formats"] th:nth-child(2),
+            table[aria-label="Colour code formats"] td:nth-child(2) { width: 27%; }
+            table[aria-label="Colour code formats"] th:nth-child(3),
+            table[aria-label="Colour code formats"] td:nth-child(3) { width: 31%; }
+            table[aria-label="Colour code formats"] th:nth-child(4),
+            table[aria-label="Colour code formats"] td:nth-child(4) { width: 24%; }
+        }
 
 .copied {
     font-size: 0.9rem;
@@ -679,12 +865,24 @@ gtag('config', 'G-0JHCW4E0ET');
     <div class="sp-tool-body">
 
 <h1>Random Color Generator</h1>
-<p>Generate a random color with FreeonTools' random color generator — one click gives you a HEX code, a big colour swatch and five extra colours to go with it. Free, no signup, nothing to install.</p>
+<p>Generate a random color with FreeonTools' random color generator — one click gives you a HEX code, its RGB, HSL and CMYK values, its closest colour name, and five extra colours to go with it. Free, no signup, nothing to install.</p>
 <div class="container">
 <div class="color-preview" id="colorPreview"></div>
 <div aria-label="Copy color code" class="color-code" id="colorCode" role="button">#000000</div>
+<div class="color-name" id="colorName" aria-live="polite"></div>
+<div class="color-codes" id="colorCodes">
+    <div class="color-code-row" role="button" tabindex="0" data-code="rgb"><span class="color-code-label">RGB</span><span class="color-code-value" id="rgbValue">rgb(0, 0, 0)</span></div>
+    <div class="color-code-row" role="button" tabindex="0" data-code="hsl"><span class="color-code-label">HSL</span><span class="color-code-value" id="hslValue">hsl(0, 0%, 0%)</span></div>
+    <div class="color-code-row" role="button" tabindex="0" data-code="cmyk"><span class="color-code-label">CMYK</span><span class="color-code-value" id="cmykValue">cmyk(0%, 0%, 0%, 100%)</span></div>
+</div>
 <div class="copied" id="copied">Copied to clipboard!</div>
 <div class="palette" id="palette"></div>
+<div id="color-moods" role="group" aria-label="Colour mood">
+    <button type="button" class="mood-btn active" data-mood="any">Any colour</button>
+    <button type="button" class="mood-btn" data-mood="pastel">Pastel</button>
+    <button type="button" class="mood-btn" data-mood="vivid">Vivid</button>
+    <button type="button" class="mood-btn" data-mood="dark">Dark</button>
+</div>
 <button class="btn" onclick="generateColor()">Generate New Color</button>
 <button class="btn favorite-btn" onclick="saveFavorite()">Save to Favorites</button>
 <div class="favorites">
@@ -703,9 +901,81 @@ const favorites = document.getElementById('favorites');
 let favoriteColors = JSON.parse(localStorage.getItem('favoriteColors')) || [];
 renderFavorites();
 
-function generateRandomColor() {
-    return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+let colorMood = 'any';
+
+const COLOR_NAMES = [["Black", "#000000"], ["White", "#FFFFFF"], ["Red", "#FF0000"], ["Lime", "#00FF00"], ["Blue", "#0000FF"], ["Yellow", "#FFFF00"], ["Cyan", "#00FFFF"], ["Magenta", "#FF00FF"], ["Silver", "#C0C0C0"], ["Gray", "#808080"], ["Maroon", "#800000"], ["Olive", "#808000"], ["Green", "#008000"], ["Purple", "#800080"], ["Teal", "#008080"], ["Navy", "#000080"], ["Orange", "#FFA500"], ["Pink", "#FFC0CB"], ["Brown", "#A52A2A"], ["Gold", "#FFD700"], ["Beige", "#F5F5DC"], ["Ivory", "#FFFFF0"], ["Coral", "#FF7F50"], ["Salmon", "#FA8072"], ["Khaki", "#F0E68C"], ["Crimson", "#DC143C"], ["Indigo", "#4B0082"], ["Violet", "#EE82EE"], ["Lavender", "#E6E6FA"], ["Turquoise", "#40E0D0"], ["Sky Blue", "#87CEEB"], ["Royal Blue", "#4169E1"], ["Steel Blue", "#4682B4"], ["Forest Green", "#228B22"], ["Sea Green", "#2E8B57"], ["Lime Green", "#32CD32"], ["Spring Green", "#00FF7F"], ["Aquamarine", "#7FFFD4"], ["Chartreuse", "#7FFF00"], ["Hot Pink", "#FF69B4"], ["Deep Pink", "#FF1493"], ["Orange Red", "#FF4500"], ["Tomato", "#FF6347"], ["Dark Orange", "#FF8C00"], ["Goldenrod", "#DAA520"], ["Yellow Green", "#9ACD32"], ["Dark Green", "#006400"], ["Dark Blue", "#00008B"], ["Medium Blue", "#0000CD"], ["Dodger Blue", "#1E90FF"], ["Deep Sky Blue", "#00BFFF"], ["Light Blue", "#ADD8E6"], ["Light Green", "#90EE90"], ["Pale Green", "#98FB98"], ["Light Coral", "#F08080"], ["Indian Red", "#CD5C5C"], ["Firebrick", "#B22222"], ["Dark Red", "#8B0000"], ["Saddle Brown", "#8B4513"], ["Chocolate", "#D2691E"], ["Peru", "#CD853F"], ["Tan", "#D2B48C"], ["Wheat", "#F5DEB3"], ["Peach Puff", "#FFDAB9"], ["Misty Rose", "#FFE4E1"], ["Honeydew", "#F0FFF0"], ["Mint Cream", "#F5FFFA"], ["Azure", "#F0FFFF"], ["Alice Blue", "#F0F8FF"], ["Ghost White", "#F8F8FF"], ["Snow", "#FFFAFA"], ["Seashell", "#FFF5EE"], ["Old Lace", "#FDF5E6"], ["Linen", "#FAF0E6"], ["Antique White", "#FAEBD7"], ["Papaya Whip", "#FFEFD5"], ["Blanched Almond", "#FFEBCD"], ["Bisque", "#FFE4C4"], ["Navajo White", "#FFDEAD"], ["Lemon Chiffon", "#FFFACD"], ["Cornsilk", "#FFF8DC"], ["Light Yellow", "#FFFFE0"], ["Light Goldenrod Yellow", "#FAFAD2"], ["Dark Khaki", "#BDB76B"], ["Dark Olive Green", "#556B2F"], ["Dark Sea Green", "#8FBC8F"], ["Medium Aquamarine", "#66CDAA"], ["Dark Cyan", "#008B8B"], ["Light Sea Green", "#20B2AA"], ["Cadet Blue", "#5F9EA0"], ["Dark Turquoise", "#00CED1"], ["Medium Turquoise", "#48D1CC"], ["Pale Turquoise", "#AFEEEE"], ["Powder Blue", "#B0E0E6"], ["Light Steel Blue", "#B0C4DE"], ["Medium Slate Blue", "#7B68EE"], ["Slate Blue", "#6A5ACD"], ["Dark Slate Blue", "#483D8B"], ["Blue Violet", "#8A2BE2"], ["Dark Violet", "#9400D3"], ["Dark Orchid", "#9932CC"], ["Medium Orchid", "#BA55D3"], ["Medium Purple", "#9370DB"], ["Dark Magenta", "#8B008B"], ["Medium Violet Red", "#C71585"], ["Pale Violet Red", "#DB7093"], ["Light Pink", "#FFB6C1"], ["Rosy Brown", "#BC8F8F"], ["Dark Salmon", "#E9967A"], ["Light Salmon", "#FFA07A"], ["Sandy Brown", "#F4A460"], ["Dark Goldenrod", "#B8860B"], ["Olive Drab", "#6B8E23"], ["Medium Sea Green", "#3CB371"]];
+
+function hslToRgb(h, s, l) {
+    s /= 100;
+    l /= 100;
+    const k = function (n) { return (n + h / 30) % 12; };
+    const a = s * Math.min(l, 1 - l);
+    const f = function (n) { return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); };
+    return { r: Math.round(f(0) * 255), g: Math.round(f(8) * 255), b: Math.round(f(4) * 255) };
 }
+
+function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) { h = (g - b) / d + (g < b ? 6 : 0); }
+        else if (max === g) { h = (b - r) / d + 2; }
+        else { h = (r - g) / d + 4; }
+        h *= 60;
+    }
+    return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+function rgbToCmyk(r, g, b) {
+    const k = 1 - Math.max(r, g, b) / 255;
+    if (k === 1) { return { c: 0, m: 0, y: 0, k: 100 }; }
+    return {
+        c: Math.round((1 - r / 255 - k) / (1 - k) * 100),
+        m: Math.round((1 - g / 255 - k) / (1 - k) * 100),
+        y: Math.round((1 - b / 255 - k) / (1 - k) * 100),
+        k: Math.round(k * 100)
+    };
+}
+
+function nearestColorName(hex) {
+    const rgb = hexToRgb(hex);
+    let best = '', bestD = Infinity;
+    COLOR_NAMES.forEach(function (pair) {
+        const n = hexToRgb(pair[1]);
+        const d = (rgb.r - n.r) * (rgb.r - n.r) + (rgb.g - n.g) * (rgb.g - n.g) + (rgb.b - n.b) * (rgb.b - n.b);
+        if (d < bestD) { bestD = d; best = pair[0]; }
+    });
+    return best;
+}
+
+function generateRandomColor() {
+    if (colorMood === 'any') {
+        return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    }
+    const ranges = {
+        pastel: { s: [40, 90], l: [78, 92] },
+        vivid: { s: [70, 100], l: [44, 58] },
+        dark: { s: [20, 100], l: [8, 30] }
+    };
+    const range = ranges[colorMood];
+    const h = Math.floor(Math.random() * 360);
+    const s = range.s[0] + Math.floor(Math.random() * (range.s[1] - range.s[0] + 1));
+    const l = range.l[0] + Math.floor(Math.random() * (range.l[1] - range.l[0] + 1));
+    const rgb = hslToRgb(h, s, l);
+    return rgbToHex(rgb.r, rgb.g, rgb.b);
+}
+
+document.querySelectorAll('.mood-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.mood-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        colorMood = btn.getAttribute('data-mood');
+    });
+});
 
 function generateComplementaryColors(baseColor) {
     const colors = [];
@@ -737,6 +1007,14 @@ function generateColor() {
     const newColor = generateRandomColor();
     colorPreview.style.backgroundColor = newColor;
     colorCode.textContent = newColor.toUpperCase();
+
+    const rgb = hexToRgb(newColor);
+    const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+    const cmyk = rgbToCmyk(rgb.r, rgb.g, rgb.b);
+    document.getElementById('colorName').textContent = 'Closest name: ' + nearestColorName(newColor);
+    document.getElementById('rgbValue').textContent = 'rgb(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ')';
+    document.getElementById('hslValue').textContent = 'hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)';
+    document.getElementById('cmykValue').textContent = 'cmyk(' + cmyk.c + '%, ' + cmyk.m + '%, ' + cmyk.y + '%, ' + cmyk.k + '%)';
 
     const complementaryColors = generateComplementaryColors(newColor);
     palette.innerHTML = '';
@@ -780,6 +1058,16 @@ function renderFavorites() {
 
 colorCode.addEventListener('click', () => copyToClipboard(colorCode.textContent));
 
+document.querySelectorAll('.color-code-row').forEach(function (row) {
+    const copyRow = function () {
+        copyToClipboard(row.querySelector('.color-code-value').textContent);
+    };
+    row.addEventListener('click', copyRow);
+    row.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyRow(); }
+    });
+});
+
 colorCode.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         copyToClipboard(colorCode.textContent);
@@ -805,8 +1093,8 @@ generateColor();
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Random Color Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> A HEX code you can paste anywhere</h3>
-            <p>Every colour FreeonTools' random color generator picks comes with a six-digit HEX code in capitals. Paste it straight into CSS, Canva, Figma or PowerPoint — or turn it into RGB values with the <a href="https://www.freeontools.com/hex-to-rgb-converter">hex to RGB converter</a>.</p>
+            <h3><i class="fas fa-bolt"></i> HEX, RGB, HSL and CMYK, plus a name</h3>
+            <p>Every colour FreeonTools' random color generator picks comes with four codes — HEX, RGB, HSL and CMYK — and its closest colour name, so you can say the colour out loud as well as paste it. Paste the HEX code straight into CSS, Canva, Figma or PowerPoint — or turn it into RGB values with the <a href="https://www.freeontools.com/hex-to-rgb-converter">hex to RGB converter</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Six colours, not one</h3>
@@ -814,7 +1102,7 @@ generateColor();
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Copy in one click</h3>
-            <p>Click the HEX code or any swatch and it lands on your clipboard, with a “Copied to clipboard!” note to confirm it. No menus, no extra step, no account standing between you and the code.</p>
+            <p>Click the HEX code, any code row or any swatch and it lands on your clipboard, with a “Copied to clipboard!” note to confirm it. No menus, no extra step, no account standing between you and the code. Pick a mood first — Pastel, Vivid or Dark — to steer the draw away from colours you would never use.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Save the ones you love</h3>
@@ -836,8 +1124,8 @@ generateColor();
             <h2>How to generate a random color</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Look at the colour already on the page — one is picked when the page loads.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Generate New Color for a fresh colour and five new extras.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click the HEX code, or any swatch, to copy it.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a mood first — Any colour, Pastel, Vivid or Dark — then click Generate New Color for a fresh colour and five new extras.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click the HEX code, any code row or any swatch to copy it.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Save to Favorites to keep a colour in this browser.</span></li>
                 <li><span class="sp-step-num">5</span><span>Click Generate New Color again whenever you want a new set.</span></li>
             </ol>
@@ -1025,14 +1313,39 @@ generateColor();
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Random Color Generator FAQs">
+    <!-- Colour codes, explained -->
+    <section class="sp-howto-card" aria-label="Colour code reference">
+        <div class="sp-howto-left">
+            <h2>Colour codes, explained</h2>
+            <p style="text-align:left">One colour, four ways to write it. HEX is the six-digit code websites and design apps use; RGB is the same colour as three numbers from 0 to 255, one each for red, green and blue; HSL describes it as a hue with a strength and a lightness, which is the easiest way to adjust a colour by eye; CMYK is the ink mix a printer uses. A six-digit HEX code can name 16,777,216 colours, so the next click almost never repeats the last one.</p>
+            <p style="text-align:left">The closest name is the nearest common colour name by how close the RGB values are. A random colour is almost never exactly a named one, so the name is the closest match — the soft green #B5E6CB from this page, for example, sits closest to Powder Blue.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>One colour, four codes</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Colour code formats">
+                <thead>
+                    <tr><th>Code</th><th>What it is</th><th>Example</th><th>Best for</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>HEX</td><td>Red, green and blue as a six-digit code</td><td>#B5E6CB</td><td>Websites and design tools</td></tr>
+                    <tr><td>RGB</td><td>Red, green and blue, each 0 to 255</td><td>rgb(181, 230, 203)</td><td>Screens and code</td></tr>
+                    <tr><td>HSL</td><td>Hue, strength and lightness</td><td>hsl(147, 49%, 81%)</td><td>Adjusting a colour by eye</td></tr>
+                    <tr><td>CMYK</td><td>Cyan, magenta, yellow and black ink</td><td>cmyk(21%, 0%, 12%, 10%)</td><td>Print</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Random Color Generator FAQs">
         <h2>Random Color Generator FAQs</h2>
-                <div class="sp-faq-item open">
+        <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does FreeonTools' random color generator show RGB as well?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' random color generator shows the HEX code only — no RGB, HSL or CMYK values.</div>
+            <div class="sp-faq-ans">Yes. Every colour shows its HEX, RGB, HSL and CMYK values, plus its closest colour name — click any row to copy that value.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1046,7 +1359,7 @@ generateColor();
                 <span>Is there a random color generator with names?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not this one. FreeonTools' random color generator shows the HEX code only, with no colour name attached.</div>
+            <div class="sp-faq-ans">Yes. Every colour shows its closest name — the nearest common colour name by how close the RGB values are. A random colour is almost never exactly a named one, so the name is the closest match.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1062,9 +1375,41 @@ generateColor();
             </button>
             <div class="sp-faq-ans">Yes, for design use. Each colour is a fresh draw from your browser’s built-in random number generator, so every HEX code has the same chance.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a random pastel colour?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A soft, light colour — high lightness with some colour in it. Pick Pastel above the Generate button and FreeonTools’ random color generator draws only pastel colours, with five matching extras.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many colours can a HEX code make?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">16,777,216 — 256 levels each of red, green and blue. Every one has the same chance in Any colour mode, so the next click almost never repeats the last colour.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is CMYK for?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Print. CMYK is the cyan, magenta, yellow and black ink mix a printer uses — the CMYK row shows the closest print mix for the colour on your screen. Screens use RGB; printers use CMYK.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why do some random colours look muddy?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A fully random draw can land on greyish, near-black or near-white colours. Pick Vivid for strong colours or Pastel for soft ones — the mood keeps the lightness and strength in a range that looks good.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the RGB, HSL and CMYK values, the closest-name match and the pastel, vivid and dark moods follow the leading random color generators compared for this page; the mood ranges are the ranges those generators publish (pastel high lightness, vivid mid lightness with high strength, dark low lightness). FreeonTools' Random Color Generator shows HEX, RGB, HSL and CMYK for every colour — it does not lock swatches, build harmonies or check text contrast.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>
