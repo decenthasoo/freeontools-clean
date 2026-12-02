@@ -429,6 +429,15 @@ button:hover {
         .preset-btn { padding: 6px 12px; font-size: 0.9rem; font-family: 'Inter', Arial, sans-serif; }
         .tri-mode label { margin-right: 20px; }
         .tri-mode input[type="radio"] { width: auto; }
+
+/* Design fix 2026-12-02 (Batch 2 audit): the page-level bare `p` rule was narrowing the
+   Sources / Last Updated lines to a centred 600px block (and resizing them) - restore the
+   full-width left-aligned 16px lines used on the other tool pages. */
+body.sp-clean-page p.wc-note{max-width:none !important;margin-left:0 !important;margin-right:0 !important;text-align:left !important;font-size:16px !important;}
+
+/* Design fix 2026-12-02 (Batch 2 audit): the phone media-query bare `p` rule shrank the
+   how-to explanatory paragraphs to 13.6px - keep them at the page's 16px body size. */
+body.sp-clean-page .sp-howto-left p{font-size:16px !important;}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

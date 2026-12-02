@@ -360,6 +360,21 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+/* Design fix 2026-12-02 (Batch 2 audit): the 5-column scope table is 533px wide on phones -
+   the 5th column sat off-screen and the rest were crushed. Fixed layout at phone widths
+   so all five columns fit the card with no sideways scroll. */
+@media (max-width:640px){
+body.sp-clean-page .sp-features-grid table.sp-ref-table{table-layout:fixed !important;}
+body.sp-clean-page .sp-features-grid table.sp-ref-table th,
+body.sp-clean-page .sp-features-grid table.sp-ref-table td{padding:8px 6px !important;overflow-wrap:anywhere !important;font-size:13px !important;}
+body.sp-clean-page .sp-features-grid table.sp-ref-table th:nth-child(1){width:14% !important;}
+body.sp-clean-page .sp-features-grid table.sp-ref-table th:nth-child(2){width:25% !important;}
+body.sp-clean-page .sp-features-grid table.sp-ref-table th:nth-child(3){width:18% !important;}
+body.sp-clean-page .sp-features-grid table.sp-ref-table th:nth-child(4){width:19% !important;}
+body.sp-clean-page .sp-features-grid table.sp-ref-table th:nth-child(5){width:24% !important;}
+body.sp-clean-page .sp-features-grid table.sp-ref-table th{font-size:12px !important;}
+}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

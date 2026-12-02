@@ -522,7 +522,96 @@
             text-align: center;
             box-sizing: border-box;
         }
-    </style>
+    
+
+
+
+        /* DESIGN FIX 2026-12-02 (Batch 3): on phones the wide reference tables
+           were wider than the card, so their right-hand columns were cut off.
+           Fit them to the card with fixed layout + per-table column widths,
+           breaking long tokens only where a column is narrower than the token.
+           Desktop untouched (media query below). */
+        @media (max-width: 640px) {
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"],
+            body.sp-clean-page table.sp-ref-table[aria-label="HTML Encoding Worked Examples"],
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Worked Example"],
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Conversion in Code"],
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"],
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"],
+            body.sp-clean-page table.sp-ref-table[aria-label="Lorem Ipsum Shortcuts in Editors and Code"],
+            body.sp-clean-page table.sp-ref-table[aria-label="How Much Lorem Ipsum Text Each Slot Needs"] {
+                table-layout: fixed !important;
+                width: 100% !important;
+                font-size: .82rem !important;
+            }
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] td:nth-child(1) { width: 28% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] td:nth-child(2) { width: 26% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] th:nth-child(3),
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] td:nth-child(3) { width: 23% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] th:nth-child(4),
+            body.sp-clean-page table.sp-ref-table[aria-label="Common HTML Entities Reference"] td:nth-child(4) { width: 23% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="HTML Encoding Worked Examples"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="HTML Encoding Worked Examples"] td:nth-child(1) { width: 23% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="HTML Encoding Worked Examples"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="HTML Encoding Worked Examples"] td:nth-child(2) { width: 27% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="HTML Encoding Worked Examples"] th:nth-child(3),
+            body.sp-clean-page table.sp-ref-table[aria-label="HTML Encoding Worked Examples"] td:nth-child(3) { width: 50% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Worked Example"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Worked Example"] td:nth-child(1) { width: 28% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Worked Example"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Worked Example"] td:nth-child(2) { width: 27% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Worked Example"] th:nth-child(3),
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Worked Example"] td:nth-child(3) { width: 45% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Conversion in Code"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Conversion in Code"] td:nth-child(1) { width: 32% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Conversion in Code"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Conversion in Code"] td:nth-child(2) { width: 26% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Conversion in Code"] th:nth-child(3),
+            body.sp-clean-page table.sp-ref-table[aria-label="Timestamp Conversion in Code"] td:nth-child(3) { width: 42% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] td:nth-child(1) { width: 25% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] td:nth-child(2) { width: 12% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] th:nth-child(3),
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] td:nth-child(3) { width: 20% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] th:nth-child(4),
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] td:nth-child(4) { width: 21.5% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] th:nth-child(5),
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] td:nth-child(5) { width: 21.5% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] td:nth-child(1) { width: 28% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] td:nth-child(2) { width: 24% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] th:nth-child(3),
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] td:nth-child(3) { width: 24% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] th:nth-child(4),
+            body.sp-clean-page table.sp-ref-table[aria-label="Hash algorithm reference"] td:nth-child(4) { width: 24% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Lorem Ipsum Shortcuts in Editors and Code"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="Lorem Ipsum Shortcuts in Editors and Code"] td:nth-child(1) { width: 30% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Lorem Ipsum Shortcuts in Editors and Code"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="Lorem Ipsum Shortcuts in Editors and Code"] td:nth-child(2) { width: 70% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="How Much Lorem Ipsum Text Each Slot Needs"] th:nth-child(1),
+            body.sp-clean-page table.sp-ref-table[aria-label="How Much Lorem Ipsum Text Each Slot Needs"] td:nth-child(1) { width: 30% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="How Much Lorem Ipsum Text Each Slot Needs"] th:nth-child(2),
+            body.sp-clean-page table.sp-ref-table[aria-label="How Much Lorem Ipsum Text Each Slot Needs"] td:nth-child(2) { width: 32% !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="How Much Lorem Ipsum Text Each Slot Needs"] th:nth-child(3),
+            body.sp-clean-page table.sp-ref-table[aria-label="How Much Lorem Ipsum Text Each Slot Needs"] td:nth-child(3) { width: 38% !important; }
+            /* NOTE: selector keeps the "table" element so it outranks the
+               shared clean-template.css padding rule (this page <style> sits
+               BEFORE that stylesheet link, so equal specificity would lose). */
+            body.sp-clean-page table.sp-ref-table th,
+            body.sp-clean-page table.sp-ref-table td {
+                overflow-wrap: break-word !important;
+                padding: 8px !important;
+            }
+            /* 5-column entropy table needs smaller type to fit every header. */
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] { font-size: .75rem !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] th { font-size: .68rem !important; padding: 6px 4px !important; }
+            body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] td { padding: 6px 8px !important; }
+        }
+</style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -1179,7 +1268,8 @@ function copyToClipboard() {
             margin: 0 auto;
             padding: 20px;
         }
-    </style>
+    
+</style>
 </head>
 <body>
 ${outputCode}

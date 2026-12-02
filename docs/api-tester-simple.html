@@ -853,6 +853,16 @@ gtag('config', 'G-0JHCW4E0ET');
 .api-try-btn{background:#f28c38;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .sp-steps-list li span:last-child{min-width:0;overflow-wrap:break-word}
 @media (max-width:480px){.api-try-table th,.api-try-table td{padding:8px 7px}.api-try-table code{font-size:12px}}
+
+/* --- Design audit Batch 1 (2 Dec 2026): content alignment fixes --- */
+/* Info/showcase body text was centred (shared h2+p rule + page bare-p rules)
+   while following paragraphs were left-aligned; make all of it left-aligned
+   and full-width, like the rest of the page. */
+.sp-info-section > p, .sp-showcase > p { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+/* Info sections had no bottom margin, so the next heading sat on the text above. */
+.sp-info-section { margin-bottom: 56px !important; }
+/* Sources / Last Updated line: same left-aligned full-width treatment on every page. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 <script>
    let lastRequest = null;

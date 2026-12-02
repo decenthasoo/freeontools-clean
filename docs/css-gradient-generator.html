@@ -451,6 +451,19 @@ margin-top: 20px;
     text-align: center;
     box-sizing: border-box;
 }
+
+/* --- Design audit Batch 1 (2 Dec 2026): content alignment fixes --- */
+/* Info/showcase body text was centred (shared h2+p rule + page bare-p rules)
+   while following paragraphs were left-aligned; make all of it left-aligned
+   and full-width, like the rest of the page. */
+.sp-info-section > p, .sp-showcase > p { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+/* Info sections had no bottom margin, so the next heading sat on the text above. */
+.sp-info-section { margin-bottom: 56px !important; }
+/* Sources / Last Updated line: same left-aligned full-width treatment on every page. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* --- Design audit Batch 1: range sliders rendered blue; make them orange --- */
+input[type=range] { accent-color: #f28c38; }
 </style>
 </html>
 <!-- Document body content -->
@@ -1048,7 +1061,7 @@ margin-top: 20px;
     </section>
 
     <!-- Conic, repeating and presets -->
-    <section class="sp-showcase" aria-label="CSS Gradient Generator conic, repeating and presets">
+    <section class="sp-info-section" aria-label="CSS Gradient Generator conic, repeating and presets">
         <h2>Conic gradients, repeating tiles and eight presets</h2>
         <p>A conic gradient sweeps colours around a centre point, the way a pie chart does — that is how FreeonTools’ CSS Gradient Generator builds colour wheels and the thin light sweeps on cards. Switch the type to Conic, set the starting angle with the angle slider and pick the centre with the position dropdown, and FreeonTools’ CSS Gradient Generator writes conic-gradient(from 90deg at center, ...) for you.</p>
         <p>Tick Repeat the gradient and FreeonTools’ CSS Gradient Generator turns any of the three types into a repeating tile: repeating-linear-gradient makes stripes, repeating-radial-gradient makes rings. The tile ends where the last stop sits, so drag a stop below 100% first and that span becomes one tile. Use the finished gradient behind a layout from FreeonTools’ <a href="https://www.freeontools.com/css-flexbox-generator">CSS Flexbox Generator</a>, or behind a button or a hero heading.</p>

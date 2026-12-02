@@ -449,6 +449,16 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+/* Design fix 2026-12-02 (Batch 2 audit): the text-only showcase has bare h2+p children,
+   which fell into the shared 2-column .sp-showcase grid - heading opposite para 1, zigzag
+   reading order on desktop, centred first paragraph on phone. Stack it as one left-aligned column. */
+body.sp-clean-page section.sp-showcase:not(:has(.sp-showcase-copy)){display:block !important;}
+body.sp-clean-page section.sp-showcase:not(:has(.sp-showcase-copy)) h2,
+body.sp-clean-page section.sp-showcase:not(:has(.sp-showcase-copy)) p{text-align:left !important;}
+body.sp-clean-page section.sp-showcase:not(:has(.sp-showcase-copy)) h2{margin:0 0 14px !important;}
+body.sp-clean-page section.sp-showcase:not(:has(.sp-showcase-copy)) p{margin:0 0 12px !important;}
+body.sp-clean-page section.sp-showcase:not(:has(.sp-showcase-copy)) p:last-child{margin-bottom:0 !important;}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

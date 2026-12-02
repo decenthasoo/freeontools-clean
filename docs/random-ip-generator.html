@@ -353,6 +353,14 @@ margin-top: -20px;
       /* Redesign fix 2026-11-17: hero heading/subtitle were white on a light hero background (invisible). */
   .hero h1 { color: #111827; }
   .hero p { color: #374151; }
+
+/* Design fix 2026-12-02 (Batch 2 audit): the comparison table is 10-16px wider than the
+   phone card with the real Inter font, so its last column was sliced off - tighten cell
+   padding and size at phone widths so the whole table fits the card with no sideways scroll. */
+@media (max-width:640px){
+body.sp-clean-page .sp-features-grid table.sp-ref-table th,
+body.sp-clean-page .sp-features-grid table.sp-ref-table td{padding:8px 8px !important;font-size:13px !important;}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

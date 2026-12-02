@@ -358,6 +358,19 @@ text-align: left !important;
     text-align: center;
     box-sizing: border-box;
 }
+
+/* Design fix 2026-12-02 (Batch 2 audit): the page-level bare `p` rule was narrowing the
+   Sources / Last Updated lines to a centred 600px block (and resizing them) - restore the
+   full-width left-aligned 16px lines used on the other tool pages. */
+body.sp-clean-page p.wc-note{max-width:none !important;margin-left:0 !important;margin-right:0 !important;text-align:left !important;font-size:16px !important;}
+
+/* Design fix 2026-12-02 (Batch 2 audit): the comparison table is 10-16px wider than the
+   phone card with the real Inter font, so its last column was sliced off - tighten cell
+   padding and size at phone widths so the whole table fits the card with no sideways scroll. */
+@media (max-width:640px){
+body.sp-clean-page .sp-features-grid table.sp-ref-table th,
+body.sp-clean-page .sp-features-grid table.sp-ref-table td{padding:8px 8px !important;font-size:13px !important;}
+}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

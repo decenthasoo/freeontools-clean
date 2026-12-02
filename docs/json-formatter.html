@@ -379,6 +379,16 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+/* --- Design audit Batch 1 (2 Dec 2026): content alignment fixes --- */
+/* Info/showcase body text was centred (shared h2+p rule + page bare-p rules)
+   while following paragraphs were left-aligned; make all of it left-aligned
+   and full-width, like the rest of the page. */
+.sp-info-section > p, .sp-showcase > p { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+/* Info sections had no bottom margin, so the next heading sat on the text above. */
+.sp-info-section { margin-bottom: 56px !important; }
+/* Sources / Last Updated line: same left-aligned full-width treatment on every page. */
+.wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
