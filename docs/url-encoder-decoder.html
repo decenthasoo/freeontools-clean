@@ -375,6 +375,18 @@ body.sp-clean-page .sp-features-grid table.sp-ref-table th:nth-child(4){width:19
 body.sp-clean-page .sp-features-grid table.sp-ref-table th:nth-child(5){width:24% !important;}
 body.sp-clean-page .sp-features-grid table.sp-ref-table th{font-size:12px !important;}
 }
+
+/* Polish 2026-12-02 (Batch 2 tool-area audit): the scope select touched the textarea
+   below it (2px gap). */
+#encScope { margin-bottom: 14px; }
+
+/* Polish 2026-12-02 (Batch 2 tool-area audit): gap between an intro paragraph and the
+   reference table inside a feature item — the paragraph touched the table (0px gap).
+   Shared CSS zeroes .sp-feature-item p margins, so the table wrapper / table needs
+   its own margin, top and bottom (a paragraph also follows the table directly). */
+.sp-feature-item > div[style*="overflow-x:auto"] { margin-top: 18px; margin-bottom: 18px; }
+.sp-feature-item > table.sp-ref-table { margin-top: 18px; margin-bottom: 18px; }
+
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

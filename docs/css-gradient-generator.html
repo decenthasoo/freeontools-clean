@@ -464,6 +464,24 @@ margin-top: 20px;
 
 /* --- Design audit Batch 1: range sliders rendered blue; make them orange --- */
 input[type=range] { accent-color: #f28c38; }
+
+/* --- Tool-area polish Batch 1 (2 Dec 2026) --- */
+/* Link colour: shared clean-template.css colours links in .sp-feature-item/.sp-faq-ans/
+   .sp-summary-strip/.sp-howto-left/.sp-showcase-copy etc. but NOT .sp-info-section,
+   so info-section links fell through to browser-default blue rgb(0,0,238). */
+.sp-info-section a { color: #f28c38; }
+.sp-info-section a:hover { color: #f28c38; text-decoration: underline; }
+/* Heading gaps: info-section h2 sat on its intro paragraph (0px) and consecutive
+   paragraphs touched (0px). */
+.sp-info-section h2 + p { margin-top: 14px !important; }
+.sp-info-section p + p { margin-top: 14px !important; }
+/* Colour stops used only ~40% of the row (37px swatches, 164px sliders); share the row
+   evenly. Desktop only: the <=480px rules stack the stops full-width and must keep winning. */
+@media (min-width: 481px) {
+  .color-stop { flex: 1 1 0; min-width: 0; }
+  .color-stop input[type=color] { width: 44px; height: 44px; flex: none; }
+  .color-stop input[type=range] { flex: 1; min-width: 0; accent-color: #f28c38; }
+}
 </style>
 </html>
 <!-- Document body content -->

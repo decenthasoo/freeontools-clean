@@ -429,6 +429,14 @@
 .sp-info-section { margin-bottom: 56px !important; }
 /* Sources / Last Updated line: same left-aligned full-width treatment on every page. */
 .wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* --- Tool-area polish Batch 1 (2 Dec 2026) --- */
+/* Heading gaps: info-section h2 sat on its intro paragraph (0px) and the worked-example
+   table touched the intro paragraph (0px). */
+.sp-info-section h2 + p { margin-top: 14px !important; }
+.sp-info-section p + table { margin-top: 20px !important; }
+/* "Ignore whitespace" moved above the action buttons (was below them); gap below it. */
+.diff-options { margin-bottom: 16px; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -792,6 +800,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <textarea id="code2" placeholder="Paste your second code snippet here..."></textarea>
 </div>
 </div>
+<div class="diff-options">
+<label><input type="checkbox" id="ignoreWS"> Ignore whitespace</label>
+</div>
 <div class="actions">
 <button onclick="compareCode()">
      Compare Code
@@ -808,9 +819,6 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="loadSample()">
      Load Sample
     </button>
-</div>
-<div class="diff-options">
-<label><input type="checkbox" id="ignoreWS"> Ignore whitespace</label>
 </div>
 <div id="diff-summary"></div>
 <div id="diff-output">

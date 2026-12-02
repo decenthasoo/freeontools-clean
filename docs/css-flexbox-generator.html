@@ -456,6 +456,19 @@
 .sp-info-section { margin-bottom: 56px !important; }
 /* Sources / Last Updated line: same left-aligned full-width treatment on every page. */
 .wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* --- Tool-area polish Batch 1 (2 Dec 2026) --- */
+/* Heading gaps: info-section h2 sat on its intro paragraph (0px) and the layouts table
+   touched the intro paragraph (0px). */
+.sp-info-section h2 + p { margin-top: 14px !important; }
+.sp-info-section p + table { margin-top: 20px !important; }
+/* Preset buttons wrapped 2+2+1+1 with a ragged right edge; a 2-column grid lines them up. */
+.preset-row { display: grid; grid-template-columns: 1fr 1fr; }
+.preset-row button { width: 100%; }
+/* Preview panel stretched to the tallest column, leaving ~700px of empty white below the
+   200px preview box; let the preview canvas fill the panel instead. */
+.preview { display: flex; flex-direction: column; }
+.preview-container { flex: 1; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

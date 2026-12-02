@@ -449,6 +449,19 @@
 
 /* --- Design audit Batch 1: Copy Hex was a small left-aligned button while Copy RGB is full-width --- */
 #copyHexBtn { width: 100%; }
+
+/* --- Tool-area polish Batch 1 (2 Dec 2026) --- */
+/* Heading gaps: info-section h2 sat on its intro paragraph (0px) and the colours table
+   touched the intro paragraph (0px). */
+.sp-info-section h2 + p { margin-top: 14px !important; }
+.sp-info-section p + table { margin-top: 20px !important; }
+/* Empty result lines (before any hex is typed) still took their margins + flex gaps,
+   leaving ~100px of dead white between the swatch and Copy RGB. */
+.result:empty, .error:empty { display: none; }
+/* R/G/B number inputs had no size rule (71x18px, cramped); size them like the other inputs. */
+.rgb-inputs { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.rgb-inputs label { display: inline-flex; align-items: center; gap: 6px; }
+.rgb-inputs input { width: 80px; height: 44px; padding: 8px 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 8px; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -812,14 +825,10 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div class="color-preview" id="colorPreview">
 </div>
-<div class="result" id="result">
-</div>
-<div class="result" id="hslResult">
-</div>
-<div class="result" id="contrastResult">
-</div>
-<div class="error" id="error">
-</div>
+<div class="result" id="result"></div>
+<div class="result" id="hslResult"></div>
+<div class="result" id="contrastResult"></div>
+<div class="error" id="error"></div>
 <button disabled="" id="copyBtn">
      Copy RGB
     </button>

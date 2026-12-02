@@ -744,6 +744,16 @@ body.sp-clean-page p.wc-note{max-width:none !important;margin-left:0 !important;
 /* Design fix 2026-12-02 (Batch 2 audit): the phone media-query bare `p` rule shrank the
    how-to explanatory paragraphs to 13.6px - keep them at the page's 16px body size. */
 body.sp-clean-page .sp-howto-left p{font-size:16px !important;}
+
+/* Polish 2026-12-02 (Batch 2 tool-area audit): on phones (<=480px) the Inset checkbox
+   was stretched to the full row width (304px) by the phone rule ".control-group input
+   { width: 100% }", squeezing its label to 60px so "Inset (Box Shadow)" wrapped over
+   3 lines. The same phone query crushes how-to paragraph gaps to 5px (desktop: 20px). */
+@media (max-width: 480px) {
+    .control-group.checkbox-group input[type="checkbox"] { width: auto; }
+    .sp-howto-left p + p { margin-top: 12px; }
+}
+
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

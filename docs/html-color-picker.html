@@ -408,6 +408,22 @@
   .color-map { flex: 0 0 100% !important; width: 100% !important; max-width: none !important; height: 220px !important; }
   .color-slider, .color-preview { height: 150px !important; }
 }
+
+/* --- Tool-area polish Batch 1 (2 Dec 2026) --- */
+/* Link colour: shared clean-template.css colours links in .sp-feature-item/.sp-faq-ans/
+   .sp-summary-strip/.sp-howto-left/.sp-showcase-copy etc. but NOT .sp-info-section,
+   so info-section links fell through to browser-default blue rgb(0,0,238). */
+.sp-info-section a { color: #f28c38; }
+.sp-info-section a:hover { color: #f28c38; text-decoration: underline; }
+/* Values column: .color-values is a flex item stretched to the 300px map height and its
+   wrapped lines spread across the full height (align-content: stretch), leaving ~90px
+   gaps between the HEX / RGB / HSL lines. Stack them as one centred list instead. */
+.color-values { flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: 8px; }
+.color-values p { white-space: nowrap; }
+/* Export buttons: fixed 80px squares made "Copy HEX + alpha" wrap onto two lines.
+   Size each box to its label (row still wraps on phone). */
+.export-row { flex-wrap: wrap; }
+.export-box { width: auto; min-width: 84px; height: 80px; padding: 10px 14px; white-space: nowrap; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
