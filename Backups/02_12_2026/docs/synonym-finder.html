@@ -1,0 +1,1605 @@
+<!-- HTML5 document declaration -->
+<!DOCTYPE html>
+
+<!-- HTML root element -->
+<html lang="en">
+<head>
+<!-- Character encoding and responsive viewport -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Word Synonym Finder — Antonyms &amp; Filters | FreeonTools</title>
+<link rel="canonical" href="https://www.freeontools.com/synonym-finder">
+<link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
+<link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/style.css" rel="stylesheet"/>
+
+<meta content="FreeonTools' word synonym finder finds synonyms and antonyms for any word. Filter by part of speech, click a word to look it up — free, no signup." name="description"/>
+<meta content="word synonym finder, synonym finder for essays, essay synonym finder, german synonym finder, hippo synonym finder, malayalam synonym finder" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<meta content="Word Synonym Finder — Antonyms &amp; Filters | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' word synonym finder finds synonyms and antonyms for any word. Filter by part of speech, click a word to look it up — free, no signup." property="og:description">
+<meta content="https://www.freeontools.com/synonym-finder" property="og:url">
+<meta content="website" property="og:type"/>
+<meta content="freeontools" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Word Synonym Finder — Antonyms &amp; Filters | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' word synonym finder finds synonyms and antonyms for any word. Filter by part of speech, click a word to look it up — free, no signup." name="twitter:description"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "freeontools",
+  "url": "https://www.freeontools.com",
+  "logo": "https://www.freeontools.com/images/logo.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Synonym Finder",
+  "operatingSystem": "Web Browser",
+  "applicationCategory": "WebApplication",
+  "url": "https://www.freeontools.com/synonym-finder",
+  "offers": {
+    "@type": "Offer",
+    "price": 0.0,
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this synonym finder work for slang and modern language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the word. Datamuse covers a wide range of English, including common modern words, but very new slang may return nothing. An empty list usually means the word is too new."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for academic or professional writing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — that is what this word synonym finder is best for. A precise swap makes an essay or cover letter read more polished. But check the meaning first: a synonym that fits one sentence can be wrong in the next. The readability checker will tell you if the swapped sentence still reads clearly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show antonyms too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Synonym Finder shows antonyms under the synonyms, from Datamuse or from its built-in list. It still shows no definitions and no example sentences, so check the word in a dictionary before important writing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a limit to how many times I can use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Search 20 times or 200 — no cap, no account. If a search fails, it is usually the connection to Datamuse, so wait a moment and try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search phrases or just single words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Single words. FreeonTools' Synonym Finder is built for one word at a time. Break a phrase down to its key word — for “very happy”, search “happy”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the word service is down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' Synonym Finder falls back to its built-in list of 46 common words — happy, big, fast, good and 42 more — and says so under the list. If your word is outside that list, the page says so instead of guessing; check your connection and try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I look up a synonym I just found?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click the word. FreeonTools' Synonym Finder puts it in the search box and searches it straight away, so you can follow a chain of words. Your recent searches also appear as buttons under the filters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I filter synonyms by part of speech?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Noun, Verb, Adjective and Adverb buttons narrow the list to one part of speech, using the tags Datamuse returns or the part of speech in FreeonTools' Synonym Finder's built-in list. Words with no tag stay under All."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I copy all the synonyms at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Copy All under the list. FreeonTools' Synonym Finder copies every synonym shown, separated by commas, ready to paste. Clicking a single word looks it up instead of copying it."
+      }
+    }
+  ]
+}
+</script>
+
+
+
+<style>
+        /* Reset default styles */
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body styling */
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Container styling */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Header styling */
+        header {
+            text-align: center;
+            padding: 20px 20px;
+        }
+
+        /* Header styling */
+        header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        /* Header styling */
+        header p {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            color: #666;
+        }
+
+        .search-section {
+            background-color: #fff;
+            padding: clamp(20px, 5vw, 30px);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: clamp(10px, 3vw, 12px);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+            min-width: 0;
+        }
+
+        input[type="text"]:focus {
+            border-color: #f28c38;
+        }
+
+        button {
+            padding: clamp(10px, 3vw, 12px) clamp(20px, 5vw, 24px);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-weight: 600;
+            border: none;
+            border-radius: 5px;
+            background-color: #f28c38;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #e07b30;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        #results {
+            margin-top: 20px;
+        }
+
+        .synonym-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(clamp(120px, 30vw, 150px), 1fr));
+            gap: 10px;
+            list-style: none;
+        }
+
+        .synonym-item {
+            background-color: #f5f5f5;
+            padding: clamp(8px, 2vw, 10px);
+            border-radius: 5px;
+            text-align: center;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            color: #333;
+            transition: background-color 0.3s;
+        }
+
+        .synonym-item:hover {
+            background-color: #ececec;
+        }
+
+        .error {
+            color: #d9534f;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            margin-top: 10px;
+        }
+
+        .loading {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Synonym Finder additions: filter pills, counts, actions, recent searches */
+        #sf-filters button{background:#ffffff !important;color:#333333 !important;border:1px solid #e2e8f0 !important;}
+        #sf-filters button.active{background:#f28c38 !important;color:#ffffff !important;border-color:#f28c38 !important;}
+        #results button.synonym-item{background:#f5f5f5 !important;color:#333333 !important;border:none !important;width:100%;text-align:center;cursor:pointer;}
+        #results button.synonym-item:hover{background:#ececec !important;}
+        .sf-count{font-weight:700;color:#0f172a;margin:0 0 10px;}
+        .sf-subhead{font-size:1rem;font-weight:700;color:#0f172a;margin:18px 0 10px;}
+        .sf-note{font-size:0.85rem;color:#64748b;margin:12px 0 0;}
+        .sf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+        .sf-recent{margin-top:14px;font-size:0.9rem;color:#64748b;}
+        #sf-recent button{background:#ffffff !important;color:#333333 !important;border:1px solid #e2e8f0 !important;padding:4px 12px !important;font-size:0.85rem;border-radius:20px;}
+
+        /* Container styling */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        /* Container styling */
+        .content-container h2 {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 15px;
+          text-align: left !important;
+}
+
+        /* Container styling */
+        .content-container h3 {
+            font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+            font-weight: 600;
+            color: #222;
+            margin: 20px 0 10px;
+          text-align: left !important;
+}
+
+        /* Container styling */
+        .content-container p {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: #333;
+            margin-bottom: 15px;
+          text-align: left !important;
+}
+
+        /* Container styling */
+        .content-container ul,
+        /* Container styling */
+        .content-container ol {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        /* Container styling */
+        .content-container ul li,
+        /* Container styling */
+        .content-container ol li {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* Enhanced Responsive Design */
+        /* Responsive media queries */
+        @media (max-width: 1024px) {
+        /* Container styling */
+            .container,
+        /* Container styling */
+            .content-container {
+                padding: 15px;
+            }
+
+        /* Header styling */
+            header {
+                padding: 30px 15px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            input[type="text"] {
+                width: 100%;
+            }
+
+            button {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        /* Responsive media queries */
+        @media (max-width: 768px) {
+        /* Header styling */
+            header {
+                padding: 20px 10px;
+            }
+
+            .search-section {
+                padding: 15px;
+            }
+
+            .filter-options {
+                gap: 8px;
+            }
+
+            .synonym-list {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+
+        /* Container styling */
+            .content-container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+
+        /* Responsive media queries */
+        @media (max-width: 480px) {
+        /* Header styling */
+            header {
+                padding: 15px 10px;
+            }
+
+            .search-section {
+                padding: 10px;
+            }
+
+            .filter-options {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            button {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+
+            .synonym-list {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+
+            .synonym-item {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+
+        /* Container styling */
+            .content-container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+  
+.hero {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    background-color: #f4f4f4;
+    padding: 40px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+</style>
+</meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0JHCW4E0ET');
+</script>
+<link href="/css/clean-template.css" rel="stylesheet"/>
+</head>
+<!-- Document body content -->
+<body class="sp-clean-page">
+<!-- Placeholder for dynamic content -->
+<div class="header-container">
+    <div class="header">
+        <!-- All Tools Drawer Button -->
+        <div class="nav-has-dropdown">
+            <button class="nav-dropdown-btn" aria-label="Browse all tools" title="Browse all tools">
+                <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+            </button>
+            <div class="dropdown-content">
+                <button class="close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <button class="dropdown-scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+                <div class="tool-list">
+                    <div class="tool-category">
+                        <div class="tool-category-title">SEO</div>
+<a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tag"></i>Meta Tag Generator</a>
+                    <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fas fa-image"></i>YouTube Thumbnail Downloader</a>
+                    <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                    <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                    <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                    <a href="https://www.freeontools.com/keyword-density-checker"><i class="fas fa-key"></i>Keyword Density Checker</a>
+                    <a href="https://www.freeontools.com/slug-generator"><i class="fas fa-link"></i>Slug Generator</a>
+                    <a href="https://www.freeontools.com/robots-txt-generator"><i class="fas fa-robot"></i>robots.txt Generator</a>
+                    <a href="https://www.freeontools.com/sitemap-generator-simple"><i class="fas fa-sitemap"></i>Sitemap Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/open-graph-tag-generator"><i class="fas fa-share-alt"></i>Open Graph Tag Generator</a>
+                    <a href="https://www.freeontools.com/canonical-tag-generator"><i class="fas fa-link"></i>Canonical Tag Generator</a>
+                    <a href="https://www.freeontools.com/hreflang-tag-generator"><i class="fas fa-globe"></i>Hreflang Tag Generator</a>
+                    <a href="https://www.freeontools.com/meta-description-length-checker"><i class="fas fa-text-width"></i>Meta Description Length Checker</a>
+                    <a href="https://www.freeontools.com/title-tag-length-checker"><i class="fas fa-heading"></i>Title Tag Length Checker</a>
+                    <a href="https://www.freeontools.com/backlink-anchor-text-generator"><i class="fas fa-anchor"></i>Backlink Anchor Text Generator</a>
+                    <a href="https://www.freeontools.com/google-analytics-code-generator"><i class="fas fa-chart-line"></i>Google Analytics Code Generator</a>
+                    <a href="https://www.freeontools.com/social-share-button-generator"><i class="fas fa-share"></i>Social Share Button Generator</a>
+                    <a href="https://www.freeontools.com/alt-text-generator"><i class="fas fa-image"></i>Alt Text Generator</a>
+                    <a href="https://www.freeontools.com/301-redirect-generator"><i class="fas fa-redo"></i>301 Redirect Generator</a>
+                    <a href="https://www.freeontools.com/twitter-card-generator"><i class="fab fa-twitter"></i>Twitter Card Generator</a>
+                    <a href="https://www.freeontools.com/keyword-combiner"><i class="fas fa-key"></i>Keyword Combiner</a>
+                    <a href="https://www.freeontools.com/ppc-ad-preview-tool"><i class="fas fa-ad"></i>PPC Ad Preview Tool</a>
+                    <a href="https://www.freeontools.com/breadcrumb-generator"><i class="fas fa-sitemap"></i>Breadcrumb Generator</a>
+                    <a href="https://www.freeontools.com/seo-audit-checklist"><i class="fas fa-check"></i>SEO Audit Checklist</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Text</div>
+<a href="https://www.freeontools.com/random-name-generator"><i class="fas fa-user"></i>Random Name Generator</a>
+                    <a href="https://www.freeontools.com/title-capitalization-tool"><i class="fas fa-text-height"></i>Title Capitalization Tool</a>
+                    <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                    <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                    <a href="https://www.freeontools.com/story-idea-generator"><i class="fas fa-lightbulb"></i>Story Idea Generator</a>
+                    <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                    <a href="https://www.freeontools.com/sentence-case-converter"><i class="fas fa-text-height"></i>Sentence Case Converter</a>
+                    <a href="https://www.freeontools.com/text-to-speech-simple"><i class="fas fa-volume-up"></i>Text to Speech (Simple)</a>
+                    <a href="https://www.freeontools.com/reverse-text-generator"><i class="fas fa-backward"></i>Reverse Text Generator</a>
+                    <a href="https://www.freeontools.com/text-to-ascii-art"><i class="fas fa-font"></i>Text to ASCII Art</a>
+                    <a href="https://www.freeontools.com/synonym-finder"><i class="fas fa-book"></i>Synonym Finder</a>
+                    <a href="https://www.freeontools.com/acronym-generator"><i class="fas fa-text-width"></i>Acronym Generator</a>
+                    <a href="https://www.freeontools.com/text-randomizer"><i class="fas fa-random"></i>Text Randomizer</a>
+                    <a href="https://www.freeontools.com/passive-voice-detector"><i class="fas fa-pen"></i>Passive Voice Detector</a>
+                    <a href="https://www.freeontools.com/text-diff-checker"><i class="fas fa-exchange-alt"></i>Text Diff Checker</a>
+                    <a href="https://www.freeontools.com/paraphrase-tool-simple"><i class="fas fa-retweet"></i>Paraphrase Tool (Simple)</a>
+                    <a href="https://www.freeontools.com/bullet-point-generator"><i class="fas fa-list-ul"></i>Bullet Point Generator</a>
+                    <a href="https://www.freeontools.com/text-to-morse-code"><i class="fas fa-signal"></i>Text to Morse Code</a>
+                    <a href="https://www.freeontools.com/word-cloud-generator-simple"><i class="fas fa-cloud"></i>Word Cloud Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/text-to-binary-converter"><i class="fas fa-code"></i>Text to Binary Converter</a>
+                    <a href="https://www.freeontools.com/hashtag-generator"><i class="fas fa-hashtag"></i>Hashtag Generator</a>
+                    <a href="https://www.freeontools.com/text-expander"><i class="fas fa-expand"></i>Text Expander</a>
+                    <a href="https://www.freeontools.com/email-signature-generator"><i class="fas fa-envelope"></i>Email Signature Generator</a>
+                    <a href="https://www.freeontools.com/text-to-hex-converter"><i class="fas fa-code"></i>Text to Hex Converter</a>
+                    <a href="https://www.freeontools.com/text-similarity-checker"><i class="fas fa-copy"></i>Text Similarity Checker</a>
+                    <a href="https://www.freeontools.com/text-to-emoji-converter"><i class="fas fa-smile"></i>Text to Emoji Converter</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Image</div>
+<a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                    <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                    <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                    <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                    <a href="https://www.freeontools.com/image-resizer"><i class="fas fa-expand-arrows-alt"></i>Image Resizer</a>
+                    <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress"></i>Image Compressor (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-grayscale"><i class="fas fa-adjust"></i>Image to Grayscale</a>
+                    <a href="https://www.freeontools.com/image-cropper"><i class="fas fa-crop"></i>Image Cropper</a>
+                    <a href="https://www.freeontools.com/image-rotator"><i class="fas fa-redo"></i>Image Rotator</a>
+                    <a href="https://www.freeontools.com/pixel-art-generator"><i class="fas fa-th"></i>Pixel Art Generator</a>
+                    <a href="https://www.freeontools.com/image-to-ascii-art"><i class="fas fa-font"></i>Image to ASCII Art</a>
+                    <a href="https://www.freeontools.com/watermark-tool"><i class="fas fa-stamp"></i>Watermark Tool</a>
+                    <a href="https://www.freeontools.com/image-border-generator"><i class="fas fa-border-all"></i>Image Border Generator</a>
+                    <a href="https://www.freeontools.com/image-brightness-adjuster"><i class="fas fa-sun"></i>Image Brightness Adjuster</a>
+                    <a href="https://www.freeontools.com/image-contrast-adjuster"><i class="fas fa-adjust"></i>Image Contrast Adjuster</a>
+                    <a href="https://www.freeontools.com/image-blur-tool"><i class="fas fa-cloud"></i>Image Blur Tool</a>
+                    <a href="https://www.freeontools.com/image-sepia-filter"><i class="fas fa-filter"></i>Image Sepia Filter</a>
+                    <a href="https://www.freeontools.com/image-flip-tool"><i class="fas fa-exchange-alt"></i>Image Flip Tool</a>
+                    <a href="https://www.freeontools.com/image-to-hex-color-extractor"><i class="fas fa-eye-dropper"></i>Image to Hex Color Extractor</a>
+                    <a href="https://www.freeontools.com/image-to-svg-converter-simple"><i class="fas fa-vector-square"></i>Image to SVG Converter (Simple)</a>
+                    <a href="https://www.freeontools.com/image-noise-generator"><i class="fas fa-snowflake"></i>Image Noise Generator</a>
+                    <a href="https://www.freeontools.com/image-posterize-tool"><i class="fas fa-paint-roller"></i>Image Posterize Tool</a>
+                    <a href="https://www.freeontools.com/image-transparency-tool"><i class="fas fa-eraser"></i>Image Transparency Tool</a>
+                    <a href="https://www.freeontools.com/image-collage-maker-simple"><i class="fas fa-images"></i>Image Collage Maker (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-icon-converter"><i class="fas fa-icons"></i>Image to Icon Converter</a>
+                    <a href="https://www.freeontools.com/image-to-text-extractor-simple"><i class="fas fa-font"></i>Image to Text Extractor (Simple)</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Finance</div>
+<a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                    <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                    <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST/VAT Tax Calculator</a>
+                    <a href="https://www.freeontools.com/crypto-price-tracker"><i class="fab fa-bitcoin"></i>Crypto Price Tracker</a>
+                    <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                    <a href="https://www.freeontools.com/discount-calculator"><i class="fas fa-tag"></i>Discount Calculator</a>
+                    <a href="https://www.freeontools.com/tip-calculator"><i class="fas fa-coins"></i>Tip Calculator</a>
+                    <a href="https://www.freeontools.com/compound-interest-calculator"><i class="fas fa-chart-line"></i>Compound Interest Calculator</a>
+                    <a href="https://www.freeontools.com/loan-repayment-calculator"><i class="fas fa-hand-holding-usd"></i>Loan Repayment Calculator</a>
+                    <a href="https://www.freeontools.com/savings-goal-calculator"><i class="fas fa-piggy-bank"></i>Savings Goal Calculator</a>
+                    <a href="https://www.freeontools.com/budget-planner-simple"><i class="fas fa-wallet"></i>Budget Planner (Simple)</a>
+                    <a href="https://www.freeontools.com/time-value-of-money-calculator"><i class="fas fa-clock"></i>Time Value of Money Calculator</a>
+                    <a href="https://www.freeontools.com/profit-margin-calculator"><i class="fas fa-chart-bar"></i>Profit Margin Calculator</a>
+                    <a href="https://www.freeontools.com/tax-bracket-estimator-simple"><i class="fas fa-file-invoice-dollar"></i>Tax Bracket Estimator (Simple)</a>
+                    <a href="https://www.freeontools.com/payroll-calculator"><i class="fas fa-money-check-alt"></i>Payroll Calculator</a>
+                    <a href="https://www.freeontools.com/break-even-point-calculator"><i class="fas fa-balance-scale"></i>Break-Even Point Calculator</a>
+                    <a href="https://www.freeontools.com/investment-return-calculator"><i class="fas fa-arrow-up"></i>Investment Return Calculator</a>
+                    <a href="https://www.freeontools.com/age-calculator"><i class="fas fa-birthday-cake"></i>Age Calculator</a>
+                    <a href="https://www.freeontools.com/time-duration-calculator"><i class="fas fa-hourglass-half"></i>Time Duration Calculator</a>
+                    <a href="https://www.freeontools.com/fuel-cost-calculator"><i class="fas fa-gas-pump"></i>Fuel Cost Calculator</a>
+                    <a href="https://www.freeontools.com/rental-yield-calculator"><i class="fas fa-home"></i>Rental Yield Calculator</a>
+                    <a href="https://www.freeontools.com/depreciation-calculator"><i class="fas fa-arrow-down"></i>Depreciation Calculator</a>
+                    <a href="https://www.freeontools.com/inflation-calculator-simple"><i class="fas fa-chart-area"></i>Inflation Calculator (Simple)</a>
+                    <a href="https://www.freeontools.com/net-worth-calculator"><i class="fas fa-money-bill-wave"></i>Net Worth Calculator</a>
+                    <a href="https://www.freeontools.com/retirement-savings-calculator"><i class="fas fa-piggy-bank"></i>Retirement Savings Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Developer</div>
+<a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                    <a href="https://www.freeontools.com/html-encoder-decoder"><i class="fas fa-file-code"></i>HTML Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/css-minifier"><i class="fas fa-compress"></i>CSS Minifier</a>
+                    <a href="https://www.freeontools.com/base64-encoder-decoder"><i class="fas fa-lock"></i>Base64 Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/javascript-beautifier"><i class="fab fa-js"></i>JavaScript Beautifier</a>
+                    <a href="https://www.freeontools.com/xml-formatter"><i class="fas fa-code"></i>XML Formatter</a>
+                    <a href="https://www.freeontools.com/regex-tester"><i class="fas fa-search-plus"></i>Regex Tester</a>
+                    <a href="https://www.freeontools.com/url-encoder-decoder"><i class="fas fa-link"></i>URL Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/html-color-picker"><i class="fas fa-eye-dropper"></i>HTML Color Picker</a>
+                    <a href="https://www.freeontools.com/api-tester-simple"><i class="fas fa-plug"></i>API Tester (Simple)</a>
+                    <a href="https://www.freeontools.com/uuid-generator"><i class="fas fa-fingerprint"></i>UUID Generator</a>
+                    <a href="https://www.freeontools.com/timestamp-converter"><i class="fas fa-clock"></i>Timestamp Converter</a>
+                    <a href="https://www.freeontools.com/json-to-csv-converter"><i class="fas fa-file-csv"></i>JSON to CSV Converter</a>
+                    <a href="https://www.freeontools.com/css-gradient-generator"><i class="fas fa-palette"></i>CSS Gradient Generator</a>
+                    <a href="https://www.freeontools.com/html-table-generator"><i class="fas fa-table"></i>HTML Table Generator</a>
+                    <a href="https://www.freeontools.com/code-diff-checker"><i class="fas fa-not-equal"></i>Code Diff Checker</a>
+                    <a href="https://www.freeontools.com/random-ip-generator"><i class="fas fa-network-wired"></i>Random IP Generator</a>
+                    <a href="https://www.freeontools.com/sql-formatter"><i class="fas fa-database"></i>SQL Formatter</a>
+                    <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
+                    <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
+                    <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
+                    <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
+                    <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
+                    <a href="https://www.freeontools.com/css-triangle-generator"><i class="fas fa-caret-up"></i>CSS Triangle Generator</a>
+                    <a href="https://www.freeontools.com/css-shadow-generator"><i class="fas fa-square"></i>CSS Shadow Generator</a>
+                    <a href="https://www.freeontools.com/random-hash-generator"><i class="fas fa-hashtag"></i>Random Hash Generator</a>
+                    <a href="https://www.freeontools.com/sql-query-builder-simple"><i class="fas fa-database"></i>SQL Query Builder (Simple)</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-to-html"><i class="fas fa-file-code"></i>Lorem Ipsum to HTML</a>
+
+                    <a href="https://www.freeontools.com/profile"><i class="fas fa-user"></i> Profile</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Fun</div>
+<a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                    <a href="https://www.freeontools.com/would-you-rather-generator"><i class="fas fa-question"></i>Would You Rather Generator</a>
+                    <a href="https://www.freeontools.com/random-quote-generator"><i class="fas fa-quote-left"></i>Random Quote Generator</a>
+                    <a href="https://www.freeontools.com/personality-quiz-maker-simple"><i class="fas fa-user-check"></i>Personality Quiz Maker Simple</a>
+                    <a href="https://www.freeontools.com/random-number-generator"><i class="fas fa-dice"></i>Random Number Generator</a>
+                    <a href="https://www.freeontools.com/magic-8-ball-simulator"><i class="fas fa-magic"></i>Magic 8 Ball Simulator</a>
+                    <a href="https://www.freeontools.com/random-color-generator"><i class="fas fa-palette"></i>Random Color Generator</a>
+                    <a href="https://www.freeontools.com/emoji-story-generator"><i class="fas fa-smile"></i>Emoji Story Generator</a>
+                    <a href="https://www.freeontools.com/random-team-generator"><i class="fas fa-users"></i>Random Team Generator</a>
+                    <a href="https://www.freeontools.com/dice-roller"><i class="fas fa-dice-six"></i>Dice Roller</a>
+                    <a href="https://www.freeontools.com/coin-flipper"><i class="fas fa-coins"></i>Coin Flipper</a>
+                    <a href="https://www.freeontools.com/random-song-lyric-generator"><i class="fas fa-music"></i>Random Song Lyric Generator</a>
+                    <a href="https://www.freeontools.com/truth-or-dare-generator"><i class="fas fa-gamepad"></i>Truth Or Dare Generator</a>
+                    <a href="https://www.freeontools.com/random-animal-generator"><i class="fas fa-paw"></i>Random Animal Generator</a>
+                    <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
+                    <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
+                    <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
+                    <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
+                    <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
+                    <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
+                    <a href="https://www.freeontools.com/random-trivia-question"><i class="fas fa-brain"></i>Random Trivia Question</a>
+                    <a href="https://www.freeontools.com/random-country-generator"><i class="fas fa-globe-americas"></i>Random Country Generator</a>
+                    <a href="https://www.freeontools.com/random-recipe-generator"><i class="fas fa-utensils"></i>Random Recipe Generator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Productivity</div>
+<a href="https://www.freeontools.com/pomodoro-timer"><i class="fas fa-stopwatch"></i>Pomodoro Timer</a>
+                    <a href="https://www.freeontools.com/to-do-list-maker"><i class="fas fa-list-check"></i>To Do List Maker</a>
+                    <a href="https://www.freeontools.com/countdown-timer"><i class="fas fa-hourglass-end"></i>Countdown Timer</a>
+                    <a href="https://www.freeontools.com/habit-tracker-simple"><i class="fas fa-check-square"></i>Habit Tracker Simple</a>
+                    <a href="https://www.freeontools.com/meeting-agenda-generator"><i class="fas fa-clipboard-list"></i>Meeting Agenda Generator</a>
+                    <a href="https://www.freeontools.com/random-decision-maker"><i class="fas fa-random"></i>Random Decision Maker</a>
+                    <a href="https://www.freeontools.com/daily-goal-setter"><i class="fas fa-bullseye"></i>Daily Goal Setter</a>
+                    <a href="https://www.freeontools.com/word-per-minute-calculator"><i class="fas fa-tachometer-alt"></i>Word Per Minute Calculator</a>
+                    <a href="https://www.freeontools.com/sticky-note-simulator"><i class="fas fa-sticky-note"></i>Sticky Note Simulator</a>
+                    <a href="https://www.freeontools.com/email-subject-line-generator"><i class="fas fa-envelope-open-text"></i>Email Subject Line Generator</a>
+                    <a href="https://www.freeontools.com/file-name-generator"><i class="fas fa-file-alt"></i>File Name Generator</a>
+                    <a href="https://www.freeontools.com/random-priority-sorter"><i class="fas fa-sort-amount-up"></i>Random Priority Sorter</a>
+                    <a href="https://www.freeontools.com/meeting-duration-calculator"><i class="fas fa-clock"></i>Meeting Duration Calculator</a>
+                    <a href="https://www.freeontools.com/task-deadline-calculator"><i class="fas fa-calendar-alt"></i>Task Deadline Calculator</a>
+                    <a href="https://www.freeontools.com/random-schedule-generator"><i class="fas fa-calendar-day"></i>Random Schedule Generator</a>
+                    <a href="https://www.freeontools.com/word-goal-tracker"><i class="fas fa-pen-alt"></i>Word Goal Tracker</a>
+                    <a href="https://www.freeontools.com/focus-mode-toggle"><i class="fas fa-eye-slash"></i>Focus Mode Toggle</a>
+                    <a href="https://www.freeontools.com/random-brainstorm-idea-generator"><i class="fas fa-lightbulb"></i>Random Brainstorm Idea Generator</a>
+                    <a href="https://www.freeontools.com/progress-bar-generator"><i class="fas fa-tasks"></i>Progress Bar Generator</a>
+                    <a href="https://www.freeontools.com/meeting-cost-calculator"><i class="fas fa-dollar-sign"></i>Meeting Cost Calculator</a>
+                    <a href="https://www.freeontools.com/sleep-cycle-calculator"><i class="fas fa-bed"></i>Sleep Cycle Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Education</div>
+<a href="https://www.freeontools.com/flashcard-maker"><i class="fas fa-address-card"></i>Flashcard Maker</a>
+                    <a href="https://www.freeontools.com/grade-calculator"><i class="fas fa-calculator"></i>Grade Calculator</a>
+                    <a href="https://www.freeontools.com/gpa-calculator"><i class="fas fa-calculator"></i>GPA Calculator</a>
+                    <a href="https://www.freeontools.com/math-equation-solver-simple"><i class="fas fa-square-root-alt"></i>Math Equation Solver Simple</a>
+                    <a href="https://www.freeontools.com/spelling-checker-simple"><i class="fas fa-spell-check"></i>Spelling Checker Simple</a>
+                    <a href="https://www.freeontools.com/citation-generator"><i class="fas fa-quote-right"></i>Citation Generator</a>
+                    <a href="https://www.freeontools.com/vocabulary-quiz-generator"><i class="fas fa-book-open"></i>Vocabulary Quiz Generator</a>
+                    <a href="https://www.freeontools.com/times-table-generator"><i class="fas fa-table"></i>Times Table Generator</a>
+                    <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
+                    <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
+                    <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
+                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
+                    <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
+                    <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
+                    <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
+                    <a href="https://www.freeontools.com/number-to-words-converter"><i class="fas fa-sort-numeric-up"></i>Number To Words Converter</a>
+                    <a href="https://www.freeontools.com/random-book-title-generator"><i class="fas fa-book"></i>Random Book Title Generator</a>
+                    <a href="https://www.freeontools.com/math-percentage-increase-decrease"><i class="fas fa-percentage"></i>Math Percentage Increase Decrease</a>
+                    <a href="https://www.freeontools.com/study-timer"><i class="fas fa-stopwatch"></i>Study Timer</a>
+                    <a href="https://www.freeontools.com/random-writing-prompt"><i class="fas fa-pen"></i>Random Writing Prompt</a>
+                    <a href="https://www.freeontools.com/simple-calculator"><i class="fas fa-plus"></i>Simple Calculator</a>
+                    <a href="https://www.freeontools.com/random-poem-generator"><i class="fas fa-feather-alt"></i>Random Poem Generator</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logo -->
+        <a href="https://www.freeontools.com/" class="logo" title="FreeonTools - 200+ Free Online Tools" aria-label="FreeonTools Home">
+            <img src="/images/logo.svg" alt="FreeonTools Logo" class="logo-image" width="220" height="40">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav">
+            <div class="nav-links-group">
+                <div class="dropdown">
+                    <button class="dropbtn" type="button">
+                        <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+                        <span class="desktop-text">Popular Tools</span>
+                        <i class="fas fa-tools mobile-icon"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <button class="close-btn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tags"></i>Meta Tag Generator</a>
+                            <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fab fa-youtube"></i>YouTube Thumbnail Downloader</a>
+                            <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                            <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                            <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                            <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                            <a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                            <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                            <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                            <a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                            <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                            <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                            <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                            <a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                            <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                            <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST &amp; VAT Tax Calculator</a>
+                            <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Password Generator</a>
+                            <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress-alt"></i>Image Compressor</a>
+                            <a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.freeontools.com/seo-tools" class="nav-text-link">SEO Tools</a>
+                <a href="https://www.freeontools.com/text-tools" class="nav-text-link">Text Tools</a>
+                <a href="https://www.freeontools.com/image-tools" class="nav-text-link">Image Tools</a>
+                <a href="https://www.freeontools.com/finance-tools" class="nav-text-link">Finance</a>
+                <a href="https://www.freeontools.com/developer-tools" class="nav-text-link">Developer</a>
+                <a href="https://www.freeontools.com/blog" class="nav-text-link">Blog</a>
+            </div>
+
+            <!-- Right Actions: Search trigger, Theme toggle, Auth -->
+            <div class="header-actions">
+                <a href="https://www.freeontools.com/#tool-search" class="header-icon-btn" id="header-search-btn" title="Search tools (Ctrl+K)" aria-label="Search tools">
+                    <i class="fas fa-search"></i>
+                    <span class="search-shortcut-hint">Ctrl K</span>
+                </a>
+                
+                <div class="header-buttons">
+                    <a href="https://www.freeontools.com/signup" class="header-btn signup-btn">Sign Up</a>
+                    <a href="https://www.freeontools.com/login" class="header-btn login-btn">Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hamburger-menu">
+            <button class="hamburger-btn" type="button" aria-label="Toggle navigation menu"><i class="fas fa-bars"></i></button>
+            <div class="hamburger-content">
+                <button type="button" class="hamburger-close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <a href="https://www.freeontools.com/signup" class="hamburger-signup-btn">Sign Up</a>
+                <a href="https://www.freeontools.com/login" class="hamburger-plain-link">Login</a>
+                <a href="https://www.freeontools.com/" class="hamburger-plain-link">Home</a>
+                <a href="https://www.freeontools.com/#tool-search" class="hamburger-plain-link">Search Tools</a>
+                <a href="https://www.freeontools.com/blog" class="hamburger-plain-link">Blog</a>
+                <a href="https://www.freeontools.com/faq" class="hamburger-plain-link">FAQ</a>
+            </div>
+        </div>
+    </div>
+</div>
+<nav class="sp-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.freeontools.com/"><i class="fas fa-home"></i> Home</a>
+        <span>&rsaquo;</span>
+        <a href="https://www.freeontools.com/text-tools">Text &amp; Content Tools</a>
+        <span>&rsaquo;</span>
+        <span>Synonym Finder</span>
+    </nav>
+<div class="sp-page-shell">
+    
+    <div class="sp-tool-body">
+
+<!-- Page header section -->
+<header>
+<h1>
+    Synonym Finder
+   </h1>
+<p>
+    Find a better word with FreeonTools' word synonym finder. Type one word and get synonyms and antonyms in seconds.
+   </p>
+</header>
+<!-- Main content container -->
+<div class="container">
+<section class="search-section">
+<div class="search-box">
+<input id="wordInput" placeholder="Enter a word..." required="" type="text"/>
+<button onclick="findSynonyms()">
+      Find Synonyms
+     </button>
+<button onclick="trySample()" type="button">
+      Try Sample
+     </button>
+</div>
+<div class="filter-options" id="sf-filters">
+<button class="active" data-pos="all" onclick="filterBy('all')" type="button">
+      All
+     </button>
+<button data-pos="n" onclick="filterBy('n')" type="button">
+      Noun
+     </button>
+<button data-pos="v" onclick="filterBy('v')" type="button">
+      Verb
+     </button>
+<button data-pos="adj" onclick="filterBy('adj')" type="button">
+      Adjective
+     </button>
+<button data-pos="adv" onclick="filterBy('adv')" type="button">
+      Adverb
+     </button>
+</div>
+<div class="sf-recent" id="sf-recent" style="display:none"></div>
+<div id="results">
+</div>
+</section>
+</div>
+<!-- Informational content container -->
+
+<script>
+// Built-in offline list: 46 common words with synonyms and antonyms.
+// Used only when the Datamuse word service does not answer.
+const SF_BUILTIN = {
+  happy:{p:'adj',s:['joyful','cheerful','glad','delighted','content','pleased','elated','merry'],a:['sad','unhappy','miserable']},
+  sad:{p:'adj',s:['unhappy','sorrowful','gloomy','miserable','downcast','melancholy','dejected','blue'],a:['happy','joyful','cheerful']},
+  big:{p:'adj',s:['large','huge','enormous','massive','vast','immense','gigantic','hefty'],a:['small','tiny','little']},
+  small:{p:'adj',s:['little','tiny','minute','miniature','compact','petite','slight','modest'],a:['big','large','huge']},
+  good:{p:'adj',s:['excellent','great','fine','wonderful','superb','outstanding','pleasant','worthy'],a:['bad','poor','terrible']},
+  bad:{p:'adj',s:['poor','terrible','awful','dreadful','horrible','inferior','harmful','unpleasant'],a:['good','excellent','fine']},
+  fast:{p:'adj',s:['quick','rapid','swift','speedy','brisk','hasty','prompt','fleet'],a:['slow','sluggish','gradual']},
+  slow:{p:'adj',s:['sluggish','gradual','leisurely','unhurried','lagging','plodding','delayed'],a:['fast','quick','rapid']},
+  beautiful:{p:'adj',s:['lovely','gorgeous','stunning','attractive','pretty','elegant','handsome','charming'],a:['ugly','unattractive','plain']},
+  ugly:{p:'adj',s:['unattractive','unsightly','hideous','plain','homely','grotesque'],a:['beautiful','lovely','attractive']},
+  smart:{p:'adj',s:['clever','intelligent','bright','sharp','wise','brilliant','astute','shrewd'],a:['stupid','dull','foolish']},
+  stupid:{p:'adj',s:['foolish','silly','dull','senseless','brainless','idiotic','daft'],a:['smart','clever','intelligent']},
+  rich:{p:'adj',s:['wealthy','affluent','prosperous','loaded','opulent','well-off'],a:['poor','broke','needy']},
+  poor:{p:'adj',s:['needy','broke','impoverished','destitute','penniless','indigent'],a:['rich','wealthy','affluent']},
+  strong:{p:'adj',s:['powerful','sturdy','tough','mighty','robust','muscular','firm'],a:['weak','feeble','fragile']},
+  weak:{p:'adj',s:['feeble','frail','fragile','flimsy','powerless','faint'],a:['strong','powerful','sturdy']},
+  brave:{p:'adj',s:['courageous','bold','fearless','valiant','heroic','daring','gallant'],a:['cowardly','fearful','timid']},
+  afraid:{p:'adj',s:['scared','frightened','fearful','terrified','anxious','nervous','alarmed'],a:['brave','fearless','confident']},
+  angry:{p:'adj',s:['furious','mad','irate','enraged','annoyed','livid','incensed'],a:['calm','pleased','content']},
+  calm:{p:'adj',s:['peaceful','serene','tranquil','relaxed','composed','placid','quiet'],a:['angry','anxious','agitated']},
+  funny:{p:'adj',s:['humorous','amusing','hilarious','comical','witty','entertaining','laughable'],a:['serious','dull','boring']},
+  serious:{p:'adj',s:['solemn','grave','earnest','sober','stern','weighty','thoughtful'],a:['funny','lighthearted','trivial']},
+  important:{p:'adj',s:['significant','crucial','vital','essential','major','key','momentous'],a:['unimportant','trivial','minor']},
+  easy:{p:'adj',s:['simple','effortless','straightforward','uncomplicated','plain','facile'],a:['difficult','hard','tough']},
+  difficult:{p:'adj',s:['hard','tough','challenging','tricky','arduous','demanding','complex'],a:['easy','simple','effortless']},
+  new:{p:'adj',s:['fresh','novel','recent','modern','brand-new','latest','current'],a:['old','ancient','outdated']},
+  old:{p:'adj',s:['ancient','aged','elderly','antique','vintage','outdated','archaic'],a:['new','young','fresh']},
+  hot:{p:'adj',s:['warm','heated','boiling','scorching','sweltering','fiery','torrid'],a:['cold','cool','freezing']},
+  cold:{p:'adj',s:['chilly','freezing','icy','frosty','frigid','wintry','brisk'],a:['hot','warm','heated']},
+  bright:{p:'adj',s:['shining','radiant','brilliant','luminous','vivid','dazzling','glowing'],a:['dim','dull','dark']},
+  dark:{p:'adj',s:['dim','gloomy','shadowy','murky','black','dusky','unlit'],a:['bright','light','luminous']},
+  quiet:{p:'adj',s:['silent','still','calm','hushed','peaceful','noiseless','soft'],a:['loud','noisy','rowdy']},
+  loud:{p:'adj',s:['noisy','deafening','blaring','booming','rowdy','clamorous','thunderous'],a:['quiet','silent','soft']},
+  kind:{p:'adj',s:['generous','gentle','caring','thoughtful','considerate','compassionate','benevolent'],a:['cruel','mean','unkind']},
+  mean:{p:'adj',s:['cruel','unkind','nasty','spiteful','malicious','harsh','rude'],a:['kind','generous','gentle']},
+  love:{p:'v',s:['adore','cherish','treasure','worship','admire','prize','like'],a:['hate','dislike','detest']},
+  hate:{p:'v',s:['detest','loathe','despise','abhor','dislike','scorn'],a:['love','adore','like']},
+  begin:{p:'v',s:['start','commence','initiate','launch','open','embark'],a:['end','finish','stop']},
+  end:{p:'v',s:['finish','conclude','terminate','close','complete','cease'],a:['begin','start','open']},
+  help:{p:'v',s:['assist','aid','support','guide','serve','benefit','facilitate'],a:['hinder','harm','impede']},
+  say:{p:'v',s:['state','declare','announce','mention','express','remark','assert'],a:[]},
+  walk:{p:'v',s:['stroll','stride','amble','march','wander','hike','pace'],a:[]},
+  run:{p:'v',s:['sprint','dash','race','jog','hurry','rush','bolt'],a:['walk','stroll']},
+  think:{p:'v',s:['consider','ponder','reflect','contemplate','believe','suppose','muse'],a:[]},
+  make:{p:'v',s:['create','build','produce','craft','construct','form','fashion'],a:['destroy','break','demolish']},
+  break:{p:'v',s:['shatter','smash','crack','snap','fracture','split'],a:['fix','repair','mend']}
+};
+
+let allSynonyms = [];
+let allAntonyms = [];
+let currentFilter = 'all';
+let currentWord = '';
+let currentSource = '';
+let showAllSynonyms = false;
+const SF_SHOWN_FIRST = 12;
+
+function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function sfJsArg(w) {
+    return w.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '');
+}
+
+function filterLabel(code) {
+    if (code === 'n') return 'noun';
+    if (code === 'v') return 'verb';
+    if (code === 'adj') return 'adjective';
+    if (code === 'adv') return 'adverb';
+    return code;
+}
+
+async function findSynonyms() {
+    const word = document.getElementById('wordInput').value.trim().toLowerCase();
+    const resultsDiv = document.getElementById('results');
+
+    if (!word) {
+        resultsDiv.innerHTML = '<p class="error">Please enter a word.</p>';
+        return;
+    }
+
+    resultsDiv.innerHTML = '<p class="loading">Loading...</p>';
+    currentWord = word;
+    showAllSynonyms = false;
+
+    try {
+        const settled = await Promise.allSettled([
+            fetch('https://api.datamuse.com/words?rel_syn=' + encodeURIComponent(word) + '&md=p&max=50'),
+            fetch('https://api.datamuse.com/words?rel_ant=' + encodeURIComponent(word) + '&max=20')
+        ]);
+        let synData = [];
+        let antData = [];
+        if (settled[0].status === 'fulfilled' && settled[0].value.ok) synData = await settled[0].value.json();
+        if (settled[1].status === 'fulfilled' && settled[1].value.ok) antData = await settled[1].value.json();
+
+        if (synData.length === 0 && antData.length === 0) {
+            useBuiltinOrEmpty(word);
+            return;
+        }
+
+        allSynonyms = synData.map(function (item) {
+            const tags = item.tags || [];
+            let pos = '';
+            if (tags.indexOf('n') !== -1) pos = 'n';
+            else if (tags.indexOf('v') !== -1) pos = 'v';
+            else if (tags.indexOf('adj') !== -1) pos = 'adj';
+            else if (tags.indexOf('adv') !== -1) pos = 'adv';
+            return { word: item.word, pos: pos };
+        });
+        allAntonyms = antData.map(function (item) { return item.word; });
+        currentSource = 'datamuse';
+        saveRecent(word);
+        displaySynonyms();
+    } catch (error) {
+        useBuiltinOrEmpty(word);
+    }
+}
+
+function useBuiltinOrEmpty(word) {
+    const entry = SF_BUILTIN[word];
+    const resultsDiv = document.getElementById('results');
+    if (!entry) {
+        allSynonyms = [];
+        allAntonyms = [];
+        currentSource = 'none';
+        resultsDiv.innerHTML = '<p class="error">No synonyms found for &quot;' + escapeHtml(word) + '&quot;. The Datamuse word service did not answer, and &quot;' + escapeHtml(word) + '&quot; is not in FreeonTools\' built-in list of common words. Check your connection and try again.</p>';
+        return;
+    }
+    allSynonyms = entry.s.map(function (w) { return { word: w, pos: entry.p }; });
+    allAntonyms = entry.a.slice();
+    currentSource = 'builtin';
+    saveRecent(word);
+    displaySynonyms();
+}
+
+function displaySynonyms() {
+    if (!currentWord) return;
+    const resultsDiv = document.getElementById('results');
+    const filtered = currentFilter === 'all' ? allSynonyms : allSynonyms.filter(function (s) { return s.pos === currentFilter; });
+    let html = '';
+
+    if (allSynonyms.length === 0) {
+        html += '<p class="error">No synonyms found for &quot;' + escapeHtml(currentWord) + '&quot;.</p>';
+    } else if (filtered.length === 0) {
+        html += '<p class="error">No ' + filterLabel(currentFilter) + ' synonyms for &quot;' + escapeHtml(currentWord) + '&quot;. Try All.</p>';
+    } else {
+        const shown = showAllSynonyms ? filtered : filtered.slice(0, SF_SHOWN_FIRST);
+        html += '<p class="sf-count">' + filtered.length + ' synonym' + (filtered.length === 1 ? '' : 's') + ' for &quot;' + escapeHtml(currentWord) + '&quot;' + (currentFilter !== 'all' ? ' (' + filterLabel(currentFilter) + ')' : '') + '</p>';
+        html += '<ul class="synonym-list">' + shown.map(function (syn) {
+            return '<li><button type="button" class="synonym-item" onclick="lookupWord(\'' + sfJsArg(syn.word) + '\')" title="Look up ' + escapeHtml(syn.word) + '">' + escapeHtml(syn.word) + '</button></li>';
+        }).join('') + '</ul>';
+        html += '<div class="sf-actions">';
+        if (filtered.length > SF_SHOWN_FIRST && !showAllSynonyms) {
+            html += '<button type="button" onclick="showMoreSynonyms()">Show all ' + filtered.length + ' synonyms</button>';
+        }
+        html += '<button type="button" onclick="copyAllSynonyms(this)">Copy All</button>';
+        html += '</div>';
+    }
+
+    if (allAntonyms.length > 0) {
+        html += '<p class="sf-subhead">Antonyms for &quot;' + escapeHtml(currentWord) + '&quot;</p>';
+        html += '<ul class="synonym-list">' + allAntonyms.map(function (w) {
+            return '<li><button type="button" class="synonym-item" onclick="lookupWord(\'' + sfJsArg(w) + '\')" title="Look up ' + escapeHtml(w) + '">' + escapeHtml(w) + '</button></li>';
+        }).join('') + '</ul>';
+    }
+
+    if (currentSource === 'builtin') {
+        html += '<p class="sf-note">The Datamuse word service did not answer, so FreeonTools\' Synonym Finder used its built-in list for this word.</p>';
+    } else if (currentSource === 'datamuse') {
+        html += '<p class="sf-note">Source: Datamuse. Click any word to look it up.</p>';
+    }
+
+    resultsDiv.innerHTML = html;
+    renderRecent();
+}
+
+function filterBy(type) {
+    currentFilter = type;
+    document.querySelectorAll('#sf-filters button').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.pos === type);
+    });
+    displaySynonyms();
+}
+
+function showMoreSynonyms() {
+    showAllSynonyms = true;
+    displaySynonyms();
+}
+
+function lookupWord(w) {
+    document.getElementById('wordInput').value = w;
+    findSynonyms();
+}
+
+function trySample() {
+    document.getElementById('wordInput').value = 'happy';
+    findSynonyms();
+}
+
+function copyAllSynonyms(btn) {
+    const text = allSynonyms.map(function (s) { return s.word; }).join(', ');
+    copyText(text, btn);
+}
+
+function copyText(text, btn) {
+    function done() {
+        if (btn) {
+            const old = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = old; }, 1500);
+        }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+    } else {
+        fallbackCopy(text);
+        done();
+    }
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
+function saveRecent(word) {
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem('sf-recent') || '[]'); } catch (e) { recent = []; }
+    recent = [word].concat(recent.filter(function (w) { return w !== word; })).slice(0, 8);
+    try { localStorage.setItem('sf-recent', JSON.stringify(recent)); } catch (e) {}
+    renderRecent();
+}
+
+function renderRecent() {
+    const box = document.getElementById('sf-recent');
+    if (!box) return;
+    let recent = [];
+    try { recent = JSON.parse(localStorage.getItem('sf-recent') || '[]'); } catch (e) { recent = []; }
+    if (recent.length === 0) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+    box.style.display = '';
+    box.innerHTML = 'Recent: ' + recent.map(function (w) {
+        return '<button type="button" onclick="lookupWord(\'' + sfJsArg(w) + '\')">' + escapeHtml(w) + '</button>';
+    }).join(' ');
+}
+
+// Handle Enter key press
+document.getElementById('wordInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        findSynonyms();
+    }
+});
+
+renderRecent();
+  </script>
+<!-- Placeholder for dynamic content -->
+ <!-- Footer -->
+    
+    </div>
+
+    <!-- Intro + 3 Green-Checkmark Trust Strip -->
+    <section class="sp-summary-strip" aria-label="Synonym Finder Overview">
+        <p class="sp-summary-text">You have written “good” three times in one paragraph, and it feels flat. A synonym has nearly the same meaning, and swapping one in is the fastest way to make a sentence sound like you meant it.</p>
+        <ul class="sp-trust-list">
+            <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
+            <li><i class="fas fa-check-circle"></i> Your word goes to Datamuse for the list &mdash; nothing is stored</li>
+            <li><i class="fas fa-check-circle"></i> Free to use with no signup or downloads</li>
+        </ul>
+    </section>
+
+    <!-- 6-Block Feature Grid -->
+    <section class="sp-features-grid" aria-label="Synonym Finder Features">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-bolt"></i> A real example: another word for happy</h3>
+            <p>For “happy”, Datamuse returned halcyon, content, bright, felicitous and riant, in that order. “Content” fits “happy with the result”; “halcyon” does not.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-check-double"></i> Where the words actually come from</h3>
+            <p>FreeonTools' Synonym Finder asks the free Datamuse word service first, and shows the matches as a plain list. If Datamuse does not answer, FreeonTools' Synonym Finder falls back to its own built-in list of 46 common words.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-sliders-h"></i> Antonyms included, meanings not yet</h3>
+            <p>FreeonTools' Synonym Finder now shows antonyms under the synonyms, and a part-of-speech filter sorts the list. It still shows words only — no definitions and no example sentences — so check the sense in a thesaurus online before important writing.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-shield-alt"></i> Filter by part of speech</h3>
+            <p>FreeonTools' Synonym Finder tags each match as a noun, verb, adjective or adverb — from Datamuse, or from its built-in list — and the filter buttons narrow the list to one part of speech. The old All and Informal buttons are gone: the Informal button used to show nearly the whole list.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-calculator"></i> How FreeonTools' Synonym Finder finds synonyms</h3>
+            <p>The built-in list holds 8 synonyms for “happy” — joyful, cheerful, glad, delighted, content, pleased, elated, merry — and 3 antonyms: sad, unhappy, miserable. Online, Datamuse usually returns a longer list, and the count line above the results shows the total. The first 12 words show first, with a button for the rest.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-wifi"></i> Works even when the word service is down</h3>
+            <p>If Datamuse does not answer, FreeonTools' Synonym Finder uses its built-in list of 46 common words — happy, big, fast, good and 42 more — and says so under the list. A word outside that list still needs the connection, and the page says so instead of guessing.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-mobile-alt"></i> Best for essays, emails and captions</h3>
+            <p>Repeating “good”, “nice” or “thing” makes writing feel flat, and a fresh synonym is the quickest fix. For a full rewrite, the <a href="https://www.freeontools.com/paraphrase-tool-simple">paraphrase tool</a> rewords whole sentences.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-layer-group"></i> Free, private and unlimited</h3>
+            <p>It is free, needs no signup, and you can search as often as you like. Your word goes to Datamuse for the list; nothing is stored.</p>
+        </div>
+    </section>
+
+    <!-- How-To + Quick Reference Split Card -->
+    <section class="sp-howto-card" aria-label="How to Use Synonym Finder">
+        <div class="sp-howto-left">
+            <h2>How to find synonyms with FreeonTools' Synonym Finder</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Type one word in the box — “happy”, “big”, “said” — and press Find Synonyms.</span></li>
+                <li><span class="sp-step-num">2</span><span>Wait while FreeonTools' Synonym Finder asks the Datamuse word service for matches. If Datamuse does not answer, the built-in list of 46 common words fills in instead.</span></li>
+                <li><span class="sp-step-num">3</span><span>Pick the word that fits your sentence, not just the first one. No meanings are shown, so check the sense before you swap — then read the antonyms below the list.</span></li>
+                <li><span class="sp-step-num">4</span><span>Use the Noun, Verb, Adjective or Adverb buttons to narrow the list, click any word to look it up, and use Copy All to copy the list.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <div class="sp-showcase-frame" style="margin-bottom: 16px;">
+                <svg class="sp-showcase-svg" viewBox="0 0 460 272" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synonym Finder Live Workspace Preview">
+                    <defs>
+                        <filter id="sh_synonymfinder" x="-8%" y="-8%" width="116%" height="120%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+                        </filter>
+                    </defs>
+                    <rect x="14" y="12" width="432" height="246" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh_synonymfinder)"/>
+                    <!-- Left Dark Mini Sidebar -->
+                    <rect x="14" y="12" width="38" height="246" rx="10" fill="#0f172a"/>
+                    <rect x="42" y="12" width="10" height="246" fill="#0f172a"/>
+                    <rect x="23" y="24" width="20" height="20" rx="5" fill="#f28c38"/>
+                    <text x="33" y="38" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">F</text>
+                    <rect x="24" y="60" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <rect x="24" y="88" width="18" height="18" rx="4" fill="#f28c38" fill-opacity="0.28"/>
+                    <circle cx="33" cy="97" r="3.5" fill="#f28c38"/>
+                    <rect x="24" y="116" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <!-- Top App Bar -->
+                    <rect x="52" y="12" width="394" height="36" fill="#ffffff"/>
+                    <line x1="52" y1="48" x2="446" y2="48" stroke="#f1f5f9"/>
+                    <text x="66" y="34" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Synonym Finder</text>
+                    <rect x="338" y="21" width="96" height="19" rx="4" fill="#f28c38"/>
+                    <text x="386" y="33.5" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Find Synonyms</text>
+                    <!-- Main Tool Controls Area -->
+                    <rect x="66" y="60" width="242" height="126" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="78" y="77" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">INPUT</text>
+                    <rect x="78" y="83" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
+                    <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter a word...</text>
+                    <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">ACTION</text>
+                    <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Find Synonyms / All</text>
+                    <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
+                    <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
+                    <!-- Right Live Status Panel -->
+                    <rect x="318" y="60" width="116" height="126" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                    <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
+                    <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
+                    <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
+                    <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
+                    <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
+                    <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
+                    <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
+                    <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
+                    <!-- Bottom Output Strip -->
+                    <rect x="66" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="124" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">PRIMARY ACTION</text>
+                    <text x="124" y="231" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">Find Synonyms</text>
+                    <rect x="192" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="250" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">OUTPUT</text>
+                    <text x="250" y="231" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">All</text>
+                    <rect x="318" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="376" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">EXECUTION</text>
+                    <text x="376" y="231" text-anchor="middle" fill="#0d9488" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">In Browser</text>
+                </svg>
+            </div>
+            <h3>Quick Tool Reference</h3>
+            <table class="sp-ref-table" aria-label="Synonym Finder Quick Reference">
+                <thead>
+                    <tr><th>Detail</th><th>Specification</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Tool</td><td>Synonym Finder</td></tr>
+                    <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
+                    <tr><td>Processing</td><td>Datamuse lookup; built-in list works offline</td></tr>
+                    <tr><td>Antonyms</td><td>Yes &mdash; shown under the synonyms</td></tr>
+                    <tr><td>Offline list</td><td>46 common words with synonyms and antonyms</td></tr>
+                    <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
+    <section class="sp-showcase" aria-label="Synonym Finder Workflow">
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 440 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synonym Finder Options and Workflow Illustration">
+                <path d="M88 48 C158 18, 308 26, 354 92 C394 148, 338 240, 228 250 C128 260, 64 210, 60 142 C58 92, 58 62, 88 48 Z" fill="#fff7ed"/>
+                <!-- Card 1: Real Tool Inputs / Options -->
+                <rect x="42" y="32" width="118" height="122" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="54" y="46" width="94" height="5" rx="2.5" fill="#f28c38"/>
+                <rect x="54" y="62" width="94" height="22" rx="5" fill="#fff7ed"/>
+                <text x="101" y="76" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Find Synonyms</text>
+                <rect x="54" y="92" width="94" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="101" y="106" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">All</text>
+                <rect x="54" y="124" width="66" height="14" rx="4" fill="#ffedd5"/>
+                <text x="87" y="134" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">1. Configure</text>
+
+                <!-- Card 2: Active Processing & Controls -->
+                <rect x="176" y="22" width="120" height="126" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="188" y="36" width="96" height="5" rx="2.5" fill="#4f46e5"/>
+                <text x="236" y="56" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Synonym Finder</text>
+                <rect x="188" y="68" width="96" height="24" rx="5" fill="#f28c38"/>
+                <text x="236" y="83" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Find Synonyms</text>
+                <rect x="188" y="102" width="96" height="22" rx="5" fill="#eef2ff"/>
+                <text x="236" y="116" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">All</text>
+
+                <!-- Card 3: Output & Category -->
+                <rect x="310" y="40" width="104" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="322" y="54" width="80" height="5" rx="2.5" fill="#0d9488"/>
+                <rect x="322" y="68" width="80" height="11" rx="3" fill="#fed7aa"/>
+                <rect x="322" y="86" width="66" height="11" rx="3" fill="#c7d2fe"/>
+                <rect x="322" y="104" width="74" height="11" rx="3" fill="#99f6e4"/>
+                <text x="362" y="140" text-anchor="middle" fill="#0f766e" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">Informal</text>
+
+                <!-- Bottom Summary Card -->
+                <rect x="68" y="170" width="126" height="86" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="80" y="184" width="102" height="5" rx="2.5" fill="#f28c38"/>
+                <text x="131" y="205" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.2" font-weight="700">Text &amp; Content</text>
+                <rect x="80" y="216" width="102" height="24" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+                <text x="131" y="231" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Instant Result</text>
+
+                <!-- Dashed Target Slot -->
+                <rect x="214" y="174" width="114" height="82" rx="8" fill="#ffffff" fill-opacity="0.75" stroke="#f28c38" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <circle cx="271" cy="215" r="14" fill="#ffedd5"/>
+                <path d="M271 209 V221 M265 215 H277" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Dashed Flow Arrows -->
+                <path d="M128 112 C128 50, 184 50, 206 72" stroke="#f28c38" stroke-width="2.3" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M198 72 L208 74 L205 64" stroke="#f28c38" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M280 136 C288 164, 228 192, 202 192" stroke="#ec4899" stroke-width="2.1" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M209 186 L200 192 L209 198" stroke="#ec4899" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Floating Accent Badges -->
+                <circle cx="42" cy="110" r="17" fill="#f28c38"/>
+                <text x="42" y="115" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">1</text>
+                <circle cx="360" cy="106" r="16" fill="#0d9488"/>
+                <text x="360" y="111" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">✓</text>
+                <circle cx="332" cy="236" r="15" fill="#ec4899"/>
+                <text x="332" y="241" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Go</text>
+            </svg>
+        </div>
+        <div class="sp-showcase-copy">
+            <h2>Built for Fast Results with Synonym Finder</h2>
+            <p>Use Synonym Finder with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
+            <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
+        </div>
+    </section>
+
+    <!-- Illustrated Section 2: Privacy & Browser-Based Execution -->
+    <section class="sp-showcase sp-mobile-flip" aria-label="Synonym Finder Browser Privacy">
+        <div class="sp-showcase-copy">
+            <h2>Private, Instant &amp; Free to Use</h2>
+            <p>FreeonTools' Synonym Finder sends only the word you type to the Datamuse word service for the lookup, and nothing is stored. The built-in list of 46 common words runs fully in your browser, with no upload at all.</p>
+            <p>Use it confidently for personal, academic, or work projects with zero waiting, no registration, and full control over your data.</p>
+        </div>
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 430 266" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Synonym Finder Browser Privacy Illustration">
+                <rect x="108" y="32" width="184" height="206" rx="10" transform="rotate(-11 108 32)" fill="#ffedd5"/>
+                <rect x="176" y="52" width="184" height="192" rx="10" transform="rotate(9 176 52)" fill="#e0e7ff"/>
+                <rect x="132" y="22" width="212" height="222" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="152" y="50" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">Synonym Finder</text>
+                <rect x="152" y="62" width="108" height="6" rx="3" fill="#fed7aa"/>
+                <rect x="152" y="88" width="168" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="152" y="102" width="154" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="116" width="162" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="130" width="138" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="144" width="156" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="154" y="180" width="64" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+                <text x="186" y="201" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">LOCAL</text>
+                <text x="186" y="215" text-anchor="middle" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">IN BROWSER</text>
+                <rect x="230" y="180" width="64" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+                <path d="M255 199 V194 A7 7 0 0 1 269 194 V199" stroke="#2563eb" stroke-width="2" fill="none"/>
+                <rect x="252" y="198" width="20" height="15" rx="3" fill="#2563eb"/>
+                <text x="262" y="209" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700">SSL</text>
+                <circle cx="130" cy="106" r="39" fill="#1d4ed8"/>
+                <circle cx="130" cy="106" r="33" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3 4"/>
+                <text x="130" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">100%</text>
+                <text x="130" y="117" text-anchor="middle" fill="#dbeafe" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600">Private</text>
+                <circle cx="322" cy="58" r="27" fill="#f28c38"/>
+                <circle cx="322" cy="58" r="22" stroke="#ffedd5" stroke-width="1.5"/>
+                <text x="322" y="56" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">NO</text>
+                <text x="322" y="67" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">UPLOAD</text>
+                <circle cx="348" cy="202" r="28" fill="#16a34a"/>
+                <text x="348" y="199" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">0 ms</text>
+                <text x="348" y="213" text-anchor="middle" fill="#dcfce7" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="600">Client-Side</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Collapsible FAQ Accordion -->
+    <section class="sp-faq-section" aria-label="Synonym Finder FAQs">
+        <h2>Synonym Finder FAQs</h2>
+        <div class="sp-faq-item open">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does this synonym finder work for slang and modern language?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It depends on the word. Datamuse covers a wide range of English, including common modern words, but very new slang may return nothing. An empty list usually means the word is too new.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use it for academic or professional writing?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — that is what this word synonym finder is best for. A precise swap makes an essay or cover letter read more polished. But check the meaning first: a synonym that fits one sentence can be wrong in the next. The <a href="https://www.freeontools.com/readability-score-checker">readability checker</a> will tell you if the swapped sentence still reads clearly.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it show antonyms too?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools' Synonym Finder shows antonyms under the synonyms, from Datamuse or from its built-in list. It still shows no definitions and no example sentences, so check the word in a dictionary before important writing.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is there a limit to how many times I can use it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. Search 20 times or 200 — no cap, no account. If a search fails, it is usually the connection to Datamuse, so wait a moment and try again.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I search phrases or just single words?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Single words. FreeonTools' Synonym Finder is built for one word at a time. Break a phrase down to its key word — for “very happy”, search “happy”.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens if the word service is down?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools' Synonym Finder falls back to its built-in list of 46 common words — happy, big, fast, good and 42 more — and says so under the list. If your word is outside that list, the page says so instead of guessing; check your connection and try again.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I look up a synonym I just found?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click the word. FreeonTools' Synonym Finder puts it in the search box and searches it straight away, so you can follow a chain of words. Your recent searches also appear as buttons under the filters.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I filter synonyms by part of speech?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. The Noun, Verb, Adjective and Adverb buttons narrow the list to one part of speech, using the tags Datamuse returns or the part of speech in FreeonTools' Synonym Finder's built-in list. Words with no tag stay under All.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I copy all the synonyms at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press Copy All under the list. FreeonTools' Synonym Finder copies every synonym shown, separated by commas, ready to paste. Clicking a single word looks it up instead of copying it.</div>
+        </div>
+    </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Datamuse API for live synonyms and antonyms; the built-in list of 46 common words is hand-written from standard English usage. FreeonTools' Synonym Finder shows no definitions, so check the sense of a word in a dictionary before important writing.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
+
+    <!-- Neat 4-Column Vertical Tool Directory -->
+    <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
+        <div class="sp-matrix-head">
+            <h2>Explore More Free Online Tools</h2>
+            <a class="sp-matrix-all-link" href="/">Browse all 200+ tools <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="sp-matrix-vertical-grid">
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Text &amp; Content</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/word-counter"><span class="sp-mini-icon ic-text"><i class="fas fa-calculator"></i></span>Word Counter</a></li>
+                        <li><a href="https://www.freeontools.com/readability-score-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-book-open"></i></span>Readability Checker</a></li>
+                        <li><a href="https://www.freeontools.com/sentence-case-converter"><span class="sp-mini-icon ic-text"><i class="fas fa-text-height"></i></span>Sentence Case Converter</a></li>
+                        <li><a href="https://www.freeontools.com/title-capitalization-tool"><span class="sp-mini-icon ic-text"><i class="fas fa-heading"></i></span>Title Capitalization</a></li>
+                        <li><a href="https://www.freeontools.com/text-diff-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-exchange-alt"></i></span>Text Diff Checker</a></li>
+                        <li><a href="https://www.freeontools.com/lorem-ipsum-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-paragraph"></i></span>Lorem Ipsum Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Writing Helpers</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/passive-voice-detector"><span class="sp-mini-icon ic-text"><i class="fas fa-pen-nib"></i></span>Passive Voice Detector</a></li>
+                        <li><a href="https://www.freeontools.com/paraphrase-tool-simple"><span class="sp-mini-icon ic-text"><i class="fas fa-retweet"></i></span>Paraphrase Tool</a></li>
+                        <li><a href="https://www.freeontools.com/synonym-finder" class="active-tool"><span class="sp-mini-icon ic-text"><i class="fas fa-book"></i></span>Synonym Finder</a></li>
+                        <li><a href="https://www.freeontools.com/bullet-point-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-list-ul"></i></span>Bullet Point Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>SEO &amp; Marketing</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/meta-tag-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-tags"></i></span>Meta Tag Generator</a></li>
+                        <li><a href="https://www.freeontools.com/keyword-density-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-key"></i></span>Keyword Density Checker</a></li>
+                        <li><a href="https://www.freeontools.com/serp-preview-tool"><span class="sp-mini-icon ic-seo"><i class="fas fa-search"></i></span>SERP Preview Tool</a></li>
+                        <li><a href="https://www.freeontools.com/schema-markup-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-code"></i></span>Schema Markup Generator</a></li>
+                        <li><a href="https://www.freeontools.com/title-tag-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-ruler-horizontal"></i></span>Title Tag Length Checker</a></li>
+                        <li><a href="https://www.freeontools.com/meta-description-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-align-left"></i></span>Meta Description Checker</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Technical SEO</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/301-redirect-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-redo"></i></span>301 Redirect Generator</a></li>
+                        <li><a href="https://www.freeontools.com/robots-txt-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-robot"></i></span>robots.txt Generator</a></li>
+                        <li><a href="https://www.freeontools.com/utm-link-builder"><span class="sp-mini-icon ic-seo"><i class="fas fa-link"></i></span>UTM Link Builder</a></li>
+                        <li><a href="https://www.freeontools.com/slug-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-slash"></i></span>URL Slug Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Image &amp; Design</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/image-compressor-simple"><span class="sp-mini-icon ic-img"><i class="fas fa-compress-arrows-alt"></i></span>Image Compressor</a></li>
+                        <li><a href="https://www.freeontools.com/image-resizer"><span class="sp-mini-icon ic-img"><i class="fas fa-expand-arrows-alt"></i></span>Image Resizer</a></li>
+                        <li><a href="https://www.freeontools.com/image-cropper"><span class="sp-mini-icon ic-img"><i class="fas fa-crop-alt"></i></span>Image Cropper</a></li>
+                        <li><a href="https://www.freeontools.com/qr-code-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-qrcode"></i></span>QR Code Generator</a></li>
+                        <li><a href="https://www.freeontools.com/favicon-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-icons"></i></span>Favicon Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Developer Tools</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/json-formatter"><span class="sp-mini-icon ic-dev"><i class="fas fa-code"></i></span>JSON Formatter</a></li>
+                        <li><a href="https://www.freeontools.com/html-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-file-code"></i></span>HTML Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/base64-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-lock"></i></span>Base64 Converter</a></li>
+                        <li><a href="https://www.freeontools.com/url-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-link"></i></span>URL Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/regex-tester"><span class="sp-mini-icon ic-dev"><i class="fas fa-search-plus"></i></span>Regex Tester</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Finance &amp; Math</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/percentage-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-percentage"></i></span>Percentage Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/simple-emi-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-calculator"></i></span>EMI Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/gst-vat-tax-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-receipt"></i></span>GST / VAT Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/compound-interest-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-chart-line"></i></span>Compound Interest</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Productivity &amp; Study</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/reading-time-estimator"><span class="sp-mini-icon ic-prod"><i class="fas fa-clock"></i></span>Reading Time Estimator</a></li>
+                        <li><a href="https://www.freeontools.com/pomodoro-timer"><span class="sp-mini-icon ic-prod"><i class="fas fa-stopwatch"></i></span>Pomodoro Timer</a></li>
+                        <li><a href="https://www.freeontools.com/grade-calculator"><span class="sp-mini-icon ic-edu"><i class="fas fa-graduation-cap"></i></span>Grade Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/citation-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-quote-right"></i></span>Citation Generator</a></li>
+                        <li><a href="https://www.freeontools.com/random-password-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-key"></i></span>Password Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<footer class="sp-footer">
+    <div class="sp-footer-main">
+        <div class="sp-footer-brand">
+            <a href="https://www.freeontools.com/" class="sp-footer-logo">
+                <img src="/images/logo.svg" alt="FreeonTools" height="36">
+            </a>
+            <p>We make online tools easy.</p>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Popular Tools</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/meta-tag-generator">Meta Tag Generator</a></li>
+                <li><a href="https://www.freeontools.com/youtube-thumbnail-downloader">YouTube Thumbnail Downloader</a></li>
+                <li><a href="https://www.freeontools.com/crypto-price-tracker">Crypto Price Tracker</a></li>
+                <li><a href="https://www.freeontools.com/random-password-generator">Password Generator</a></li>
+                <li><a href="https://www.freeontools.com/word-counter">Word Counter</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/blog">Blog</a></li>
+                <li><a href="https://www.freeontools.com/tutorials">Tutorials</a></li>
+                <li><a href="https://www.freeontools.com/documentation">Documentation</a></li>
+                <li><a href="https://www.freeontools.com/faq">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/help-center">Help Center</a></li>
+                <li><a href="https://www.freeontools.com/contact-support">Contact Support</a></li>
+                <li><a href="https://www.freeontools.com/status">System Status</a></li>
+                <li><a href="https://www.freeontools.com/feedback">Feedback</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/about-us">About Us</a></li>
+                <li><a href="https://www.freeontools.com/contact-us">Contact Us</a></li>
+                <li><a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a></li>
+                <li><a href="https://www.freeontools.com/terms-of-service">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="sp-footer-social-bar">
+        <div class="sp-footer-social-inner">
+            <div class="sp-social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div class="sp-footer-cta-group">
+                <a href="https://www.freeontools.com/" class="sp-footer-cta sp-footer-cta-primary"><i class="fas fa-th-large"></i> Browse 200+ Tools</a>
+                <a href="https://www.freeontools.com/feedback" class="sp-footer-cta sp-footer-cta-dark"><i class="fas fa-lightbulb"></i> Request a Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-footer-legal-bar">
+        <div class="sp-footer-legal-inner">
+            <span>&copy; 2026 FreeonTools &mdash; Crafted with <span class="sp-anim-spark" aria-hidden="true">&#10022;</span> for fast, everyday productivity.</span>
+            <div class="sp-legal-links">
+                <a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a>
+                <a href="https://www.freeontools.com/terms-of-service">Terms of Service</a>
+                <a href="https://www.freeontools.com/disclaimer">Disclaimer</a>
+                <a href="https://www.freeontools.com/contact-us">Contact Us</a>
+                <span class="sp-lang-pill"><i class="fas fa-globe"></i> English</span>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+</footer>
+
+    <script>
+        // Scroll-up button functionality
+        document.querySelector('.scroll-up-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+<script defer="" src="/js/script.js"></script>
+<script defer="" src="/js/auth.js"></script>
+</body>
+</html>

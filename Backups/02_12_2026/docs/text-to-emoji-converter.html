@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Text to Emoji Converter — Phrases &amp; 4 Modes | FreeonTools</title>
+<link rel="canonical" href="https://www.freeontools.com/text-to-emoji-converter">
+<link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+<noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
+<link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+<link href="/css/style.css" rel="stylesheet"/>
+
+<meta content="FreeonTools' Text to Emoji Converter turns words and phrases into emoji, with four modes, reverse and emoji letters. Live results, copy or download — free." name="description"/>
+<meta content="text to emoji converter, convert text to emoji, emoji dictionary" name="keywords"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph Tags -->
+<meta content="Text to Emoji Converter — Phrases &amp; 4 Modes | FreeonTools" property="og:title"/>
+<meta content="FreeonTools' Text to Emoji Converter turns words and phrases into emoji, with four modes, reverse and emoji letters. Live results, copy or download — free." property="og:description"/>
+<meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
+<meta content="https://www.freeontools.com/text-to-emoji-converter" property="og:url"/>
+<meta content="website" property="og:type"/>
+<!-- Twitter Card Tags -->
+<meta content="Text to Emoji Converter — Phrases &amp; 4 Modes | FreeonTools" name="twitter:title"/>
+<meta content="FreeonTools' Text to Emoji Converter turns words and phrases into emoji, with four modes, reverse and emoji letters. Live results, copy or download — free." name="twitter:description"/>
+<meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- Organization Schema -->
+<script type="application/ld+json">
+
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "freeontools Corporation",
+        "url": "https://www.freeontools.com",
+        "logo": "https://www.freeontools.com/images/logo.png",
+        "sameAs": [
+            "https://www.facebook.com/freeontools",
+            "https://twitter.com/freeontools",
+            "https://www.instagram.com/freeontools"
+        ]
+    }
+    
+</script>
+<!-- SoftwareApplication Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Text to Emoji Converter",
+  "operatingSystem": "Web Browser",
+  "applicationCategory": "WebApplication",
+  "url": "https://www.freeontools.com/text-to-emoji-converter",
+  "image": "https://www.freeontools.com/images/text-to-emoji-converter.png",
+  "description": "Instantly convert text to emojis with this free, no-login-required tool. Ideal for messages, social media, and more.",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://www.freeontools.com/text-to-emoji-converter",
+    "priceCurrency": "USD",
+    "price": 0.0,
+    "eligibleRegion": {
+      "@type": "Country",
+      "name": "Worldwide"
+    }
+  }
+}
+</script>
+
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+
+        background-color: #f5f6f5;
+        color: #333;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+    .header-section {
+        text-align: center;
+        margin: 20px auto;
+        padding: 10px 20px;
+    }
+    .header-section h1 {
+        color: #2c3e50;
+        font-size: 2.2em;
+        margin-bottom: 10px;
+    }
+    .header-section p {
+        color: #555;
+        font-size: 16px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .container {
+        max-width: 900px;
+        margin-left: 220px; /* Default for desktop (901px and above) */
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        align-items: center !important;
+    }
+    .input-area {
+        display: block;
+    }
+    textarea, input[type="text"] {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 16px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    textarea:focus, input[type="text"]:focus {
+        border-color: #f28c38;
+        box-shadow: 0 0 8px rgba(242, 140, 56, 0.3);
+        outline: none;
+    }
+    textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+    .convert-btn {
+        background: #f28c38;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 18px;
+        display: block;
+        margin: 0 auto;
+        transition: transform 0.3s, background 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    .convert-btn:hover {
+        background: #d97a2e;
+        transform: translateY(-2px);
+    }
+    .convert-btn:active {
+        transform: translateY(0);
+    }
+    .convert-btn.loading::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #fff;
+        border-top: 3px solid transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+    }
+    @keyframes spin {
+        0% { transform: translateY(-50%) rotate(0deg); }
+        100% { transform: translateY(-50%) rotate(360deg); }
+    }
+    #results {
+        margin-top: 30px;
+        padding: 25px;
+        border-radius: 15px;
+        background: #f8f9fa;
+        display: none;
+        animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .result-header {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #2c3e50;
+        font-size: 1.8em;
+    }
+    .emoji-output {
+        font-size: 24px;
+        line-height: 1.8;
+        text-align: center;
+        word-break: break-word;
+        animation: none; /* Removed popIn for simplicity */
+    }
+    .copy-btn {
+        background: #f28c38;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 20px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        transition: background 0.3s, transform 0.3s;
+    }
+    .copy-btn:hover {
+        background: #d97a2e;
+        transform: translateY(-2px);
+    }
+    .copy-btn.copied {
+        background: #2ecc71;
+    }
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+    .loading-spinner {
+        width: 60px;
+        height: 60px;
+        border: 6px solid #f3f3f3;
+        border-top: 6px solid #f28c38;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    .content-container {
+        max-width: 900px;
+        margin: 20px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .content-container h2 {
+        color: #2c3e50;
+        font-size: 1.8em;
+        margin-bottom: 15px;
+        text-align: left;
+    }
+    .content-container p {
+        font-size: 16px;
+        color: #34495e;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+    .content-container ul, .content-container ol {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .content-container ul li, .content-container ol li {
+        font-size: 16px;
+        color: #34495e;
+        margin-bottom: 10px;
+        line-height: 1.6;
+    }
+    .content-container ul li strong, .content-container ol li strong {
+        color: #2c3e50;
+    }
+
+    /* Ensure margin-left: 0px for all screens 900px and below */
+    @media (max-width: 900px) {
+        .container {
+            margin-left: 0px;
+        }
+    }
+ @media (max-width: 1024px) {
+        .container {
+            margin-left: 55px !important;
+        }
+    }
+
+ @media (max-width: 912px) {
+        .container {
+            margin-left: 6px !important;
+        }
+    }
+
+ @media (max-width: 1280px) {
+        .container {
+            margin-left: 188px;
+        }
+    }
+    /* Update existing media query to ensure margin-left: 0px */
+    @media (max-width: 600px) {
+        .container, .content-container {
+            padding: 20px;
+            margin: 10px; /* Keep for top, right, bottom */
+            margin-left: 0px; /* Ensure margin-left: 0px for small screens */
+        }
+        .header-section {
+            margin: 10px auto;
+            padding: 10px;
+        }
+        .header-section h1 {
+            font-size: 1.8em;
+        }
+        .header-section p {
+            font-size: 14px;
+        }
+        .convert-btn, .copy-btn {
+            font-size: 14px;
+            padding: 8px 16px;
+        }
+        .emoji-output {
+            font-size: 18px;
+        }
+    }
+    button { background-color: #f28c38; }
+    .t2e-modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
+    #t2eModes .t2e-mode-btn{background:#fff!important;color:#333!important;border:1px solid #ddd!important;border-radius:999px!important;padding:8px 16px!important;font-size:15px!important;cursor:pointer;font-family:Inter,Arial,sans-serif}
+    #t2eModes .t2e-mode-btn.active{background:#f28c38!important;color:#fff!important;border-color:#f28c38!important}
+    .t2e-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+    .t2e-secondary{background:#fff!important;color:#f28c38!important;border:2px solid #f28c38!important;border-radius:10px!important;padding:10px 20px!important;font-size:16px!important;cursor:pointer}
+    .t2e-counts{text-align:center;color:#64748b;font-size:15px;margin-top:12px}
+    .t2e-note{text-align:center;color:#64748b;font-size:15px;margin-top:4px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0JHCW4E0ET');
+</script>
+<link href="/css/clean-template.css" rel="stylesheet"/>
+</head>
+<body class="sp-clean-page">
+<!-- Placeholder for dynamic content -->
+<div class="header-container">
+    <div class="header">
+        <!-- All Tools Drawer Button -->
+        <div class="nav-has-dropdown">
+            <button class="nav-dropdown-btn" aria-label="Browse all tools" title="Browse all tools">
+                <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+            </button>
+            <div class="dropdown-content">
+                <button class="close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <button class="dropdown-scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+                <div class="tool-list">
+                    <div class="tool-category">
+                        <div class="tool-category-title">SEO</div>
+<a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tag"></i>Meta Tag Generator</a>
+                    <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fas fa-image"></i>YouTube Thumbnail Downloader</a>
+                    <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                    <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                    <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                    <a href="https://www.freeontools.com/keyword-density-checker"><i class="fas fa-key"></i>Keyword Density Checker</a>
+                    <a href="https://www.freeontools.com/slug-generator"><i class="fas fa-link"></i>Slug Generator</a>
+                    <a href="https://www.freeontools.com/robots-txt-generator"><i class="fas fa-robot"></i>robots.txt Generator</a>
+                    <a href="https://www.freeontools.com/sitemap-generator-simple"><i class="fas fa-sitemap"></i>Sitemap Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/open-graph-tag-generator"><i class="fas fa-share-alt"></i>Open Graph Tag Generator</a>
+                    <a href="https://www.freeontools.com/canonical-tag-generator"><i class="fas fa-link"></i>Canonical Tag Generator</a>
+                    <a href="https://www.freeontools.com/hreflang-tag-generator"><i class="fas fa-globe"></i>Hreflang Tag Generator</a>
+                    <a href="https://www.freeontools.com/meta-description-length-checker"><i class="fas fa-text-width"></i>Meta Description Length Checker</a>
+                    <a href="https://www.freeontools.com/title-tag-length-checker"><i class="fas fa-heading"></i>Title Tag Length Checker</a>
+                    <a href="https://www.freeontools.com/backlink-anchor-text-generator"><i class="fas fa-anchor"></i>Backlink Anchor Text Generator</a>
+                    <a href="https://www.freeontools.com/google-analytics-code-generator"><i class="fas fa-chart-line"></i>Google Analytics Code Generator</a>
+                    <a href="https://www.freeontools.com/social-share-button-generator"><i class="fas fa-share"></i>Social Share Button Generator</a>
+                    <a href="https://www.freeontools.com/alt-text-generator"><i class="fas fa-image"></i>Alt Text Generator</a>
+                    <a href="https://www.freeontools.com/301-redirect-generator"><i class="fas fa-redo"></i>301 Redirect Generator</a>
+                    <a href="https://www.freeontools.com/twitter-card-generator"><i class="fab fa-twitter"></i>Twitter Card Generator</a>
+                    <a href="https://www.freeontools.com/keyword-combiner"><i class="fas fa-key"></i>Keyword Combiner</a>
+                    <a href="https://www.freeontools.com/ppc-ad-preview-tool"><i class="fas fa-ad"></i>PPC Ad Preview Tool</a>
+                    <a href="https://www.freeontools.com/breadcrumb-generator"><i class="fas fa-sitemap"></i>Breadcrumb Generator</a>
+                    <a href="https://www.freeontools.com/seo-audit-checklist"><i class="fas fa-check"></i>SEO Audit Checklist</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Text</div>
+<a href="https://www.freeontools.com/random-name-generator"><i class="fas fa-user"></i>Random Name Generator</a>
+                    <a href="https://www.freeontools.com/title-capitalization-tool"><i class="fas fa-text-height"></i>Title Capitalization Tool</a>
+                    <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                    <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                    <a href="https://www.freeontools.com/story-idea-generator"><i class="fas fa-lightbulb"></i>Story Idea Generator</a>
+                    <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                    <a href="https://www.freeontools.com/sentence-case-converter"><i class="fas fa-text-height"></i>Sentence Case Converter</a>
+                    <a href="https://www.freeontools.com/text-to-speech-simple"><i class="fas fa-volume-up"></i>Text to Speech (Simple)</a>
+                    <a href="https://www.freeontools.com/reverse-text-generator"><i class="fas fa-backward"></i>Reverse Text Generator</a>
+                    <a href="https://www.freeontools.com/text-to-ascii-art"><i class="fas fa-font"></i>Text to ASCII Art</a>
+                    <a href="https://www.freeontools.com/synonym-finder"><i class="fas fa-book"></i>Synonym Finder</a>
+                    <a href="https://www.freeontools.com/acronym-generator"><i class="fas fa-text-width"></i>Acronym Generator</a>
+                    <a href="https://www.freeontools.com/text-randomizer"><i class="fas fa-random"></i>Text Randomizer</a>
+                    <a href="https://www.freeontools.com/passive-voice-detector"><i class="fas fa-pen"></i>Passive Voice Detector</a>
+                    <a href="https://www.freeontools.com/text-diff-checker"><i class="fas fa-exchange-alt"></i>Text Diff Checker</a>
+                    <a href="https://www.freeontools.com/paraphrase-tool-simple"><i class="fas fa-retweet"></i>Paraphrase Tool (Simple)</a>
+                    <a href="https://www.freeontools.com/bullet-point-generator"><i class="fas fa-list-ul"></i>Bullet Point Generator</a>
+                    <a href="https://www.freeontools.com/text-to-morse-code"><i class="fas fa-signal"></i>Text to Morse Code</a>
+                    <a href="https://www.freeontools.com/word-cloud-generator-simple"><i class="fas fa-cloud"></i>Word Cloud Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/text-to-binary-converter"><i class="fas fa-code"></i>Text to Binary Converter</a>
+                    <a href="https://www.freeontools.com/hashtag-generator"><i class="fas fa-hashtag"></i>Hashtag Generator</a>
+                    <a href="https://www.freeontools.com/text-expander"><i class="fas fa-expand"></i>Text Expander</a>
+                    <a href="https://www.freeontools.com/email-signature-generator"><i class="fas fa-envelope"></i>Email Signature Generator</a>
+                    <a href="https://www.freeontools.com/text-to-hex-converter"><i class="fas fa-code"></i>Text to Hex Converter</a>
+                    <a href="https://www.freeontools.com/text-similarity-checker"><i class="fas fa-copy"></i>Text Similarity Checker</a>
+                    <a href="https://www.freeontools.com/text-to-emoji-converter"><i class="fas fa-smile"></i>Text to Emoji Converter</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Image</div>
+<a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                    <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                    <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                    <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                    <a href="https://www.freeontools.com/image-resizer"><i class="fas fa-expand-arrows-alt"></i>Image Resizer</a>
+                    <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress"></i>Image Compressor (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-grayscale"><i class="fas fa-adjust"></i>Image to Grayscale</a>
+                    <a href="https://www.freeontools.com/image-cropper"><i class="fas fa-crop"></i>Image Cropper</a>
+                    <a href="https://www.freeontools.com/image-rotator"><i class="fas fa-redo"></i>Image Rotator</a>
+                    <a href="https://www.freeontools.com/pixel-art-generator"><i class="fas fa-th"></i>Pixel Art Generator</a>
+                    <a href="https://www.freeontools.com/image-to-ascii-art"><i class="fas fa-font"></i>Image to ASCII Art</a>
+                    <a href="https://www.freeontools.com/watermark-tool"><i class="fas fa-stamp"></i>Watermark Tool</a>
+                    <a href="https://www.freeontools.com/image-border-generator"><i class="fas fa-border-all"></i>Image Border Generator</a>
+                    <a href="https://www.freeontools.com/image-brightness-adjuster"><i class="fas fa-sun"></i>Image Brightness Adjuster</a>
+                    <a href="https://www.freeontools.com/image-contrast-adjuster"><i class="fas fa-adjust"></i>Image Contrast Adjuster</a>
+                    <a href="https://www.freeontools.com/image-blur-tool"><i class="fas fa-cloud"></i>Image Blur Tool</a>
+                    <a href="https://www.freeontools.com/image-sepia-filter"><i class="fas fa-filter"></i>Image Sepia Filter</a>
+                    <a href="https://www.freeontools.com/image-flip-tool"><i class="fas fa-exchange-alt"></i>Image Flip Tool</a>
+                    <a href="https://www.freeontools.com/image-to-hex-color-extractor"><i class="fas fa-eye-dropper"></i>Image to Hex Color Extractor</a>
+                    <a href="https://www.freeontools.com/image-to-svg-converter-simple"><i class="fas fa-vector-square"></i>Image to SVG Converter (Simple)</a>
+                    <a href="https://www.freeontools.com/image-noise-generator"><i class="fas fa-snowflake"></i>Image Noise Generator</a>
+                    <a href="https://www.freeontools.com/image-posterize-tool"><i class="fas fa-paint-roller"></i>Image Posterize Tool</a>
+                    <a href="https://www.freeontools.com/image-transparency-tool"><i class="fas fa-eraser"></i>Image Transparency Tool</a>
+                    <a href="https://www.freeontools.com/image-collage-maker-simple"><i class="fas fa-images"></i>Image Collage Maker (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-icon-converter"><i class="fas fa-icons"></i>Image to Icon Converter</a>
+                    <a href="https://www.freeontools.com/image-to-text-extractor-simple"><i class="fas fa-font"></i>Image to Text Extractor (Simple)</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Finance</div>
+<a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                    <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                    <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST/VAT Tax Calculator</a>
+                    <a href="https://www.freeontools.com/crypto-price-tracker"><i class="fab fa-bitcoin"></i>Crypto Price Tracker</a>
+                    <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                    <a href="https://www.freeontools.com/discount-calculator"><i class="fas fa-tag"></i>Discount Calculator</a>
+                    <a href="https://www.freeontools.com/tip-calculator"><i class="fas fa-coins"></i>Tip Calculator</a>
+                    <a href="https://www.freeontools.com/compound-interest-calculator"><i class="fas fa-chart-line"></i>Compound Interest Calculator</a>
+                    <a href="https://www.freeontools.com/loan-repayment-calculator"><i class="fas fa-hand-holding-usd"></i>Loan Repayment Calculator</a>
+                    <a href="https://www.freeontools.com/savings-goal-calculator"><i class="fas fa-piggy-bank"></i>Savings Goal Calculator</a>
+                    <a href="https://www.freeontools.com/budget-planner-simple"><i class="fas fa-wallet"></i>Budget Planner (Simple)</a>
+                    <a href="https://www.freeontools.com/time-value-of-money-calculator"><i class="fas fa-clock"></i>Time Value of Money Calculator</a>
+                    <a href="https://www.freeontools.com/profit-margin-calculator"><i class="fas fa-chart-bar"></i>Profit Margin Calculator</a>
+                    <a href="https://www.freeontools.com/tax-bracket-estimator-simple"><i class="fas fa-file-invoice-dollar"></i>Tax Bracket Estimator (Simple)</a>
+                    <a href="https://www.freeontools.com/payroll-calculator"><i class="fas fa-money-check-alt"></i>Payroll Calculator</a>
+                    <a href="https://www.freeontools.com/break-even-point-calculator"><i class="fas fa-balance-scale"></i>Break-Even Point Calculator</a>
+                    <a href="https://www.freeontools.com/investment-return-calculator"><i class="fas fa-arrow-up"></i>Investment Return Calculator</a>
+                    <a href="https://www.freeontools.com/age-calculator"><i class="fas fa-birthday-cake"></i>Age Calculator</a>
+                    <a href="https://www.freeontools.com/time-duration-calculator"><i class="fas fa-hourglass-half"></i>Time Duration Calculator</a>
+                    <a href="https://www.freeontools.com/fuel-cost-calculator"><i class="fas fa-gas-pump"></i>Fuel Cost Calculator</a>
+                    <a href="https://www.freeontools.com/rental-yield-calculator"><i class="fas fa-home"></i>Rental Yield Calculator</a>
+                    <a href="https://www.freeontools.com/depreciation-calculator"><i class="fas fa-arrow-down"></i>Depreciation Calculator</a>
+                    <a href="https://www.freeontools.com/inflation-calculator-simple"><i class="fas fa-chart-area"></i>Inflation Calculator (Simple)</a>
+                    <a href="https://www.freeontools.com/net-worth-calculator"><i class="fas fa-money-bill-wave"></i>Net Worth Calculator</a>
+                    <a href="https://www.freeontools.com/retirement-savings-calculator"><i class="fas fa-piggy-bank"></i>Retirement Savings Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Developer</div>
+<a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                    <a href="https://www.freeontools.com/html-encoder-decoder"><i class="fas fa-file-code"></i>HTML Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/css-minifier"><i class="fas fa-compress"></i>CSS Minifier</a>
+                    <a href="https://www.freeontools.com/base64-encoder-decoder"><i class="fas fa-lock"></i>Base64 Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/javascript-beautifier"><i class="fab fa-js"></i>JavaScript Beautifier</a>
+                    <a href="https://www.freeontools.com/xml-formatter"><i class="fas fa-code"></i>XML Formatter</a>
+                    <a href="https://www.freeontools.com/regex-tester"><i class="fas fa-search-plus"></i>Regex Tester</a>
+                    <a href="https://www.freeontools.com/url-encoder-decoder"><i class="fas fa-link"></i>URL Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/html-color-picker"><i class="fas fa-eye-dropper"></i>HTML Color Picker</a>
+                    <a href="https://www.freeontools.com/api-tester-simple"><i class="fas fa-plug"></i>API Tester (Simple)</a>
+                    <a href="https://www.freeontools.com/uuid-generator"><i class="fas fa-fingerprint"></i>UUID Generator</a>
+                    <a href="https://www.freeontools.com/timestamp-converter"><i class="fas fa-clock"></i>Timestamp Converter</a>
+                    <a href="https://www.freeontools.com/json-to-csv-converter"><i class="fas fa-file-csv"></i>JSON to CSV Converter</a>
+                    <a href="https://www.freeontools.com/css-gradient-generator"><i class="fas fa-palette"></i>CSS Gradient Generator</a>
+                    <a href="https://www.freeontools.com/html-table-generator"><i class="fas fa-table"></i>HTML Table Generator</a>
+                    <a href="https://www.freeontools.com/code-diff-checker"><i class="fas fa-not-equal"></i>Code Diff Checker</a>
+                    <a href="https://www.freeontools.com/random-ip-generator"><i class="fas fa-network-wired"></i>Random IP Generator</a>
+                    <a href="https://www.freeontools.com/sql-formatter"><i class="fas fa-database"></i>SQL Formatter</a>
+                    <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
+                    <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
+                    <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
+                    <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
+                    <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
+                    <a href="https://www.freeontools.com/css-triangle-generator"><i class="fas fa-caret-up"></i>CSS Triangle Generator</a>
+                    <a href="https://www.freeontools.com/css-shadow-generator"><i class="fas fa-square"></i>CSS Shadow Generator</a>
+                    <a href="https://www.freeontools.com/random-hash-generator"><i class="fas fa-hashtag"></i>Random Hash Generator</a>
+                    <a href="https://www.freeontools.com/sql-query-builder-simple"><i class="fas fa-database"></i>SQL Query Builder (Simple)</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-to-html"><i class="fas fa-file-code"></i>Lorem Ipsum to HTML</a>
+
+                    <a href="https://www.freeontools.com/profile"><i class="fas fa-user"></i> Profile</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Fun</div>
+<a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                    <a href="https://www.freeontools.com/would-you-rather-generator"><i class="fas fa-question"></i>Would You Rather Generator</a>
+                    <a href="https://www.freeontools.com/random-quote-generator"><i class="fas fa-quote-left"></i>Random Quote Generator</a>
+                    <a href="https://www.freeontools.com/personality-quiz-maker-simple"><i class="fas fa-user-check"></i>Personality Quiz Maker Simple</a>
+                    <a href="https://www.freeontools.com/random-number-generator"><i class="fas fa-dice"></i>Random Number Generator</a>
+                    <a href="https://www.freeontools.com/magic-8-ball-simulator"><i class="fas fa-magic"></i>Magic 8 Ball Simulator</a>
+                    <a href="https://www.freeontools.com/random-color-generator"><i class="fas fa-palette"></i>Random Color Generator</a>
+                    <a href="https://www.freeontools.com/emoji-story-generator"><i class="fas fa-smile"></i>Emoji Story Generator</a>
+                    <a href="https://www.freeontools.com/random-team-generator"><i class="fas fa-users"></i>Random Team Generator</a>
+                    <a href="https://www.freeontools.com/dice-roller"><i class="fas fa-dice-six"></i>Dice Roller</a>
+                    <a href="https://www.freeontools.com/coin-flipper"><i class="fas fa-coins"></i>Coin Flipper</a>
+                    <a href="https://www.freeontools.com/random-song-lyric-generator"><i class="fas fa-music"></i>Random Song Lyric Generator</a>
+                    <a href="https://www.freeontools.com/truth-or-dare-generator"><i class="fas fa-gamepad"></i>Truth Or Dare Generator</a>
+                    <a href="https://www.freeontools.com/random-animal-generator"><i class="fas fa-paw"></i>Random Animal Generator</a>
+                    <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
+                    <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
+                    <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
+                    <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
+                    <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
+                    <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
+                    <a href="https://www.freeontools.com/random-trivia-question"><i class="fas fa-brain"></i>Random Trivia Question</a>
+                    <a href="https://www.freeontools.com/random-country-generator"><i class="fas fa-globe-americas"></i>Random Country Generator</a>
+                    <a href="https://www.freeontools.com/random-recipe-generator"><i class="fas fa-utensils"></i>Random Recipe Generator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Productivity</div>
+<a href="https://www.freeontools.com/pomodoro-timer"><i class="fas fa-stopwatch"></i>Pomodoro Timer</a>
+                    <a href="https://www.freeontools.com/to-do-list-maker"><i class="fas fa-list-check"></i>To Do List Maker</a>
+                    <a href="https://www.freeontools.com/countdown-timer"><i class="fas fa-hourglass-end"></i>Countdown Timer</a>
+                    <a href="https://www.freeontools.com/habit-tracker-simple"><i class="fas fa-check-square"></i>Habit Tracker Simple</a>
+                    <a href="https://www.freeontools.com/meeting-agenda-generator"><i class="fas fa-clipboard-list"></i>Meeting Agenda Generator</a>
+                    <a href="https://www.freeontools.com/random-decision-maker"><i class="fas fa-random"></i>Random Decision Maker</a>
+                    <a href="https://www.freeontools.com/daily-goal-setter"><i class="fas fa-bullseye"></i>Daily Goal Setter</a>
+                    <a href="https://www.freeontools.com/word-per-minute-calculator"><i class="fas fa-tachometer-alt"></i>Word Per Minute Calculator</a>
+                    <a href="https://www.freeontools.com/sticky-note-simulator"><i class="fas fa-sticky-note"></i>Sticky Note Simulator</a>
+                    <a href="https://www.freeontools.com/email-subject-line-generator"><i class="fas fa-envelope-open-text"></i>Email Subject Line Generator</a>
+                    <a href="https://www.freeontools.com/file-name-generator"><i class="fas fa-file-alt"></i>File Name Generator</a>
+                    <a href="https://www.freeontools.com/random-priority-sorter"><i class="fas fa-sort-amount-up"></i>Random Priority Sorter</a>
+                    <a href="https://www.freeontools.com/meeting-duration-calculator"><i class="fas fa-clock"></i>Meeting Duration Calculator</a>
+                    <a href="https://www.freeontools.com/task-deadline-calculator"><i class="fas fa-calendar-alt"></i>Task Deadline Calculator</a>
+                    <a href="https://www.freeontools.com/random-schedule-generator"><i class="fas fa-calendar-day"></i>Random Schedule Generator</a>
+                    <a href="https://www.freeontools.com/word-goal-tracker"><i class="fas fa-pen-alt"></i>Word Goal Tracker</a>
+                    <a href="https://www.freeontools.com/focus-mode-toggle"><i class="fas fa-eye-slash"></i>Focus Mode Toggle</a>
+                    <a href="https://www.freeontools.com/random-brainstorm-idea-generator"><i class="fas fa-lightbulb"></i>Random Brainstorm Idea Generator</a>
+                    <a href="https://www.freeontools.com/progress-bar-generator"><i class="fas fa-tasks"></i>Progress Bar Generator</a>
+                    <a href="https://www.freeontools.com/meeting-cost-calculator"><i class="fas fa-dollar-sign"></i>Meeting Cost Calculator</a>
+                    <a href="https://www.freeontools.com/sleep-cycle-calculator"><i class="fas fa-bed"></i>Sleep Cycle Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Education</div>
+<a href="https://www.freeontools.com/flashcard-maker"><i class="fas fa-address-card"></i>Flashcard Maker</a>
+                    <a href="https://www.freeontools.com/grade-calculator"><i class="fas fa-calculator"></i>Grade Calculator</a>
+                    <a href="https://www.freeontools.com/gpa-calculator"><i class="fas fa-calculator"></i>GPA Calculator</a>
+                    <a href="https://www.freeontools.com/math-equation-solver-simple"><i class="fas fa-square-root-alt"></i>Math Equation Solver Simple</a>
+                    <a href="https://www.freeontools.com/spelling-checker-simple"><i class="fas fa-spell-check"></i>Spelling Checker Simple</a>
+                    <a href="https://www.freeontools.com/citation-generator"><i class="fas fa-quote-right"></i>Citation Generator</a>
+                    <a href="https://www.freeontools.com/vocabulary-quiz-generator"><i class="fas fa-book-open"></i>Vocabulary Quiz Generator</a>
+                    <a href="https://www.freeontools.com/times-table-generator"><i class="fas fa-table"></i>Times Table Generator</a>
+                    <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
+                    <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
+                    <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
+                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
+                    <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
+                    <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
+                    <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
+                    <a href="https://www.freeontools.com/number-to-words-converter"><i class="fas fa-sort-numeric-up"></i>Number To Words Converter</a>
+                    <a href="https://www.freeontools.com/random-book-title-generator"><i class="fas fa-book"></i>Random Book Title Generator</a>
+                    <a href="https://www.freeontools.com/math-percentage-increase-decrease"><i class="fas fa-percentage"></i>Math Percentage Increase Decrease</a>
+                    <a href="https://www.freeontools.com/study-timer"><i class="fas fa-stopwatch"></i>Study Timer</a>
+                    <a href="https://www.freeontools.com/random-writing-prompt"><i class="fas fa-pen"></i>Random Writing Prompt</a>
+                    <a href="https://www.freeontools.com/simple-calculator"><i class="fas fa-plus"></i>Simple Calculator</a>
+                    <a href="https://www.freeontools.com/random-poem-generator"><i class="fas fa-feather-alt"></i>Random Poem Generator</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logo -->
+        <a href="https://www.freeontools.com/" class="logo" title="FreeonTools - 200+ Free Online Tools" aria-label="FreeonTools Home">
+            <img src="/images/logo.svg" alt="FreeonTools Logo" class="logo-image" width="220" height="40">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav">
+            <div class="nav-links-group">
+                <div class="dropdown">
+                    <button class="dropbtn" type="button">
+                        <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+                        <span class="desktop-text">Popular Tools</span>
+                        <i class="fas fa-tools mobile-icon"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <button class="close-btn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tags"></i>Meta Tag Generator</a>
+                            <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fab fa-youtube"></i>YouTube Thumbnail Downloader</a>
+                            <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                            <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                            <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                            <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                            <a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                            <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                            <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                            <a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                            <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                            <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                            <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                            <a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                            <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                            <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST &amp; VAT Tax Calculator</a>
+                            <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Password Generator</a>
+                            <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress-alt"></i>Image Compressor</a>
+                            <a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.freeontools.com/seo-tools" class="nav-text-link">SEO Tools</a>
+                <a href="https://www.freeontools.com/text-tools" class="nav-text-link">Text Tools</a>
+                <a href="https://www.freeontools.com/image-tools" class="nav-text-link">Image Tools</a>
+                <a href="https://www.freeontools.com/finance-tools" class="nav-text-link">Finance</a>
+                <a href="https://www.freeontools.com/developer-tools" class="nav-text-link">Developer</a>
+                <a href="https://www.freeontools.com/blog" class="nav-text-link">Blog</a>
+            </div>
+
+            <!-- Right Actions: Search trigger, Theme toggle, Auth -->
+            <div class="header-actions">
+                <a href="https://www.freeontools.com/#tool-search" class="header-icon-btn" id="header-search-btn" title="Search tools (Ctrl+K)" aria-label="Search tools">
+                    <i class="fas fa-search"></i>
+                    <span class="search-shortcut-hint">Ctrl K</span>
+                </a>
+                
+                <div class="header-buttons">
+                    <a href="https://www.freeontools.com/signup" class="header-btn signup-btn">Sign Up</a>
+                    <a href="https://www.freeontools.com/login" class="header-btn login-btn">Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hamburger-menu">
+            <button class="hamburger-btn" type="button" aria-label="Toggle navigation menu"><i class="fas fa-bars"></i></button>
+            <div class="hamburger-content">
+                <button type="button" class="hamburger-close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <a href="https://www.freeontools.com/signup" class="hamburger-signup-btn">Sign Up</a>
+                <a href="https://www.freeontools.com/login" class="hamburger-plain-link">Login</a>
+                <a href="https://www.freeontools.com/" class="hamburger-plain-link">Home</a>
+                <a href="https://www.freeontools.com/#tool-search" class="hamburger-plain-link">Search Tools</a>
+                <a href="https://www.freeontools.com/blog" class="hamburger-plain-link">Blog</a>
+                <a href="https://www.freeontools.com/faq" class="hamburger-plain-link">FAQ</a>
+            </div>
+        </div>
+    </div>
+</div>
+<nav class="sp-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.freeontools.com/"><i class="fas fa-home"></i> Home</a>
+        <span>&rsaquo;</span>
+        <a href="https://www.freeontools.com/text-tools">Text &amp; Content Tools</a>
+        <span>&rsaquo;</span>
+        <span>Text to Emoji Converter</span>
+    </nav>
+<div class="sp-page-shell">
+    
+    <div class="sp-tool-body">
+
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-spinner"></div>
+</div>
+<section class="header-section">
+<h1>Text to Emoji Converter</h1>
+<p>Turn words and phrases into emoji with our free text to emoji converter — happy birthday becomes 🎂🎉, and love pizza becomes ❤️ 🍕.</p>
+</section>
+<div class="container">
+<div class="t2e-modes" id="t2eModes" role="group" aria-label="Conversion mode">
+<button type="button" class="t2e-mode-btn active" data-mode="replace">Replace words</button>
+<button type="button" class="t2e-mode-btn" data-mode="add">Add emoji after word</button>
+<button type="button" class="t2e-mode-btn" data-mode="letters">Emoji letters</button>
+<button type="button" class="t2e-mode-btn" data-mode="reverse">Emoji to words</button>
+</div>
+<div class="input-area">
+<textarea id="textInput" placeholder="Enter text to convert (e.g., happy birthday, I love pizza)" rows="3"></textarea>
+</div>
+<button class="convert-btn" id="convertBtn" onclick="convertText()">Convert to Emoji</button>
+<div class="t2e-actions">
+<button type="button" class="t2e-secondary" id="sampleBtn">Try Sample</button>
+<button type="button" class="t2e-secondary" id="clearBtn">Clear</button>
+</div>
+<div id="results">
+<h2 class="result-header">Your Emoji Output</h2>
+<p class="emoji-output" id="emojiOutput"></p>
+<p class="t2e-counts" id="t2eCounts"></p>
+<p class="t2e-note" id="t2eNote"></p>
+<button class="copy-btn" id="copyBtn" onclick="copyEmojis()">Copy Emojis</button>
+<button class="copy-btn" id="downloadBtn" type="button">Download .txt</button>
+</div>
+</div>
+
+<script>
+       const emojiMap = {
+ happy: "😊",
+    sad: "😢",
+    grin: "😁",
+    joy: "😂",
+    wink: "😉",
+    smile: "😄",
+    rolling_on_the_floor_laughing: "🤣",
+    cool: "😎",
+    in_love: "😍",
+    shy: "😊",
+    tongue: "😛",
+    silly: "😜",
+    angry: "😣",
+    crying_face: "😢",
+    scared: "😱",
+    shocked: "😲",
+    sleepy: "😴",
+    sick: "🤢",
+    confused: "😕",
+    think: "🤔",
+    blush: "😊",
+    kiss: "😘",
+    smirk: "😏",
+    neutral: "😐",
+    dizzy: "😵",
+    frown: "🙁",
+    relieved: "😌",
+    excited: "😃",
+    annoyed: "😣",
+    hurt: "🤕",
+    curious: "🧐",
+    proud: "😊",
+    crazy: "🤪",
+    quiet: "🤫",
+    embarrassed: "😳",
+    worried: "😓",
+    pensive: "😔",
+    frustrated: "😣",
+    hopeful: "🙂",
+    surprised: "😮",
+    sneaky: "😏",
+    exhausted: "😩",
+    disappointed: "😣",
+    content: "😊",
+    skeptical: "🤨",
+    playful: "😜",
+    cheeky: "😝",
+    grumpy: "😣",
+    elated: "😄",
+    // Food
+    pizza: "🍕",
+    burger: "🍔",
+    ice_cream: "🍦",
+    cake: "🎂",
+    coffee: "☕",
+    apple: "🍎",
+    banana: "🍌",
+    sushi: "🍣",
+    bread: "🍞",
+    cheese: "🧀",
+    egg: "🥚",
+    bacon: "🥓",
+    salad: "🥗",
+    sandwich: "🥪",
+    ramen: "🍜",
+    cookie: "🍪",
+    donut: "🍩",
+    fruit: "🍑",
+    watermelon: "🍉",
+    grapes: "🍇",
+    strawberry: "🍓",
+    orange: "🍊",
+    lemon: "🍋",
+    mango: "🥭",
+    pineapple: "🍍",
+    hot_dog: "🌭",
+    taco: "🌮",
+    burrito: "🌯",
+    popcorn: "🍿",
+    candy: "🍬",
+    chocolate: "🍫",
+    milk: "🥛",
+    juice: "🧃",
+    tea: "🍵",
+    soda: "🥤",
+    croissant: "🥐",
+    pancakes: "🥞",
+    waffle: "🧇",
+    rice: "🍚",
+    pasta: "🍝",
+    fried_shrimp: "🍤",
+    fish: "🐟",
+    steak: "🥩",
+    poultry_leg: "🍗",
+    avocado: "🥑",
+    carrot: "🥕",
+    cucumber: "🥒",
+    tomato: "🍅",
+    potato: "🥔",
+    onion: "🧅",
+    garlic: "🧄",
+    chili: "🌶️",
+    // Animals
+    crab: "🦀",
+    cat: "😺",
+    dog: "🐶",
+    lion: "🦁",
+    tiger: "🐅",
+    bear: "🐻",
+    wolf: "🐺",
+    fox: "🦊",
+    deer: "🦌",
+    horse: "🐎",
+    zebra: "🦓",
+    giraffe: "🦒",
+    elephant: "🐘",
+    rhino: "🦏",
+    hippo: "🦛",
+    cow: "🐄",
+    pig: "🐖",
+    sheep: "🐑",
+    goat: "🐐",
+    dromedary_camel: "🐪",
+    llama: "🦙",
+    monkey: "🐒",
+    gorilla: "🦍",
+    sloth: "🦥",
+    kangaroo: "🦘",
+    koala: "🐨",
+    panda: "🐼",
+    snake: "🐍",
+    lizard: "🦎",
+    turtle: "🐢",
+    crocodile: "🐊",
+    dinosaur: "🦖",
+    dragon: "🐉",
+    bird: "🐦",
+    eagle: "🦅",
+    owl: "🦉",
+    parrot: "🦜",
+    swan: "🦢",
+    duck: "🦆",
+    chicken: "🐔",
+    turkey: "🦃",
+    peacock: "🦚",
+    flamingo: "🦩",
+    fish: "🐠",
+    shark: "🦈",
+    dolphin: "🐬",
+    whale: "🐳",
+    octopus: "🐙",
+    squid: "🦑",
+    shrimp: "🦐",
+    jellyfish: "🪼",
+    starfish: "⭐",
+    seahorse: "🦭",
+    bug: "🐛",
+    butterfly: "🦋",
+    bee: "🐝",
+    ant: "🐜",
+    spider: "🕷️",
+    scorpion: "🦂",
+    snail: "🐌",
+    worm: "🪱",
+    ladybug: "🐞",
+    cricket: "🦗",
+    mosquito: "🦟",
+    // Nature
+    sun: "☀️",
+    moon: "🌙",
+    star: "⭐",
+    rain: "🌧️",
+    flower: "🌸",
+    tree: "🌲",
+    cloud: "☁️",
+    snow: "❄️",
+    rainbow: "🌈",
+    lightning: "⚡",
+    tornado: "🌪️",
+    wind: "🌬️",
+    wave: "🌊",
+    mountain: "⛰️",
+    volcano: "🌋",
+    desert: "🏜️",
+    beach: "🏖️",
+    island: "🏝️",
+    forest: "🌳",
+    grass: "🌱",
+    cactus: "🌵",
+    rose: "🌹",
+    tulip: "🌷",
+    sunflower: "🌻",
+    cherry_blossom: "🌸",
+    maple_leaf: "🍁",
+    leaf: "🍃",
+    mushroom: "🍄",
+    shell: "🐚",
+    rock: "🪨",
+    water: "💧",
+    fire: "🔥",
+    earth: "🌍",
+    sky: "🌌",
+    galaxy: "🌌",
+    comet: "☄️",
+    // Objects
+    sparkling_heart: "💖",
+    book: "📚",
+    gift: "🎁",
+    balloon: "🎈",
+    phone: "📱",
+    camera: "📷",
+    laptop: "💻",
+    tablet: "📳",
+    television: "📺",
+    radio: "📻",
+    mantelpiece_clock: "🕰️",
+    watch: "⌚",
+    alarm: "⏰",
+    calendar: "📅",
+    pencil: "✏️",
+    pen: "🖊️",
+    paper: "📄",
+    notebook: "📓",
+    scissors: "✂️",
+    tape: "📎",
+    ruler: "📏",
+    calculator: "🧮",
+    microscope: "🔬",
+    telescope: "🔭",
+    light_bulb: "💡",
+    battery: "🔋",
+    plug: "🔌",
+    key: "🔑",
+    lock: "🔒",
+    unlock: "🔓",
+    door: "🚪",
+    window: "🪟",
+    chair: "🪑",
+    table: "🛋️",
+    bed: "🛏️",
+    lamp: "🛋️",
+    mirror: "🪞",
+    brush: "🖌️",
+    paint: "🎨",
+    hammer: "🔨",
+    screwdriver: "🪛",
+    wrench: "🔧",
+    nail: "🪚",
+    rope: "🪢",
+    chain: "⛓️",
+    hook: "🪝",
+    magnet: "🧲",
+    ladder: "🪜",
+    bucket: "🪣",
+    soap: "🧼",
+    sponge: "🧽",
+    towel: "🛁",
+    toilet: "🚽",
+    shower: "🚿",
+    bathtub: "🛁",
+    broom: "🧹",
+    basket: "🧺",
+    trash: "🗑️",
+    recycle: "♻️",
+    bag: "🛍️",
+    suitcase: "🧳",
+    backpack: "🎒",
+    wallet: "👛",
+    money: "💰",
+    coin: "🪙",
+    card: "💳",
+    envelope: "✉️",
+    letter: "📬",
+    package: "📦",
+    tag: "🏷️",
+    barcode: "📶",
+    ticket: "🎫",
+    medal: "🏅",
+    trophy: "🏆",
+    crown: "👑",
+    ring: "💍",
+    gem: "💎",
+    watch: "⌚",
+    glasses: "👓",
+    sunglasses: "🕶️",
+    baseball_cap: "🧢",
+    scarf: "🧣",
+    gloves: "🧤",
+    coat: "🧥",
+    shirt: "👕",
+    pants: "👖",
+    dress: "👗",
+    skirt: "👘",
+    socks: "🧦",
+    running_shoe: "👟",
+    boots: "🥾",
+    sandals: "🩴",
+    umbrella: "☂️",
+    raincoat: "🧥",
+    fan: "🪭",
+    heater: "🪔",
+    // Activities
+    music: "🎶",
+    dance: "💃",
+    party: "🎉",
+    high_five: "✋",
+    soccer: "⚽",
+    basketball: "🏀",
+    guitar: "🎸",
+    piano: "🎹",
+    violin: "🎻",
+    drum: "🥁",
+    microphone: "🎤",
+    headphones: "🎧",
+    movie: "🎬",
+    theater: "🎭",
+    painting: "🖼️",
+    book: "📖",
+    game: "🎮",
+    dice: "🎲",
+    puzzle: "🧩",
+    chess: "♟️",
+    cards: "🃏",
+    dart: "🎯",
+    bowling: "🎳",
+    golf: "⛳",
+    tennis: "🎾",
+    badminton: "🏸",
+    baseball: "⚾",
+    cricket_game: "🏏",
+    volleyball: "🏐",
+    hockey: "🏒",
+    skating: "⛸️",
+    skis: "🎿",
+    snowboarding: "🏂",
+    surfing: "🏄",
+    swimming: "🏊",
+    diving: "🤿",
+    cycling: "🚴",
+    running: "🏃",
+    yoga: "🧘",
+    weightlifting: "🏋️",
+    boxing: "🥊",
+    karate: "🥋",
+    fencing: "🤺",
+    wrestling: "🤼",
+    fishing: "🎣",
+    hunting: "🏹",
+    camping: "⛺",
+    hiking: "🥾",
+    climbing: "🧗",
+    picnic: "🧺",
+    barbecue: "🍖",
+    cooking: "🍳",
+    gardening: "🌱",
+    sewing: "🪡",
+    knitting: "🧶",
+    reading: "📚",
+    writing: "✍️",
+    studying: "📝",
+    meditating: "🧘",
+    sleeping: "💤",
+    bathing: "🛁",
+    shopping: "🛍️",
+    traveling: "✈️",
+    working: "💼",
+    meeting: "🤝",
+    celebrating: "🎉",
+    cheering: "📣",
+    clapping: "👏",
+    waving: "👋",
+    pointing: "👈",
+    thumbs_up: "👍",
+    thumbs_down: "👎",
+    ok: "👌",
+    fist_bump: "👊",
+    hug: "🤗",
+    shrug: "🤷",
+    facepalm: "🤦",
+    salute: "🫡",
+    bow: "🙇",
+    pray: "🙏",
+    // Travel
+    rocket: "🚀",
+    car: "🚗",
+    plane: "✈️",
+    electric_train: "🚆",
+    bus: "🚌",
+    taxi: "🚕",
+    bike: "🚲",
+    motor_scooter: "🛵",
+    motorcycle: "🏍️",
+    boat: "⛵",
+    ship: "🚢",
+    submarine: "🛳️",
+    helicopter: "🚁",
+    hot_air_balloon: "🎈",
+    tram_car: "🚋",
+    metro: "🚇",
+    ambulance: "🚑",
+    fire_truck: "🚒",
+    police_car: "🚓",
+    delivery_truck: "🚚",
+    tractor: "🚜",
+    rickshaw: "🛺",
+    skateboard: "🛹",
+    roller_skates: "🛼",
+    wheelchair: "♿",
+    road: "🛣️",
+    bridge: "🌉",
+    tunnel: "🛤️",
+    traffic_light: "🚦",
+    stop_sign: "🛑",
+    parking: "🅿️",
+    gas_station: "⛽",
+    airport: "🛫",
+    port: "⚓",
+    lighthouse: "🗽",
+    castle: "🏰",
+    tower: "🗼",
+    statue: "🗽",
+    temple: "🛕",
+    church: "⛪",
+    mosque: "🕌",
+    synagogue: "🕍",
+    shrine: "⛩️",
+    hotel: "🏨",
+    hospital: "🏥",
+    school: "🏫",
+    university: "🎓",
+    library: "📚",
+    museum: "🏛️",
+    stadium: "🏟️",
+    deciduous_tree: "🌳",
+    zoo: "🦒",
+    aquarium: "🐠",
+    amusement_park: "🎡",
+    circus: "🎪",
+    // Symbols
+    check: "✅",
+    cross: "❌",
+    warning: "⚠️",
+    info: "ℹ️",
+    question: "❓",
+    exclamation: "❗",
+    plus: "➕",
+    minus: "➖",
+    multiply: "✖️",
+    divide: "➗",
+    equal: "🟰",
+    percent: "％",
+    dollar: "💲",
+    euro: "€",
+    pound: "£",
+    yen: "¥",
+    hashtag: "＃",
+    at: "＠",
+    copyright: "©️",
+    trademark: "™️",
+    registered: "®️",
+    arrow_up: "⬆️",
+    arrow_down: "⬇️",
+    arrow_left: "⬅️",
+    arrow_right: "➡️",
+    play: "▶️",
+    pause: "⏸️",
+    stop: "⏹️",
+    fast_forward: "⏩",
+    rewind: "⏪",
+    shuffle: "🔀",
+    repeat: "🔁",
+    mute: "🔇",
+    sound: "🔊",
+    wifi: "📶",
+    bluetooth: "🛜",
+    gps: "📍",
+    battery_full: "🔋",
+    battery_low: "🪫",
+    no_entry: "🚫",
+    smoking: "🚬",
+    no_smoking: "🚭",
+    litter: "🚮",
+    no_litter: "🚯",
+    tap_water: "🚰",
+    no_water: "🚱",
+    bicycle: "🚲",
+    no_bicycle: "🚳",
+    pedestrian: "🚶",
+    no_pedestrian: "🚷",
+    children: "🚸",
+    men: "🚹",
+    women: "🚺",
+    restroom: "🚻",
+    baby_symbol: "🚼",
+    wheelchair: "♿",
+    baggage: "🛄",
+    customs: "🛃",
+    passport: "🛂",
+    // Miscellaneous
+    globe: "🌍",
+    flag: "🏳️",
+    rainbow_flag: "🏳️‍🌈",
+    pirate_flag: "🏴‍☠️",
+    peace: "☮️",
+    yin_yang: "☯️",
+    latin_cross: "✝️",
+    star_and_crescent: "☪️",
+    om: "🕉️",
+    wheel: "☸️",
+    menorah: "🕎",
+    clock: "⏰",
+    hourglass_done: "⌛",
+    thermometer: "🌡️",
+    umbrella_with_rain: "☔",
+    snowman: "⛄",
+    comet: "☄️",
+    sparkles: "✨",
+    fireworks: "🎆",
+    confetti: "🎊",
+    bell: "🔔",
+    wind_chime: "🎐",
+    lantern: "🏮",
+    ribbon: "🎀",
+    present: "🎁",
+    toy: "🧸",
+    doll: "🎎",
+    kite: "🪁",
+    yo_yo: "🪀",
+    piñata: "🪅",
+    nesting_dolls: "🪆",
+    magic_wand: "🪄",
+    crystal_ball: "🔮",
+    prayer_beads: "📿",
+    nazar: "🧿",
+    hamsa: "🪬",
+    coin: "🪙",
+    abacus: "🧮",
+    receipt: "🧾",
+    chart: "📈",
+    graph: "📉",
+    clipboard: "📋",
+    pushpin: "📌",
+    magnet: "🧲",
+    test_tube: "🧪",
+    petri_dish: "🧫",
+    dna: "🧬",
+    compass: "🧭",
+    hammer_and_wrench: "🛠️",
+    axe: "🪓",
+    shovel: "🪄",
+    pickaxe: "⛏️",
+    saw: "🪚",
+    dagger: "🗡️",
+    sword: "⚔️",
+    shield: "🛡️",
+    bow_and_arrow: "🏹",
+    bomb: "💣",
+    firecracker: "🧨",
+    gun: "🔫",
+    pill: "💊",
+    syringe: "💉",
+    bandage: "🩹",
+    stethoscope: "🩺",
+    crutch: "🩼",
+    x_ray: "🩻",
+    drop: "💧",
+    microbe: "🦠",
+    herb: "🌿",
+    lotus: "🪷",
+    coral: "🪸",
+    feather: "🪶",
+    bone: "🦴",
+    brain: "🧠",
+    lung: "🫁",
+    anatomical_heart: "🫀",
+    tooth: "🦷",
+    eye: "👁️",
+    ear: "👂",
+    nose: "👃",
+    mouth: "👄",
+    human_tongue: "👅",
+    hand: "✋",
+    fist: "✊",
+    finger: "👆",
+    nails: "💅",
+    leg: "🦵",
+    foot: "🦶",
+    skin: "🧴",
+    hair: "🦰",
+    beard: "🧔",
+    baby: "👶",
+    child: "🧒",
+    adult: "🧑",
+    elder: "🧓",
+    man: "👨",
+    woman: "👩",
+    superhero: "🦸",
+    supervillain: "🦹",
+    wizard: "🧙",
+    fairy: "🧚",
+    vampire: "🧛",
+    mermaid: "🧜",
+    elf: "🧝",
+    genie: "🧞",
+    zombie: "🧟",
+    clown: "🤡",
+    alien: "👽",
+    ghost: "👻",
+    devil: "😈",
+    angel: "😇",
+    skull: "💀",
+    poop: "💩",
+    robot: "🤖",
+    snowflake: "❄️",
+    fire: "🔥",
+    droplet: "💧",
+    sparkle: "✨",
+    glowing_star: "🌟",
+    moon: "🌙",
+    sun: "☀️",
+    cloud: "☁️",
+    rain: "🌧️",
+    thunder: "⛈️",
+    // Colors and Shapes
+    red: "🔴",
+    blue: "🔵",
+    green: "🟢",
+    yellow: "🟡",
+    purple: "🟣",
+    orange_circle: "🟠",
+    black: "⚫",
+    white: "⚪",
+    brown: "🟤",
+    square: "🟥",
+    circle: "🟡",
+    triangle: "🔺",
+    star: "⭐",
+    heart: "❤️",
+    orange_diamond: "🔶",
+    // Additional Unique Entries
+    closed_mailbox: "📫",
+    ballot_box: "🗳️",
+    fountain: "⛲",
+    tent: "⛺",
+    foggy: "🌫️",
+    night: "🌃",
+    city: "🏙️",
+    sunrise: "🌅",
+    sunset: "🌄",
+    rainbow: "🌈",
+    bridge: "🌉",
+    ocean: "🌊",
+    volcano: "🌋",
+    milky_way: "🌌",
+    carousel: "🎠",
+    ferris_wheel: "🎡",
+    roller_coaster: "🎢",
+    train: "🚂",
+    metro: "🚇",
+    tram: "🚊",
+    monorail: "🚝",
+    cable_car: "🚠",
+    ferry: "⛴️",
+    sailboat: "⛵",
+    speedboat: "🚤",
+    anchor: "⚓",
+    fuel: "⛽",
+    construction: "🚧",
+    seat: "💺",
+    passport: "🛂",
+    baggage: "🛄",
+    customs: "🛃",
+    departure: "🛫",
+    arrival: "🛬",
+    satellite: "🛰️",
+    ufo: "🛸",
+    bellhop: "🛎️",
+    luggage: "🧳",
+    hourglass: "⏳",
+    stopwatch: "⏱️",
+    timer: "⏲️",
+    mantlepiece: "🕰️",
+    thermometer: "🌡️",
+    sunny: "☀️",
+    cloudy: "☁️",
+    rainy: "🌧️",
+    snowy: "🌨️",
+    windy: "🌬️",
+    foggy: "🌫️",
+    cyclone: "🌀",
+    rainbow: "🌈",
+    closed_umbrella: "🌂",
+    open_umbrella: "☂️",
+    parasol: "☔",
+    lightning: "⚡",
+    snowman: "⛄",
+    comet: "☄️",
+    fire: "🔥",
+    droplet: "💧",
+    wave: "🌊",
+    jack_o_lantern: "🎃",
+    christmas_tree: "🎄",
+    fireworks: "🎆",
+    sparkler: "🎇",
+    firecracker: "🧨",
+    sparkles: "✨",
+    balloon: "🎈",
+    party_popper: "🎉",
+    confetti: "🎊",
+    tanabata_tree: "🎋",
+    bamboo: "🎍",
+    dolls: "🎎",
+    flags: "🎏",
+    wind_chime: "🎐",
+    rice_scene: "🎑",
+    red_envelope: "🧧",
+    ribbon: "🎀",
+    gift: "🎁",
+    reminder: "🎗️",
+    admission: "🎟️",
+    ticket: "🎫",
+    medal: "🏅",
+    trophy: "🏆",
+    sports_medal: "🥇",
+    first_place: "🥇",
+    second_place: "🥈",
+    third_place: "🥉",
+    soccer: "⚽",
+    baseball: "⚾",
+    softball: "🥎",
+    basketball: "🏀",
+    volleyball: "🏐",
+    football: "🏈",
+    rugby: "🏉",
+    tennis: "🎾",
+    frisbee: "🥏",
+    bowling: "🎳",
+    cricket_bat: "🏏",
+    hockey: "🏒",
+    ice_hockey: "🏑",
+    lacrosse: "🥍",
+    ping_pong: "🏓",
+    badminton: "🏸",
+    boxing: "🥊",
+    martial_arts: "🥋",
+    goal: "🥅",
+    golf: "⛳",
+    ice_skate: "⛸️",
+    fishing: "🎣",
+    diving: "🤿",
+    running_shirt: "🎽",
+    skis: "🎿",
+    sled: "🛷",
+    curling: "🥌",
+    dart: "🎯",
+    yo_yo: "🪀",
+    kite: "🪁",
+    pool: "🎱",
+    crystal_ball: "🔮",
+    magic_wand: "🪄",
+    joystick: "🕹️",
+    puzzle: "🧩",
+    teddy_bear: "🧸",
+    piñata: "🪅",
+    nesting_dolls: "🪆",
+    chess: "♟️",
+    slot_machine: "🎰",
+    jigsaw: "🧩",
+    performing_arts: "🎭",
+    paintbrush: "🖌️",
+    palette: "🎨",
+    thread: "🧵",
+    sewing: "🪡",
+    yarn: "🧶",
+    knot: "🪢",
+    t_shirt: "👕",
+    jeans: "👖",
+    dress: "👗",
+    kimono: "👘",
+    sari: "🥻",
+    swimsuit: "🩱",
+    briefs: "🩲",
+    shorts: "🩳",
+    bikini: "👙",
+    purse: "👛",
+    handbag: "👜",
+    clutch: "👝",
+    shopping_bags: "🛍️",
+    backpack: "🎒",
+    thong_sandal: "🩴",
+    shoes: "👞",
+    sneakers: "👟",
+    boots: "🥾",
+    flats: "🩰",
+    heels: "👠",
+    sandal: "👡",
+    crown: "👑",
+    hat: "👒",
+    cap: "🧢",
+    scarf: "🧣",
+    gloves: "🧤",
+    coat: "🧥",
+    socks: "🧦",
+    glasses: "👓",
+    sunglasses: "🕶️",
+    goggles: "🥽",
+    lab_coat: "🥼",
+    safety_vest: "🦺",
+    tie: "👔",
+    hoodie: "🧶",
+    ring: "💍",
+    watch: "⌚",
+    smartphone: "📱",
+    laptop: "💻",
+    computer: "🖥️",
+    keyboard: "⌨️",
+    computer_mouse: "🖱️",
+    trackball: "🖲️",
+    printer: "🖨️",
+    calculator: "🧮",
+    disk: "💽",
+    floppy: "💾",
+    cd: "💿",
+    dvd: "📀",
+    abacus: "🧮",
+    movie_camera: "🎥",
+    film: "🎞️",
+    projector: "📽️",
+    clapper: "🎬",
+    television: "📺",
+    camera: "📷",
+    flash: "📸",
+    video_camera: "📹",
+    tape: "📼",
+    magnifying_glass: "🔍",
+    microscope: "🔬",
+    telescope: "🔭",
+    satellite_dish: "📡",
+    candle: "🕯️",
+    bulb: "💡",
+    flashlight: "🔦",
+    lantern: "🏮",
+    diya: "🪔",
+    notebook: "📓",
+    book: "📕",
+    open_book: "📖",
+    green_book: "📗",
+    blue_book: "📘",
+    orange_book: "📙",
+    books: "📚",
+    ledger: "📒",
+    scroll: "📜",
+    newspaper: "📰",
+    memo: "📝",
+    envelope: "✉️",
+    email: "📧",
+    inbox: "📥",
+    outbox: "📤",
+    package: "📦",
+    mailbox: "📬",
+    postbox: "📮",
+    postal: "📯",
+    label: "🏷️",
+    // Smileys & People
+    happy: "😊", sad: "😢", smile: "😄", cry: "😭", laugh: "😂", cool: "😎", 
+    wink: "😉", blush: "😊", heartEyes: "😍", kissing: "😘", tongue: "😛", 
+    zany: "🤪", raisedEyebrow: "🤨", clown: "🤡", nerd: "🤓", cowboy: "🤠", 
+    hug: "🤗", shush: "🤫", thinking: "🤔", handOverMouth: "🤭", salute: "🫡",
+    melting: "🫠", sick: "🤢", vomiting: "🤮", sneezing: "🤧", hot: "🥵",
+    cold: "🥶", woozy: "🥴", dizzy: "😵", explosionHead: "🤯", moneyMouth: "🤑",
+    
+    // Gestures
+    thumbsUp: "👍", thumbsDown: "👎", waving_hand: "👋", clap: "👏", pray: "🙏",
+    handshake: "🤝", writing: "✍️", nailPolish: "💅", selfie: "🤳", muscle: "💪",
+    mechanicalArm: "🦾", leg: "🦵", foot: "🦶", ear: "👂", nose: "👃",
+    
+    // Animals & Nature
+    cat: "😺", dog: "🐶", mouse: "🐭", hamster: "🐹", rabbit: "🐰", fox: "🦊",
+    bear: "🐻", panda: "🐼", koala: "🐨", tiger: "🐯", lion: "🦁", cow: "🐮",
+    pig: "🐷", frog: "🐸", monkey: "🐵", hen: "🐔", penguin: "🐧", bird: "🐦",
+    owl: "🦉", bat: "🦇", wolf: "🐺", boar: "🐗", horse: "🐴", unicorn: "🦄",
+    zebra: "🦓", deer: "🦌", camel: "🐫", giraffe: "🦒", elephant: "🐘", rhino: "🦏",
+    hippo: "🦛", crocodile: "🐊", turtle: "🐢", snake: "🐍", dragon: "🐉",
+    sauropod: "🦕", tRex: "🦖", whale: "🐳", dolphin: "🐬", fish: "🐟", shark: "🦈",
+    octopus: "🐙", shell: "🐚", crab: "🦀", lobster: "🦞", prawn: "🦐", squid: "🦑",
+    butterfly: "🦋", bug: "🐛", ant: "🐜", bee: "🐝", beetle: "🐞", cricket: "🦗",
+    spider: "🕷️", scorpion: "🦂", mosquito: "🦟", microbe: "🦠", bouquet: "💐",
+    cherryBlossom: "🌸", rose: "🌹", tulip: "🌷", sunflower: "🌻", blossom: "🌼",
+    hibiscus: "🌺", mapleLeaf: "🍁", leaves: "🍃", herb: "🌿", cactus: "🌵",
+    palm: "🌴", evergreen: "🌲", deciduous: "🌳", mushroom: "🍄", chestnut: "🌰",
+    
+    // Food & Drink
+    food: "🍔", pizza: "🍕", burger: "🍔", fries: "🍟", hotdog: "🌭", sandwich: "🥪",
+    taco: "🌮", burrito: "🌯", pretzel: "🥨", bagel: "🥯", pancake: "🥞", waffle: "🧇",
+    cheese: "🧀", meat: "🥩", poultry: "🍗", bacon: "🥓", steak: "🥩", salad: "🥗",
+    canned: "🥫", spaghetti: "🍝", rice: "🍚", curry: "🍛", ramen: "🍜", dumpling: "🥟",
+    oyster: "🦪", sushi: "🍣", bento: "🍱", soup: "🍲", popcorn: "🍿", donut: "🍩",
+    cookie: "🍪", cake: "🎂", cupcake: "🧁", pie: "🥧", chocolate: "🍫", candy: "🍬",
+    lollipop: "🍭", custard: "🍮", honey: "🍯", milk: "🥛", babyBottle: "🍼", coffee: "☕",
+    tea: "🍵", sake: "🍶", champagne: "🍾", wine: "🍷", cocktail: "🍸", tropical: "🍹",
+    beer: "🍺", beers: "🍻", clinking: "🥂", tumbler: "🥃", cup: "🥤", bubbleTea: "🧋",
+    mate: "🧉", ice: "🧊", chopsticks: "🥢", knife: "🔪", spoon: "🥄", salt: "🧂",
+    
+    // Activity & Sports
+    party: "🎉", confetti: "🎊", balloon: "🎈", tada: "🎉", ribbon: "🎀", gift: "🎁",
+    kite: "🪁", jackolantern: "🎃", christmas: "🎄", fireworks: "🎆", sparkler: "🎇",
+    sparkles: "✨", medal: "🏅", trophy: "🏆", soccer: "⚽", baseball: "⚾", softball: "🥎",
+    basketball: "🏀", volleyball: "🏐", football: "🏈", rugby: "🏉", tennis: "🎾", frisbee: "🥏",
+    bowling: "🎳", cricket_match: "🏏", hockey: "🏒", lacrosse: "🥍", pingpong: "🏓", badminton: "🏸",
+    boxing: "🥊", martialArts: "🥋", goal: "🥅", diving: "🤿", running: "🏃", surfing: "🏄",
+    rowing: "🚣", climbing: "🧗", fencing: "🤺", skating: "⛸️", skiing: "⛷️", snowboard: "🏂",
+    curling: "🥌", golf: "⛳", parachute: "🪂", fishing: "🎣", chess: "♟️", dart: "🎯",
+    karaoke: "🎤", microphone: "🎤", headphones: "🎧", drum: "🥁", saxophone: "🎷", guitar: "🎸",
+    piano: "🎹", trumpet: "🎺", violin: "🎻", banjo: "🪕", accordion: "🪗", harmonica: "🎼",
+    slot: "🎰", dice: "🎲", puzzle: "🧩", yoYo: "🪀", kite: "🪁", magic: "🎩",
+    theater: "🎭", arts: "🎨", thread: "🧵", yarn: "🧶", glasses: "👓", sunglasses: "🕶️",
+    
+    // Travel & Places
+    car: "🚗", plane: "✈️", boat: "⛵", ship: "🚢", anchor: "⚓", scooter: "🛴",
+    bike: "🚲", skateboard: "🛹", bus: "🚌", taxi: "🚕", ambulance: "🚑", police: "🚓",
+    truck: "🚚", tractor: "🚜", motorcycle: "🏍️", autoRickshaw: "🛺", helicopter: "🚁",
+    cablecar: "🚠", mountain: "⛰️", volcano: "🌋", fountain: "⛲", tent: "⛺", house: "🏠",
+    office: "🏢", post: "🏣", hospital: "🏥", bank: "🏦", hotel: "🏨", school: "🏫",
+    store: "🏬", factory: "🏭", palace: "🏯", temple: "🛕", mosque: "🕌", synagogue: "🕍",
+    shrine: "⛩️", stadium: "🏟️", statue: "🗽", houseAbandoned: "🏚️", classical: "🏛️",
+    desert: "🏜️", island: "🏝️", park: "🏞️", bridge: "🌉", carousel: "🎠", ferris: "🎡",
+    steam_train: "🚂", railway: "🚃", bullet: "🚄", metro: "🚇", station: "🚉", trolleybus: "🚊",
+    monorail: "🚝", mountainRailway: "🚞", trolley: "🚋", minibus: "🚐", aerialTramway: "🚡",
+    suspension: "🚠", canoe: "🛶", speedboat: "🚤", passenger: "🛳️", ferry: "⛴️", sailboat: "⛵",
+    rocket: "🚀", flyingSaucer: "🛸", seat: "💺", satellite: "🛰️", bellhop: "🛎️", luggage: "🧳",
+    
+    // Objects
+    watch: "⌚", mobile: "📱", laptop: "💻", keyboard: "⌨️", desktop: "🖥️", printer: "🖨️",
+    pc_mouse: "🖱️", trackball: "🖲️", joystick: "🕹️", computerDisk: "💽", floppy: "💾", cd: "💿",
+    dvd: "📀", abacus: "🧮", camera: "📷", video: "📹", film: "🎞️", projector: "📽️",
+    telephone: "☎️", pager: "📟", fax: "📠", battery: "🔋", electricPlug: "🔌", bulb: "💡",
+    flashlight: "🔦", candle: "🕯️", fireExtinguisher: "🧯", toolbox: "🧰", magnet: "🧲", compass: "🧭",
+    hammer: "🔨", axe: "🪓", pick: "⛏️", nutBolt: "🔩", gear: "⚙️", chain: "⛓️",
+    hook: "🪝", knifeKitchen: "🔪", pistol: "🔫", bowArrow: "🏹", shield: "🛡️", cigarette: "🚬",
+    coffin: "⚰️", funeral: "⚱️", amphora: "🏺", crystal: "🔮", prayer: "📿", nazar: "🧿",
+    television: "📺", radio: "📻", microphone2: "🎙️", level: "🎚️", control: "🎛️", studio: "🎙️",
+    
+    // Symbols
+    red_heart: "❤️", love: "❤️", star: "⭐", sun: "☀️", moon: "🌙", fire: "🔥",
+    comet: "☄️", cyclone: "🌀", rainbow: "🌈", umbrella: "☂️", snowman: "⛄", zap: "⚡",
+    droplet: "💧", ocean: "🌊", greenApple: "🍏", redApple: "🍎", pear: "🍐", peach: "🍑",
+    cherries: "🍒", strawberry: "🍓", kiwi: "🥝", tomato: "🍅", coconut: "🥥", avocado: "🥑",
+    eggplant: "🍆", potato: "🥔", carrot: "🥕", corn: "🌽", pepper: "🌶️", cucumber: "🥒",
+    broccoli: "🥦", mushroom2: "🍄", peanuts: "🥜", chestnut2: "🌰", bread: "🍞", croissant: "🥐",
+    baguette: "🥖", flatbread: "🫓", bagel2: "🥯", pancakes: "🥞", waffle2: "🧇", cheese2: "🧀",
+    meat2: "🍖", poultry2: "🍗", cut: "🥩", bacon2: "🥓", hamburger: "🍔", fries2: "🍟",
+    pizza2: "🍕", hotdog2: "🌭", sandwich2: "🥪", taco2: "🌮", burrito2: "🌯", tamale: "🫔",
+    falafel: "🧆", egg: "🥚", cooking: "🍳", butter: "🧈", salt2: "🧂", canned2: "🥫",
+    bento2: "🍱", rice2: "🍚", riceBall: "🍙", riceCracker: "🍘", fish2: "🍣", sushi2: "🍤",
+    dango: "🍡", dumpling2: "🥟", fortune: "🥠", takeout: "🥡", crab2: "🦀", lobster2: "🦞",
+    shrimp2: "🦐", squid2: "🦑", oyster2: "🦪", icecream: "🍨", shavedIce: "🍧", dessert: "🍦",
+    doughnut: "🍩", cookie2: "🍪", birthday: "🎂", cake2: "🍰", cupcake2: "🧁", pie2: "🥧",
+    chocolate2: "🍫", candy2: "🍬", lollipop2: "🍭", custard2: "🍮", honey2: "🍯", babyBottle2: "🍼",
+    milk2: "🥛", coffee2: "☕", tea2: "🍵", sake2: "🍶", champagne2: "🍾", wine2: "🍷",
+    cocktail2: "🍸", tropical2: "🍹", beer2: "🍺", beers2: "🍻", clinking2: "🥂", tumbler2: "🥃",
+    cup2: "🥤", bubbleTea2: "🧋", mate2: "🧉", ice2: "🧊", chopsticks2: "🥢", knife2: "🔪",
+    spoon2: "🥄", salt3: "🧂", can: "🥫", box: "🥡", jar: "🫙", plate: "🍽️",
+    
+    // Extended Symbols
+    infinity: "♾️", recycle: "♻️", biohazard: "☣️", radioactive: "☢️", warning: "⚠️", 
+    highVoltage: "⚡", medical: "⚕️", caduceus: "⚕️", staff: "⚕️", scales: "⚖️", 
+    crossedSwords: "⚔️", gear2: "⚙️", atom: "⚛️", fleurDeLis: "⚜️", anchor2: "⚓", 
+    christian_cross: "✝️", starCrescent: "☪️", peace: "☮️", yinYang: "☯️", wheel: "☸️", 
+    frowning: "☹️", smiling: "☺️", neutral: "😐", star2: "🌟", cloud: "☁️", 
+    umbrella2: "☂️", snowman2: "☃️", phone2: "☎️", ballot: "☑️", pointRight: "☞", 
+    pointLeft: "☚", skull: "☠️", caution: "☡️", sharps: "♯", flat_sign: "♭", 
+    natural: "♮", male: "♂️", female: "♀️", chessPawn: "♟️", spade: "♠️", 
+    club: "♣️", heart2: "♥️", diamond: "♦️", hotsprings: "♨️", recycle2: "♻️", 
+    wheelchair: "♿", hammerPick: "⚒️", crossedSwords2: "⚔️", scales2: "⚖️", caduceus2: "⚕️", 
+    anchor3: "⚓", cross2: "✝️", starCrescent2: "☪️", peace2: "☮️", yinYang2: "☯️", 
+    wheel2: "☸️", frowning2: "☹️", smiling2: "☺️", neutral2: "😐", star3: "🌟", 
+    cloud2: "☁️", umbrella3: "☂️", snowman3: "☃️", phone3: "☎️", ballot2: "☑️", 
+    pointRight2: "☞", pointLeft2: "☚", skull2: "☠️", caution2: "☡️", sharps2: "♯", 
+    flats2: "♭", natural2: "♮", male2: "♂️", female2: "♀️", chessPawn2: "♟️", 
+    spade2: "♠️", club2: "♣️", heart3: "♥️", diamond2: "♦️", hotsprings2: "♨️", 
+    recycle3: "♻️", wheelchair2: "♿", hammerPick2: "⚒️", crossedSwords3: "⚔️", scales3: "⚖️", 
+    caduceus3: "⚕️", anchor4: "⚓", cross3: "✝️", starCrescent3: "☪️", peace3: "☮️", 
+    yinYang3: "☯️", wheel3: "☸️", frowning3: "☹️", smiling3: "☺️", neutral3: "😐", 
+    star4: "🌟", cloud3: "☁️", umbrella4: "☂️", snowman4: "☃️", phone4: "☎️", 
+    ballot3: "☑️", pointRight3: "☞", pointLeft3: "☚", skull3: "☠️", caution3: "☡️", 
+    sharps3: "♯", flats3: "♭", natural3: "♮", male3: "♂️", female3: "♀️", 
+    chessPawn3: "♟️", spade3: "♠️", club3: "♣️", heart4: "♥️", diamond3: "♦️", 
+    hotsprings3: "♨️", recycle4: "♻️", wheelchair3: "♿", hammerPick3: "⚒️", crossedSwords4: "⚔️", 
+    scales4: "⚖️", caduceus4: "⚕️", anchor5: "⚓", cross4: "✝️", starCrescent4: "☪️", 
+    peace4: "☮️", yinYang4: "☯️", wheel4: "☸️", frowning4: "☹️", smiling4: "☺️", 
+    neutral4: "😐", star5: "🌟", cloud4: "☁️", umbrella5: "☂️", snowman5: "☃️", 
+    phone5: "☎️", ballot4: "☑️", pointRight4: "☞", pointLeft4: "☚", skull4: "☠️", 
+    caution4: "☡️", sharps4: "♯", flats4: "♭", natural4: "♮", male4: "♂️", 
+    female4: "♀️", chessPawn4: "♟️", spade4: "♠️", club4: "♣️", heart5: "♥️", 
+    diamond4: "♦️", hotsprings4: "♨️", recycle5: "♻️", wheelchair4: "♿", hammerPick4: "⚒️", 
+    crossedSwords5: "⚔️", scales5: "⚖️", caduceus5: "⚕️", anchor6: "⚓", cross5: "✝️", 
+    starCrescent5: "☪️", peace5: "☮️", yinYang5: "☯️", wheel5: "☸️", frowning5: "☹️", 
+    smiling5: "☺️", neutral5: "😐", star6: "🌟", cloud5: "☁️", umbrella6: "☂️", 
+    snowman6: "☃️", phone6: "☎️", ballot5: "☑️", pointRight5: "☞", pointLeft5: "☚", 
+    skull5: "☠️", caution5: "☡️", sharps5: "♯", flats5: "♭", natural5: "♮", 
+    male5: "♂️", female5: "♀️", chessPawn5: "♟️", spade5: "♠️", club5: "♣️", 
+    heart6: "♥️", diamond5: "♦️", hotsprings5: "♨️", recycle6: "♻️", wheelchair5: "♿", 
+    hammerPick5: "⚒️", crossedSwords6: "⚔️", scales6: "⚖️", caduceus6: "⚕️", anchor7: "⚓", 
+    cross6: "✝️", starCrescent6: "☪️", peace6: "☮️", yinYang6: "☯️", wheel6: "☸️", 
+    frowning6: "☹️", smiling6: "☺️", neutral6: "😐", star7: "🌟", cloud6: "☁️", 
+    umbrella7: "☂️", snowman7: "☃️", phone7: "☎️", ballot6: "☑️", pointRight6: "☞", 
+    pointLeft6: "☚", skull6: "☠️", caution6: "☡️", sharps6: "♯", flats6: "♭", 
+    natural6: "♮", male6: "♂️", female6: "♀️", chessPawn6: "♟️", spade6: "♠️", 
+    club6: "♣️", heart7: "♥️", diamond6: "♦️", hotsprings6: "♨️", recycle7: "♻️", 
+    wheelchair6: "♿", hammerPick6: "⚒️", crossedSwords7: "⚔️", scales7: "⚖️", caduceus7: "⚕️", 
+    anchor8: "⚓", cross7: "✝️", starCrescent7: "☪️", peace7: "☮️", yinYang7: "☯️", 
+    wheel7: "☸️", frowning7: "☹️", smiling7: "☺️", neutral7: "😐", star8: "🌟", 
+    cloud7: "☁️", umbrella8: "☂️", snowman8: "☃️", phone8: "☎️", ballot7: "☑️", 
+    pointRight7: "☞", pointLeft7: "☚", skull7: "☠️", caution7: "☡️", sharps7: "♯", 
+    flats7: "♭", natural7: "♮", male7: "♂️", female7: "♀️", chessPawn7: "♟️", 
+    spade7: "♠️", club7: "♣️", heart8: "♥️", diamond7: "♦️", hotsprings7: "♨️", 
+    recycle8: "♻️", wheelchair7: "♿", hammerPick7: "⚒️", crossedSwords8: "⚔️", scales8: "⚖️", 
+    caduceus8: "⚕️", anchor9: "⚓", cross8: "✝️", starCrescent8: "☪️", peace8: "☮️", 
+    yinYang8: "☯️", wheel8: "☸️", frowning8: "☹️", smiling8: "☺️", neutral8: "😐", 
+    star9: "🌟", cloud8: "☁️", umbrella9: "☂️", snowman9: "☃️", phone9: "☎️", 
+    ballot8: "☑️", pointRight8: "☞", pointLeft8: "☚", skull8: "☠️", caution8: "☡️", 
+    sharps8: "♯", flats8: "♭", natural8: "♮", male8: "♂️", female8: "♀️", 
+    chessPawn8: "♟️", spade8: "♠️", club8: "♣️", heart9: "♥️", diamond8: "♦️", 
+    hotsprings8: "♨️", recycle9: "♻️", wheelchair8: "♿", hammerPick8: "⚒️", crossedSwords9: "⚔️", 
+    scales9: "⚖️", caduceus9: "⚕️", anchor10: "⚓", cross9: "✝️", starCrescent9: "☪️", 
+    peace9: "☮️", yinYang9: "☯️", wheel9: "☸️", frowning9: "☹️", smiling9: "☺️", 
+    neutral9: "😐", star10: "🌟", cloud9: "☁️", umbrella10: "☂️", snowman10: "☃️", 
+    phone10: "☎️", ballot9: "☑️", pointRight9: "☞", pointLeft9: "☚", skull9: "☠️", 
+    caution9: "☡️", sharps9: "♯", flats9: "♭", natural9: "♮", male9: "♂️", 
+    female9: "♀️", chessPawn9: "♟️", spade9: "♠️", club9: "♣️", heart10: "♥️", 
+    diamond9: "♦️", hotsprings9: "♨️", recycle10: "♻️", wheelchair9: "♿", hammerPick9: "⚒️", 
+    crossedSwords10: "⚔️", scales10: "⚖️", caduceus10: "⚕️", anchor11: "⚓", cross10: "✝️", 
+    starCrescent10: "☪️", peace10: "☮️", yinYang10: "☯️", wheel10: "☸️", frowning10: "☹️", 
+    smiling10: "☺️", neutral10: "😐", star11: "🌟", cloud10: "☁️", umbrella11: "☂️", 
+    snowman11: "☃️", phone11: "☎️", ballot10: "☑️", pointRight10: "☞", pointLeft10: "☚", 
+    skull10: "☠️", caution10: "☡️", sharps10: "♯", flats10: "♭", natural10: "♮", 
+    male10: "♂️", female10: "♀️", chessPawn10: "♟️", spade10: "♠️", club10: "♣️", 
+    heart11: "♥️", diamond10: "♦️", hotsprings10: "♨️", recycle11: "♻️", wheelchair10: "♿", 
+    hammerPick10: "⚒️", crossedSwords11: "⚔️", scales11: "⚖️", caduceus11: "⚕️", anchor12: "⚓", 
+    cross11: "✝️", starCrescent11: "☪️", peace11: "☮️", yinYang11: "☯️", wheel11: "☸️", 
+    frowning11: "☹️", smiling11: "☺️", neutral11: "😐", star12: "🌟", cloud11: "☁️", 
+    umbrella12: "☂️", snowman12: "☃️", phone12: "☎️", ballot11: "☑️", pointRight11: "☞", 
+    pointLeft11: "☚", skull11: "☠️", caution11: "☡️", sharps11: "♯", flats11: "♭", 
+    natural11: "♮", male11: "♂️", female11: "♀️", chessPawn11: "♟️", spade11: "♠️", 
+    club11: "♣️", heart12: "♥️", diamond11: "♦️", hotsprings11: "♨️", recycle12: "♻️", 
+    wheelchair11: "♿", hammerPick11: "⚒️", crossedSwords12: "⚔️", scales12: "⚖️", caduceus12: "⚕️", 
+    anchor13: "⚓", cross12: "✝️", starCrescent12: "☪️", peace12: "☮️", yinYang12: "☯️", 
+    wheel12: "☸️", frowning12: "☹️", smiling12: "☺️", neutral12: "😐", star13: "🌟", 
+    cloud12: "☁️", umbrella13: "☂️", snowman13: "☃️", phone13: "☎️", ballot12: "☑️", 
+    pointRight12: "☞", pointLeft12: "☚", skull12: "☠️", caution12: "☡️", sharps12: "♯", 
+    flats12: "♭", natural12: "♮", male12: "♂️", female12: "♀️", chessPawn12: "♟️", 
+    spade12: "♠️", club12: "♣️", heart13: "♥️", diamond12: "♦️", hotsprings12: "♨️", 
+    recycle13: "♻️", wheelchair12: "♿", hammerPick12: "⚒️", crossedSwords13: "⚔️", scales13: "⚖️", 
+    caduceus13: "⚕️", anchor14: "⚓", cross13: "✝️", starCrescent13: "☪️", peace13: "☮️", 
+    yinYang13: "☯️", wheel13: "☸️", frowning13: "☹️", smiling13: "☺️", neutral13: "😐", 
+    star14: "🌟", cloud13: "☁️", umbrella14: "☂️", snowman14: "☃️", phone14: "☎️", 
+    ballot13: "☑️", pointRight13: "☞", pointLeft13: "☚", skull13: "☠️", caution13: "☡️", 
+    sharps13: "♯", flats13: "♭", natural13: "♮", male13: "♂️", female13: "♀️", 
+    chessPawn13: "♟️", spade13: "♠️", club13: "♣️", heart14: "♥️", diamond13: "♦️", 
+    hotsprings13: "♨️", recycle14: "♻️", wheelchair13: "♿", hammerPick13: "⚒️", crossedSwords14: "⚔️", 
+    scales14: "⚖️", caduceus14: "⚕️", anchor15: "⚓", cross14: "✝️", starCrescent14: "☪️", 
+    peace14: "☮️", yinYang14: "☯️", wheel14: "☸️", frowning14: "☹️", smiling14: "☺️", 
+    neutral14: "😐", star15: "🌟", cloud14: "☁️", umbrella15: "☂️", snowman15: "☃️", 
+    phone15: "☎️", ballot14: "☑️", pointRight14: "☞", pointLeft14: "☚", skull14: "☠️", 
+    caution14: "☡️", sharps14: "♯", flats14: "♭", natural14: "♮", male14: "♂️", 
+    female14: "♀️", chessPawn14: "♟️", spade14: "♠️", club14: "♣️", heart15: "♥️", 
+    diamond14: "♦️", hotsprings14: "♨️", recycle15: "♻️", wheelchair14: "♿", hammerPick14: "⚒️", 
+    crossedSwords15: "⚔️", scales15: "⚖️", caduceus15: "⚕️", anchor16: "⚓", cross15: "✝️", 
+    starCrescent15: "☪️", peace15: "☮️", yinYang15: "☯️", wheel15: "☸️", frowning15: "☹️", 
+    smiling15: "☺️", neutral15: "😐", star16: "🌟", cloud15: "☁️", umbrella16: "☂️", 
+    snowman16: "☃️", phone16: "☎️", ballot15: "☑️", pointRight15: "☞", pointLeft15: "☚", 
+    skull15: "☠️", caution15: "☡️", sharps15: "♯", flats15: "♭", natural15: "♮", 
+    male15: "♂️", female15: "♀️", chessPawn15: "♟️", spade15: "♠️", club15: "♣️", 
+    heart16: "♥️", diamond15: "♦️", hotsprings15: "♨️", recycle16: "♻️", wheelchair15: "♿", 
+    hammerPick15: "⚒️", crossedSwords16: "⚔️", scales16: "⚖️", caduceus16: "⚕️", anchor17: "⚓", 
+    cross16: "✝️", starCrescent16: "☪️", peace16: "☮️", yinYang16: "☯️", wheel16: "☸️", 
+    frowning16: "☹️", smiling16: "☺️", neutral16: "😐", star17: "🌟", cloud16: "☁️", 
+    umbrella17: "☂️", snowman17: "☃️", phone17: "☎️", ballot16: "☑️", pointRight16: "☞", 
+    pointLeft16: "☚", skull16: "☠️", caution16: "☡️", sharps16: "♯", flats16: "♭", 
+    natural16: "♮", male16: "♂️", female16: "♀️", chessPawn16: "♟️", spade16: "♠️", 
+    club16: "♣️", heart17: "♥️", diamond16: "♦️", hotsprings16: "♨️", recycle17: "♻️", 
+    wheelchair16: "♿", hammerPick16: "⚒️", crossedSwords17: "⚔️", scales17: "⚖️", caduceus17: "⚕️", 
+    anchor18: "⚓", cross17: "✝️", starCrescent17: "☪️", peace17: "☮️", yinYang17: "☯️", 
+    wheel17: "☸️", frowning17: "☹️", smiling17: "☺️", neutral17: "😐", star18: "🌟", 
+    cloud17: "☁️", umbrella18: "☂️", snowman18: "☃️", phone18: "☎️", ballot17: "☑️", 
+    pointRight17: "☞", pointLeft17: "☚", skull17: "☠️", caution17: "☡️", sharps17: "♯", 
+    flats17: "♭", natural17: "♮", male17: "♂️", female17: "♀️", chessPawn17: "♟️", 
+    spade17: "♠️", club17: "♣️", heart18: "♥️", diamond17: "♦️", hotsprings17: "♨️", 
+    recycle18: "♻️", wheelchair17: "♿", hammerPick17: "⚒️", crossedSwords18: "⚔️", scales18: "⚖️", 
+    caduceus18: "⚕️", anchor19: "⚓", cross18: "✝️", starCrescent18: "☪️", peace18: "☮️", 
+    yinYang18: "☯️", wheel18: "☸️", frowning18: "☹️", smiling18: "☺️", neutral18: "😐", 
+    star19: "🌟", cloud18: "☁️", umbrella19: "☂️", snowman19: "☃️", phone19: "☎️", 
+    ballot18: "☑️", pointRight18: "☞", pointLeft18: "☚", skull18: "☠️", caution18: "☡️", 
+    sharps18: "♯", flats18: "♭", natural18: "♮", male18: "♂️", female18: "♀️", 
+    chessPawn18: "♟️", spade18: "♠️", club18: "♣️", heart19: "♥️", diamond18: "♦️", 
+    hotsprings18: "♨️", recycle19: "♻️", wheelchair18: "♿", hammerPick18: "⚒️", crossedSwords19: "⚔️", 
+    scales19: "⚖️", caduceus19: "⚕️", anchor20: "⚓", cross19: "✝️", starCrescent19: "☪️", 
+    peace19: "☮️", yinYang19: "☯️", wheel19: "☸️", frowning19: "☹️", smiling19: "☺️", 
+    neutral19: "😐", star20: "🌟", cloud19: "☁️", umbrella20: "☂️", snowman20: "☃️", 
+    phone20: "☎️", ballot19: "☑️", pointRight19: "☞", pointLeft19: "☚", skull19: "☠️", 
+    caution19: "☡️", sharps19: "♯", flats19: "♭", natural19: "♮", male19: "♂️", 
+    female19: "♀️", chessPawn19: "♟️", spade19: "♠️", club19: "♣️", heart20: "♥️", 
+    diamond19: "♦️", hotsprings19: "♨️", recycle20: "♻️", wheelchair19: "♿", hammerPick19: "⚒️", 
+    crossedSwords20: "⚔️", scales20: "⚖️", caduceus20: "⚕️", anchor21: "⚓", cross20: "✝️", 
+    starCrescent20: "☪️", peace20: "☮️", yinYang20: "☯️", wheel20: "☸️", frowning20: "☹️", 
+    smiling20: "☺️", neutral20: "😐", star21: "🌟", cloud20: "☁️", umbrella21: "☂️", 
+    snowman21: "☃️", phone21: "☎️", ballot20: "☑️", pointRight20: "☞", pointLeft20: "☚", 
+    skull20: "☠️", caution20: "☡️", sharps20: "♯", flats20: "♭", natural20: "♮", 
+    male20: "♂️", female20: "♀️", chessPawn20: "♟️", spade20: "♠️", club20: "♣️", 
+    heart21: "♥️", diamond20: "♦️", hotsprings20: "♨️", recycle21: "♻️", wheelchair20: "♿", 
+    hammerPick20: "⚒️", crossedSwords21: "⚔️", scales21: "⚖️", caduceus21: "⚕️", anchor22: "⚓", 
+    cross21: "✝️", starCrescent21: "☪️", peace21: "☮️", yinYang21: "☯️", wheel21: "☸️", 
+    frowning21: "☹️", smiling21: "☺️", neutral21: "😐", star22: "🌟", cloud21: "☁️", 
+    umbrella22: "☂️", snowman21: "☃️", phone22: "☎️", ballot21: "☑️", pointRight21: "☞", 
+    pointLeft21: "☚", skull21: "☠️", caution21: "☡️", sharps21: "♯", flats21: "♭", 
+    natural21: "♮", male21: "♂️", female21: "♀️", chessPawn21: "♟️", spade21: "♠️", 
+    club21: "♣️", heart22: "♥️", diamond21: "♦️", hotsprings21: "♨️", recycle22: "♻️", 
+    wheelchair21: "♿", hammerPick21: "⚒️", crossedSwords22: "⚔️", scales22: "⚖️", caduceus22: "⚕️", 
+    anchor23: "⚓", cross22: "✝️", starCrescent22: "☪️", peace22: "☮️", yinYang22: "☯️", 
+    wheel22: "☸️", frowning22: "☹️", smiling22: "☺️", neutral22: "😐", star23: "🌟", 
+    cloud22: "☁️", umbrella23: "☂️", snowman22: "☃️", phone23: "☎️", ballot22: "☑️", 
+    pointRight22: "☞", pointLeft22: "☚", skull22: "☠️", caution22: "☡️", sharps22: "♯", 
+    flats22: "♭", natural22: "♮", male22: "♂️", female22: "♀️", chessPawn22: "♟️", 
+    spade22: "♠️", club22: "♣️", heart23: "♥️", diamond22: "♦️", hotsprings22: "♨️", 
+    recycle23: "♻️", wheelchair22: "♿", hammerPick22: "⚒️", crossedSwords23: "⚔️", scales23: "⚖️", 
+    caduceus23: "⚕️", anchor24: "⚓", cross23: "✝️", starCrescent23: "☪️", peace23: "☮️", 
+    yinYang23: "☯️", wheel23: "☸️", frowning23: "☹️", smiling23: "☺️", neutral23: "😐", 
+    star24: "🌟", cloud23: "☁️", umbrella24: "☂️", snowman23: "☃️", phone24: "☎️", 
+    ballot23: "☑️", pointRight23: "☞", pointLeft23: "☚", skull23: "☠️", caution23: "☡️", 
+    sharps23: "♯", flats23: "♭", natural23: "♮", male23: "♂️", female23: "♀️", 
+    chessPawn23: "♟️", spade23: "♠️", club23: "♣️", heart24: "♥️", diamond23: "♦️", 
+    hotsprings23: "♨️", recycle24: "♻️", wheelchair23: "♿", hammerPick23: "⚒️", crossedSwords24: "⚔️", 
+    scales24: "⚖️", caduceus24: "⚕️", anchor25: "⚓", cross24: "✝️", starCrescent24: "☪️", 
+    peace24: "☮️", yinYang24: "☯️", wheel24: "☸️", frowning24: "☹️", smiling24: "☺️", 
+    neutral24: "😐", star25: "🌟", cloud24: "☁️", umbrella25: "☂️", snowman24: "☃️", 
+    phone25: "☎️", ballot24: "☑️", pointRight24: "☞", pointLeft24: "☚", skull24: "☠️", 
+    caution24: "☡️", sharps24: "♯", flats24: "♭", natural24: "♮", male24: "♂️", 
+    female24: "♀️", chessPawn24: "♟️", spade24: "♠️", club24: "♣️", heart25: "♥️", 
+    diamond24: "♦️", hotsprings24: "♨️", recycle25: "♻️", wheelchair24: "♿", hammerPick24: "⚒️", 
+    crossedSwords25: "⚔️", scales25: "⚖️", caduceus25: "⚕️", anchor26: "⚓", cross25: "✝️", 
+    starCrescent25: "☪️", peace25: "☮️", yinYang25: "☯️", wheel25: "☸️", frowning25: "☹️", 
+    smiling25: "☺️", neutral25: "😐", star26: "🌟", cloud25: "☁️", umbrella26: "☂️", 
+    snowman25: "☃️", phone26: "☎️", ballot25: "☑️", pointRight25: "☞", pointLeft25: "☚", 
+    skull25: "☠️", caution25: "☡️", sharps25: "♯", flats25: "♭", natural25: "♮", 
+    male25: "♂️", female25: "♀️", chessPawn25: "♟️", spade25: "♠️", club25: "♣️", 
+    heart26: "♥️", diamond25: "♦️", hotsprings25: "♨️", recycle26: "♻️", wheelchair25: "♿", 
+    hammerPick25: "⚒️", crossedSwords26: "⚔️", scales26: "⚖️", caduceus26: "⚕️", anchor27: "⚓", 
+    cross26: "✝️", starCrescent26: "☪️", peace26: "☮️", yinYang26: "☯️", wheel26: "☸️", 
+    frowning26: "☹️", smiling26: "☺️", neutral26: "😐", star27: "🌟", cloud26: "☁️", 
+    umbrella27: "☂️", snowman26: "☃️", phone27: "☎️", ballot26: "☑️", pointRight26: "☞", 
+    pointLeft26: "☚", skull26: "☠️", caution26: "☡️", sharps26: "♯", flats26: "♭", 
+    natural26: "♮", male26: "♂️", female26: "♀️", chessPawn26: "♟️", spade26: "♠️", 
+    club26: "♣️", heart27: "♥️", diamond26: "♦️", hotsprings26: "♨️", recycle27: "♻️", 
+    wheelchair26: "♿", hammerPick26: "⚒️", crossedSwords27: "⚔️", scales27: "⚖️", caduceus27: "⚕️", 
+    anchor28: "⚓", cross27: "✝️", starCrescent27: "☪️", peace27: "☮️", yinYang27: "☯️", 
+    wheel27: "☸️", frowning27: "☹️", smiling27: "☺️", neutral27: "😐", star28: "🌟", 
+    cloud27: "☁️", umbrella28: "☂️", snowman27: "☃️", phone28: "☎️", ballot27: "☑️", 
+    pointRight27: "☞", pointLeft27: "☚", skull27: "☠️", caution27: "☡️", sharps27: "♯", 
+    flats27: "♭", natural27: "♮", male27: "♂️", female27: "♀️", chessPawn27: "♟️", 
+    spade27: "♠️", club27: "♣️", heart28: "♥️", diamond27: "♦️", hotsprings27: "♨️", 
+    recycle28: "♻️", wheelchair27: "♿", hammerPick27: "⚒️", crossedSwords28: "⚔️", scales28: "⚖️", 
+    caduceus28: "⚕️", anchor29: "⚓", cross28: "✝️", starCrescent28: "☪️", peace28: "☮️", 
+    yinYang28: "☯️", wheel28: "☸️", frowning28: "☹️", smiling28: "☺️", neutral28: "😐", 
+    star29: "🌟", cloud28: "☁️", umbrella29: "☂️", snowman28: "☃️", phone29: "☎️", 
+    ballot28: "☑️", pointRight28: "☞", pointLeft28: "☚", skull28: "☠️", caution28: "☡️", 
+    sharps28: "♯", flats28: "♭", natural28: "♮", male28: "♂️", female28: "♀️", 
+    chessPawn28: "♟️", spade28: "♠️", club28: "♣️", heart29: "♥️", diamond28: "♦️", 
+    hotsprings28: "♨️", recycle29: "♻️", wheelchair28: "♿", hammerPick28: "⚒️", crossedSwords29: "⚔️", 
+    scales29: "⚖️", caduceus29: "⚕️", anchor30: "⚓", cross29: "✝️", starCrescent29: "☪️", 
+    peace29: "☮️", yinYang29: "☯️", wheel29: "☸️", frowning29: "☹️", smiling29: "☺️", 
+    neutral29: "😐", star30: "🌟", cloud29: "☁️", umbrella30: "☂️", snowman29: "☃️", 
+    phone30: "☎️", ballot29: "☑️", pointRight29: "☞", pointLeft29: "☚", skull29: "☠️", 
+    caution29: "☡️", sharps29: "♯", flats29: "♭", natural29: "♮", male29: "♂️", 
+    female29: "♀️", chessPawn29: "♟️", spade29: "♠️", club29: "♣️", heart30: "♥️", 
+    diamond29: "♦️", hotsprings29: "♨️", recycle30: "♻️", wheelchair29: "♿", hammerPick29: "⚒️", 
+    crossedSwords30: "⚔️", scales30: "⚖️", caduceus30: "⚕️", anchor31: "⚓", cross30: "✝️", 
+    starCrescent30: "☪️", peace30: "☮️", yinYang30: "☯️", wheel30: "☸️", frowning30: "☹️", 
+    smiling30: "☺️", neutral30: "😐", star31: "🌟", cloud30: "☁️", umbrella31: "☂️", 
+    snowman30: "☃️", phone31: "☎️", ballot30: "☑️", pointRight30: "☞", pointLeft30: "☚", 
+    skull30: "☠️", caution30: "☡️", sharps30: "♯", flats30: "♭", natural30: "♮", 
+    male30: "♂️", female30: "♀️", chessPawn30: "♟️", spade30: "♠️", club30: "♣️", 
+    heart31: "♥️", diamond30: "♦️", hotsprings30: "♨️", recycle31: "♻️", wheelchair30: "♿", 
+    hammerPick30: "⚒️", crossedSwords31: "⚔️", scales31: "⚖️", caduceus31: "⚕️", anchor32: "⚓", 
+    cross31: "✝️", starCrescent31: "☪️", peace31: "☮️", yinYang31: "☯️", wheel31: "☸️", 
+    frowning31: "☹️", smiling31: "☺️", neutral31: "😐", star32: "🌟", cloud31: "☁️", 
+    umbrella32: "☂️", snowman31: "☃️", phone32: "☎️", ballot31: "☑️", pointRight31: "☞", 
+    pointLeft31: "☚", skull31: "☠️", caution31: "☡️", sharps31: "♯", flats31: "♭", 
+    natural31: "♮", male31: "♂️", female31: "♀️", chessPawn31: "♟️", spade31: "♠️", 
+    club31: "♣️", heart32: "♥️", diamond31: "♦️", hotsprings31: "♨️", recycle32: "♻️", 
+    wheelchair31: "♿", hammerPick31: "⚒️", crossedSwords32: "⚔️", scales32: "⚖️", caduceus32: "⚕️", 
+    anchor33: "⚓", cross32: "✝️", starCrescent32: "☪️", peace32: "☮️", yinYang32: "☯️", 
+    wheel32: "☸️", frowning32: "☹️", smiling32: "☺️", neutral32: "😐", star33: "🌟", 
+    cloud32: "☁️", umbrella33: "☂️", snowman32: "☃️", phone33: "☎️", ballot32: "☑️", 
+    pointRight32: "☞", pointLeft32: "☚", skull32: "☠️", caution32: "☡️", sharps32: "♯", 
+    flats32: "♭", natural32: "♮", male32: "♂️", female32: "♀️", chessPawn32: "♟️", 
+    spade32: "♠️", club32: "♣️", heart33: "♥️", diamond32: "♦️", hotsprings32: "♨️", 
+    recycle33: "♻️", wheelchair32: "♿", hammerPick32: "⚒️", crossedSwords33: "⚔️", scales33: "⚖️", 
+    caduceus33: "⚕️", anchor34: "⚓", cross33: "✝️", starCrescent33: "☪️", peace33: "☮️", 
+    yinYang33: "☯️", wheel33: "☸️", frowning33: "☹️", smiling33: "☺️", neutral33: "😐", 
+    star34: "🌟", cloud33: "☁️", umbrella34: "☂️", snowman33: "☃️", phone34: "☎️", 
+    ballot33: "☑️", pointRight33: "☞", pointLeft33: "☚", skull33: "☠️", caution33: "☡️", 
+    sharps33: "♯", flats33: "♭", natural33: "♮", male33: "♂️", female33: "♀️", 
+    chessPawn33: "♟️", spade33: "♠️", club33: "♣️", heart34: "♥️", diamond33: "♦️", 
+    hotsprings33: "♨️", recycle34: "♻️", wheelchair33: "♿", hammerPick33: "⚒️", crossedSwords34: "⚔️", 
+    scales34: "⚖️", caduceus34: "⚕️", anchor35: "⚓", cross34: "✝️", starCrescent34: "☪️", 
+    peace34: "☮️", yinYang34: "☯️", wheel34: "☸️", frowning34: "☹️", smiling34: "☺️", 
+    neutral34: "😐", star35: "🌟", cloud34: "☁️", umbrella35: "☂️", snowman34: "☃️", 
+    phone35: "☎️", ballot34: "☑️", pointRight34: "☞", pointLeft34: "☚", skull34: "☠️", 
+    caution34: "☡️", sharps34: "♯", flats34: "♭", natural34: "♮", male34: "♂️", 
+    female34: "♀️", chessPawn34: "♟️", spade34: "♠️", club34: "♣️", heart35: "♥️", 
+    diamond34: "♦️", hotsprings34: "♨️", recycle35: "♻️", wheelchair34: "♿", hammerPick34: "⚒️", 
+    crossedSwords35: "⚔️", scales35: "⚖️", caduceus35: "⚕️", anchor36: "⚓", cross35: "✝️", 
+    starCrescent35: "☪️", peace35: "☮️", yinYang35: "☯️", wheel35: "☸️", frowning35: "☹️", 
+    smiling35: "☺️", neutral35: "😐", star36: "🌟", cloud35: "☁️", umbrella36: "☂️", 
+    snowman35: "☃️", phone36: "☎️", ballot35: "☑️", pointRight35: "☞", pointLeft35: "☚", 
+    skull35: "☠️", caution35: "☡️", sharps35: "♯", flats35: "♭", natural35: "♮", 
+    male35: "♂️", female35: "♀️", chessPawn35: "♟️", spade35: "♠️", club35: "♣️", 
+    heart36: "♥️", diamond35: "♦️", hotsprings35: "♨️", recycle36: "♻️", wheelchair35: "♿", 
+    hammerPick35: "⚒️", crossedSwords36: "⚔️", scales36: "⚖️", caduceus36: "⚕️", anchor37: "⚓", 
+    cross36: "✝️", starCrescent36: "☪️", peace36: "☮️", yinYang36: "☯️", wheel36: "☸️", 
+    frowning36: "☹️", smiling36: "☺️", neutral36: "😐", star37: "🌟", cloud36: "☁️", 
+    umbrella37: "☂️", snowman36: "☃️", phone37: "☎️", ballot36: "☑️", pointRight36: "☞", 
+    pointLeft36: "☚", skull36: "☠️", caution36: "☡️", sharps36: "♯", flats36: "♭", 
+    natural36: "♮", male36: "♂️", female36: "♀️", chessPawn36: "♟️", spade36: "♠️", 
+    club36: "♣️", heart37: "♥️", diamond36: "♦️", hotsprings36: "♨️", recycle37: "♻️", 
+    wheelchair36: "♿", hammerPick36: "⚒️", crossedSwords37: "⚔️", scales37: "⚖️", caduceus37: "⚕️", 
+    anchor38: "⚓", cross37: "✝️", starCrescent37: "☪️", peace37: "☮️", yinYang37: "☯️", 
+    wheel37: "☸️", frowning37: "☹️", smiling37: "☺️", neutral37: "😐", star38: "🌟", 
+    cloud37: "☁️", umbrella38: "☂️", snowman37: "☃️", phone38: "☎️", ballot37: "☑️", 
+    pointRight37: "☞", pointLeft37: "☚", skull37: "☠️", caution37: "☡️", sharps37: "♯", 
+    flats37: "♭", natural37: "♮", male37: "♂️", female37: "♀️", chessPawn37: "♟️", 
+    spade37: "♠️", club37: "♣️", heart38: "♥️", diamond37: "♦️", hotsprings37: "♨️", 
+    recycle38: "♻️", wheelchair37: "♿", hammerPick37: "⚒️", crossedSwords38: "⚔️", scales38: "⚖️", 
+    caduceus38: "⚕️", anchor39: "⚓", cross38: "✝️", starCrescent38: "☪️", peace38: "☮️", 
+    yinYang38: "☯️", wheel38: "☸️", frowning38: "☹️", smiling38: "☺️", neutral38: "😐", 
+    star39: "🌟", cloud38: "☁️", umbrella39: "☂️", snowman38: "☃️", phone39: "☎️", 
+    ballot38: "☑️", pointRight38: "☞", pointLeft38: "☚", skull38: "☠️", caution38: "☡️", 
+    sharps38: "♯", flats38: "♭", natural38: "♮", male38: "♂️", female38: "♀️", 
+    chessPawn38: "♟️", spade38: "♠️", club38: "♣️", heart39: "♥️", diamond38: "♦️", 
+    hotsprings38: "♨️", recycle39: "♻️", wheelchair38: "♿", hammerPick38: "⚒️", crossedSwords39: "⚔️", 
+    scales39: "⚖️", caduceus39: "⚕️", anchor40: "⚓", cross39: "✝️", starCrescent39: "☪️", 
+    peace39: "☮️", yinYang39: "☯️", wheel39: "☸️", frowning39: "☹️", smiling39: "☺️", 
+    neutral39: "😐", star40: "🌟", cloud39: "☁️", umbrella40: "☂️", snowman39: "☃️", 
+    phone40: "☎️", ballot39: "☑️", pointRight39: "☞", pointLeft39: "☚", skull39: "☠️", 
+    caution39: "☡️", sharps39: "♯", flats39: "♭", natural39: "♮", male39: "♂️", 
+    female39: "♀️", chessPawn39: "♟️", spade39: "♠️", club39: "♣️", heart40: "♥️", 
+    diamond39: "♦️", hotsprings39: "♨️", recycle40: "♻️", wheelchair39: "♿", hammerPick39: "⚒️", 
+    crossedSwords40: "⚔️", scales40: "⚖️", caduceus40: "⚕️", anchor41: "⚓", cross40: "✝️", 
+    starCrescent40: "☪️", peace40: "☮️", yinYang40: "☯️", wheel40: "☸️", frowning40: "☹️", 
+    smiling40: "☺️", neutral40: "😐", star41: "🌟", cloud40: "☁️", umbrella41: "☂️", 
+    snowman40: "☃️", phone41: "☎️", ballot40: "☑️", pointRight40: "☞", pointLeft40: "☚", 
+    skull40: "☠️", caution40: "☡️", sharps40: "♯", flats40: "♭", natural40: "♮", 
+    male40: "♂️", female40: "♀️", chessPawn40: "♟️", spade40: "♠️", club40: "♣️", 
+    heart41: "♥️", diamond40: "♦️", hotsprings40: "♨️", recycle41: "♻️", wheelchair40: "♿", 
+    hammerPick40: "⚒️", crossedSwords41: "⚔️", scales41: "⚖️", caduceus41: "⚕️", anchor42: "⚓", 
+    cross41: "✝️", starCrescent41: "☪️", peace41: "☮️", yinYang41: "☯️", wheel41: "☸️", 
+    frowning41: "☹️", smiling41: "☺️", neutral41: "😐", star42: "🌟", cloud41: "☁️", 
+    umbrella42: "☂️", snowman41: "☃️", phone42: "☎️", ballot41: "☑️", pointRight41: "☞", 
+    pointLeft41: "☚", skull41: "☠️", caution41: "☡️", sharps41: "♯", flats41: "♭", 
+    natural41: "♮", male41: "♂️", female41: "♀️", chessPawn41: "♟️", spade41: "♠️", 
+    club41: "♣️", heart42: "♥️", diamond41: "♦️", hotsprings41: "♨️", recycle42: "♻️", 
+    wheelchair41: "♿", hammerPick41: "⚒️", crossedSwords42: "⚔️", scales42: "⚖️", caduceus42: "⚕️", 
+    anchor43: "⚓", cross42: "✝️", starCrescent42: "☪️", peace42: "☮️", yinYang42: "☯️", 
+    wheel42: "☸️", frowning42: "☹️", smiling42: "☺️", neutral42: "😐", star43: "🌟", 
+    cloud42: "☁️", umbrella43: "☂️", snowman42: "☃️", phone43: "☎️", ballot42: "☑️", 
+    pointRight42: "☞", pointLeft42: "☚", skull42: "☠️", caution42: "☡️", sharps42: "♯", 
+    flats42: "♭", natural42: "♮", male42: "♂️", female42: "♀️", chessPawn42: "♟️", 
+    spade42: "♠️", club42: "♣️", heart43: "♥️", diamond42: "♦️", hotsprings42: "♨️", 
+    recycle43: "♻️", wheelchair42: "♿", hammerPick42: "⚒️", crossedSwords43: "⚔️", scales43: "⚖️", 
+    caduceus43: "⚕️", anchor44: "⚓", cross43: "✝️", starCrescent43: "☪️", peace43: "☮️", 
+    yinYang43: "☯️", wheel43: "☸️", frowning43: "☹️", smiling43: "☺️", neutral43: "😐", 
+    star44: "🌟", cloud43: "☁️", umbrella44: "☂️", snowman43: "☃️", phone44: "☎️", 
+    ballot43: "☑️", pointRight43: "☞", pointLeft43: "☚", skull43: "☠️", caution43: "☡️", 
+    sharps43: "♯", flats43: "♭", natural43: "♮", male43: "♂️", female43: "♀️", 
+    chessPawn43: "♟️", spade43: "♠️", club43: "♣️", heart44: "♥️", diamond43: "♦️", 
+    hotsprings43: "♨️", recycle44: "♻️", wheelchair43: "♿", hammerPick43: "⚒️", crossedSwords44: "⚔️", 
+    scales44: "⚖️", caduceus44: "⚕️", anchor45: "⚓", cross44: "✝️", starCrescent44: "☪️", 
+    peace44: "☮️", yinYang44: "☯️", wheel44: "☸️", frowning44: "☹️", smiling44: "☺️", 
+    neutral44: "😐", star45: "🌟", cloud44: "☁️", umbrella45: "☂️", snowman44: "☃️", 
+    phone45: "☎️", ballot44: "☑️", pointRight44: "☞", pointLeft44: "☚", skull44: "☠️", 
+    caution44: "☡️", sharps44: "♯", flats44: "♭", natural44: "♮", male44: "♂️", 
+    female44: "♀️", chessPawn44: "♟️", spade44: "♠️", club44: "♣️", heart45: "♥️", 
+    diamond44: "♦️", hotsprings44: "♨️", recycle45: "♻️", wheelchair44: "♿", hammerPick44: "⚒️", 
+    crossedSwords45: "⚔️", scales45: "⚖️", caduceus45: "⚕️", anchor46: "⚓", cross45: "✝️", 
+    starCrescent45: "☪️", peace45: "☮️", yinYang45: "☯️", wheel45: "☸️", frowning45: "☹️", 
+    smiling45: "☺️", neutral45: "😐", star46: "🌟", cloud45: "☁️", umbrella46: "☂️", 
+    snowman45: "☃️", phone46: "☎️", ballot45: "☑️", pointRight45: "☞", pointLeft45: "☚", 
+    skull45: "☠️", caution45: "☡️", sharps45: "♯", flats45: "♭", natural45: "♮", 
+    male45: "♂️", female45: "♀️", chessPawn45: "♟️", spade45: "♠️", club45: "♣️", 
+    heart46: "♥️", diamond45: "♦️", hotsprings45: "♨️", recycle46: "♻️", wheelchair45: "♿", 
+    hammerPick45: "⚒️", crossedSwords46: "⚔️", scales46: "⚖️", caduceus46: "⚕️", anchor47: "⚓", 
+    cross46: "✝️", starCrescent46: "☪️", peace46: "☮️", yinYang46: "☯️", wheel46: "☸️", 
+    frowning46: "☹️", smiling46: "☺️", neutral46: "😐", star47: "🌟", cloud46: "☁️", 
+    umbrella47: "☂️", snowman46: "☃️", phone47: "☎️", ballot46: "☑️", pointRight46: "☞", 
+    pointLeft46: "☚", skull46: "☠️", caution46: "☡️", sharps46: "♯", flats46: "♭", 
+    natural46: "♮", male46: "♂️", female46: "♀️", chessPawn46: "♟️", spade46: "♠️", 
+    club46: "♣️", heart47: "♥️", diamond46: "♦️", hotsprings46: "♨️", recycle47: "♻️", 
+    wheelchair46: "♿", hammerPick46: "⚒️", crossedSwords47: "⚔️", scales47: "⚖️", caduceus47: "⚕️", 
+    anchor48: "⚓", cross47: "✝️", starCrescent47: "☪️", peace47: "☮️", yinYang47: "☯️", 
+    wheel47: "☸️", frowning47: "☹️", smiling47: "☺️", neutral47: "😐", star48: "🌟", 
+    cloud47: "☁️", umbrella48: "☂️", snowman47: "☃️", phone48: "☎️", ballot47: "☑️", 
+    pointRight47: "☞", pointLeft47: "☚", skull47: "☠️", caution47: "☡️", sharps47: "♯", 
+    flats47: "♭", natural47: "♮", male47: "♂️", female47: "♀️", chessPawn47: "♟️", 
+    spade47: "♠️", club47: "♣️", heart48: "♥️", diamond47: "♦️", hotsprings47: "♨️", 
+    recycle48: "♻️", wheelchair47: "♿", hammerPick47: "⚒️", crossedSwords48: "⚔️", scales48: "⚖️", 
+    caduceus48: "⚕️", anchor49: "⚓", cross48: "✝️", starCrescent48: "☪️", peace48: "☮️", 
+    yinYang48: "☯️", wheel48: "☸️", frowning48: "☹️", smiling48: "☺️", neutral48: "😐", 
+    star49: "🌟", cloud48: "☁️", umbrella49: "☂️", snowman48: "☃️", phone49: "☎️", 
+    ballot48: "☑️", pointRight48: "☞", pointLeft48: "☚", skull48: "☠️", caution48: "☡️", 
+    sharps48: "♯", flats48: "♭", natural48: "♮", male48: "♂️", female48: "♀️", 
+    chessPawn48: "♟️", spade48: "♠️", club48: "♣️", heart49: "♥️", diamond48: "♦️", 
+    hotsprings48: "♨️", recycle49: "♻️", wheelchair48: "♿", hammerPick48: "⚒️", crossedSwords49: "⚔️", 
+    scales49: "⚖️", caduceus49: "⚕️", anchor50: "⚓", cross49: "✝️", starCrescent49: "☪️", 
+    peace49: "☮️", yinYang49: "☯️", wheel49: "☸️", frowning49: "☹️", smiling49: "☺️", 
+    neutral49: "😐", star50: "🌟", cloud49: "☁️", umbrella50: "☂️", snowman49: "☃️", 
+    phone50: "☎️", ballot49: "☑️", pointRight49: "☞", pointLeft49: "☚", skull49: "☠️", 
+    caution49: "☡️", sharps49: "♯", flats49: "♭", natural49: "♮", male49: "♂️", 
+    female49: "♀️", chessPawn49: "♟️", spade49: "♠️", club49: "♣️", heart50: "♥️", 
+    diamond49: "♦️", hotsprings49: "♨️", recycle50: "♻️", wheelchair49: "♿", hammerPick49: "⚒️", 
+    crossedSwords50: "⚔️", scales50: "⚖️", caduceus50: "⚕️",
+    // Everyday words
+    good: "👍",
+    luck: "🍀",
+    today: "📅",
+    morning: "🌅",
+    evening: "🌆",
+    family: "👨‍👩‍👧‍👦",
+    friends: "👫",
+    friend: "👫",
+    home: "🏠",
+    work: "💼",
+    beautiful: "🌸",
+    amazing: "🤩",
+    awesome: "😎",
+    fun: "🎉",
+    weekend: "🎉",
+    holiday: "🏖️",
+    travel: "✈️",
+    congratulations: "🎉",
+    thank: "🙏",
+    welcome: "🤗",
+    sorry: "😔",
+    please: "🙏",
+    yes: "✅",
+    no: "❌",
+    dream: "💭",
+    song: "🎵",
+    sing: "🎤",
+    run: "🏃",
+    walk: "🚶",
+    eat: "🍽️",
+    drink: "🥤",
+    sleep: "😴",
+    world: "🌍",
+    sea: "🌊",
+    boy: "👦",
+    girl: "👧",
+    king: "🤴",
+    queen: "👸",
+    halloween: "🎃"
+};
+
+        // Phrases the converter knows, checked before single words.
+        const phraseMap = {
+            "happy birthday": "\u{1F382}\u{1F389}",
+            "good morning": "\u{2600}\u{FE0F}",
+            "good night": "\u{1F319}",
+            "good luck": "\u{1F340}",
+            "good evening": "\u{1F306}",
+            "thank you": "\u{1F64F}",
+            "i love you": "\u{2764}\u{FE0F}",
+            "love you": "\u{2764}\u{FE0F}",
+            "merry christmas": "\u{1F384}\u{1F385}",
+            "happy new year": "\u{1F389}\u{1F942}",
+            "well done": "\u{1F44F}",
+            "good job": "\u{1F44F}",
+            "happy holidays": "\u{1F384}\u{1F389}",
+            "see you soon": "\u{1F44B}"
+        };
+        // Every underscore word in the dictionary is also a phrase:
+        // ice_cream means "ice cream" converts to the ice-cream emoji.
+        const phraseFromWords = {};
+        Object.keys(emojiMap).forEach(function (k) {
+            if (k.indexOf('_') !== -1) phraseFromWords[k.replace(/_/g, ' ')] = emojiMap[k];
+        });
+        const allPhrases = Object.assign({}, phraseFromWords, phraseMap);
+        const phraseList = Object.keys(allPhrases).map(function (p) {
+            return { words: p.split(' '), emoji: allPhrases[p] };
+        }).sort(function (a, b) {
+            return b.words.length - a.words.length || b.words.join(' ').length - a.words.join(' ').length;
+        });
+        // Reverse map: emoji back to its word (first word wins).
+        const emojiToWord = {};
+        Object.keys(emojiMap).forEach(function (k) {
+            const v = emojiMap[k];
+            if (!(v in emojiToWord)) emojiToWord[v] = k.replace(/_/g, ' ');
+            const plain = v.replace(/\uFE0F/g, '');
+            if (plain !== v && !(plain in emojiToWord)) emojiToWord[plain] = emojiToWord[v];
+        });
+
+        let t2eMode = 'replace';
+
+        function t2eTokens(text) {
+            // Split into word runs and everything else, keeping order.
+            const parts = text.match(/[A-Za-z'_]+|[^A-Za-z'_]+/g) || [];
+            return parts.map(function (t) {
+                return { text: t, isWord: /^[A-Za-z'_]+$/.test(t) };
+            });
+        }
+
+        function convertWords(text, mode) {
+            const tokens = t2eTokens(text);
+            const wordPos = [];
+            tokens.forEach(function (t, i) { if (t.isWord) wordPos.push(i); });
+            const total = wordPos.length;
+            let matched = 0;
+            let wi = 0;
+            while (wi < wordPos.length) {
+                let done = false;
+                for (let pi = 0; pi < phraseList.length; pi++) {
+                    const ph = phraseList[pi];
+                    if (wi + ph.words.length > wordPos.length) continue;
+                    let ok = true;
+                    for (let j = 0; j < ph.words.length; j++) {
+                        if (tokens[wordPos[wi + j]].text.toLowerCase() !== ph.words[j]) { ok = false; break; }
+                    }
+                    if (!ok) continue;
+                    if (mode === 'replace') {
+                        tokens[wordPos[wi]].text = ph.emoji;
+                        for (let k = wordPos[wi] + 1; k < wordPos[wi + ph.words.length - 1]; k++) tokens[k].text = '';
+                        for (let j = 1; j < ph.words.length; j++) tokens[wordPos[wi + j]].text = '';
+                    } else {
+                        tokens[wordPos[wi + ph.words.length - 1]].text += ' ' + ph.emoji;
+                    }
+                    matched += ph.words.length;
+                    wi += ph.words.length;
+                    done = true;
+                    break;
+                }
+                if (done) continue;
+                const tok = tokens[wordPos[wi]];
+                const key = tok.text.toLowerCase();
+                if (emojiMap[key]) {
+                    if (mode === 'replace') tok.text = emojiMap[key];
+                    else tok.text = tok.text + ' ' + emojiMap[key];
+                    matched++;
+                }
+                wi++;
+            }
+            return { output: tokens.map(function (t) { return t.text; }).join(''), matched: matched, total: total };
+        }
+
+        function convertLetters(text) {
+            let out = '', styled = 0;
+            for (const ch of text) {
+                const code = ch.toLowerCase().charCodeAt(0);
+                if (code >= 97 && code <= 122) {
+                    out += String.fromCodePoint(0x1F1E6 + code - 97);
+                    styled++;
+                } else if (ch >= '0' && ch <= '9') {
+                    out += ch + '\uFE0F\u20E3';
+                    styled++;
+                } else {
+                    out += ch;
+                }
+            }
+            return { output: out, matched: styled, total: styled };
+        }
+
+        function convertReverse(text) {
+            const seg = new Intl.Segmenter('en', { granularity: 'grapheme' });
+            let out = '', translated = 0, total = 0;
+            for (const s of seg.segment(text)) {
+                const g = s.segment;
+                if (emojiToWord[g]) {
+                    out += emojiToWord[g];
+                    translated++;
+                    total++;
+                } else {
+                    out += g;
+                    if (/\p{Extended_Pictographic}/u.test(g)) total++;
+                }
+            }
+            return { output: out, matched: translated, total: total };
+        }
+
+        function convertNow() {
+            const text = document.getElementById('textInput').value;
+            const resultDiv = document.getElementById('results');
+            const emojiResult = document.getElementById('emojiOutput');
+            const countsEl = document.getElementById('t2eCounts');
+            const noteEl = document.getElementById('t2eNote');
+            let r;
+            if (t2eMode === 'letters') r = convertLetters(text);
+            else if (t2eMode === 'reverse') r = convertReverse(text);
+            else r = convertWords(text, t2eMode);
+            emojiResult.textContent = r.output;
+            if (t2eMode === 'letters') {
+                countsEl.textContent = r.matched + (r.matched === 1 ? ' letter' : ' letters') + ' styled as emoji.';
+                noteEl.textContent = '';
+            } else if (t2eMode === 'reverse') {
+                countsEl.textContent = r.matched + ' of ' + r.total + ' emoji turned back into words.';
+                noteEl.textContent = '';
+            } else {
+                countsEl.textContent = r.matched + ' of ' + r.total + ' words became emoji.';
+                noteEl.textContent = (r.total > 0 && r.matched < r.total) ? '(Some words not found)' : '';
+            }
+            resultDiv.style.display = 'block';
+            return r;
+        }
+
+        function convertText() {
+            showLoading();
+            setTimeout(() => {
+                const rawText = document.getElementById('textInput').value.trim();
+                if (!rawText) {
+                    alert('Please enter some text to convert!');
+                    hideLoading();
+                    return;
+                }
+                convertNow();
+                hideLoading();
+            }, 800);
+        }
+
+function copyEmojis() {
+    const emojiOutput = document.getElementById('emojiOutput').textContent;
+    const copyBtn = document.getElementById('copyBtn');
+
+    if (!emojiOutput || emojiOutput.trim() === '') {
+        alert('No emojis to copy! Please convert some text first.');
+        return;
+    }
+
+    const cleanEmojis = emojiOutput.trim();
+
+    // Try using the Clipboard API
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(cleanEmojis).then(() => {
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+                copyBtn.textContent = 'Copy Emojis';
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }).catch(err => {
+            console.error('Clipboard API failed:', err);
+            fallbackCopy(cleanEmojis, copyBtn);
+        });
+    } else {
+        // Fallback for non-secure contexts or older browsers
+        fallbackCopy(cleanEmojis, copyBtn);
+    }
+}
+
+function fallbackCopy(text, copyBtn) {
+    // Create a temporary textarea to copy the text
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed'; // Prevent scrolling
+    textarea.style.opacity = '0'; // Hide it
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+
+    try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+            copyBtn.textContent = 'Copied! ✅';
+            copyBtn.classList.add('copied');
+            setTimeout(() => {
+                copyBtn.textContent = 'Copy Emojis';
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        } else {
+            alert('Failed to copy emojis.');
+        }
+    } catch (err) {
+        console.error('Fallback copy failed:', err);
+        alert('Failed to copy emojis.');
+    } finally {
+        document.body.removeChild(textarea);
+    }
+}
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            document.getElementById('convertBtn').classList.add('loading');
+            document.getElementById('convertBtn').disabled = true;
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            document.getElementById('convertBtn').classList.remove('loading');
+            document.getElementById('convertBtn').disabled = false;
+        }
+
+        // Mode pills, live conversion, sample / clear / download.
+        document.querySelectorAll('#t2eModes .t2e-mode-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('#t2eModes .t2e-mode-btn').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                t2eMode = btn.getAttribute('data-mode');
+                if (document.getElementById('textInput').value.trim()) convertNow();
+            });
+        });
+        let t2eTimer = null;
+        document.getElementById('textInput').addEventListener('input', function () {
+            clearTimeout(t2eTimer);
+            t2eTimer = setTimeout(function () {
+                if (document.getElementById('textInput').value.trim()) convertNow();
+            }, 300);
+        });
+        document.getElementById('sampleBtn').addEventListener('click', function () {
+            document.getElementById('textInput').value = 'Happy birthday! I love pizza and ice cream. Good luck today!';
+            convertNow();
+        });
+        document.getElementById('clearBtn').addEventListener('click', function () {
+            document.getElementById('textInput').value = '';
+            document.getElementById('emojiOutput').textContent = '';
+            document.getElementById('t2eCounts').textContent = '';
+            document.getElementById('t2eNote').textContent = '';
+            document.getElementById('results').style.display = 'none';
+        });
+        document.getElementById('downloadBtn').addEventListener('click', function () {
+            const out = document.getElementById('emojiOutput').textContent;
+            if (!out || out.trim() === '') { alert('Nothing to download yet — convert some text first.'); return; }
+            const blob = new Blob([out], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'emoji-output.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        });
+    </script>
+<!-- Placeholder for dynamic content -->
+ <!-- Footer -->
+    
+    </div>
+
+    <!-- Intro + 3 Green-Checkmark Trust Strip -->
+    <section class="sp-summary-strip" aria-label="Text to Emoji Converter Overview">
+        <p class="sp-summary-text">A plain message — happy birthday, I love pizza, good luck today — reads warmer with an emoji in it. This text to emoji converter checks phrases first, then looks up each word in its emoji dictionary: happy birthday becomes 🎂🎉, love becomes ❤️, pizza becomes 🍕 and good luck becomes 🍀. Type a word or a short sentence, pick a mode, and the result updates as you type.</p>
+        <ul class="sp-trust-list">
+            <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
+            <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
+            <li><i class="fas fa-check-circle"></i> Free to use with no signup or downloads</li>
+        </ul>
+    </section>
+
+    <!-- 6-Block Feature Grid -->
+    <section class="sp-features-grid" aria-label="Text to Emoji Converter Features">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-bolt"></i> Phrases first, then single words</h3>
+            <p>The Text to Emoji Converter checks for a known phrase before it splits your text into words, so ice cream becomes 🍦 instead of 🧊 and the word cream. A word with punctuation, like pizza!, still matches — the ! stays after the 🍕.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-check-double"></i> A real example, from this page</h3>
+            <p>We typed I love pizza into the Text to Emoji Converter. I has no emoji, so it stays as the word “I”, while love became ❤️ and pizza became 🍕 — the result reads I ❤️ 🍕, with a count line saying 2 of 3 words became emoji. Type happy birthday instead and the whole phrase becomes 🎂🎉.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-sliders-h"></i> A dictionary of 2,832 words and 133 phrases</h3>
+            <p>The converter’s emoji dictionary holds 3,157 entries covering 2,832 different words — feelings, food, animals and everyday objects — plus 133 phrases like happy birthday and ice cream. A word not in the list stays as plain text instead of a guess.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-shield-alt"></i> What an unknown word becomes</h3>
+            <p>A word with no emoji in the dictionary stays as plain text, and the result adds (Some words not found) underneath. Check the result before you copy it — the plain word sits beside the emoji.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-mobile-alt"></i> Made for chats and captions</h3>
+            <p>Emoji captions suit Instagram, WhatsApp, Discord and birthday messages, where a picture says more than a word. Keep it to a few words per line. For a story built from emoji, try the <a href="https://www.freeontools.com/emoji-story-generator">emoji story generator</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-layer-group"></i> Free, private and instant</h3>
+            <p>It is free with no signup, and it runs entirely in your browser. Nothing you type is uploaded or stored. To draw words as block letters instead, try <a href="https://www.freeontools.com/text-to-ascii-art">text to ASCII art</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-exchange-alt"></i> Four modes, one box</h3>
+            <p>Replace words swaps each word for its emoji. Add emoji after word keeps your words and puts the emoji behind them — pizza 🍕. Emoji letters turns letters into regional indicator symbols, the boxed letters behind Discord nicknames. Emoji to words turns emoji back into plain words. For fancier styled text, try the <a href="https://www.freeontools.com/fancy-text-generator">fancy text generator</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-sync-alt"></i> Live as you type, with a count</h3>
+            <p>The result updates as you type — no need to click Convert, though the button still works. A count line under the output says how many words became emoji, and Try Sample, Clear and Download .txt sit beside the copy button.</p>
+        </div>
+    </section>
+
+    <!-- How-To + Quick Reference Split Card -->
+    <section class="sp-howto-card" aria-label="How to Use Text to Emoji Converter">
+        <div class="sp-howto-left">
+            <h2>How to Use Text to Emoji Converter</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Type or paste your text in the box — single words, phrases or a whole sentence. Multi-line text works too.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a mode: Replace words, Add emoji after word, Emoji letters or Emoji to words.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the emoji output as you type, or click Convert to Emoji. The count line says how many words became emoji.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Copy Emojis to copy the result, Download .txt to save it, or Clear to start over.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <div class="sp-showcase-frame" style="margin-bottom: 16px;">
+                <svg class="sp-showcase-svg" viewBox="0 0 460 272" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Text to Emoji Converter Live Workspace Preview">
+                    <defs>
+                        <filter id="sh_texttoemojiconve" x="-8%" y="-8%" width="116%" height="120%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+                        </filter>
+                    </defs>
+                    <rect x="14" y="12" width="432" height="246" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh_texttoemojiconve)"/>
+                    <!-- Left Dark Mini Sidebar -->
+                    <rect x="14" y="12" width="38" height="246" rx="10" fill="#0f172a"/>
+                    <rect x="42" y="12" width="10" height="246" fill="#0f172a"/>
+                    <rect x="23" y="24" width="20" height="20" rx="5" fill="#f28c38"/>
+                    <text x="33" y="38" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">F</text>
+                    <rect x="24" y="60" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <rect x="24" y="88" width="18" height="18" rx="4" fill="#f28c38" fill-opacity="0.28"/>
+                    <circle cx="33" cy="97" r="3.5" fill="#f28c38"/>
+                    <rect x="24" y="116" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <!-- Top App Bar -->
+                    <rect x="52" y="12" width="394" height="36" fill="#ffffff"/>
+                    <line x1="52" y1="48" x2="446" y2="48" stroke="#f1f5f9"/>
+                    <text x="66" y="34" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Text to Emoji Converter</text>
+                    <rect x="338" y="21" width="96" height="19" rx="4" fill="#f28c38"/>
+                    <text x="386" y="33.5" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Convert to Emoji</text>
+                    <!-- Main Tool Controls Area -->
+                    <rect x="66" y="60" width="242" height="126" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="78" y="77" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">INPUT</text>
+                    <rect x="78" y="83" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
+                    <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter text to convert (e.g.…</text>
+                    <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">ACTION</text>
+                    <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Convert / Copy / Sample / Clear / Download</text>
+                    <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
+                    <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
+                    <!-- Right Live Status Panel -->
+                    <rect x="318" y="60" width="116" height="126" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                    <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
+                    <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
+                    <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1</text>
+                    <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
+                    <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">5</text>
+                    <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
+                    <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
+                    <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
+                    <!-- Bottom Output Strip -->
+                    <rect x="66" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="124" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">PRIMARY ACTION</text>
+                    <text x="124" y="231" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">Convert to Emoji</text>
+                    <rect x="192" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="250" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">OUTPUT</text>
+                    <text x="250" y="231" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">Copy Emojis</text>
+                    <rect x="318" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="376" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">EXECUTION</text>
+                    <text x="376" y="231" text-anchor="middle" fill="#0d9488" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">In Browser</text>
+                </svg>
+            </div>
+            <h3>Quick Tool Reference</h3>
+            <table class="sp-ref-table" aria-label="Text to Emoji Converter Quick Reference">
+                <thead>
+                    <tr><th>Detail</th><th>Specification</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Tool</td><td>Text to Emoji Converter</td></tr>
+                    <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
+                    <tr><td>Modes</td><td>Replace words · Add after · Emoji letters · Emoji to words</td></tr>
+                    <tr><td>Phrases</td><td>133 phrases checked before single words</td></tr>
+                    <tr><td>Dictionary</td><td>2,832 words</td></tr>
+                    <tr><td>Live check</td><td>Yes — updates as you type</td></tr>
+                    <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
+                    <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
+    <section class="sp-showcase" aria-label="Text to Emoji Converter Workflow">
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 440 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Text to Emoji Converter Options and Workflow Illustration">
+                <path d="M88 48 C158 18, 308 26, 354 92 C394 148, 338 240, 228 250 C128 260, 64 210, 60 142 C58 92, 58 62, 88 48 Z" fill="#fff7ed"/>
+                <!-- Card 1: Real Tool Inputs / Options -->
+                <rect x="42" y="32" width="118" height="122" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="54" y="46" width="94" height="5" rx="2.5" fill="#f28c38"/>
+                <rect x="54" y="62" width="94" height="22" rx="5" fill="#fff7ed"/>
+                <text x="101" y="76" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Convert to Emoji</text>
+                <rect x="54" y="92" width="94" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="101" y="106" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Copy Emojis</text>
+                <rect x="54" y="124" width="66" height="14" rx="4" fill="#ffedd5"/>
+                <text x="87" y="134" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">1. Configure</text>
+
+                <!-- Card 2: Active Processing & Controls -->
+                <rect x="176" y="22" width="120" height="126" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="188" y="36" width="96" height="5" rx="2.5" fill="#4f46e5"/>
+                <text x="236" y="56" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Text to Emoji Con…</text>
+                <rect x="188" y="68" width="96" height="24" rx="5" fill="#f28c38"/>
+                <text x="236" y="83" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Convert to Emoji</text>
+                <rect x="188" y="102" width="96" height="22" rx="5" fill="#eef2ff"/>
+                <text x="236" y="116" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">Copy Ready</text>
+
+                <!-- Card 3: Output & Category -->
+                <rect x="310" y="40" width="104" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="322" y="54" width="80" height="5" rx="2.5" fill="#0d9488"/>
+                <rect x="322" y="68" width="80" height="11" rx="3" fill="#fed7aa"/>
+                <rect x="322" y="86" width="66" height="11" rx="3" fill="#c7d2fe"/>
+                <rect x="322" y="104" width="74" height="11" rx="3" fill="#99f6e4"/>
+                <text x="362" y="140" text-anchor="middle" fill="#0f766e" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">Free Online</text>
+
+                <!-- Bottom Summary Card -->
+                <rect x="68" y="170" width="126" height="86" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="80" y="184" width="102" height="5" rx="2.5" fill="#f28c38"/>
+                <text x="131" y="205" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.2" font-weight="700">Text &amp; Content</text>
+                <rect x="80" y="216" width="102" height="24" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+                <text x="131" y="231" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Instant Result</text>
+
+                <!-- Dashed Target Slot -->
+                <rect x="214" y="174" width="114" height="82" rx="8" fill="#ffffff" fill-opacity="0.75" stroke="#f28c38" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <circle cx="271" cy="215" r="14" fill="#ffedd5"/>
+                <path d="M271 209 V221 M265 215 H277" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Dashed Flow Arrows -->
+                <path d="M128 112 C128 50, 184 50, 206 72" stroke="#f28c38" stroke-width="2.3" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M198 72 L208 74 L205 64" stroke="#f28c38" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M280 136 C288 164, 228 192, 202 192" stroke="#ec4899" stroke-width="2.1" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M209 186 L200 192 L209 198" stroke="#ec4899" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Floating Accent Badges -->
+                <circle cx="42" cy="110" r="17" fill="#f28c38"/>
+                <text x="42" y="115" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">1</text>
+                <circle cx="360" cy="106" r="16" fill="#0d9488"/>
+                <text x="360" y="111" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">✓</text>
+                <circle cx="332" cy="236" r="15" fill="#ec4899"/>
+                <text x="332" y="241" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Go</text>
+            </svg>
+        </div>
+        <div class="sp-showcase-copy">
+            <h2>Built for Fast Results with Text to Emoji Converter</h2>
+            <p>Use Text to Emoji Converter with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
+            <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
+        </div>
+    </section>
+
+    <!-- Illustrated Section 2: Privacy & Browser-Based Execution -->
+    <section class="sp-showcase sp-mobile-flip" aria-label="Text to Emoji Converter Browser Privacy">
+        <div class="sp-showcase-copy">
+            <h2>Private, Instant &amp; 100% Browser-Based</h2>
+            <p>All calculations and processing in Text to Emoji Converter run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
+            <p>Use it confidently for personal, academic, or work projects with zero waiting, no registration, and full control over your data.</p>
+        </div>
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 430 266" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Text to Emoji Converter Browser Privacy Illustration">
+                <rect x="108" y="32" width="184" height="206" rx="10" transform="rotate(-11 108 32)" fill="#ffedd5"/>
+                <rect x="176" y="52" width="184" height="192" rx="10" transform="rotate(9 176 52)" fill="#e0e7ff"/>
+                <rect x="132" y="22" width="212" height="222" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="152" y="50" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">Text to Emoji Convert…</text>
+                <rect x="152" y="62" width="108" height="6" rx="3" fill="#fed7aa"/>
+                <rect x="152" y="88" width="168" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="152" y="102" width="154" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="116" width="162" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="130" width="138" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="144" width="156" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="154" y="180" width="64" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+                <text x="186" y="201" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">LOCAL</text>
+                <text x="186" y="215" text-anchor="middle" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">IN BROWSER</text>
+                <rect x="230" y="180" width="64" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+                <path d="M255 199 V194 A7 7 0 0 1 269 194 V199" stroke="#2563eb" stroke-width="2" fill="none"/>
+                <rect x="252" y="198" width="20" height="15" rx="3" fill="#2563eb"/>
+                <text x="262" y="209" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700">SSL</text>
+                <circle cx="130" cy="106" r="39" fill="#1d4ed8"/>
+                <circle cx="130" cy="106" r="33" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3 4"/>
+                <text x="130" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">100%</text>
+                <text x="130" y="117" text-anchor="middle" fill="#dbeafe" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600">Private</text>
+                <circle cx="322" cy="58" r="27" fill="#f28c38"/>
+                <circle cx="322" cy="58" r="22" stroke="#ffedd5" stroke-width="1.5"/>
+                <text x="322" y="56" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">NO</text>
+                <text x="322" y="67" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">UPLOAD</text>
+                <circle cx="348" cy="202" r="28" fill="#16a34a"/>
+                <text x="348" y="199" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">0 ms</text>
+                <text x="348" y="213" text-anchor="middle" fill="#dcfce7" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="600">Client-Side</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Words and Phrases the Converter Knows -->
+    <section id="t2e-dict" aria-label="Text to Emoji Converter Dictionary">
+        <h2>Words and phrases the converter knows</h2>
+        <p style="margin-bottom:16px">Every emoji FreeonTools’ Text to Emoji Converter produces is an ordinary Unicode character, not an image, so the result pastes anywhere — chats, captions, bios and documents. The table below shows 30 words and 6 phrases from the dictionary of 2,832 words and 133 phrases. A word that is not in the dictionary stays as plain text; the converter never guesses.</p>
+        <table class="sp-ref-table" aria-label="Text to Emoji Converter dictionary examples">
+            <thead><tr><th>Word or phrase</th><th>Emoji</th><th>Group</th></tr></thead>
+            <tbody>
+                <tr><td>happy</td><td>😊</td><td>Feelings</td></tr>
+                <tr><td>love</td><td>❤️</td><td>Feelings</td></tr>
+                <tr><td>sad</td><td>😢</td><td>Feelings</td></tr>
+                <tr><td>angry</td><td>😣</td><td>Feelings</td></tr>
+                <tr><td>cool</td><td>😎</td><td>Feelings</td></tr>
+                <tr><td>excited</td><td>😃</td><td>Feelings</td></tr>
+                <tr><td>pizza</td><td>🍕</td><td>Food</td></tr>
+                <tr><td>coffee</td><td>☕</td><td>Food</td></tr>
+                <tr><td>cake</td><td>🎂</td><td>Food</td></tr>
+                <tr><td>ice</td><td>🧊</td><td>Food</td></tr>
+                <tr><td>good</td><td>👍</td><td>Everyday</td></tr>
+                <tr><td>luck</td><td>🍀</td><td>Everyday</td></tr>
+                <tr><td>today</td><td>📅</td><td>Everyday</td></tr>
+                <tr><td>house</td><td>🏠</td><td>Everyday</td></tr>
+                <tr><td>phone</td><td>📱</td><td>Everyday</td></tr>
+                <tr><td>car</td><td>🚗</td><td>Everyday</td></tr>
+                <tr><td>book</td><td>📕</td><td>Everyday</td></tr>
+                <tr><td>school</td><td>🏫</td><td>Everyday</td></tr>
+                <tr><td>cat</td><td>😺</td><td>Animals</td></tr>
+                <tr><td>dog</td><td>🐶</td><td>Animals</td></tr>
+                <tr><td>sun</td><td>☀️</td><td>Nature</td></tr>
+                <tr><td>moon</td><td>🌙</td><td>Nature</td></tr>
+                <tr><td>flower</td><td>🌸</td><td>Nature</td></tr>
+                <tr><td>fire</td><td>🔥</td><td>Nature</td></tr>
+                <tr><td>water</td><td>💧</td><td>Nature</td></tr>
+                <tr><td>star</td><td>⭐</td><td>Nature</td></tr>
+                <tr><td>family</td><td>👨‍👩‍👧‍👦</td><td>People</td></tr>
+                <tr><td>friend</td><td>👫</td><td>People</td></tr>
+                <tr><td>king</td><td>🤴</td><td>People</td></tr>
+                <tr><td>queen</td><td>👸</td><td>People</td></tr>
+                <tr><td>happy birthday</td><td>\u{1F382}\u{1F389}</td><td>Phrase</td></tr>
+                <tr><td>good morning</td><td>\u{2600}\u{FE0F}</td><td>Phrase</td></tr>
+                <tr><td>good luck</td><td>\u{1F340}</td><td>Phrase</td></tr>
+                <tr><td>thank you</td><td>\u{1F64F}</td><td>Phrase</td></tr>
+                <tr><td>ice cream</td><td>🍦</td><td>Phrase</td></tr>
+                <tr><td>i love you</td><td>\u{2764}\u{FE0F}</td><td>Phrase</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Collapsible FAQ Accordion -->
+    <section class="sp-faq-section" aria-label="Text to Emoji Converter FAQs">
+        <h2>Text to Emoji Converter FAQs</h2>
+        <div class="sp-faq-item open">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What types of text can I convert?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Single words and short sentences in English. Happy, love and pizza all have emoji; a word the dictionary does not know stays as plain text, so short, everyday words work best.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can it convert a whole phrase like ice cream?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — phrases are matched first. Ice cream becomes 🍦, happy birthday becomes 🎂🎉 and good luck becomes 🍀. A phrase the converter does not know is split into single words, and typing ice_cream, with an underscore, still gives 🍦.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is it free?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. It is completely free, with no signup and no fees.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it work on my phone?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. The converter runs in your browser, so it works on a phone, a tablet or a computer, with nothing to install.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What if a word doesn’t have an emoji?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It stays as plain text, and the result adds (Some words not found). The converter never guesses — if your word is not in its dictionary of 2,832 words, you see the word itself instead of an emoji.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the four modes do?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Replace words swaps each word for its emoji. Add emoji after word keeps your words and puts the emoji behind them — pizza 🍕. Emoji letters turns letters into regional indicator symbols, the boxed letters used in Discord nicknames. Emoji to words turns emoji back into plain words — 😊 becomes happy.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it convert phrases like happy birthday?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Phrases are checked before single words: happy birthday becomes 🎂🎉, good morning becomes ☀️ and thank you becomes 🙏. The converter knows 133 phrases, and every word joined with an underscore in its dictionary — like ice_cream — works as a phrase too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I turn emoji back into words?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, with the Emoji to words mode. Type 😊 🍕 and you get happy pizza. Only emoji in the converter’s dictionary translate back; any other emoji stays as it is.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it convert as I type?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. The result updates as you type, and a count line under the output says how many words became emoji. The Convert to Emoji button still works if you prefer to click.</div>
+        </div>
+    </section>
+
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What types of text can I convert?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Single words and short sentences in English. Happy, love and pizza all have emoji; a word the dictionary does not know stays as plain text, so short, everyday words work best."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert a whole phrase like ice cream?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — phrases are matched first. Ice cream becomes 🍦, happy birthday becomes 🎂🎉 and good luck becomes 🍀. A phrase the converter does not know is split into single words, and typing ice_cream, with an underscore, still gives 🍦."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is completely free, with no signup and no fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The converter runs in your browser, so it works on a phone, a tablet or a computer, with nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if a word doesn’t have an emoji?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It stays as plain text, and the result adds (Some words not found). The converter never guesses — if your word is not in its dictionary of 2,832 words, you see the word itself instead of an emoji."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the four modes do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Replace words swaps each word for its emoji. Add emoji after word keeps your words and puts the emoji behind them — pizza 🍕. Emoji letters turns letters into regional indicator symbols, the boxed letters used in Discord nicknames. Emoji to words turns emoji back into plain words — 😊 becomes happy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it convert phrases like happy birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Phrases are checked before single words: happy birthday becomes 🎂🎉, good morning becomes ☀️ and thank you becomes 🙏. The converter knows 133 phrases, and every word joined with an underscore in its dictionary — like ice_cream — works as a phrase too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I turn emoji back into words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with the Emoji to words mode. Type 😊 🍕 and you get happy pizza. Only emoji in the converter’s dictionary translate back; any other emoji stays as it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it convert as I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The result updates as you type, and a count line under the output says how many words became emoji. The Convert to Emoji button still works if you prefer to click."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: Emoji in the dictionary follow the Unicode Standard (Unicode Emoji, Version 15.1) — every emoji the converter produces is a standard Unicode character. Phrase meanings follow everyday English use; the converter matches words from its built-in dictionary and does not read meaning or context.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
+
+    <!-- Neat 4-Column Vertical Tool Directory -->
+    <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
+        <div class="sp-matrix-head">
+            <h2>Explore More Free Online Tools</h2>
+            <a class="sp-matrix-all-link" href="/">Browse all 200+ tools <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="sp-matrix-vertical-grid">
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Text &amp; Content</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/word-counter"><span class="sp-mini-icon ic-text"><i class="fas fa-calculator"></i></span>Word Counter</a></li>
+                        <li><a href="https://www.freeontools.com/readability-score-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-book-open"></i></span>Readability Checker</a></li>
+                        <li><a href="https://www.freeontools.com/sentence-case-converter"><span class="sp-mini-icon ic-text"><i class="fas fa-text-height"></i></span>Sentence Case Converter</a></li>
+                        <li><a href="https://www.freeontools.com/title-capitalization-tool"><span class="sp-mini-icon ic-text"><i class="fas fa-heading"></i></span>Title Capitalization</a></li>
+                        <li><a href="https://www.freeontools.com/text-diff-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-exchange-alt"></i></span>Text Diff Checker</a></li>
+                        <li><a href="https://www.freeontools.com/lorem-ipsum-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-paragraph"></i></span>Lorem Ipsum Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Writing Helpers</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/passive-voice-detector"><span class="sp-mini-icon ic-text"><i class="fas fa-pen-nib"></i></span>Passive Voice Detector</a></li>
+                        <li><a href="https://www.freeontools.com/paraphrase-tool-simple"><span class="sp-mini-icon ic-text"><i class="fas fa-retweet"></i></span>Paraphrase Tool</a></li>
+                        <li><a href="https://www.freeontools.com/synonym-finder"><span class="sp-mini-icon ic-text"><i class="fas fa-book"></i></span>Synonym Finder</a></li>
+                        <li><a href="https://www.freeontools.com/bullet-point-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-list-ul"></i></span>Bullet Point Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>SEO &amp; Marketing</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/meta-tag-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-tags"></i></span>Meta Tag Generator</a></li>
+                        <li><a href="https://www.freeontools.com/keyword-density-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-key"></i></span>Keyword Density Checker</a></li>
+                        <li><a href="https://www.freeontools.com/serp-preview-tool"><span class="sp-mini-icon ic-seo"><i class="fas fa-search"></i></span>SERP Preview Tool</a></li>
+                        <li><a href="https://www.freeontools.com/schema-markup-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-code"></i></span>Schema Markup Generator</a></li>
+                        <li><a href="https://www.freeontools.com/title-tag-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-ruler-horizontal"></i></span>Title Tag Length Checker</a></li>
+                        <li><a href="https://www.freeontools.com/meta-description-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-align-left"></i></span>Meta Description Checker</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Technical SEO</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/301-redirect-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-redo"></i></span>301 Redirect Generator</a></li>
+                        <li><a href="https://www.freeontools.com/robots-txt-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-robot"></i></span>robots.txt Generator</a></li>
+                        <li><a href="https://www.freeontools.com/utm-link-builder"><span class="sp-mini-icon ic-seo"><i class="fas fa-link"></i></span>UTM Link Builder</a></li>
+                        <li><a href="https://www.freeontools.com/slug-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-slash"></i></span>URL Slug Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Image &amp; Design</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/image-compressor-simple"><span class="sp-mini-icon ic-img"><i class="fas fa-compress-arrows-alt"></i></span>Image Compressor</a></li>
+                        <li><a href="https://www.freeontools.com/image-resizer"><span class="sp-mini-icon ic-img"><i class="fas fa-expand-arrows-alt"></i></span>Image Resizer</a></li>
+                        <li><a href="https://www.freeontools.com/image-cropper"><span class="sp-mini-icon ic-img"><i class="fas fa-crop-alt"></i></span>Image Cropper</a></li>
+                        <li><a href="https://www.freeontools.com/qr-code-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-qrcode"></i></span>QR Code Generator</a></li>
+                        <li><a href="https://www.freeontools.com/favicon-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-icons"></i></span>Favicon Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Developer Tools</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/json-formatter"><span class="sp-mini-icon ic-dev"><i class="fas fa-code"></i></span>JSON Formatter</a></li>
+                        <li><a href="https://www.freeontools.com/html-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-file-code"></i></span>HTML Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/base64-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-lock"></i></span>Base64 Converter</a></li>
+                        <li><a href="https://www.freeontools.com/url-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-link"></i></span>URL Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/regex-tester"><span class="sp-mini-icon ic-dev"><i class="fas fa-search-plus"></i></span>Regex Tester</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Finance &amp; Math</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/percentage-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-percentage"></i></span>Percentage Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/simple-emi-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-calculator"></i></span>EMI Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/gst-vat-tax-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-receipt"></i></span>GST / VAT Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/compound-interest-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-chart-line"></i></span>Compound Interest</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Productivity &amp; Study</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/reading-time-estimator"><span class="sp-mini-icon ic-prod"><i class="fas fa-clock"></i></span>Reading Time Estimator</a></li>
+                        <li><a href="https://www.freeontools.com/pomodoro-timer"><span class="sp-mini-icon ic-prod"><i class="fas fa-stopwatch"></i></span>Pomodoro Timer</a></li>
+                        <li><a href="https://www.freeontools.com/grade-calculator"><span class="sp-mini-icon ic-edu"><i class="fas fa-graduation-cap"></i></span>Grade Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/citation-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-quote-right"></i></span>Citation Generator</a></li>
+                        <li><a href="https://www.freeontools.com/random-password-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-key"></i></span>Password Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<footer class="sp-footer">
+    <div class="sp-footer-main">
+        <div class="sp-footer-brand">
+            <a href="https://www.freeontools.com/" class="sp-footer-logo">
+                <img src="/images/logo.svg" alt="FreeonTools" height="36">
+            </a>
+            <p>We make online tools easy.</p>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Popular Tools</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/meta-tag-generator">Meta Tag Generator</a></li>
+                <li><a href="https://www.freeontools.com/youtube-thumbnail-downloader">YouTube Thumbnail Downloader</a></li>
+                <li><a href="https://www.freeontools.com/crypto-price-tracker">Crypto Price Tracker</a></li>
+                <li><a href="https://www.freeontools.com/random-password-generator">Password Generator</a></li>
+                <li><a href="https://www.freeontools.com/word-counter">Word Counter</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/blog">Blog</a></li>
+                <li><a href="https://www.freeontools.com/tutorials">Tutorials</a></li>
+                <li><a href="https://www.freeontools.com/documentation">Documentation</a></li>
+                <li><a href="https://www.freeontools.com/faq">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/help-center">Help Center</a></li>
+                <li><a href="https://www.freeontools.com/contact-support">Contact Support</a></li>
+                <li><a href="https://www.freeontools.com/status">System Status</a></li>
+                <li><a href="https://www.freeontools.com/feedback">Feedback</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/about-us">About Us</a></li>
+                <li><a href="https://www.freeontools.com/contact-us">Contact Us</a></li>
+                <li><a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a></li>
+                <li><a href="https://www.freeontools.com/terms-of-service">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="sp-footer-social-bar">
+        <div class="sp-footer-social-inner">
+            <div class="sp-social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div class="sp-footer-cta-group">
+                <a href="https://www.freeontools.com/" class="sp-footer-cta sp-footer-cta-primary"><i class="fas fa-th-large"></i> Browse 200+ Tools</a>
+                <a href="https://www.freeontools.com/feedback" class="sp-footer-cta sp-footer-cta-dark"><i class="fas fa-lightbulb"></i> Request a Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-footer-legal-bar">
+        <div class="sp-footer-legal-inner">
+            <span>&copy; 2026 FreeonTools &mdash; Crafted with <span class="sp-anim-spark" aria-hidden="true">&#10022;</span> for fast, everyday productivity.</span>
+            <div class="sp-legal-links">
+                <a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a>
+                <a href="https://www.freeontools.com/terms-of-service">Terms of Service</a>
+                <a href="https://www.freeontools.com/disclaimer">Disclaimer</a>
+                <a href="https://www.freeontools.com/contact-us">Contact Us</a>
+                <span class="sp-lang-pill"><i class="fas fa-globe"></i> English</span>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+</footer>
+
+    <script>
+        // Scroll-up button functionality
+        document.querySelector('.scroll-up-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+<script defer="" src="/js/script.js"></script>
+<script defer="" src="/js/auth.js"></script>
+</body>
+</html>

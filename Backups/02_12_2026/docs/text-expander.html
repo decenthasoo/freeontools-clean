@@ -1,0 +1,3842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Text Expander Online Free — 2,011 Shortcuts | FreeonTools</title>
+<link rel="canonical" href="https://www.freeontools.com/text-expander">
+<link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
+    <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
+    <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
+    <link href="/css/style.css" rel="stylesheet"/>
+    
+    <meta content="FreeonTools' text expander online free expands 2,011 text abbreviations — brb, lol, omw into full words. Add your own shortcuts, look any up, copy or download." name="description"/>
+    <meta content="text expander online free, text expander, expand abbreviations, text abbreviations" name="keywords"/>
+    <meta content="index, follow" name="robots"/>
+    <!-- Open Graph Tags -->
+    <meta content="Text Expander Online Free — 2,011 Shortcuts | FreeonTools" property="og:title"/>
+    <meta content="FreeonTools' text expander online free expands 2,011 text abbreviations — brb, lol, omw into full words. Add your own shortcuts, look any up, copy or download." property="og:description"/>
+    <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
+    <meta content="https://www.freeontools.com/text-expander" property="og:url"/>
+    <meta content="website" property="og:type"/>
+    <!-- Twitter Card Tags -->
+    <meta content="Text Expander Online Free — 2,011 Shortcuts | FreeonTools" name="twitter:title"/>
+    <meta content="FreeonTools' text expander online free expands 2,011 text abbreviations — brb, lol, omw into full words. Add your own shortcuts, look any up, copy or download." name="twitter:description"/>
+    <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
+    <meta content="summary_large_image" name="twitter:card"/>
+    <!-- Organization Schema -->
+    <script type="application/ld+json">
+
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "freeontools Corporation",
+        "url": "https://www.freeontools.com",
+        "logo": "https://www.freeontools.com/images/logo.png",
+        "sameAs": [
+            "https://www.facebook.com/freeontools",
+            "https://twitter.com/freeontools",
+            "https://www.instagram.com/freeontools"
+        ]
+    }
+    
+</script>
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Text Expander",
+        "operatingSystem": "Web Browser",
+        "applicationCategory": "WebApplication",
+        "url": "https://www.freeontools.com/text-expander",
+        "image": "https://www.freeontools.com/images/text-expander.png",
+        "description": "Expand shorthand text instantly with this free tool. Perfect for messaging, emails, and more. No login required, no ads.",
+        "offers": {
+            "@type": "Offer",
+            "url": "https://www.freeontools.com/text-expander",
+            "priceCurrency": "USD",
+            "price": 0.0,
+            "eligibleRegion": {
+                "@type": "Country",
+                "name": "Worldwide"
+            }
+        }
+    }
+    
+</script>
+    
+    
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f6f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .header
+
+
+
+-section {
+    text-align: center;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    padding: 20px 15px;
+}
+
+.header-section h1 {
+    color: #2c3e50;
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+.header-section p {
+    color: #555;
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.input-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tab-btn {
+    flex: 0 0 160px;
+    height: 40px;
+    line-height: 40px;
+    padding: 0 10px;
+    border: none;
+    background: #ecf0f1;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab-btn.active {
+    background: #f28c38;
+    color: white;
+}
+
+.tab-btn:hover {
+    background: #d97a2e;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.input-area {
+    display: none;
+}
+
+.input-area.active {
+    display: block;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+textarea, input[type="text"], input[type="file"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+textarea:focus, input[type="text"]:focus {
+    border-color: #f28c38;
+    outline: none;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.expand-btn {
+    background: #f28c38;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 18px;
+    display: block;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.expand-btn:hover {
+    background: #d97a2e;
+    transform: translateY(-2px);
+}
+
+.expand-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #fff;
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+}
+
+@keyframes spin {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    100% { transform: translateY(-50%) rotate(360deg); }
+}
+
+#results {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    background: #f8f9fa;
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 1.8em;
+}
+
+.expanded-text {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    text-align: left;
+    font-size: 16px;
+    color: #34495e;
+}
+
+.expanded-text:hover {
+    transform: translateY(-5px);
+}
+
+.expanded-text p {
+    margin: 0;
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #f28c38;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.content-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.content-container h2 {
+    color: #2c3e50;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    text-align: left !important;
+}
+
+.content-container p {
+    font-size: 16px;
+    color: #34495e;
+    margin-bottom: 20px;
+    text-align: left !important;
+}
+
+.content-container ul, .content-container ol {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.content-container ul li, .content-container ol li {
+    font-size: 16px;
+    color: #34495e;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.content-container ul li strong, .content-container ol li strong {
+    color: #2c3e50;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .content-container {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .header-section {
+        margin-top: 5px;
+        padding: 15px 10px;
+    }
+
+    .header-section h1 {
+        font-size: 1.8em;
+    }
+
+    .header-section p {
+        font-size: 14px;
+    }
+
+    .tab-btn {
+        flex: 0 0 140px;
+        height: 36px;
+        line-height: 36px;
+        font-size: 13px;
+        padding: 0 8px;
+    }
+
+    .expanded-text {
+        padding: 15px;
+    }
+}
+
+
+.te-actions {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#teActions button {
+    background: #fff !important;
+    color: #333 !important;
+    border: 1px solid #ddd !important;
+    border-radius: 20px !important;
+    min-height: 40px !important;
+    padding: 8px 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+#teActions button:hover {
+    background: #f8f9fa !important;
+}
+
+.te-counts {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.te-panel {
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    background: #f8f9fa;
+}
+
+.te-panel h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    font-size: 1.4em;
+}
+
+.te-panel p {
+    font-size: 15px;
+    color: #34495e;
+    margin-bottom: 15px;
+}
+
+.te-custom-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.te-custom-row input[type="text"] {
+    flex: 1 1 180px;
+    margin-bottom: 10px;
+}
+
+.te-custom-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
+
+.te-custom-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #34495e;
+    word-break: break-word;
+}
+
+#teCustomList button {
+    background: #fff !important;
+    color: #c2410c !important;
+    border: 1px solid #ddd !important;
+    border-radius: 20px !important;
+    min-height: 32px !important;
+    padding: 4px 14px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    flex: none;
+}
+
+.te-lookup-results {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #34495e;
+}
+
+.te-lookup-results div {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.te-lookup-results strong {
+    color: #2c3e50;
+}
+
+@media (max-width: 600px) {
+    .te-panel {
+        padding: 15px;
+    }
+}
+
+button {
+    background-color: #f28c38;
+}
+    </style>
+</meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0JHCW4E0ET');
+</script>
+<link href="/css/clean-template.css" rel="stylesheet"/>
+</head>
+<body class="sp-clean-page">
+<!-- Placeholder for dynamic content -->
+<div class="header-container">
+    <div class="header">
+        <!-- All Tools Drawer Button -->
+        <div class="nav-has-dropdown">
+            <button class="nav-dropdown-btn" aria-label="Browse all tools" title="Browse all tools">
+                <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+            </button>
+            <div class="dropdown-content">
+                <button class="close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <button class="dropdown-scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+                <div class="tool-list">
+                    <div class="tool-category">
+                        <div class="tool-category-title">SEO</div>
+<a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tag"></i>Meta Tag Generator</a>
+                    <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fas fa-image"></i>YouTube Thumbnail Downloader</a>
+                    <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                    <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                    <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                    <a href="https://www.freeontools.com/keyword-density-checker"><i class="fas fa-key"></i>Keyword Density Checker</a>
+                    <a href="https://www.freeontools.com/slug-generator"><i class="fas fa-link"></i>Slug Generator</a>
+                    <a href="https://www.freeontools.com/robots-txt-generator"><i class="fas fa-robot"></i>robots.txt Generator</a>
+                    <a href="https://www.freeontools.com/sitemap-generator-simple"><i class="fas fa-sitemap"></i>Sitemap Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/open-graph-tag-generator"><i class="fas fa-share-alt"></i>Open Graph Tag Generator</a>
+                    <a href="https://www.freeontools.com/canonical-tag-generator"><i class="fas fa-link"></i>Canonical Tag Generator</a>
+                    <a href="https://www.freeontools.com/hreflang-tag-generator"><i class="fas fa-globe"></i>Hreflang Tag Generator</a>
+                    <a href="https://www.freeontools.com/meta-description-length-checker"><i class="fas fa-text-width"></i>Meta Description Length Checker</a>
+                    <a href="https://www.freeontools.com/title-tag-length-checker"><i class="fas fa-heading"></i>Title Tag Length Checker</a>
+                    <a href="https://www.freeontools.com/backlink-anchor-text-generator"><i class="fas fa-anchor"></i>Backlink Anchor Text Generator</a>
+                    <a href="https://www.freeontools.com/google-analytics-code-generator"><i class="fas fa-chart-line"></i>Google Analytics Code Generator</a>
+                    <a href="https://www.freeontools.com/social-share-button-generator"><i class="fas fa-share"></i>Social Share Button Generator</a>
+                    <a href="https://www.freeontools.com/alt-text-generator"><i class="fas fa-image"></i>Alt Text Generator</a>
+                    <a href="https://www.freeontools.com/301-redirect-generator"><i class="fas fa-redo"></i>301 Redirect Generator</a>
+                    <a href="https://www.freeontools.com/twitter-card-generator"><i class="fab fa-twitter"></i>Twitter Card Generator</a>
+                    <a href="https://www.freeontools.com/keyword-combiner"><i class="fas fa-key"></i>Keyword Combiner</a>
+                    <a href="https://www.freeontools.com/ppc-ad-preview-tool"><i class="fas fa-ad"></i>PPC Ad Preview Tool</a>
+                    <a href="https://www.freeontools.com/breadcrumb-generator"><i class="fas fa-sitemap"></i>Breadcrumb Generator</a>
+                    <a href="https://www.freeontools.com/seo-audit-checklist"><i class="fas fa-check"></i>SEO Audit Checklist</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Text</div>
+<a href="https://www.freeontools.com/random-name-generator"><i class="fas fa-user"></i>Random Name Generator</a>
+                    <a href="https://www.freeontools.com/title-capitalization-tool"><i class="fas fa-text-height"></i>Title Capitalization Tool</a>
+                    <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                    <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                    <a href="https://www.freeontools.com/story-idea-generator"><i class="fas fa-lightbulb"></i>Story Idea Generator</a>
+                    <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                    <a href="https://www.freeontools.com/sentence-case-converter"><i class="fas fa-text-height"></i>Sentence Case Converter</a>
+                    <a href="https://www.freeontools.com/text-to-speech-simple"><i class="fas fa-volume-up"></i>Text to Speech (Simple)</a>
+                    <a href="https://www.freeontools.com/reverse-text-generator"><i class="fas fa-backward"></i>Reverse Text Generator</a>
+                    <a href="https://www.freeontools.com/text-to-ascii-art"><i class="fas fa-font"></i>Text to ASCII Art</a>
+                    <a href="https://www.freeontools.com/synonym-finder"><i class="fas fa-book"></i>Synonym Finder</a>
+                    <a href="https://www.freeontools.com/acronym-generator"><i class="fas fa-text-width"></i>Acronym Generator</a>
+                    <a href="https://www.freeontools.com/text-randomizer"><i class="fas fa-random"></i>Text Randomizer</a>
+                    <a href="https://www.freeontools.com/passive-voice-detector"><i class="fas fa-pen"></i>Passive Voice Detector</a>
+                    <a href="https://www.freeontools.com/text-diff-checker"><i class="fas fa-exchange-alt"></i>Text Diff Checker</a>
+                    <a href="https://www.freeontools.com/paraphrase-tool-simple"><i class="fas fa-retweet"></i>Paraphrase Tool (Simple)</a>
+                    <a href="https://www.freeontools.com/bullet-point-generator"><i class="fas fa-list-ul"></i>Bullet Point Generator</a>
+                    <a href="https://www.freeontools.com/text-to-morse-code"><i class="fas fa-signal"></i>Text to Morse Code</a>
+                    <a href="https://www.freeontools.com/word-cloud-generator-simple"><i class="fas fa-cloud"></i>Word Cloud Generator (Simple)</a>
+                    <a href="https://www.freeontools.com/text-to-binary-converter"><i class="fas fa-code"></i>Text to Binary Converter</a>
+                    <a href="https://www.freeontools.com/hashtag-generator"><i class="fas fa-hashtag"></i>Hashtag Generator</a>
+                    <a href="https://www.freeontools.com/text-expander"><i class="fas fa-expand"></i>Text Expander</a>
+                    <a href="https://www.freeontools.com/email-signature-generator"><i class="fas fa-envelope"></i>Email Signature Generator</a>
+                    <a href="https://www.freeontools.com/text-to-hex-converter"><i class="fas fa-code"></i>Text to Hex Converter</a>
+                    <a href="https://www.freeontools.com/text-similarity-checker"><i class="fas fa-copy"></i>Text Similarity Checker</a>
+                    <a href="https://www.freeontools.com/text-to-emoji-converter"><i class="fas fa-smile"></i>Text to Emoji Converter</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Image</div>
+<a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                    <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                    <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                    <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                    <a href="https://www.freeontools.com/image-resizer"><i class="fas fa-expand-arrows-alt"></i>Image Resizer</a>
+                    <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress"></i>Image Compressor (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-grayscale"><i class="fas fa-adjust"></i>Image to Grayscale</a>
+                    <a href="https://www.freeontools.com/image-cropper"><i class="fas fa-crop"></i>Image Cropper</a>
+                    <a href="https://www.freeontools.com/image-rotator"><i class="fas fa-redo"></i>Image Rotator</a>
+                    <a href="https://www.freeontools.com/pixel-art-generator"><i class="fas fa-th"></i>Pixel Art Generator</a>
+                    <a href="https://www.freeontools.com/image-to-ascii-art"><i class="fas fa-font"></i>Image to ASCII Art</a>
+                    <a href="https://www.freeontools.com/watermark-tool"><i class="fas fa-stamp"></i>Watermark Tool</a>
+                    <a href="https://www.freeontools.com/image-border-generator"><i class="fas fa-border-all"></i>Image Border Generator</a>
+                    <a href="https://www.freeontools.com/image-brightness-adjuster"><i class="fas fa-sun"></i>Image Brightness Adjuster</a>
+                    <a href="https://www.freeontools.com/image-contrast-adjuster"><i class="fas fa-adjust"></i>Image Contrast Adjuster</a>
+                    <a href="https://www.freeontools.com/image-blur-tool"><i class="fas fa-cloud"></i>Image Blur Tool</a>
+                    <a href="https://www.freeontools.com/image-sepia-filter"><i class="fas fa-filter"></i>Image Sepia Filter</a>
+                    <a href="https://www.freeontools.com/image-flip-tool"><i class="fas fa-exchange-alt"></i>Image Flip Tool</a>
+                    <a href="https://www.freeontools.com/image-to-hex-color-extractor"><i class="fas fa-eye-dropper"></i>Image to Hex Color Extractor</a>
+                    <a href="https://www.freeontools.com/image-to-svg-converter-simple"><i class="fas fa-vector-square"></i>Image to SVG Converter (Simple)</a>
+                    <a href="https://www.freeontools.com/image-noise-generator"><i class="fas fa-snowflake"></i>Image Noise Generator</a>
+                    <a href="https://www.freeontools.com/image-posterize-tool"><i class="fas fa-paint-roller"></i>Image Posterize Tool</a>
+                    <a href="https://www.freeontools.com/image-transparency-tool"><i class="fas fa-eraser"></i>Image Transparency Tool</a>
+                    <a href="https://www.freeontools.com/image-collage-maker-simple"><i class="fas fa-images"></i>Image Collage Maker (Simple)</a>
+                    <a href="https://www.freeontools.com/image-to-icon-converter"><i class="fas fa-icons"></i>Image to Icon Converter</a>
+                    <a href="https://www.freeontools.com/image-to-text-extractor-simple"><i class="fas fa-font"></i>Image to Text Extractor (Simple)</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Finance</div>
+<a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                    <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                    <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST/VAT Tax Calculator</a>
+                    <a href="https://www.freeontools.com/crypto-price-tracker"><i class="fab fa-bitcoin"></i>Crypto Price Tracker</a>
+                    <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                    <a href="https://www.freeontools.com/discount-calculator"><i class="fas fa-tag"></i>Discount Calculator</a>
+                    <a href="https://www.freeontools.com/tip-calculator"><i class="fas fa-coins"></i>Tip Calculator</a>
+                    <a href="https://www.freeontools.com/compound-interest-calculator"><i class="fas fa-chart-line"></i>Compound Interest Calculator</a>
+                    <a href="https://www.freeontools.com/loan-repayment-calculator"><i class="fas fa-hand-holding-usd"></i>Loan Repayment Calculator</a>
+                    <a href="https://www.freeontools.com/savings-goal-calculator"><i class="fas fa-piggy-bank"></i>Savings Goal Calculator</a>
+                    <a href="https://www.freeontools.com/budget-planner-simple"><i class="fas fa-wallet"></i>Budget Planner (Simple)</a>
+                    <a href="https://www.freeontools.com/time-value-of-money-calculator"><i class="fas fa-clock"></i>Time Value of Money Calculator</a>
+                    <a href="https://www.freeontools.com/profit-margin-calculator"><i class="fas fa-chart-bar"></i>Profit Margin Calculator</a>
+                    <a href="https://www.freeontools.com/tax-bracket-estimator-simple"><i class="fas fa-file-invoice-dollar"></i>Tax Bracket Estimator (Simple)</a>
+                    <a href="https://www.freeontools.com/payroll-calculator"><i class="fas fa-money-check-alt"></i>Payroll Calculator</a>
+                    <a href="https://www.freeontools.com/break-even-point-calculator"><i class="fas fa-balance-scale"></i>Break-Even Point Calculator</a>
+                    <a href="https://www.freeontools.com/investment-return-calculator"><i class="fas fa-arrow-up"></i>Investment Return Calculator</a>
+                    <a href="https://www.freeontools.com/age-calculator"><i class="fas fa-birthday-cake"></i>Age Calculator</a>
+                    <a href="https://www.freeontools.com/time-duration-calculator"><i class="fas fa-hourglass-half"></i>Time Duration Calculator</a>
+                    <a href="https://www.freeontools.com/fuel-cost-calculator"><i class="fas fa-gas-pump"></i>Fuel Cost Calculator</a>
+                    <a href="https://www.freeontools.com/rental-yield-calculator"><i class="fas fa-home"></i>Rental Yield Calculator</a>
+                    <a href="https://www.freeontools.com/depreciation-calculator"><i class="fas fa-arrow-down"></i>Depreciation Calculator</a>
+                    <a href="https://www.freeontools.com/inflation-calculator-simple"><i class="fas fa-chart-area"></i>Inflation Calculator (Simple)</a>
+                    <a href="https://www.freeontools.com/net-worth-calculator"><i class="fas fa-money-bill-wave"></i>Net Worth Calculator</a>
+                    <a href="https://www.freeontools.com/retirement-savings-calculator"><i class="fas fa-piggy-bank"></i>Retirement Savings Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Developer</div>
+<a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                    <a href="https://www.freeontools.com/html-encoder-decoder"><i class="fas fa-file-code"></i>HTML Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/css-minifier"><i class="fas fa-compress"></i>CSS Minifier</a>
+                    <a href="https://www.freeontools.com/base64-encoder-decoder"><i class="fas fa-lock"></i>Base64 Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/javascript-beautifier"><i class="fab fa-js"></i>JavaScript Beautifier</a>
+                    <a href="https://www.freeontools.com/xml-formatter"><i class="fas fa-code"></i>XML Formatter</a>
+                    <a href="https://www.freeontools.com/regex-tester"><i class="fas fa-search-plus"></i>Regex Tester</a>
+                    <a href="https://www.freeontools.com/url-encoder-decoder"><i class="fas fa-link"></i>URL Encoder/Decoder</a>
+                    <a href="https://www.freeontools.com/html-color-picker"><i class="fas fa-eye-dropper"></i>HTML Color Picker</a>
+                    <a href="https://www.freeontools.com/api-tester-simple"><i class="fas fa-plug"></i>API Tester (Simple)</a>
+                    <a href="https://www.freeontools.com/uuid-generator"><i class="fas fa-fingerprint"></i>UUID Generator</a>
+                    <a href="https://www.freeontools.com/timestamp-converter"><i class="fas fa-clock"></i>Timestamp Converter</a>
+                    <a href="https://www.freeontools.com/json-to-csv-converter"><i class="fas fa-file-csv"></i>JSON to CSV Converter</a>
+                    <a href="https://www.freeontools.com/css-gradient-generator"><i class="fas fa-palette"></i>CSS Gradient Generator</a>
+                    <a href="https://www.freeontools.com/html-table-generator"><i class="fas fa-table"></i>HTML Table Generator</a>
+                    <a href="https://www.freeontools.com/code-diff-checker"><i class="fas fa-not-equal"></i>Code Diff Checker</a>
+                    <a href="https://www.freeontools.com/random-ip-generator"><i class="fas fa-network-wired"></i>Random IP Generator</a>
+                    <a href="https://www.freeontools.com/sql-formatter"><i class="fas fa-database"></i>SQL Formatter</a>
+                    <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
+                    <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
+                    <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
+                    <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
+                    <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
+                    <a href="https://www.freeontools.com/css-triangle-generator"><i class="fas fa-caret-up"></i>CSS Triangle Generator</a>
+                    <a href="https://www.freeontools.com/css-shadow-generator"><i class="fas fa-square"></i>CSS Shadow Generator</a>
+                    <a href="https://www.freeontools.com/random-hash-generator"><i class="fas fa-hashtag"></i>Random Hash Generator</a>
+                    <a href="https://www.freeontools.com/sql-query-builder-simple"><i class="fas fa-database"></i>SQL Query Builder (Simple)</a>
+                    <a href="https://www.freeontools.com/lorem-ipsum-to-html"><i class="fas fa-file-code"></i>Lorem Ipsum to HTML</a>
+
+                    <a href="https://www.freeontools.com/profile"><i class="fas fa-user"></i> Profile</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Fun</div>
+<a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                    <a href="https://www.freeontools.com/would-you-rather-generator"><i class="fas fa-question"></i>Would You Rather Generator</a>
+                    <a href="https://www.freeontools.com/random-quote-generator"><i class="fas fa-quote-left"></i>Random Quote Generator</a>
+                    <a href="https://www.freeontools.com/personality-quiz-maker-simple"><i class="fas fa-user-check"></i>Personality Quiz Maker Simple</a>
+                    <a href="https://www.freeontools.com/random-number-generator"><i class="fas fa-dice"></i>Random Number Generator</a>
+                    <a href="https://www.freeontools.com/magic-8-ball-simulator"><i class="fas fa-magic"></i>Magic 8 Ball Simulator</a>
+                    <a href="https://www.freeontools.com/random-color-generator"><i class="fas fa-palette"></i>Random Color Generator</a>
+                    <a href="https://www.freeontools.com/emoji-story-generator"><i class="fas fa-smile"></i>Emoji Story Generator</a>
+                    <a href="https://www.freeontools.com/random-team-generator"><i class="fas fa-users"></i>Random Team Generator</a>
+                    <a href="https://www.freeontools.com/dice-roller"><i class="fas fa-dice-six"></i>Dice Roller</a>
+                    <a href="https://www.freeontools.com/coin-flipper"><i class="fas fa-coins"></i>Coin Flipper</a>
+                    <a href="https://www.freeontools.com/random-song-lyric-generator"><i class="fas fa-music"></i>Random Song Lyric Generator</a>
+                    <a href="https://www.freeontools.com/truth-or-dare-generator"><i class="fas fa-gamepad"></i>Truth Or Dare Generator</a>
+                    <a href="https://www.freeontools.com/random-animal-generator"><i class="fas fa-paw"></i>Random Animal Generator</a>
+                    <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
+                    <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
+                    <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
+                    <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
+                    <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
+                    <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
+                    <a href="https://www.freeontools.com/random-trivia-question"><i class="fas fa-brain"></i>Random Trivia Question</a>
+                    <a href="https://www.freeontools.com/random-country-generator"><i class="fas fa-globe-americas"></i>Random Country Generator</a>
+                    <a href="https://www.freeontools.com/random-recipe-generator"><i class="fas fa-utensils"></i>Random Recipe Generator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Productivity</div>
+<a href="https://www.freeontools.com/pomodoro-timer"><i class="fas fa-stopwatch"></i>Pomodoro Timer</a>
+                    <a href="https://www.freeontools.com/to-do-list-maker"><i class="fas fa-list-check"></i>To Do List Maker</a>
+                    <a href="https://www.freeontools.com/countdown-timer"><i class="fas fa-hourglass-end"></i>Countdown Timer</a>
+                    <a href="https://www.freeontools.com/habit-tracker-simple"><i class="fas fa-check-square"></i>Habit Tracker Simple</a>
+                    <a href="https://www.freeontools.com/meeting-agenda-generator"><i class="fas fa-clipboard-list"></i>Meeting Agenda Generator</a>
+                    <a href="https://www.freeontools.com/random-decision-maker"><i class="fas fa-random"></i>Random Decision Maker</a>
+                    <a href="https://www.freeontools.com/daily-goal-setter"><i class="fas fa-bullseye"></i>Daily Goal Setter</a>
+                    <a href="https://www.freeontools.com/word-per-minute-calculator"><i class="fas fa-tachometer-alt"></i>Word Per Minute Calculator</a>
+                    <a href="https://www.freeontools.com/sticky-note-simulator"><i class="fas fa-sticky-note"></i>Sticky Note Simulator</a>
+                    <a href="https://www.freeontools.com/email-subject-line-generator"><i class="fas fa-envelope-open-text"></i>Email Subject Line Generator</a>
+                    <a href="https://www.freeontools.com/file-name-generator"><i class="fas fa-file-alt"></i>File Name Generator</a>
+                    <a href="https://www.freeontools.com/random-priority-sorter"><i class="fas fa-sort-amount-up"></i>Random Priority Sorter</a>
+                    <a href="https://www.freeontools.com/meeting-duration-calculator"><i class="fas fa-clock"></i>Meeting Duration Calculator</a>
+                    <a href="https://www.freeontools.com/task-deadline-calculator"><i class="fas fa-calendar-alt"></i>Task Deadline Calculator</a>
+                    <a href="https://www.freeontools.com/random-schedule-generator"><i class="fas fa-calendar-day"></i>Random Schedule Generator</a>
+                    <a href="https://www.freeontools.com/word-goal-tracker"><i class="fas fa-pen-alt"></i>Word Goal Tracker</a>
+                    <a href="https://www.freeontools.com/focus-mode-toggle"><i class="fas fa-eye-slash"></i>Focus Mode Toggle</a>
+                    <a href="https://www.freeontools.com/random-brainstorm-idea-generator"><i class="fas fa-lightbulb"></i>Random Brainstorm Idea Generator</a>
+                    <a href="https://www.freeontools.com/progress-bar-generator"><i class="fas fa-tasks"></i>Progress Bar Generator</a>
+                    <a href="https://www.freeontools.com/meeting-cost-calculator"><i class="fas fa-dollar-sign"></i>Meeting Cost Calculator</a>
+                    <a href="https://www.freeontools.com/sleep-cycle-calculator"><i class="fas fa-bed"></i>Sleep Cycle Calculator</a>
+                    </div>
+                    <div class="tool-category">
+                        <div class="tool-category-title">Education</div>
+<a href="https://www.freeontools.com/flashcard-maker"><i class="fas fa-address-card"></i>Flashcard Maker</a>
+                    <a href="https://www.freeontools.com/grade-calculator"><i class="fas fa-calculator"></i>Grade Calculator</a>
+                    <a href="https://www.freeontools.com/gpa-calculator"><i class="fas fa-calculator"></i>GPA Calculator</a>
+                    <a href="https://www.freeontools.com/math-equation-solver-simple"><i class="fas fa-square-root-alt"></i>Math Equation Solver Simple</a>
+                    <a href="https://www.freeontools.com/spelling-checker-simple"><i class="fas fa-spell-check"></i>Spelling Checker Simple</a>
+                    <a href="https://www.freeontools.com/citation-generator"><i class="fas fa-quote-right"></i>Citation Generator</a>
+                    <a href="https://www.freeontools.com/vocabulary-quiz-generator"><i class="fas fa-book-open"></i>Vocabulary Quiz Generator</a>
+                    <a href="https://www.freeontools.com/times-table-generator"><i class="fas fa-table"></i>Times Table Generator</a>
+                    <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
+                    <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
+                    <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
+                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
+                    <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
+                    <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
+                    <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
+                    <a href="https://www.freeontools.com/number-to-words-converter"><i class="fas fa-sort-numeric-up"></i>Number To Words Converter</a>
+                    <a href="https://www.freeontools.com/random-book-title-generator"><i class="fas fa-book"></i>Random Book Title Generator</a>
+                    <a href="https://www.freeontools.com/math-percentage-increase-decrease"><i class="fas fa-percentage"></i>Math Percentage Increase Decrease</a>
+                    <a href="https://www.freeontools.com/study-timer"><i class="fas fa-stopwatch"></i>Study Timer</a>
+                    <a href="https://www.freeontools.com/random-writing-prompt"><i class="fas fa-pen"></i>Random Writing Prompt</a>
+                    <a href="https://www.freeontools.com/simple-calculator"><i class="fas fa-plus"></i>Simple Calculator</a>
+                    <a href="https://www.freeontools.com/random-poem-generator"><i class="fas fa-feather-alt"></i>Random Poem Generator</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logo -->
+        <a href="https://www.freeontools.com/" class="logo" title="FreeonTools - 200+ Free Online Tools" aria-label="FreeonTools Home">
+            <img src="/images/logo.svg" alt="FreeonTools Logo" class="logo-image" width="220" height="40">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="nav">
+            <div class="nav-links-group">
+                <div class="dropdown">
+                    <button class="dropbtn" type="button">
+                        <svg class="nav-grid-svg" width="16" height="16" viewBox="0 0 16 16" fill="#1a1a1a" aria-hidden="true"><rect x="0" y="0" width="4" height="4" rx="1"/><rect x="6" y="0" width="4" height="4" rx="1"/><rect x="12" y="0" width="4" height="4" rx="1"/><rect x="0" y="6" width="4" height="4" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="12" y="6" width="4" height="4" rx="1"/><rect x="0" y="12" width="4" height="4" rx="1"/><rect x="6" y="12" width="4" height="4" rx="1"/><rect x="12" y="12" width="4" height="4" rx="1"/></svg>
+                        <span class="desktop-text">Popular Tools</span>
+                        <i class="fas fa-tools mobile-icon"></i>
+                        <i class="fas fa-angle-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <button class="close-btn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/meta-tag-generator"><i class="fas fa-tags"></i>Meta Tag Generator</a>
+                            <a href="https://www.freeontools.com/youtube-thumbnail-downloader"><i class="fab fa-youtube"></i>YouTube Thumbnail Downloader</a>
+                            <a href="https://www.freeontools.com/utm-link-builder"><i class="fas fa-link"></i>UTM Link Builder</a>
+                            <a href="https://www.freeontools.com/schema-markup-generator"><i class="fas fa-code"></i>Schema Markup Generator</a>
+                            <a href="https://www.freeontools.com/serp-preview-tool"><i class="fas fa-search"></i>SERP Preview Tool</a>
+                            <a href="https://www.freeontools.com/word-counter"><i class="fas fa-calculator"></i>Word Counter</a>
+                            <a href="https://www.freeontools.com/json-formatter"><i class="fas fa-code"></i>JSON Formatter</a>
+                            <a href="https://www.freeontools.com/fancy-text-generator"><i class="fas fa-font"></i>Fancy Text Generator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/lorem-ipsum-generator"><i class="fas fa-paragraph"></i>Lorem Ipsum Generator</a>
+                            <a href="https://www.freeontools.com/readability-score-checker"><i class="fas fa-book"></i>Readability Score Checker</a>
+                            <a href="https://www.freeontools.com/image-to-base64-converter"><i class="fas fa-image"></i>Image to Base64 Converter</a>
+                            <a href="https://www.freeontools.com/qr-code-generator"><i class="fas fa-qrcode"></i>QR Code Generator</a>
+                            <a href="https://www.freeontools.com/color-palette-extractor"><i class="fas fa-palette"></i>Color Palette Extractor</a>
+                            <a href="https://www.freeontools.com/favicon-generator"><i class="fas fa-icons"></i>Favicon Generator</a>
+                            <a href="https://www.freeontools.com/simple-emi-calculator"><i class="fas fa-calculator"></i>Simple EMI Calculator</a>
+                            <a href="https://www.freeontools.com/percentage-calculator"><i class="fas fa-percentage"></i>Percentage Calculator</a>
+                        </div>
+                        <div class="tool-list">
+                            <a href="https://www.freeontools.com/unit-converter"><i class="fas fa-ruler"></i>Unit Converter</a>
+                            <a href="https://www.freeontools.com/gst-vat-tax-calculator"><i class="fas fa-percent"></i>GST &amp; VAT Tax Calculator</a>
+                            <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Password Generator</a>
+                            <a href="https://www.freeontools.com/image-compressor-simple"><i class="fas fa-compress-alt"></i>Image Compressor</a>
+                            <a href="https://www.freeontools.com/random-joke-generator"><i class="fas fa-laugh"></i>Random Joke Generator</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://www.freeontools.com/seo-tools" class="nav-text-link">SEO Tools</a>
+                <a href="https://www.freeontools.com/text-tools" class="nav-text-link">Text Tools</a>
+                <a href="https://www.freeontools.com/image-tools" class="nav-text-link">Image Tools</a>
+                <a href="https://www.freeontools.com/finance-tools" class="nav-text-link">Finance</a>
+                <a href="https://www.freeontools.com/developer-tools" class="nav-text-link">Developer</a>
+                <a href="https://www.freeontools.com/blog" class="nav-text-link">Blog</a>
+            </div>
+
+            <!-- Right Actions: Search trigger, Theme toggle, Auth -->
+            <div class="header-actions">
+                <a href="https://www.freeontools.com/#tool-search" class="header-icon-btn" id="header-search-btn" title="Search tools (Ctrl+K)" aria-label="Search tools">
+                    <i class="fas fa-search"></i>
+                    <span class="search-shortcut-hint">Ctrl K</span>
+                </a>
+                
+                <div class="header-buttons">
+                    <a href="https://www.freeontools.com/signup" class="header-btn signup-btn">Sign Up</a>
+                    <a href="https://www.freeontools.com/login" class="header-btn login-btn">Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hamburger-menu">
+            <button class="hamburger-btn" type="button" aria-label="Toggle navigation menu"><i class="fas fa-bars"></i></button>
+            <div class="hamburger-content">
+                <button type="button" class="hamburger-close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+                <a href="https://www.freeontools.com/signup" class="hamburger-signup-btn">Sign Up</a>
+                <a href="https://www.freeontools.com/login" class="hamburger-plain-link">Login</a>
+                <a href="https://www.freeontools.com/" class="hamburger-plain-link">Home</a>
+                <a href="https://www.freeontools.com/#tool-search" class="hamburger-plain-link">Search Tools</a>
+                <a href="https://www.freeontools.com/blog" class="hamburger-plain-link">Blog</a>
+                <a href="https://www.freeontools.com/faq" class="hamburger-plain-link">FAQ</a>
+            </div>
+        </div>
+    </div>
+</div>
+<nav class="sp-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.freeontools.com/"><i class="fas fa-home"></i> Home</a>
+        <span>&rsaquo;</span>
+        <a href="https://www.freeontools.com/text-tools">Text &amp; Content Tools</a>
+        <span>&rsaquo;</span>
+        <span>Text Expander</span>
+    </nav>
+<div class="sp-page-shell">
+    
+    <div class="sp-tool-body">
+
+<div class="header-section">
+<h1>Text Expander</h1>
+<p>Expand shorthand into full words with FreeonTools' Text Expander. Paste “brb lol omw” and watch it become “be right back laugh out loud on my way” as you type — or add your own shortcuts.</p>
+</div>
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-spinner"></div>
+</div>
+<div class="container">
+<div class="input-tabs">
+<button class="tab-btn active" onclick="switchTab('text')">Enter Text</button>
+<button class="tab-btn" onclick="switchTab('file')">Upload File</button>
+</div>
+<div class="input-area active" id="text-input">
+<textarea id="directText" placeholder="Type or paste your shorthand text here (e.g., brb, ttyl, omw)..."></textarea>
+</div>
+<div class="input-area" id="file-input">
+<input accept=".txt" id="fileUpload" type="file"/>
+</div>
+<button class="expand-btn" id="expandBtn" onclick="expandText()">Expand Now</button>
+<div class="te-actions" id="teActions">
+<button type="button" id="teSampleBtn" onclick="trySample()">Try Sample</button>
+<button type="button" id="teCopyBtn" onclick="copyResult()">Copy</button>
+<button type="button" id="teDownloadBtn" onclick="downloadResult()">Download .txt</button>
+<button type="button" id="teClearBtn" onclick="clearAll()">Clear</button>
+</div>
+<div id="results">
+<h2 class="result-header">Expanded Text</h2>
+<div class="expanded-text" id="expandedText">
+<p>Your expanded text will appear here.</p>
+</div>
+<div class="te-counts" id="teCounts"></div>
+</div>
+<div class="te-panel" id="teCustom">
+<h3>Your own shortcuts</h3>
+<p>Add a shortcut and its full text. FreeonTools' Text Expander checks your shortcuts first, so they win if one clashes with the built-in list. Start a shortcut with a character such as ; &mdash; ;thx instead of thx &mdash; so it never clashes with a real word.</p>
+<div class="te-custom-row">
+<input type="text" id="customAbbr" placeholder="Shortcut, e.g. ;thx" maxlength="30" aria-label="Your shortcut">
+<input type="text" id="customFull" placeholder="Full text, e.g. Thank you for your message." maxlength="200" aria-label="Full text for your shortcut">
+</div>
+<button class="expand-btn" id="addCustomBtn" onclick="addCustom()">Add shortcut</button>
+<ul class="te-custom-list" id="teCustomList"></ul>
+<p id="teCustomNote">Your shortcuts are saved in this browser only, and they never leave your device.</p>
+</div>
+<div class="te-panel" id="teLookup">
+<h3>Look up a shortcut</h3>
+<p>Not sure what an abbreviation means? Type it below &mdash; or type part of a full phrase to find its shortcut. The look-up covers all 2,011 shortcuts in FreeonTools' Text Expander.</p>
+<input type="text" id="lookupInput" placeholder="Type a shortcut (brb) or a phrase (be right back)..." aria-label="Look up a shortcut" oninput="lookupShortcut()">
+<div class="te-lookup-results" id="lookupResults"></div>
+</div>
+</div>
+
+<script>
+        const abbreviationDictionary = {
+            'brb': 'be right back',
+  'lol': 'laugh out loud',
+  'omw': 'on my way',
+  'ttyl': 'talk to you later',
+  'idk': "I don't know",
+  'smh': 'shaking my head',
+  'tbh': 'to be honest',
+  'irl': 'in real life',
+  'btw': 'by the way',
+  'imo': 'in my opinion',
+  'imho': 'in my humble opinion',
+  'afaik': 'as far as I know',
+  'ama': 'ask me anything',
+  'asap': 'as soon as possible',
+  'bbl': 'be back later',
+  'bff': 'best friends forever',
+  'cya': 'see you',
+  'diy': 'do it yourself',
+  'dm': 'direct message',
+  'eta': 'estimated time of arrival',
+  'fyi': 'for your information',
+  'gg': 'good game',
+  'gl': 'good luck',
+  'glhf': 'good luck have fun',
+  'gtg': 'got to go',
+  'hmu': 'hit me up',
+  'icymi': 'in case you missed it',
+  'idc': "I don't care",
+  'ily': 'I love you',
+  'jk': 'just kidding',
+  'lmao': 'laughing my ass off',
+  'lmk': 'let me know',
+  'mfw': 'my face when',
+  'nbd': 'no big deal',
+  'nvm': 'never mind',
+  'ofc': 'of course',
+  'omg': 'oh my god',
+  'ootd': 'outfit of the day',
+  'pov': 'point of view',
+  'rofl': 'rolling on the floor laughing',
+  'sfw': 'safe for work',
+  'srsly': 'seriously',
+  'tmi': 'too much information',
+  'wtf': 'what the f***',
+  'yolo': 'you only live once',
+  'yw': 'you’re welcome',
+  'zzz': 'sleeping or bored',
+  'atm': 'at the moment',
+  'b4': 'before',
+  'bc': 'because',
+  'bday': 'birthday',
+  'bf': 'boyfriend',
+  'gf': 'girlfriend',
+  'bout': 'about',
+  'cmon': 'come on',
+  'def': 'definitely',
+  'dis': 'this',
+  'dunno': "don't know",
+  'em': 'them',
+  'every1': 'everyone',
+  'fav': 'favorite',
+  'fomo': 'fear of missing out',
+  'fr': 'for real',
+  'ftw': 'for the win',
+  'g2g': 'got to go',
+  'gr8': 'great',
+  'h8': 'hate',
+  'hf': 'have fun',
+  'ig': 'Instagram',
+  'ilya': 'I love you all',
+  'k': 'okay',
+  'kk': 'okay cool',
+  'l8r': 'later',
+  'm8': 'mate',
+  'msg': 'message',
+  'n': 'and',
+  'nm': 'not much',
+  'np': 'no problem',
+  'oic': 'oh I see',
+  'oml': 'oh my lord',
+  'pls': 'please',
+  'ppl': 'people',
+  'q': 'queue',
+  'r': 'are',
+  'rn': 'right now',
+  's/o': 'shout out',
+  'sm': 'so much',
+  'sry': 'sorry',
+  'sum1': 'someone',
+  'thx': 'thanks',
+  'tldr': 'too long; didn’t read',
+  'u': 'you',
+  'ur': 'your',
+  'w/': 'with',
+  'w/o': 'without',
+  'wbu': 'what about you',
+  'wya': 'where you at',
+  'wyd': 'what you doing',
+  'xoxo': 'hugs and kisses',
+  'y': 'why',
+  'ya': 'you',
+  'yup': 'yes',
+  '2': 'to',
+  '2day': 'today',
+  '2moro': 'tomorrow',
+  '2nite': 'tonight',
+  '4': 'for',
+  '4ever': 'forever',
+  '4u': 'for you',
+  '4yrs': 'for years',
+  '^': 'up',
+  '<3': 'love',
+  'aamof': 'as a matter of fact',
+  'aap': 'always a pleasure',
+  'ack': 'acknowledged',
+  'adn': 'any day now',
+  'aeap': 'as early as possible',
+  'afaic': 'as far as I’m concerned',
+  'afk': 'away from keyboard',
+  'aiui': 'as I understand it',
+  'alol': 'actually laughing out loud',
+  'b/c': 'because',
+  'b4n': 'bye for now',
+  'bak': 'back at keyboard',
+  'bion': 'believe it or not',
+  'bta': 'but then again',
+  'cmiiw': 'correct me if I’m wrong',
+  'cob': 'close of business',
+  'ctn': 'cannot talk now',
+  'cul8r': 'see you later',
+  'diku': 'do I know you',
+  'diy': 'do it yourself',
+  'dqm': 'don’t quote me',
+  'dts': 'don’t think so',
+  'eod': 'end of day',
+  'eom': 'end of message',
+  'f2f': 'face to face',
+  'fbf': 'flashback Friday',
+  'fml': 'f*** my life',
+  'fomo': 'fear of missing out',
+  'ftfy': 'fixed that for you',
+  'fwiw': 'for what it’s worth',
+  'fya': 'for your amusement',
+  'fye': 'for your entertainment',
+  'gfy': 'good for you',
+  'gig': 'get it girl',
+  'gj': 'good job',
+  'gmt': 'good morning text',
+  'goi': 'get over it',
+  'grwm': 'get ready with me',
+  'gtr': 'got to run',
+  'hagn': 'have a good night',
+  'hand': 'have a nice day',
+  'hifw': 'how I feel when',
+  'hsik': 'how should I know',
+  'hw': 'homework',
+  'iirc': 'if I recall correctly',
+  'iyd': 'in your dreams',
+  'iykwim': 'if you know what I mean',
+  'jic': 'just in case',
+  'jsyk': 'just so you know',
+  'kjy': 'knowing just you',
+  'kms': 'kill myself',
+  'kwim': 'know what I mean',
+  'lhs': 'let’s have sex',
+  'li': 'LinkedIn',
+  'ltns': 'long time no see',
+  'mirl': 'me in real life',
+  'mmw': 'mention me when',
+  'mrw': 'my reaction when',
+  'mtfbwy': 'may the force be with you',
+  'mug': 'my ultimate guy',
+  'mwah': 'kiss',
+  'n1': 'nice one',
+  'na': 'not available',
+  'nfc': 'no further comment',
+  'njoy': 'enjoy',
+  'nmh': 'not much here',
+  'noyb': 'none of your business',
+  'nsfw': 'not safe for work',
+  'ntmu': 'nice to meet you',
+  'nw': 'no way',
+  'o4u': 'only for you',
+  'oht': 'online happiness transfer',
+  'oll': 'online love',
+  'omdb': 'over my dead body',
+  'onud': 'oh no you didn’t',
+  'orly': 'oh really',
+  'otoh': 'on the other hand',
+  'paw': 'parents are watching',
+  'pih': 'pee in hand',
+  'plz': 'please',
+  'pm': 'private message',
+  'pos': 'parent over shoulder',
+  'potd': 'photo of the day',
+  'qft': 'quoted for truth',
+  'qq': 'quick question',
+  'qt': 'cutie',
+  'rfd': 'request for discussion',
+  'rlrt': 'real life retweet',
+  'rt': 'retweet',
+  'ruok': 'are you okay',
+  'sfh': 'so f***ing hot',
+  'sip': 'stay in place',
+  'sitd': 'still in the dark',
+  'sk8': 'skate',
+  'slap': 'sounds like a plan',
+  'snafu': 'situation normal, all f***ed up',
+  'sob': 'son of a b****',
+  'sol': 'smiling out loud',
+  'sos': 'same old s***',
+  'sowwy': 'sorry',
+  'srs': 'serious',
+  'ssdd': 'same s***, different day',
+  'stfu': 'shut the f*** up',
+  'sus': 'suspect',
+  'swak': 'sealed with a kiss',
+  'tbf': 'to be fair',
+  'tbhwy': 'to be honest with you',
+  'tfw': 'that feeling when',
+  'tgif': 'thank God it’s Friday',
+  'tho': 'though',
+  'tia': 'thanks in advance',
+  'til': 'today I learned',
+  'tl;dr': 'too long; didn’t read',
+  'tmb': 'text me back',
+  'tmi': 'too much information',
+  'ttyn': 'talk to you never',
+  'ttys': 'talk to you soon',
+  'ty': 'thank you',
+  'tyt': 'take your time',
+  'tyvm': 'thank you very much',
+  'ugt': 'you got that',
+  'vbg': 'very big grin',
+  'wb': 'welcome back',
+  'wfh': 'work from home',
+  'wh': 'work hard',
+  'w/e': 'whatever',
+  'wuu2': 'what you up to',
+  'wyd': 'what you doing',
+  'wywh': 'wish you were here',
+  'xoxo': 'hugs and kisses',
+  'ykyat': 'you know you’re addicted to',
+  'ymmv': 'your mileage may vary',
+  'yolo': 'you only live once',
+  'yoyo': 'you’re on your own',
+  'yws': 'you win some',
+  'zzz': 'sleeping',
+  '404': 'I don’t know',
+  '411': 'information',
+  '420': 'marijuana',
+  '86': 'cancel/reject',
+  'abt': 'about',
+  'acc': 'actually',
+  'add': 'address',
+  'adm': 'admin',
+  'adr': 'address',
+  'aka': 'also known as',
+  'alot': 'a lot',
+  'app': 'application',
+  'approx': 'approximately',
+  'apps': 'applications',
+  'asl': 'age/sex/location',
+  'atb': 'all the best',
+  'avail': 'available',
+  'awsm': 'awesome',
+  'ayec': 'at your earliest convenience',
+  'ayor': 'at your own risk',
+  'b2b': 'business to business',
+  'b2c': 'business to consumer',
+  'b4u': 'before you',
+  'bae': 'before anyone else',
+  'bait': 'attention-seeking post',
+  'bam': 'just like that',
+  'bcnu': 'be seeing you',
+  'bday': 'birthday',
+  'ben': 'big evil grin',
+  'bfn': 'bye for now',
+  'bg': 'background',
+  'bhp': 'big happy pill',
+  'bio': 'biography',
+  'biz': 'business',
+  'bk': 'back',
+  'bl': 'boy love',
+  'bm&y': 'between me and you',
+  'bob': 'back off, b****',
+  'boi': 'boy',
+  'bol': 'best of luck',
+  'booms': 'bored out of my skull',
+  'bot': 'back on topic',
+  'bout': 'about',
+  'boyo': 'boy',
+  'brd': 'bored',
+  'bs': 'bulls***',
+  'bsod': 'blue screen of death',
+  'bt': 'bit torrent',
+  'btc': 'bitcoin',
+  'btw': 'by the way',
+  'bwl': 'bursting with laughter',
+  'bwoc': 'big woman on campus',
+  'byob': 'bring your own beer',
+  'byoc': 'bring your own computer',
+  'byoh': 'bring your own hardware',
+  'bz': 'busy',
+  'c&g': 'chuckle and grin',
+  'c-p': 'sleepy',
+  'cad': 'control + alt + delete',
+  'cam': 'camera',
+  'cb': 'call back',
+  'cc': 'carbon copy',
+  'cd9': 'code 9 (parents around)',
+  'cex': 'customer experience',
+  'cfas': 'care for a secret',
+  'cfid': 'check for identification',
+  'chk': 'check',
+  'clk': 'click',
+  'cm': 'call me',
+  'cma': 'cover my a**',
+  'cmb': 'call me back',
+  'cmiiw': 'correct me if I’m wrong',
+  'cmitm': 'call me in the morning',
+  'cnp': 'continued next post',
+  'coz': 'because',
+  'cp': 'chat post',
+  'cptn': 'caption',
+  'cr8': 'create',
+  'cre8': 'create',
+  'crt': 'can’t remember things',
+  'cs': 'counter-strike',
+  'ct': 'can’t talk',
+  'ctn': 'can’t talk now',
+  'cu': 'see you',
+  'cul': 'see you later',
+  'cwot': 'complete waste of time',
+  'cwyl': 'chat with you later',
+  'cye': 'check your email',
+  'cyo': 'see you online',
+  'd46': 'down for sex',
+  'da': 'the',
+  'dba': 'doing business as',
+  'dc': 'disconnect',
+  'ded': 'dead',
+  'degmt': 'don’t give me that',
+  'derp': 'stupid',
+  'df': 'don’t even go there',
+  'dgt': 'don’t go there',
+  'diaf': 'die in a fire',
+  'dik': 'drunk in kitchen',
+  'dilligaf': 'do I look like I give a f***',
+  'dis': 'this',
+  'diy': 'do it yourself',
+  'dkdc': 'don’t know, don’t care',
+  'dku': 'do I know you',
+  'dl': 'download',
+  'dld': 'download',
+  'dltm': 'don’t lie to me',
+  'dm': 'direct message',
+  'dnd': 'do not disturb',
+  'dno': 'don’t know',
+  'dnt': 'don’t',
+  'doa': 'dead on arrival',
+  'dod': 'day of defeat',
+  'dogg': 'friend',
+  'dolo': 'solo',
+  'doubtx': 'don’t even',
+  'dps': 'damage per second',
+  'dqm': 'don’t quote me',
+  'dtrt': 'do the right thing',
+  'dts': 'don’t think so',
+  'dttm': 'don’t talk to me',
+  'dun': 'don’t',
+  'dup': 'duplicate',
+  'dwu': 'don’t wait up',
+  'dyac': 'damn you auto-correct',
+  'dyk': 'did you know',
+  'e1': 'everyone',
+  'e123': 'easy as 1-2-3',
+  'e2e': 'end to end',
+  'ea': 'each',
+  'eatm': 'email at the moment',
+  'eod': 'end of day',
+  'eom': 'end of message',
+  'eta': 'estimated time of arrival',
+  'etla': 'extended three-letter acronym',
+  'eva': 'ever',
+  'evs': 'whatever',
+  'ewi': 'emailing while intoxicated',
+  'ext': 'extension',
+  'f2p': 'free to play',
+  'f2t': 'free to talk',
+  'fa': 'fat a**',
+  'fab': 'fabulous',
+  'faf': 'funny as f***',
+  'fam': 'family',
+  'fap': 'masturbate',
+  'fb': 'Facebook',
+  'fbc': 'Facebook chat',
+  'fbf': 'flashback Friday',
+  'fbm': 'fine by me',
+  'fbo': 'Facebook official',
+  'fc': 'fingers crossed',
+  'fcol': 'for crying out loud',
+  'fe': 'fatal error',
+  'ff': 'follow Friday',
+  'ffa': 'free for all',
+  'ffs': 'for f***’s sake',
+  'fg': 'f***ing great',
+  'fhe': 'f***ing hilarious, eh',
+  'fi': 'forget it',
+  'fifo': 'first in, first out',
+  'fil': 'father-in-law',
+  'fimh': 'forever in my heart',
+  'firm': 'f***ed up, insecure, neurotic, emotional',
+  'fitb': 'fill in the blank',
+  'fiu': 'forget it, you',
+  'flames': 'angry comments',
+  'fm': 'from me',
+  'fmcd': 'full metal jacket',
+  'fmfl': 'f*** my f***ing life',
+  'fmltwia': 'f*** my life, this is awful',
+  'fn': 'first name',
+  'fnpr': 'for no particular reason',
+  'fo': 'f*** off',
+  'foaf': 'friend of a friend',
+  'fob': 'fresh off the boat',
+  'focl': 'falling off chair laughing',
+  'fod': 'f*** off and die',
+  'fofl': 'falling on floor laughing',
+  'fomo': 'fear of missing out',
+  'fos': 'full of s***',
+  'fot': 'free on Twitter',
+  'fotcl': 'falling off the chair laughing',
+  'fotd': 'find of the day',
+  'fotm': 'flavor of the month',
+  'foyb': 'f*** off you b****',
+  'fps': 'first-person shooter',
+  'fr': 'for real',
+  'fra': 'for real, a**hole',
+  'frt': 'for real though',
+  'fs': 'for sure',
+  'fsm': 'flying spaghetti monster',
+  'ftb': 'f*** the b******',
+  'ftbfs': 'failed to build from source',
+  'ftfy': 'fixed that for you',
+  'ftl': 'for the loss',
+  'ftlog': 'for the love of god',
+  'ftmfw': 'for the mother f***ing win',
+  'ftr': 'for the record',
+  'ftw': 'for the win',
+  'fu': 'f*** you',
+  'fua': 'f*** you all',
+  'fubar': 'f***ed up beyond all recognition',
+  'fubh': 'f***ed up beyond hope',
+  'fud': 'fear, uncertainty, doubt',
+  'fugly': 'f***ing ugly',
+  'fuk': 'f***',
+  'fumfer': 'f*** you, mother f***er',
+  'fup': 'f***ed up',
+  'fvck': 'f***',
+  'fwb': 'friends with benefits',
+  'fwd': 'forward',
+  'fwiw': 'for what it’s worth',
+  'fwm': 'f*** with me',
+  'fwp': 'first-world problem',
+  'fxe': 'f*** everyone',
+  'fyad': 'f*** you and die',
+  'fyah': 'f*** you a**hole',
+  'fyf': 'f*** your face',
+  'fyi': 'for your information',
+  'fym': 'f*** your mother',
+  'fyrb': 'f*** you right back',
+  'g1': 'good one',
+  'g2b': 'going to bed',
+  'g2cu': 'good to see you',
+  'g2g': 'got to go',
+  'g2p': 'got to pee',
+  'g2r': 'got to run',
+  'g4i': 'go for it',
+  'g4n': 'good for nothing',
+  'g9': 'genius',
+  'ga': 'go ahead',
+  'gaf': 'good as f***',
+  'gafiate': 'get away from it all',
+  'gal': 'get a life',
+  'gamed': 'gay and mad',
+  'gbu': 'God bless you',
+  'gd': 'good',
+  'gd&r': 'grinning, ducking, and running',
+  'gdi': 'God d*** it',
+  'gdr': 'grinning, ducking, running',
+  'gf': 'girlfriend',
+  'gfad': 'go f*** a duck',
+  'gfe': 'girlfriend experience',
+  'gfi': 'good f***ing idea',
+  'gfn': 'gone for now',
+  'gfu': 'good for you',
+  'gg': 'good game',
+  'gga': 'good game all',
+  'gge1': 'good game, everyone',
+  'ggg': 'good, giving, game',
+  'ggp': 'gotta go pee',
+  'gh': 'good half',
+  'gigo': 'garbage in, garbage out',
+  'gir': 'google it, retard',
+  'gj': 'good job',
+  'gl': 'good luck',
+  'gl2u': 'good luck to you',
+  'gla': 'good luck all',
+  'glhf': 'good luck, have fun',
+  'glo': 'good luck out there',
+  'gm': 'good morning',
+  'gma': 'grandma',
+  'gmab': 'give me a break',
+  'gmb': 'good morning, babe',
+  'gmta': 'great minds think alike',
+  'gn': 'good night',
+  'gn8': 'good night',
+  'gnoc': 'get naked on camera',
+  'gnr': 'goodnight, love',
+  'gnst': 'goodnight, sweetie',
+  'goc': 'get on camera',
+  'goi': 'get over it',
+  'gok': 'God only knows',
+  'gol': 'giggle out loud',
+  'gomb': 'get off my back',
+  'goml': 'get out of my life',
+  'gona': 'going to',
+  'gonna': 'going to',
+  'gorilla': 'strong, silent type',
+  'got': 'get on top',
+  'gowi': 'get on with it',
+  'gpb': 'Google phone book',
+  'gr8': 'great',
+  'gratz': 'congratulations',
+  'grl': 'girl',
+  'grok': 'understand',
+  'grrr': 'angry',
+  'gs': 'good shot',
+  'gsd': 'getting s*** done',
+  'gsoh': 'good sense of humor',
+  'gsp': 'get some p***y',
+  'gt': 'good try',
+  'gtb': 'go to bed',
+  'gtf': 'get the f***',
+  'gtfo': 'get the f*** out',
+  'gtfu': 'get the f*** up',
+  'gtg': 'got to go',
+  'gth': 'go to hell',
+  'gthy': 'go to hell, you',
+  'gtk': 'good to know',
+  'gtm': 'giggle to myself',
+  'gtp': 'got to pee',
+  'gtr': 'got to run',
+  'gts': 'going to sleep',
+  'gtsy': 'good to see you',
+  'gud': 'good',
+  'gw': 'good work',
+  'gws': 'get well soon',
+  'gy': 'gay',
+  'gypo': 'get your pants off',
+  'h&k': 'hugs and kisses',
+  'h2': 'how to',
+  'h2c': 'hard to catch',
+  'h2g2': 'Hitchhiker’s Guide to the Galaxy',
+  'h2o': 'water',
+  'h4x': 'hacks',
+  'h4x0r': 'hacker',
+  'h8': 'hate',
+  'h8u': 'hate you',
+  'h9': 'husband in room',
+  'habt': 'how about this',
+  'hagd': 'have a good day',
+  'hagn': 'have a good night',
+  'hago': 'have a good one',
+  'hai': 'hello',
+  'hak': 'hugs and kisses',
+  'hamm': 'hugs and many kisses',
+  'han': 'how about now',
+  'hau': 'how about you',
+  'hav': 'have',
+  'hawf': 'have a wonderful day',
+  'hb': 'hurry back',
+  'hbd': 'happy birthday',
+  'hbu': 'how about you',
+  'hby': 'how about you',
+  'hc': 'how come',
+  'hd': 'hold',
+  'heh': 'laugh',
+  'hella': 'very',
+  'hf': 'have fun',
+  'hfn': 'hell f***ing no',
+  'hfs': 'holy f***ing s***',
+  'hfu': 'hope this helps you',
+  'hg': 'good game',
+  'hih': 'hope it helps',
+  'hith': 'how in the hell',
+  'hla': 'hot little a**',
+  'hlm': 'he loves me',
+  'hly': 'holy',
+  'hmb': 'hit me back',
+  'hmewrk': 'homework',
+  'hml': 'hate my life',
+  'hmu': 'hit me up',
+  'hny': 'honey',
+  'ho': 'hold on',
+  'hoc': 'house of cards',
+  'hom': 'home',
+  'hoop': 'shoot basketball',
+  'hott': 'hot',
+  'howd': 'how did',
+  'howz': 'how is',
+  'hpb': 'high ping b******',
+  'hru': 'how are you',
+  'hrud': 'how are you doing',
+  'hsd': 'high school dropout',
+  'hsik': 'how should I know',
+  'hsp': 'highly sensitive person',
+  'hth': 'hope this helps',
+  'htr': 'hater',
+  'hun': 'honey',
+  'hv': 'have',
+  'hvy': 'heavy',
+  'hw': 'homework',
+  'hwk': 'homework',
+  'hwu': 'hey, what’s up',
+  'hxc': 'hardcore',
+  'i8': 'I ate',
+  'i<3u': 'I love you',
+  'iag': 'it’s all good',
+  'ianad': 'I am not a doctor',
+  'ianalb': 'I am not a lawyer, but',
+  'iasp': 'it’s a stupid question',
+  'ib': 'I’m back',
+  'ic': 'I see',
+  'icb': 'I can’t believe',
+  'icbi': 'I can’t believe it',
+  'icbw': 'it could be worse',
+  'icfwh': 'I care for whoever',
+  'icp': 'I can’t pee',
+  'icty': 'I can’t thank you enough',
+  'icu': 'I see you',
+  'icudk': 'in case you didn’t know',
+  'icymi': 'in case you missed it',
+  'id10t': 'idiot',
+  'idbi': 'I don’t believe it',
+  'idbt': 'I don’t believe that',
+  'idc': 'I don’t care',
+  'idd': 'indeed',
+  'idek': 'I don’t even know',
+  'idfc': 'I don’t f***ing care',
+  'idgac': 'I don’t give a crap',
+  'idgad': 'I don’t give a d***',
+  'idgaf': 'I don’t give a f***',
+  'idgi': 'I don’t get it',
+  'idk': 'I don’t know',
+  'idke': 'I don’t know either',
+  'idkh': 'I don’t know how',
+  'idkt': 'I don’t know that',
+  'idkw': 'I don’t know why',
+  'idky': 'I don’t know you',
+  'idls': 'I don’t like s***',
+  'idly': 'I don’t like you',
+  'idm': 'I don’t mind',
+  'idn': 'I don’t know',
+  'idnk': 'I do not know',
+  'idr': 'I don’t remember',
+  'idrc': 'I don’t really care',
+  'idrf': 'I don’t really follow',
+  'idrgaf': 'I don’t really give a f***',
+  'idrk': 'I don’t really know',
+  'idrtt': 'I don’t really think that',
+  'idts': 'I don’t think so',
+  'idtt': 'I don’t think that',
+  'idu': 'I don’t understand',
+  'idw': 'I don’t want',
+  'idwk': 'I don’t want to know',
+  'idwt': 'I don’t want to',
+  'idyat': 'I didn’t do anything wrong',
+  'ie': 'that is',
+  'ig2p': 'I got to pee',
+  'iggy': 'ignore',
+  'ight': 'alright',
+  'ign': 'in-game name',
+  'igp': 'I got to pee',
+  'ih8': 'I hate',
+  'ih8u': 'I hate you',
+  'ihnc': 'I have no clue',
+  'iht': 'I heard that',
+  'ihtfp': 'I hate this f***ing place',
+  'iirc': 'if I recall correctly',
+  'ij': 'inside joke',
+  'ijk': 'I’m just kidding',
+  'ik': 'I know',
+  'ikr': 'I know, right',
+  'ikt': 'I knew that',
+  'ilbl8': 'I’ll be late',
+  'ilbcnu': 'I’ll be seeing you',
+  'ilhsm': 'I love him so much',
+  'ili': 'I love it',
+  'ilk2k': 'I’ll kill you',
+  'ilml': 'I love my life',
+  'ilmy': 'I love you',
+  'ilu': 'I love you',
+  'ilua': 'I love you a**hole',
+  'ilub': 'I love you babe',
+  'ilum': 'I love you man',
+  'ilusfm': 'I love you so f***ing much',
+  'ilusm': 'I love you so much',
+  'ily': 'I love you',
+  'ily2': 'I love you too',
+  'ily4e': 'I love you forever',
+  'ilyb': 'I love you babe',
+  'ilyf': 'I love you friend',
+  'ilysfm': 'I love you so f***ing much',
+  'ilysm': 'I love you so much',
+  'ima': 'I’m a',
+  'imd': 'I’m done',
+  'imez': 'I’m easy',
+  'imk': 'in my knowledge',
+  'imkv': 'in my knowledgeable view',
+  'imn': 'I’m not',
+  'imo': 'in my opinion',
+  'ims': 'I am sorry',
+  'imt': 'I’m tired',
+  'imu': 'I miss you',
+  'imya': 'I miss you already',
+  'imyb': 'I miss you babe',
+  'inb4': 'in before',
+  'inc': 'incoming',
+  'indie': 'independent',
+  'init': 'isn’t it',
+  'inmp': 'it’s not my problem',
+  'inst': 'instant',
+  'intl': 'international',
+  'inv': 'invite',
+  'iomh': 'in over my head',
+  'iot': 'in other thoughts',
+  'iou': 'I owe you',
+  'iow': 'in other words',
+  'irl': 'in real life',
+  'irsm': 'I am so mad',
+  'isbya': 'I’m so bored, you ask',
+  'isly': 'I still love you',
+  'istm': 'it seems to me',
+  'istr': 'I seem to recall',
+  'iswsf': 'I swear with my right hand',
+  'ita': 'I totally agree',
+  'itb': 'in the butt',
+  'itc': 'in that case',
+  'itd': 'in the dark',
+  'ite': 'alright',
+  'itk': 'in the know',
+  'itn': 'interesting',
+  'ity': 'I thank you',
+  'itz': 'it’s',
+  'iucmd': 'if you catch my drift',
+  'iukwim': 'if you know what I mean',
+  'iunno': 'I don’t know',
+  'iuvu': 'I love you',
+  'iw2fu': 'I want to f*** you',
+  'iw2mu': 'I want to meet you',
+  'iwal': 'I will always love',
+  'iwalu': 'I will always love you',
+  'iwawo': 'I want a way out',
+  'iwc': 'in which case',
+  'iwfusb': 'I will f*** you so bad',
+  'iwhi': 'I would hit it',
+  'iwhswu': 'I would hit that so would you',
+  'iwku': 'I want to know you',
+  'iwl': 'I will love',
+  'iwlu': 'I will love you',
+  'iwu': 'I want you',
+  'iwy': 'I want you',
+  'iwyt': 'I want you tonight',
+  'iyam': 'if you ask me',
+  'iyc': 'if you can',
+  'iyd': 'in your dreams',
+  'iyf': 'in your face',
+  'iykwim': 'if you know what I mean',
+  'iym': 'I’m your man',
+  'iyo': 'in your opinion',
+  'iyq': 'I like you',
+  'iyswim': 'if you see what I mean',
+  'iywt': 'if you want to',
+  'j/c': 'just checking',
+  'j/j': 'just joking',
+  'j/k': 'just kidding',
+  'j/o': 'jerking off',
+  'j/p': 'just playing',
+  'j/s': 'just saying',
+  'j/t': 'just teasing',
+  'j/w': 'just wondering',
+  'j00': 'you',
+  'j00r': 'your',
+  'j2bs': 'just to be sure',
+  'j2c': 'just to confirm',
+  'j2f': 'just too funny',
+  'j2luk': 'just to let you know',
+  'j2lyk': 'just to let you know',
+  'j4f': 'just for fun',
+  'j4g': 'just for grins',
+  'j4l': 'just for laughs',
+  'j4u': 'just for you',
+  'j5': 'just five',
+  'jaci': 'just a crazy idea',
+  'jafo': 'just another f***ing observer',
+  'jai': 'just an idea',
+  'jak': 'just a kid',
+  'jam': 'just a minute',
+  'jb': 'just because',
+  'jbu': 'just because you',
+  'jc': 'just checking',
+  'jdi': 'just do it',
+  'jebus': 'Jesus',
+  'jf': 'just fooling',
+  'jfc': 'Jesus f***ing Christ',
+  'jff': 'just for fun',
+  'jfg': 'just for giggles',
+  'jfi': 'just for information',
+  'jfj': 'just for jokes',
+  'jfl': 'just for laughs',
+  'jfo': 'just for once',
+  'jfr': 'just for reference',
+  'jfs': 'just for show',
+  'jfu': 'just for you',
+  'jfwy': 'just for what you',
+  'jg': 'just go',
+  'jgi': 'just Google it',
+  'jho': 'just hanging out',
+  'jic': 'just in case',
+  'jit': 'just in time',
+  'jj': 'just joking',
+  'jk': 'just kidding',
+  'jka': 'just kidding around',
+  'jking': 'just kidding',
+  'jkl': 'just kidding, loser',
+  'jklol': 'just kidding, laughing out loud',
+  'jks': 'just kidding',
+  'jky': 'just kidding, yo',
+  'jl': 'just looking',
+  'jlmk': 'just let me know',
+  'jlt': 'just like that',
+  'jm': 'just messing',
+  'jma': 'just my answer',
+  'jml': 'just my luck',
+  'jmo': 'just my opinion',
+  'jms': 'just making sure',
+  'jmt': 'just my thoughts',
+  'jmu': 'just missed you',
+  'jn': 'just now',
+  'jomo': 'joy of missing out',
+  'jp': 'just playing',
+  'jq': 'just curious',
+  'js': 'just saying',
+  'jsing': 'just saying',
+  'jsyk': 'just so you know',
+  'jt': 'just teasing',
+  'jtc': 'join the club',
+  'jtfo': 'joke the f*** out',
+  'jtluk': 'just to let you know',
+  'jtoi': 'just thought of it',
+  'jtol': 'just thinking out loud',
+  'jtp': 'jump the gun',
+  'jty': 'just testing you',
+  'ju': 'just you',
+  'juss': 'just',
+  'jut': 'just use this',
+  'jw': 'just wondering',
+  'jyfih': 'jump you f*** in hell',
+  'k': 'okay',
+  'k3wl': 'cool',
+  'k4y': 'kiss for you',
+  'k8t': 'kate',
+  'k9': 'canine',
+  'ka': 'kick a**',
+  'kafn': 'kill all f***ing noobs',
+  'kek': 'laughing (Korean origin)',
+  'kewl': 'cool',
+  'kfy': 'kiss for you',
+  'khyf': 'know how you feel',
+  'kic': 'keep it clean',
+  'kig': 'keep it going',
+  'kis': 'keep it simple',
+  'kiss': 'keep it simple, stupid',
+  'kit': 'keep in touch',
+  'kiu': 'keep it up',
+  'kix': 'kicks (shoes)',
+  'kk': 'okay cool',
+  'kl': 'cool',
+  'km': 'kiss me',
+  'kma': 'kiss my a**',
+  'kmag': 'kiss my a** goodbye',
+  'kmb': 'kiss my butt',
+  'kmfa': 'kiss my f***ing a**',
+  'kmh': 'kiss my hand',
+  'kml': 'kiss my lips',
+  'kmp': 'kill me please',
+  'kms': 'kill myself',
+  'kmsl': 'killing myself laughing',
+  'kmt': 'kiss my teeth',
+  'knp': 'okay, no problem',
+  'ko': 'knock out',
+  'kool': 'cool',
+  'kos': 'kid over shoulder',
+  'kotc': 'kiss on the cheek',
+  'kotl': 'kiss on the lips',
+  'kots': 'keep on talking s***',
+  'kow': 'knock on wood',
+  'kpc': 'keeping parents clueless',
+  'ks': 'kill steal',
+  'kss': 'kiss',
+  'kt': 'keep talking',
+  'ktc': 'kill the cat',
+  'ktfo': 'knock the f*** out',
+  'kthx': 'okay, thanks',
+  'kthxbai': 'okay, thanks, bye',
+  'ktnx': 'thanks',
+  'ku': 'keep you',
+  'kutgw': 'keep up the good work',
+  'kw': 'know what',
+  'kwim': 'know what I mean',
+  'kwis': 'know what I’m saying',
+  'kwit': 'quit',
+  'kwiz': 'quiz',
+  'kwl': 'cool',
+  'kwyd': 'know what you did',
+  'kwyl': 'know where you live',
+  'ky': 'kiss you',
+  'kyfc': 'keep your fingers crossed',
+  'kyko': 'keep your knickers on',
+  'kys': 'kill yourself',
+  'l2m': 'listening to music',
+  'l2p': 'learn to play',
+  'l33t': 'elite',
+  'l4l': 'like for like',
+  'l8': 'late',
+  'l8r': 'later',
+  'l8rs': 'later',
+  'lab': 'like a b****',
+  'laf': 'laugh',
+  'lal': 'live and learn',
+  'lalol': 'lots and lots of laughs',
+  'lam': 'leave a message',
+  'lat': 'later',
+  'lbc': 'little boy’s cry',
+  'lbvs': 'laughing but very serious',
+  'ldr': 'long-distance relationship',
+  'lemeno': 'let me know',
+  'lemme': 'let me',
+  'lfo': 'low fuel oil',
+  'lfp': 'looking for partner',
+  'lfr': 'looking for relationship',
+  'lgb': 'lesbian, gay, bisexual',
+  'lgbt': 'lesbian, gay, bisexual, transgender',
+  'lgn': 'let’s go now',
+  'lhs': 'let’s have sex',
+  'lib': 'life is beautiful',
+  'lic': 'like I care',
+  'liec': 'like I even care',
+  'liek': 'like',
+  'lifo': 'last in, first out',
+  'ligaff': 'like I give a flying f***',
+  'ligafs': 'like I give a f***, seriously',
+  'lih': 'laugh in head',
+  'liita': 'love is in the air',
+  'lik': 'like',
+  'lim': 'like it much',
+  'liol': 'laugh insanely out loud',
+  'lirl': 'laugh in real life',
+  'lita': 'love in the air',
+  'llol': 'literally laughing out loud',
+  'lma': 'leave me alone',
+  'lmamf': 'let’s meet and make friends',
+  'lmamfao': 'laughing my a** mother f***ing a** off',
+  'lmao': 'laughing my a** off',
+  'lmbao': 'laughing my black a** off',
+  'lmbo': 'laughing my butt off',
+  'lmfao': 'laughing my f***ing a** off',
+  'lmho': 'laughing my head off',
+  'lmmfao': 'laughing my mother f***ing a** off',
+  'lmo': 'let me out',
+  'lms': 'like my status',
+  'lmso': 'laughing my socks off',
+  'lmt': 'let me think',
+  'lmto': 'laughing my tits off',
+  'lnk': 'link',
+  'lol': 'laugh out loud',
+  'lola': 'laugh out loud again',
+  'lolam': 'laugh out loud at myself',
+  'lolarotf': 'laugh out loud and roll on the floor',
+  'lolbs': 'laugh out loud but serious',
+  'lolcano': 'laugh out loud so hard, tears come out',
+  'lolh': 'laugh out loud hysterically',
+  'loli': 'laugh out loud, I',
+  'lolol': 'laugh out loud out loud',
+  'lolpimp': 'laugh out loud, pee in my pants',
+  'lolrof': 'laugh out loud, rolling on floor',
+  'lolrotf': 'laugh out loud, rolling on the floor',
+  'lols': 'laugh out loud, silly',
+  'lolvq': 'laugh out loud, very quiet',
+  'lolwtime': 'laugh out loud with tears in my eyes',
+  'lolz': 'laugh out loud',
+  'lorl': 'laugh out real loud',
+  'lotf': 'laughing on the floor',
+  'loti': 'laughing on the inside',
+  'lotr': 'lord of the rings',
+  'lov': 'love',
+  'lq': 'low quality',
+  'lq2m': 'laughing quietly to myself',
+  'lqtm': 'laugh quietly to myself',
+  'lqtms': 'laugh quietly to myself, silently',
+  'lrfl': 'laughing really f***ing loud',
+  'lrh': 'laughing really hard',
+  'lrl': 'laughing real loud',
+  'lsfw': 'less safe for work',
+  'lshic': 'laughing so hard I’m crying',
+  'lshismp': 'laughing so hard I spit my pop',
+  'lshiwms': 'laughing so hard I wet myself',
+  'lsmih': 'laughing so much it hurts',
+  'lso': 'laughing silently online',
+  'lsr': 'loser',
+  'lt': 'long time',
+  'ltb': 'looking to buy',
+  'ltf': 'like to f***',
+  'ltip': 'laughing until I puke',
+  'ltm': 'laugh to myself',
+  'ltmq': 'laughing to myself quietly',
+  'ltms': 'laughing to myself silently',
+  'ltnc': 'long time no see',
+  'ltns': 'long time no see',
+  'ltnsoh': 'long time no see, oh well',
+  'ltr': 'later',
+  'lttp': 'long time, no post',
+  'ltw': 'laughing through walls',
+  'ltywl': 'love the way you lie',
+  'lul': 'love you lots',
+  'lulab': 'love you like a brother',
+  'lulas': 'love you like a sister',
+  'lulz': 'laugh out loud',
+  'lurker': 'someone who reads but doesn’t post',
+  'luv': 'love',
+  'luwamh': 'love you with all my heart',
+  'luvv': 'love',
+  'luzar': 'love you always and forever',
+  'lv': 'love',
+  'lvl': 'level',
+  'lvn': 'loving',
+  'lvr': 'lover',
+  'lvs': 'love',
+  'lwih': 'look what I have',
+  'lwn': 'last week’s news',
+  'ly': 'love you',
+  'lya': 'love you always',
+  'lyao': 'laughing your a** off',
+  'lyb': 'love you, babe',
+  'lybo': 'love you, back off',
+  'lyf': 'life',
+  'lyk': 'like',
+  'lyl': 'love you lots',
+  'lylab': 'love you like a brother',
+  'lylac': 'love you like a cousin',
+  'lylad': 'love you like a dad',
+  'lylafklm': 'love you like a fat kid loves cake',
+  'lylam': 'love you like a mom',
+  'lylas': 'love you like a sister',
+  'lylb': 'love you later, bye',
+  'lylc': 'love you like crazy',
+  'lym': 'love you more',
+  'lymi': 'love you, mean it',
+  'lysfm': 'love you so f***ing much',
+  'lysm': 'love you so much',
+  'lyt': 'love you too',
+  'lyvm': 'love you very much',
+  'm$': 'Microsoft',
+  'm$w': 'Microsoft Windows',
+  'm&d': 'mom and dad',
+  'm8': 'mate',
+  'm84l': 'mate for life',
+  'mab': 'maybe',
+  'mac': 'Macintosh',
+  'mcd': 'McDonald’s',
+  'mcr': 'my computer',
+  'me2': 'me too',
+  'meh': 'whatever',
+  'mf': 'my friend',
+  'mfb': 'mother f***ing b****',
+  'mfg': 'merge from current',
+  'mfi': 'mad for it',
+  'mfr': 'mother f***er',
+  'mg': 'my god',
+  'mhbfy': 'my heart bleeds for you',
+  'mhhy': 'my hat’s off to you',
+  'mhm': 'yes',
+  'mho': 'my honest opinion',
+  'mhoty': 'my hat’s off to you',
+  'mia': 'missing in action',
+  'mic': 'microphone',
+  'mil': 'mother-in-law',
+  'min': 'minute',
+  'mirl': 'me in real life',
+  'mkay': 'okay',
+  'mlm': 'multi-level marketing',
+  'mm': 'music Monday',
+  'mmk': 'okay',
+  'mms': 'multimedia messaging service',
+  'mng': 'morning',
+  'mob': 'mobile',
+  'mod': 'moderator',
+  'mofo': 'mother f***er',
+  'moh': 'medal of honor',
+  'moss': 'member of same sex',
+  'motd': 'message of the day',
+  'motos': 'member of the opposite sex',
+  'mp': 'mountain patrol',
+  'mrb': 'message received back',
+  'msg': 'message',
+  'mtc': 'more to come',
+  'mtf': 'more to follow',
+  'mtfbwy': 'may the force be with you',
+  'mth': 'month',
+  'mtt': 'more to tell',
+  'mu': 'miss you',
+  'mua': 'kiss',
+  'muah': 'kiss',
+  'musm': 'miss you so much',
+  'mwa': 'kiss',
+  'mwah': 'kiss',
+  'mwf': 'married white female',
+  'mwm': 'married white male',
+  'myob': 'mind your own business',
+  'n1': 'nice one',
+  'n2m': 'not too much',
+  'n64': 'Nintendo 64',
+  'n8': 'night',
+  'na4': 'not again',
+  'nac': 'not a chance',
+  'nad': 'not a darn thing',
+  'nafc': 'not a f***ing chance',
+  'naft': 'not a f***ing thing',
+  'nag': 'not a good',
+  'nah': 'no',
+  'nal': 'not a lot',
+  'nam': 'not a minute',
+  'nana': 'not now, no need',
+  'nao': 'now',
+  'natch': 'naturally',
+  'naw': 'no',
+  'nb': 'not bad',
+  'nbd': 'no big deal',
+  'nbf': 'no boyfriend',
+  'nbfab': 'no boobs, fat a** b****',
+  'nc': 'no comment',
+  'ncaa': 'National Collegiate Athletic Association',
+  'ncs': 'no crap, Sherlock',
+  'nd': 'and',
+  'ndit': 'not doing it today',
+  'ne': 'any',
+  'ne1': 'anyone',
+  'ne1er': 'anyone here',
+  'nebody': 'anybody',
+  'neday': 'any day',
+  'nefing': 'anything',
+  'neida': 'any idea',
+  'neither': 'either',
+  'nemore': 'anymore',
+  'nerd': 'someone obsessed with tech',
+  'nes': 'Nintendo Entertainment System',
+  'nethin': 'anything',
+  'nething': 'anything',
+  'neva': 'never',
+  'neway': 'anyway',
+  'neways': 'anyways',
+  'newbie': 'newcomer',
+  'newz': 'news',
+  'nezer': 'anywhere',
+  'nf': 'not funny',
+  'nfc': 'no f***ing clue',
+  'nfd': 'no further details',
+  'nff': 'not f***ing fair',
+  'nfi': 'no f***ing idea',
+  'nfs': 'not for sale',
+  'nft': 'no further text',
+  'nfw': 'no f***ing way',
+  'ng': 'nice game',
+  'ngaf': 'nobody gives a f***',
+  'ngl': 'not gonna lie',
+  'nh': 'nice hand',
+  'nhatm': 'not here at the moment',
+  'ni': 'no idea',
+  'nib': 'new in box',
+  'nif': 'non-important friend',
+  'nifoc': 'naked in front of computer',
+  'nifok': 'naked in front of keyboard',
+  'nig': 'no',
+  'nige': 'no',
+  'nimby': 'not in my backyard',
+  'nimbyd': 'not in my backyard, dude',
+  'nimbyf': 'not in my backyard, friend',
+  'nimbyj': 'not in my backyard, jerk',
+  'nimbyq': 'not in my backyard, quit',
+  'nimy': 'not in my yard',
+  'nite': 'night',
+  'nizzle': 'nothing',
+  'nj': 'nice job',
+  'nk': 'no kidding',
+  'nkd': 'naked',
+  'nkt': 'never knew that',
+  'nl': 'nice luck',
+  'nm': 'never mind',
+  'nmbr': 'number',
+  'nmh': 'not much here',
+  'nmhu': 'not much here, you',
+  'nmjc': 'nothing much, just chilling',
+  'nmn': 'no middle name',
+  'nmp': 'not my problem',
+  'nmte': 'not my type',
+  'nmw': 'no matter what',
+  'nn': 'night night',
+  'nnaa': 'no not at all',
+  'nntr': 'no need to reply',
+  'no1': 'no one',
+  'noob': 'newbie',
+  'noodz': 'nude pictures',
+  'norwich': 'knickers off ready when I come home',
+  'notin': 'nothing',
+  'noty': 'no thank you',
+  'nowin': 'no way in',
+  'np': 'no problem',
+  'npc': 'non-playable character',
+  'npgf': 'no problem, girlfriend',
+  'nph': 'no problem here',
+  'nq': 'no question',
+  'nqa': 'no questions asked',
+  'nr': 'no reserve',
+  'nrg': 'energy',
+  'nrn': 'no reply necessary',
+  'ns': 'nice shot',
+  'nsa': 'no strings attached',
+  'nsas': 'no strings attached sex',
+  'nsfm': 'not safe for mom',
+  'nsfw': 'not safe for work',
+  'nss': 'no s***, Sherlock',
+  'nt': 'nice try',
+  'ntb': 'not too bad',
+  'ntbn': 'no text back needed',
+  'ntd': 'not today',
+  'ntf': 'not too fast',
+  'ntg': 'nothing',
+  'nth': 'nothing',
+  'nthg': 'nothing',
+  'ntk': 'need to know',
+  'ntm': 'not too much',
+  'ntmk': 'not to my knowledge',
+  'ntmu': 'nice to meet you',
+  'ntmy': 'nice to meet you',
+  'ntn': 'nothing',
+  'ntrly': 'not really',
+  'nts': 'note to self',
+  'ntstt': 'not safe to talk',
+  'ntt': 'need to talk',
+  'ntta': 'nothing to add',
+  'nttawwt': 'not that there’s anything wrong with that',
+  'nttiawwt': 'not that there is anything wrong with that',
+  'ntty': 'nice talking to you',
+  'ntw': 'not to worry',
+  'nty': 'no thank you',
+  'nu': 'new',
+  'nub': 'newbie',
+  'nuff': 'enough',
+  'nufn': 'nothing',
+  'nvm': 'never mind',
+  'nvmd': 'never mind',
+  'nvr': 'never',
+  'nvrm': 'never mind',
+  'nw': 'no way',
+  'nwb': 'newbie',
+  'nwih': 'no way in hell',
+  'nwo': 'no way out',
+  'nws': 'not work safe',
+  'nwy': 'no way',
+  'nxt': 'next',
+  'ny1': 'anyone',
+  'nyc': 'New York City',
+  'nyf': 'not your fault',
+  'nyp': 'not your problem',
+  'o4u': 'only for you',
+  'o5': 'oh five',
+  'oa': 'online auctions',
+  'oaf': 'old age fart',
+  'oah': 'on another hand',
+  'oam': 'on a mission',
+  'oan': 'on another note',
+  'oar': 'on a roll',
+  'oat': 'on a tangent',
+  'obv': 'obviously',
+  'obvi': 'obviously',
+  'oc': 'original content',
+  'ocd': 'obsessive-compulsive disorder',
+  'od': 'overdose',
+  'oe': 'or else',
+  'ofc': 'of course',
+  'ofm': 'old fat man',
+  'oft': 'out f***ing there',
+  'oftb': 'out for the boys',
+  'oftt': 'out for the time',
+  'ofv': 'oh f***ing vomit',
+  'og': 'original gangster',
+  'oh': 'overheard',
+  'ohemgee': 'oh my gosh',
+  'oic': 'oh, I see',
+  'oicu': 'oh, I see you',
+  'oicwydt': 'oh, I see what you did there',
+  'oicydk': 'oh, I see you don’t know',
+  'oicydkya': 'oh, I see you don’t know yet, a**hole',
+  'oigh': 'oh, I get it',
+  'oink': 'only income, no kids',
+  'oiy': 'oh, I see why',
+  'oj': 'orange juice',
+  'ojsu': 'oh, just shut up',
+  'ok': 'okay',
+  'oll': 'online love',
+  'olpc': 'one laptop per child',
+  'om': 'old man',
+  'omb': 'oh my bad',
+  'omdb': 'over my dead body',
+  'omfg': 'oh my f***ing god',
+  'omfglmaobbq': 'oh my f***ing god, laugh my a** off, barbeque',
+  'omfsm': 'oh my f***ing sweet mother',
+  'omg': 'oh my god',
+  'omgd': 'oh my god, dude',
+  'omgf': 'oh my god, f***',
+  'omgg': 'oh my god, girl',
+  'omgicfbi': 'oh my god, I can’t f***ing believe it',
+  'omgih': 'oh my god, I hate',
+  'omgihv2go': 'oh my god, I have to go',
+  'omgin': 'oh my god, I’m naked',
+  'omgny': 'oh my god, not you',
+  'omgroflmao': 'oh my god, rolling on floor laughing my a** off',
+  'omgsh': 'oh my gosh',
+  'omgty': 'oh my god, thank you',
+  'omgukk': 'oh my god, you killed Kenny',
+  'omgwtf': 'oh my god, what the f***',
+  'omgya': 'oh my god, you a**hole',
+  'omgyg2bk': 'oh my god, you got to be kidding',
+  'omgykkyb': 'oh my god, you killed Kenny, you b******',
+  'omgz': 'oh my god',
+  'omgzors': 'oh my god',
+  'omhg': 'oh my holy god',
+  'omj': 'oh my jesus',
+  'ommfg': 'oh my mother f***ing god',
+  'omt': 'oh my technology',
+  'omw': 'on my way',
+  'omwh': 'on my way home',
+  'onl': 'online',
+  'onoz': 'oh no',
+  'onud': 'oh no, you didn’t',
+  'onyd': 'oh no, you didn’t',
+  'ooc': 'out of character',
+  'oof': 'out of office',
+  'oohl': 'out of house and home',
+  'oom': 'out of mana',
+  'oomf': 'one of my followers',
+  'ooms': 'out of mana, sorry',
+  'oot': 'out of town',
+  'oow': 'out of window',
+  'op': 'original poster',
+  'orly': 'oh really',
+  'os': 'operating system',
+  'osifgt': 'oh s***, I forgot',
+  'oslt': 'or something like that',
+  'ot': 'off topic',
+  'otb': 'off to bed',
+  'otc': 'over the counter',
+  'otfl': 'on the floor laughing',
+  'otl': 'out to lunch',
+  'otoh': 'on the other hand',
+  'otp': 'on the phone',
+  'ots': 'over the shoulder',
+  'ott': 'over the top',
+  'otw': 'on the way',
+  'ova': 'over',
+  'oways': 'oh well, anyway',
+  'owb': 'overworked but happy',
+  'owd': 'older, wiser, dead',
+  'own': 'dominate',
+  'owned': 'dominated',
+  'owt': 'out',
+  'oyfe': 'open your f***ing eyes',
+  'oyo': 'on your own',
+  'oyr': 'oh yeah, right',
+  'p2p': 'peer to peer',
+  'p911': 'parent alert',
+  'pab': 'parent behind back',
+  'paw': 'parents are watching',
+  'pbb': 'parent behind back',
+  'pbcak': 'problem between chair and keyboard',
+  'pbo': 'please back off',
+  'pc': 'personal computer',
+  'pda': 'public display of affection',
+  'pebcak': 'problem exists between chair and keyboard',
+  'peeps': 'people',
+  'pft': 'pretty f***ing tight',
+  'pic': 'picture',
+  'pl8': 'plate',
+  'pls': 'please',
+  'plz': 'please',
+  'pm': 'private message',
+  'pmita': 'poke me in the a**',
+  'pmsl': 'p*** myself laughing',
+  'pob': 'parent over back',
+  'pos': 'parent over shoulder',
+  'potd': 'photo of the day',
+  'ppl': 'people',
+  'probs': 'probably',
+  'prt': 'party',
+  'prw': 'parents are watching',
+  'ps': 'playstation',
+  'psa': 'public service announcement',
+  'ptfo': 'passed the f*** out',
+  'ptl': 'praise the lord',
+  'ptmm': 'please tell me more',
+  'pwd': 'password',
+  'pwn': 'own',
+  'pwnd': 'owned',
+  'pwnz': 'owns',
+  'q': 'queue',
+  'q4u': 'question for you',
+  'qc': 'quality control',
+  'qfe': 'quoted for emphasis',
+  'qft': 'quoted for truth',
+  'qik': 'quick',
+  'ql': 'quit laughing',
+  'qotd': 'quote of the day',
+  'qq': 'quick question',
+  'qt': 'cutie',
+  'qte': 'cutie',
+  'qtpi': 'cutie pie',
+  'r': 'are',
+  'r8': 'rate',
+  'rbtl': 'read between the lines',
+  'rb@': 'right back at',
+  'rfn': 'right f***ing now',
+  'rhs': 'right hand side',
+  'rip': 'rest in peace',
+  'rl': 'real life',
+  'rlrt': 'real life retweet',
+  'rm': 'room',
+  'rme': 'rolling my eyes',
+  'rn': 'right now',
+  'rofl': 'rolling on floor laughing',
+  'roflmao': 'rolling on floor laughing my a** off',
+  'roflol': 'rolling on floor laughing out loud',
+  'rotfl': 'rolling on the floor laughing',
+  'rotflmao': 'rolling on the floor laughing my a** off',
+  'rotflmfao': 'rolling on the floor laughing my f***ing a** off',
+  'rotflol': 'rolling on the floor laughing out loud',
+  'ru': 'are you',
+  'ruok': 'are you okay',
+  'rx': 'prescription',
+  'ryt': 'right',
+  's2r': 'send to receive',
+  's2s': 'sorry to say',
+  's4l': 'spam for life',
+  's/o': 'shout out',
+  's/w': 'software',
+  'sam': 'stop annoying me',
+  'sb': 'somebody',
+  'sbc': 'sorry, been busy',
+  'sbs': 'such big surprise',
+  'sc': 'stay cool',
+  'sd': 'sweet dreams',
+  'se': 'someone else',
+  'sexy': 'attractive',
+  'sf': 'surfer friend',
+  'sfa': 'sweet f*** all',
+  'sfaik': 'so far as I know',
+  'sfw': 'safe for work',
+  'sh': 'sh**',
+  'sh^': 'shut up',
+  'shmexy': 'smart, hot, sexy',
+  'sho': 'sure',
+  'shrn': 'so hot right now',
+  'siab': 'sick in a box',
+  'sib': 'sibling',
+  'sig': 'signature',
+  'sis': 'sister',
+  'sit': 'stay in touch',
+  'sitd': 'still in the dark',
+  'sk8': 'skate',
+  'sk8er': 'skater',
+  'sk8r': 'skater',
+  'slap': 'sounds like a plan',
+  'sm': 'social media',
+  'sm1': 'someone',
+  'smb': 'see my blog',
+  'smd': 'suck my d***',
+  'smexy': 'smart and sexy',
+  'smf': 'suck my f***',
+  'smh': 'shaking my head',
+  'smhb': 'suck my hairy balls',
+  'smho': 'suck my hairy ovaries',
+  'sml': 'so much love',
+  'smrt': 'smart',
+  'sms': 'short message service',
+  'smt': 'something',
+  'sn': 'screen name',
+  'soab': 'son of a b****',
+  'sob': 'son of a b****',
+  'sobs': 'same old boring s***',
+  'sol': 'smiling out loud',
+  'soml': 'story of my life',
+  'sorg': 'straight or gay',
+  'sos': 'same old s***',
+  'sot': 'short of time',
+  'sowwy': 'sorry',
+  'spk': 'speak',
+  'srs': 'serious',
+  'srsly': 'seriously',
+  'sry': 'sorry',
+  'ss': 'so sorry',
+  'ssdd': 'same s***, different day',
+  'ssia': 'subject says it all',
+  'ssif': 'so stupid it’s funny',
+  'st': 'such a tease',
+  'stby': 'sucks to be you',
+  'stfu': 'shut the f*** up',
+  'stfw': 'search the f***ing web',
+  'str8': 'straight',
+  'sts': 'so to speak',
+  'stsp': 'same time, same place',
+  'stt': 'same time tomorrow',
+  'stw': 'search the web',
+  'su': 'shut up',
+  'sua': 'shut up a**hole',
+  'sue': 'shut up, eh',
+  'suk': 'suck',
+  'sup': 'what’s up',
+  'sux': 'sucks',
+  'sw': 'so what',
+  'swak': 'sealed with a kiss',
+  'swf': 'single white female',
+  'swm': 'single white male',
+  'swmbo': 'she who must be obeyed',
+  'syd': 'shut your d***',
+  'sydl': 'shut your dumb lips',
+  'syl': 'see you later',
+  'syn': 'see you next',
+  'sys': 'see you soon',
+  't2go': 'time to go',
+  't2m': 'talk to me',
+  't2ul': 'talk to you later',
+  't2u': 'talk to you',
+  't4p': 'thanks for posting',
+  'ta': 'thanks again',
+  'tac': 'that’s a cop',
+  'tafn': 'that’s all for now',
+  'tag': 'you’re it',
+  'tah': 'take a hike',
+  'tai': 'think about it',
+  'tal': 'thanks a lot',
+  'tanq': 'thank you',
+  'tanstaafl': 'there ain’t no such thing as a free lunch',
+  'tard': 'retard',
+  'tat': 'that’s all there',
+  'taw': 'teachers are watching',
+  'tay': 'thinking about you',
+  'tb': 'text back',
+  'tba': 'to be announced',
+  'tbc': 'to be continued',
+  'tbd': 'to be determined',
+  'tbf': 'to be fair',
+  'tbfu': 'too bad for you',
+  'tbh': 'to be honest',
+  'tbhimo': 'to be honest in my opinion',
+  'tbpfh': 'to be perfectly f***ing honest',
+  'tbt': 'throwback Thursday',
+  'tc': 'take care',
+  'tcb': 'take care of business',
+  'tcfc': 'too close for comfort',
+  'tcg': 'trading card game',
+  'tcl': 'try to keep laughing',
+  'tco': 'take care of',
+  'tcp': 'transmission control protocol',
+  'tcu': 'take care of you',
+  'td': 'touchdown',
+  'td2m': 'talk dirty to me',
+  'tddup': 'till death do us part',
+  'tdf': 'to die for',
+  'tdl': 'too darn lazy',
+  'tdtm': 'talk dirty to me',
+  'tdwdtg': 'the devil won’t do the good',
+  'te': 'team effort',
+  'teotwawki': 'the end of the world as we know it',
+  'tf': 'the f***',
+  'tfb': 'that’s f***ing boring',
+  'tfc': 'that’s f***ing crazy',
+  'tfd': 'total f***ing disaster',
+  'tff': 'that’s f***ing funny',
+  'tfft': 'thank f*** for that',
+  'tffw': 'too funny for words',
+  'tfi': 'thanks for inviting',
+  'tfic': 'tongue firmly in cheek',
+  'tfl': 'thanks for looking',
+  'tfln': 'that’s f***ing lame, no',
+  'tfm': 'too f***ing much',
+  'tfs': 'thanks for sharing',
+  'tfta': 'thanks for the add',
+  'tfti': 'thanks for the info',
+  'tfu': 'that’s f***ed up',
+  'tfu2baw': 'too f***ed up to be alive, wow',
+  'tg': 'thank god',
+  'tgf': 'thank god for',
+  'tgif': 'thank god it’s Friday',
+  'tgiff': 'thank god it’s f***ing Friday',
+  'thks': 'thanks',
+  'thnq': 'thank you',
+  'tho': 'though',
+  'thru': 'through',
+  'tht': 'that',
+  'thx': 'thanks',
+  'tia': 'thanks in advance',
+  'tiafayh': 'thanks in advance for all your help',
+  'tic': 'tongue in cheek',
+  'tif': 'that is funny',
+  'til': 'today I learned',
+  'tinf': 'this is not fair',
+  'tioli': 'take it or leave it',
+  'tis': 'that is',
+  'tisfu': 'that is so f***ed up',
+  'tiv': 'teacher is viewing',
+  'tiw': 'teacher is watching',
+  'tl': 'too long',
+  'tl;dr': 'too long; didn’t read',
+  'tla': 'three-letter acronym',
+  'tlc': 'tender loving care',
+  'tldr': 'too long; didn’t read',
+  'tlf': 'that looks funny',
+  'tlk': 'talk',
+  'tlk2ul8r': 'talk to you later',
+  'tltpr': 'too long to proofread',
+  'tlyk': 'to let you know',
+  'tm': 'trust me',
+  'tma': 'take my advice',
+  'tmb': 'text me back',
+  'tmi': 'too much information',
+  'tmo': 'take my order',
+  'tmot': 'trust me on this',
+  'tmoz': 'tomorrow',
+  'tmr': 'tomorrow',
+  'tmrw': 'tomorrow',
+  'tmth': 'too much to handle',
+  'tmtmo': 'tell me the truth or',
+  'tmtoyh': 'tell me the truth or you’re history',
+  'tmtt': 'tell me the truth',
+  'tmw': 'too much work',
+  'tmz': 'tomorrow',
+  'tn1': 'trust no one',
+  'tna': 'tits and a**',
+  'tnf': 'that’s not funny',
+  'tnlnsl': 'took nothing left nothing signed log',
+  'tnx': 'thanks',
+  'tnxz': 'thanks',
+  'toj': 'tears of joy',
+  'tok': 'that’s okay',
+  'tol': 'thinking of you',
+  'tom': 'tomorrow',
+  'topca': 'that’s okay, people change addresses',
+  'tos': 'terms of service',
+  'totp': 'talking on the phone',
+  'tou': 'thinking of you',
+  'toya': 'thinking of you always',
+  'tp': 'toilet paper',
+  'tpb': 'the pirate bay',
+  'tptb': 'the powers that be',
+  'tq': 'thank you',
+  'trani': 'transexual',
+  'trd': 'tired',
+  'trnsl8': 'translate',
+  'tru': 'true',
+  'ts': 'tough s***',
+  'tsc': 'that’s so cool',
+  'tsff': 'that’s so f***ing funny',
+  'tsig': 'that’s so interesting',
+  'tsk': 'tisk',
+  'tsnf': 'that’s so not fair',
+  'tss': 'that’s so sweet',
+  'tstb': 'the sooner, the better',
+  'ttbomk': 'to the best of my knowledge',
+  'ttc': 'trying to conceive',
+  'ttfaf': 'through the fire and flames',
+  'ttfn': 'ta ta for now',
+  'ttksf': 'trying to keep a straight face',
+  'ttl': 'total',
+  'ttly': 'totally',
+  'ttm': 'to the max',
+  'ttml': 'talk to me later',
+  'ttr': 'time to run',
+  'tts': 'text to speech',
+  'ttth': 'talk to the hand',
+  'tttt': 'to tell the truth',
+  'ttul': 'talk to you later',
+  'ttus': 'talk to you soon',
+  'ttut': 'talk to you tomorrow',
+  'tty': 'talk to you',
+  'ttyab': 'talk to you after breakfast',
+  'ttyad': 'talk to you after dinner',
+  'ttyal': 'talk to you after lunch',
+  'ttyas': 'talk to you at school',
+  'ttyl': 'talk to you later',
+  'ttyl8r': 'talk to you later',
+  'ttyn': 'talk to you never',
+  'ttyna': 'talk to you never again',
+  'ttyo': 'talk to you online',
+  'ttys': 'talk to you soon',
+  'ttyt': 'talk to you tomorrow',
+  'ttytm': 'talk to you tomorrow',
+  'ttytt': 'to tell you the truth',
+  'tu': 'thank you',
+  'tuff': 'tough',
+  'tuh': 'to you',
+  'tut': 'take your time',
+  'tuvm': 'thank you very much',
+  'tv': 'television',
+  'tvm': 'thanks very much',
+  'tw': 'teacher watching',
+  'twajs': 'that was a joke, son',
+  'twat': 'that’s what',
+  'twbc': 'that would be cool',
+  'twd': 'tweeting while drunk',
+  'twi': 'texting while intoxicated',
+  'twis': 'that’s what I said',
+  'twss': 'that’s what she said',
+  'twttr': 'Twitter',
+  'twv': 'that was vicious',
+  'twyl': 'talk with you later',
+  'twys': 'talk with you soon',
+  'tx': 'thanks',
+  'txs': 'thanks',
+  'txt': 'text',
+  'ty': 'thank you',
+  'tyfa': 'thank you for asking',
+  'tyfc': 'thank you for charity',
+  'tyfyc': 'thank you for your comment',
+  'tyfyt': 'thank you for your time',
+  'tyl': 'thank you, love',
+  'tym': 'thank you much',
+  'tyme': 'time',
+  'tymm': 'tell your momma',
+  'tymt': 'thank you, my friend',
+  'typo': 'typographical error',
+  'tyred': 'tired',
+  'tys': 'told you so',
+  'tysfm': 'thank you so f***ing much',
+  'tysm': 'thank you so much',
+  'tyt': 'take your time',
+  'tyto': 'take your top off',
+  'tyvfm': 'thank you very f***ing much',
+  'tyvm': 'thank you very much',
+  'tyvvfm': 'thank you very very f***ing much',
+  'tz': 'that’s',
+  'u': 'you',
+  'u2': 'you too',
+  'u2u': 'up to you',
+  'u4i': 'up for it',
+  'ua': 'user agreement',
+  'uat': 'user acceptance testing',
+  'uayor': 'you are your own responsibility',
+  'ub3r': 'uber',
+  'uber': 'super',
+  'udm': 'you da man',
+  'ufa': 'until further action',
+  'ufw': 'you’re f***ing welcome',
+  'ugtr': 'you got that right',
+  'uhab': 'you have a blog',
+  'ukr': 'you know right',
+  'ukw': 'you know what',
+  'ul': 'upload',
+  'uld': 'you look dumb',
+  'ull': 'you will',
+  'uloc': 'you lack of creativity',
+  'um': 'you mad',
+  'umm': 'unsure',
+  'un4rtun8ly': 'unfortunately',
+  'unt': 'until next time',
+  'uok': 'you okay',
+  'upos': 'you’re piece of s***',
+  'ur': 'your',
+  'ur2g': 'you are too good',
+  'ur4r': 'you are for real',
+  'ural': 'you are a loser',
+  'urh': 'you are hot',
+  'url': 'web address',
+  'urm': 'you are mad',
+  'urs': 'yours',
+  'urw': 'you are welcome',
+  'uryy4m': 'you are too wise for me',
+  'usb': 'universal serial bus',
+  'usf': 'you stupid f***',
+  'ussr': 'union of soviet socialist republics',
+  'ut': 'you there',
+  'uta': 'up the a**',
+  'utfs': 'use the f***ing search',
+  'utmd': 'you tell me, dude',
+  'utun': 'you are tuneless',
+  'uv': 'unpleasant visual',
+  'uw': 'you’re welcome',
+  'uwc': 'you are welcome',
+  'ux': 'user experience',
+  'v': 'very',
+  'vbg': 'very big grin',
+  'vbs': 'very big smile',
+  'vcl': 'virtual combat league',
+  'vfm': 'value for money',
+  'vgg': 'very good game',
+  'vgh': 'very good hand',
+  'vgl': 'very good looking',
+  'vgn': 'video game nerd',
+  'vip': 'very important person',
+  'vlog': 'video blog',
+  'vn': 'very nice',
+  'vnh': 'very nice hand',
+  'voip': 'voice over internet protocol',
+  'vrg': 'very rude gesture',
+  'vry': 'very',
+  'vs': 'versus',
+  'vwd': 'very well done',
+  'vwp': 'very well played',
+  'vzit': 'visit',
+  'w/': 'with',
+  'w/e': 'whatever',
+  'w/o': 'without',
+  'w00t': 'excitement',
+  'w2d': 'what to do',
+  'w2f': 'want to f***',
+  'w2g': 'way to go',
+  'w2k': 'Windows 2000',
+  'w3': 'web',
+  'w4m': 'women for men',
+  'w8': 'wait',
+  'w8am': 'wait a minute',
+  'w8ing': 'waiting',
+  'w8n4u': 'waiting for you',
+  'w8t': 'wait',
+  'wab': 'what a b****',
+  'wad': 'without a doubt',
+  'wadr': 'with all due respect',
+  'waf': 'what a f***',
+  'wafm': 'wait a f***ing minute',
+  'waitt': 'wait a minute',
+  'waj': 'what a jerk',
+  'waloc': 'what a lack of creativity',
+  'wan2': 'want to',
+  'wan2tlk': 'want to talk',
+  'warez': 'pirated software',
+  'was': 'wait a second',
+  'wasl': 'where are you',
+  'wassup': 'what’s up',
+  'wat': 'what',
+  'watev': 'whatever',
+  'watevs': 'whatever',
+  'wau': 'what about you',
+  'wauw': 'what are you wearing',
+  'wayd': 'what are you doing',
+  'wayn': 'where are you now',
+  'waz': 'what’s up',
+  'wazup': 'what’s up',
+  'wb': 'welcome back',
+  'wbb': 'will be back',
+  'wbp': 'welcome back partner',
+  'wbs': 'write back soon',
+  'wbu': 'what about you',
+  'wc': 'welcome',
+  'wca': 'who cares anyway',
+  'wcyd': 'what can you do',
+  'wd': 'well done',
+  'wdf': 'what the f***',
+  'wdik': 'what do I know',
+  'wdim': 'what does it mean',
+  'wdym': 'what do you mean',
+  'wdys': 'what did you say',
+  'wdyt': 'what do you think',
+  'we': 'whatever',
+  'weg': 'wicked evil grin',
+  'welc': 'welcome',
+  'wen': 'when',
+  'werk': 'work',
+  'wev': 'whatever',
+  'wf': 'wrong forum',
+  'wfm': 'works for me',
+  'wfh': 'work from home',
+  'wg': 'wicked grin',
+  'wgf': 'wicked grins forever',
+  'wgac': 'who gives a crap',
+  'wgaf': 'who gives a f***',
+  'wgas': 'who gives a s***',
+  'wha': 'what',
+  'whatev': 'whatever',
+  'whatevs': 'whatever',
+  'whf': 'what the f***',
+  'whs': 'wanna have sex',
+  'wiu': 'wrap it up',
+  'wiv': 'with',
+  'wk': 'week',
+  'wkd': 'wicked',
+  'wl': 'what’s left',
+  'wlcm': 'welcome',
+  'wlmirl': 'would like to meet in real life',
+  'wls': 'world’s largest store',
+  'wmd': 'weapons of mass destruction',
+  'wnt': 'want',
+  'wo': 'world of',
+  'woa': 'word of advice',
+  'woc': 'waste of cash',
+  'woe': 'what on earth',
+  'wog': 'word of god',
+  'wombat': 'waste of money, brains, and time',
+  'woot': 'excitement',
+  'wot': 'what',
+  'wotv': 'what on television',
+  'wow': 'world of warcraft',
+  'wp': 'well played',
+  'wrd': 'word',
+  'wrdo': 'weirdo',
+  'wrk': 'work',
+  'wrt': 'with regard to',
+  'ws': 'website',
+  'wsd': 'world’s smallest dick',
+  'wsf': 'we’re still friends',
+  'wsp': 'what’s up',
+  'wtb': 'want to buy',
+  'wtbd': 'what’s the big deal',
+  'wtf': 'what the f***',
+  'wtfdik': 'what the f*** do I know',
+  'wtfdit': 'what the f*** does it take',
+  'wtfdym': 'what the f*** do you mean',
+  'wtfever': 'what the f*** ever',
+  'wtfh': 'what the f***, hell',
+  'wtfist': 'what the f*** is this s***',
+  'wtfit': 'what the f*** is that',
+  'wtfm': 'what the f***, man',
+  'wtfru': 'what the f*** are you',
+  'wtfrud': 'what the f*** are you doing',
+  'wtfrudng': 'what the f*** are you doing',
+  'wtfrut': 'what the f*** are you talking about',
+  'wtfruu': 'what the f*** are you up to',
+  'wtfs': 'what the f*** s***',
+  'wtfu': 'what the f***, you',
+  'wtfud': 'what the f*** you doing',
+  'wtfwt': 'what the f*** was that',
+  'wtfwud': 'what the f*** would you do',
+  'wtfwut': 'what the f*** was up with that',
+  'wtg': 'way to go',
+  'wtgp': 'want to go private',
+  'wth': 'what the hell',
+  'wtharud': 'what the hell are you doing',
+  'wthau': 'what the hell are you',
+  'wthay': 'what the hell are you',
+  'wthd': 'what the hell, dude',
+  'wthhyb': 'what the hell have you been',
+  'wthigo': 'what the hell is going on',
+  'wthio': 'what the hell is that',
+  'wthit': 'what the hell is that',
+  'wthiyh': 'what the hell is your problem',
+  'wtho': 'what the hell, over',
+  'wths': 'what the hell, s***',
+  'wthw': 'what the hell, whatever',
+  'wthwu': 'what the hell was up',
+  'wthwt': 'what the hell was that',
+  'wthy': 'what the hell, you',
+  'wthyb': 'what the hell you been',
+  'wti': 'whatever that is',
+  'wtm': 'what’s the matter',
+  'wtmf': 'what the mother f***',
+  'wtmi': 'way too much information',
+  'wto': 'way to go',
+  'wtrud': 'what are you doing',
+  'wts': 'want to sell',
+  'wtt': 'want to trade',
+  'wttp': 'what time is it there',
+  'wtu': 'want to',
+  'wu': 'what’s up',
+  'wub': 'love',
+  'wubu2': 'what you been up to',
+  'wud': 'what you doing',
+  'wug': 'what you got',
+  'wugow': 'what you got on you',
+  'wula': 'what you looking at',
+  'wuld': 'what you looking for',
+  'wup': 'what’s up',
+  'wus': 'what’s up',
+  'wut': 'what',
+  'wutang': 'what you talking about now, girl',
+  'wuteva': 'whatever',
+  'wuts': 'what’s',
+  'wuu2': 'what you up to',
+  'wuv': 'love',
+  'wuw': 'what you want',
+  'wuwm': 'what you want, man',
+  'wuwt': 'what’s up with that',
+  'wuwta': 'what you want to ask',
+  'wuwtb': 'what you want to buy',
+  'wuwts': 'what you want to sell',
+  'wuz': 'was',
+  'wuzzup': 'what’s up',
+  'wwc': 'who would care',
+  'wwdhd': 'what would dad have done',
+  'wwdhf': 'what would dad have figured',
+  'wwdhm': 'what would dad have made',
+  'wwdwf': 'what would dad want first',
+  'wwgf': 'when we get free',
+  'wwhw': 'when where how why',
+  'wwic': 'why would I care',
+  'wwjd': 'what would Jesus do',
+  'wwmf': 'what would my fans',
+  'wwt': 'what was that',
+  'wwtf': 'where’s the food',
+  'wwu': 'what’s wrong with you',
+  'wwut': 'what were you thinking',
+  'wwy': 'where were you',
+  'wwyd': 'what would you do',
+  'wwyt': 'what were you thinking',
+  'wy': 'whatever you',
+  'wybts': 'were you born this stupid',
+  'wyd': 'what you doing',
+  'wyg': 'will you go',
+  'wygowm': 'will you go out with me',
+  'wyhi': 'would you hit it',
+  'wyl': 'whatever you like',
+  'wyp': 'what’s your problem',
+  'wys': 'whatever you say',
+  'wysiwyg': 'what you see is what you get',
+  'wyt': 'whatever you think',
+  'wyw': 'what you want',
+  'wywh': 'wish you were here',
+  'x-1-10': 'exciting',
+  'xbf': 'ex-boyfriend',
+  'xbl': 'Xbox live',
+  'xc': 'cross country',
+  'xclnt': 'excellent',
+  'xd': 'extreme droll',
+  'xdf': 'extra dirty fellow',
+  'xellent': 'excellent',
+  'xfer': 'transfer',
+  'xgf': 'ex-girlfriend',
+  'xing': 'crossing',
+  'xit': 'exit',
+  'xl': 'extra large',
+  'xlnt': 'excellent',
+  'xmas': 'Christmas',
+  'xme': 'excuse me',
+  'xoxox': 'hugs and kisses',
+  'xoxozzz': 'hugs, kisses, and sleep well',
+  'xper': 'experience',
+  'xplaned': 'explained',
+  'xpt': 'except',
+  'xqzt': 'exquisite',
+  'xrated': 'adult content',
+  'xs': 'excess',
+  'xtc': 'ecstasy',
+  'xtra': 'extra',
+  'xtreme': 'extreme',
+  'xwd': 'crossword',
+  'xx': 'kiss',
+  'xxx': 'kiss kiss kiss',
+  'xxxx': 'kiss kiss kiss kiss',
+  'xz': 'exhausted',
+  'y': 'why',
+  'y2b': 'YouTube',
+  'y2k': 'year 2000',
+  'ya': 'you',
+  'yaaf': 'you are a f***',
+  'yaafm': 'you are a f***ing moron',
+  'yaf': 'you are funny',
+  'yafi': 'you are funny, idiot',
+  'yag': 'you are gay',
+  'yall': 'you all',
+  'yapa': 'yet another pointless acronym',
+  'yas': 'you are stupid',
+  'ybs': 'you’ll be sorry',
+  'ybya': 'you bet your a**',
+  'ybyk': 'you’d better you know',
+  'ycliu': 'you can look it up',
+  'ycmtsu': 'you can’t make this s*** up',
+  'ycntu': 'why can’t you',
+  'yct': 'your comment to',
+  'yd': 'yard',
+  'ydi': 'why did I',
+  'ydkm': 'you don’t know me',
+  'ydkw': 'you don’t know what',
+  'ye': 'yeah',
+  'yep': 'yes',
+  'yf': 'wife',
+  'yfg': 'you f***ing go',
+  'yfi': 'you f***ing idiot',
+  'yg': 'young gentleman',
+  'ygg': 'you go girl',
+  'ygi': 'you got it',
+  'ygm': 'you got mail',
+  'ygpm': 'you’ve got private mail',
+  'ygrr': 'you got rick rolled',
+  'ygtbk': 'you’ve got to be kidding',
+  'ygtbkm': 'you’ve got to be kidding me',
+  'ygtr': 'you got that right',
+  'yhm': 'you have mail',
+  'yht': 'you heard that',
+  'yid': 'yes, I do',
+  'yim': 'yahoo instant messenger',
+  'yiu': 'yes, I understand',
+  'yk': 'you’re kidding',
+  'ykisa': 'your knight in shining armor',
+  'ykiwym': 'you know it when you see it',
+  'ykm': 'you’re killing me',
+  'ykn': 'you know nothing',
+  'ykw': 'you know what',
+  'ykwim': 'you know what I mean',
+  'ykwya': 'you know who you are',
+  'ykymb': 'you keep your mouth busy',
+  'ylb': 'you little b****',
+  'ym': 'your mom',
+  'ymb': 'you mean b****',
+  'ymfp': 'your most favorite person',
+  'ymg2c': 'you must go to church',
+  'ymiaw': 'you make it all worthwhile',
+  'ymisl': 'you make it sound lame',
+  'ymmd': 'you made my day',
+  'ymmv': 'your mileage may vary',
+  'yolo': 'you only live once',
+  'yolt': 'you only live twice',
+  'yomank': 'you owe me a new keyboard',
+  'yoyo': 'you’re on your own',
+  'yr': 'year',
+  'yryoic': 'you reap what you sow',
+  'ys': 'you suck',
+  'ysa': 'you suck a**',
+  'ysdiw8': 'why should I wait',
+  'ysic': 'why should I care',
+  'ysid': 'why should I do',
+  'ysk': 'you should know',
+  'ysm': 'you scare me',
+  'ysr': 'you’re so rude',
+  'yt': 'you there',
+  'ytd': 'year to date',
+  'ytf': 'why the f***',
+  'ytfw': 'why the f***, what',
+  'yth': 'you’re the best',
+  'ytm': 'you tell me',
+  'ytmnd': 'you’re the man now, dog',
+  'yty': 'why thank you',
+  'yu': 'you',
+  'yuo': 'you',
+  'yup': 'yes',
+  'yur': 'your',
+  'yust': 'you still',
+  'yvw': 'you’re very welcome',
+  'yw': 'you’re welcome',
+  'ywia': 'you’re welcome in advance',
+  'yy': 'year',
+  'yy4u': 'too wise for you',
+  'yyf': 'yes, yes, f***',
+  'yyg': 'yes, yes, good',
+  'yygs': 'yes, yes, good s***',
+  'yyw': 'yes, yes, whatever',
+  'z': 'zero',
+  'z%': 'zoo',
+  'zex': 'sex',
+  'zomg': 'oh my god',
+  'zoo': 'cool',
+  'zoot': 'cool',
+  'zup': 'what’s up',
+  'zz': 'sleeping',
+  'zzz': 'sleeping',
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.input-area').forEach(area => area.classList.remove('active'));
+            document.querySelector(`[onclick="switchTab('${tabId}')"]`).classList.add('active');
+            document.getElementById(`${tabId}-input`).classList.add('active');
+        }
+
+        function showLoading() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const expandBtn = document.getElementById('expandBtn');
+            loadingOverlay.style.display = 'flex';
+            expandBtn.classList.add('loading');
+            expandBtn.disabled = true;
+        }
+
+        function hideLoading() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const expandBtn = document.getElementById('expandBtn');
+            loadingOverlay.style.display = 'none';
+            expandBtn.classList.remove('loading');
+            expandBtn.disabled = false;
+        }
+
+        function expandText() {
+            showLoading();
+            setTimeout(() => {
+                let text = '';
+                const activeTab = document.querySelector('.input-area.active');
+                let source = '';
+
+                if (activeTab.id === 'text-input') {
+                    text = document.getElementById('directText').value.trim();
+                    source = 'direct input';
+                } else if (activeTab.id === 'file-input') {
+                    const fileInput = document.getElementById('fileUpload');
+                    if (!fileInput.files.length) {
+                        alert('Please upload a file!');
+                        hideLoading();
+                        return;
+                    }
+                    const file = fileInput.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        text = e.target.result;
+                        processText(text, `file (${file.name})`);
+                    };
+                    reader.readAsText(file);
+                    return;
+                }
+
+                if (!text) {
+                    alert('Please provide some input to expand!');
+                    hideLoading();
+                    return;
+                }
+                processText(text, source);
+            }, 1000);
+        }
+
+// Your own shortcuts, saved in this browser only
+var CUSTOM_KEY = 'fotTextExpanderCustom';
+var customShortcuts = {};
+try {
+    customShortcuts = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}') || {};
+} catch (e) { customShortcuts = {}; }
+
+function saveCustom() {
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customShortcuts)); } catch (e) {}
+}
+
+function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Built-in list plus your shortcuts (yours win on a clash), longest first
+// so a prefix shortcut such as ;thx beats the plain thx inside it.
+function mergedEntries() {
+    var all = Object.assign({}, abbreviationDictionary, customShortcuts);
+    return Object.entries(all).sort(function (a, b) { return b[0].length - a[0].length; });
+}
+
+function expandOnce(text) {
+    var out = text;
+    var count = 0;
+    var entries = mergedEntries();
+    for (var i = 0; i < entries.length; i++) {
+        var abbr = entries[i][0];
+        var full = entries[i][1];
+        var escapedAbbr = abbr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        // Lookarounds, not \b, so shortcuts such as w/, <3 and ^ expand too.
+        var regex = new RegExp('(?<![A-Za-z0-9])' + escapedAbbr + '(?![A-Za-z0-9])', 'gi');
+        out = out.replace(regex, function () { count++; return full; });
+    }
+    return { text: out, count: count };
+}
+
+var lastExpanded = '';
+
+function processText(text, source) {
+    var result = expandOnce(text);
+    lastExpanded = result.text;
+    var words = result.text.trim() ? result.text.trim().split(/\s+/).length : 0;
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('expandedText').innerHTML = '<p>' + escapeHtml(result.text).replace(/\n/g, '<br>') + '</p>';
+    document.getElementById('teCounts').textContent = result.count === 1
+        ? '1 abbreviation expanded \u00b7 ' + words + ' words'
+        : result.count + ' abbreviations expanded \u00b7 ' + words + ' words';
+    hideLoading();
+}
+
+function addCustom() {
+    var abbr = document.getElementById('customAbbr').value.trim().toLowerCase();
+    var full = document.getElementById('customFull').value.trim();
+    if (!abbr || !full) { alert('Type both a shortcut and its full text.'); return; }
+    if (/\s/.test(abbr)) { alert('A shortcut cannot contain a space \u2014 try ;thx instead of thx.'); return; }
+    customShortcuts[abbr] = full;
+    saveCustom();
+    renderCustomList();
+    document.getElementById('customAbbr').value = '';
+    document.getElementById('customFull').value = '';
+    liveExpand();
+}
+
+function deleteCustom(abbr) {
+    delete customShortcuts[abbr];
+    saveCustom();
+    renderCustomList();
+    liveExpand();
+}
+
+function renderCustomList() {
+    var list = document.getElementById('teCustomList');
+    var keys = Object.keys(customShortcuts);
+    if (!keys.length) {
+        list.innerHTML = '<li>No shortcuts added yet \u2014 try ;sig for your email signature.</li>';
+        return;
+    }
+    list.innerHTML = '';
+    keys.sort().forEach(function (k) {
+        var li = document.createElement('li');
+        var span = document.createElement('span');
+        span.textContent = k + ' \u2192 ' + customShortcuts[k];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Delete';
+        btn.onclick = function () { deleteCustom(k); };
+        li.appendChild(span);
+        li.appendChild(btn);
+        list.appendChild(li);
+    });
+}
+
+function lookupShortcut() {
+    var q = document.getElementById('lookupInput').value.trim().toLowerCase();
+    var box = document.getElementById('lookupResults');
+    if (!q) { box.innerHTML = ''; return; }
+    var hits = [];
+    var entries = mergedEntries();
+    for (var i = 0; i < entries.length; i++) {
+        var abbr = entries[i][0];
+        var full = entries[i][1];
+        if (abbr.toLowerCase().indexOf(q) === 0 || full.toLowerCase().indexOf(q) !== -1) {
+            hits.push([abbr, full]);
+        }
+    }
+    hits.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    var shown = hits.slice(0, 20);
+    if (!shown.length) { box.textContent = 'No shortcut matches "' + q + '".'; return; }
+    box.innerHTML = '';
+    shown.forEach(function (h) {
+        var div = document.createElement('div');
+        var strong = document.createElement('strong');
+        strong.textContent = h[0];
+        div.appendChild(strong);
+        div.appendChild(document.createTextNode(' \u2192 ' + h[1]));
+        box.appendChild(div);
+    });
+    if (hits.length > 20) {
+        var more = document.createElement('div');
+        more.textContent = 'Showing the first 20 matches \u2014 narrow your search to see more.';
+        box.appendChild(more);
+    }
+}
+
+function trySample() {
+    document.getElementById('directText').value = 'brb lol omw ttyl idk';
+    processText('brb lol omw ttyl idk', 'sample');
+}
+
+function copyResult() {
+    if (!lastExpanded) { alert('Expand some text first.'); return; }
+    var done = function () {
+        var btn = document.getElementById('teCopyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastExpanded).then(done, function () { fallbackCopy(done); });
+    } else { fallbackCopy(done); }
+}
+
+function fallbackCopy(done) {
+    var ta = document.createElement('textarea');
+    ta.value = lastExpanded;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
+function downloadResult() {
+    if (!lastExpanded) { alert('Expand some text first.'); return; }
+    var blob = new Blob([lastExpanded], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'expanded-text.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+}
+
+function clearAll() {
+    document.getElementById('directText').value = '';
+    document.getElementById('fileUpload').value = '';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('expandedText').innerHTML = '<p>Your expanded text will appear here.</p>';
+    document.getElementById('teCounts').textContent = '';
+    lastExpanded = '';
+}
+
+var liveTimer = null;
+function liveExpand() {
+    var text = document.getElementById('directText').value;
+    if (!text.trim()) return;
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () { processText(text, 'live'); }, 500);
+}
+
+document.getElementById('directText').addEventListener('input', liveExpand);
+renderCustomList();
+    </script>
+<!-- Placeholder for dynamic content -->
+ <!-- Footer -->
+    
+    </div>
+
+    <!-- Intro + 3 Green-Checkmark Trust Strip -->
+    <section class="sp-summary-strip" aria-label="Text Expander Overview">
+        <p class="sp-summary-text">“Text expander” means three different things, and this page is only one of them. It does not write paragraphs, and it does not expand shortcuts in other apps. It swaps every abbreviation you paste in for its full phrase — from its list of 2,011, or from your own shortcuts.</p>
+        <ul class="sp-trust-list">
+            <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
+            <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
+            <li><i class="fas fa-check-circle"></i> Free to use with no signup or downloads</li>
+        </ul>
+    </section>
+
+    <!-- 6-Block Feature Grid -->
+    <section class="sp-features-grid" aria-label="Text Expander Features">
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-bolt"></i> A real example, from this very page</h3>
+            <p>“brb lol omw ttyl idk” becomes “be right back laugh out loud on my way talk to you later I don’t know”. “BRB” expands too — matching ignores case.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-check-double"></i> A built-in list of 2,011 shortcuts — plus your own</h3>
+            <p>FreeonTools' Text Expander carries a built-in dictionary of 2,011 different text abbreviations, and you can add your own on top of it. Your shortcuts run first, so they win if one clashes with the built-in list. For the opposite job, the <a href="https://www.freeontools.com/acronym-generator">acronym generator</a> builds abbreviations from words.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-search"></i> Look up any shortcut before you paste</h3>
+            <p>Not sure what “smh” means? Type it in the look-up box and FreeonTools' Text Expander shows the full phrase — or type part of a phrase to find its shortcut. The look-up covers all 2,011 shortcuts in the list.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-save"></i> Your shortcuts, saved in your browser</h3>
+            <p>Shortcuts you add are saved in this browser, so they are still there when you come back — and they never leave your device. A signature or an address you type every day is the best first shortcut; build the signature itself with the <a href="https://www.freeontools.com/email-signature-generator">email signature generator</a>.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-sliders-h"></i> Unknown words stay untouched</h3>
+            <p>Anything the list does not know is left as you typed it — names, typos and rare slang included. A message can come back half expanded, so read it before you send it.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-shield-alt"></i> Some expansions are crude — check before work</h3>
+            <p>The list includes blunt entries such as “lmao” and “wtf”, which expand exactly as written. Read the result before pasting it into a work email or a message to a teacher.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-mobile-alt"></i> Only works on text you paste here</h3>
+            <p>This text expander does not sit in your keyboard or expand shortcuts in Gmail or Word. You paste text in, expand it, and copy the result out.</p>
+        </div>
+        <div class="sp-feature-item">
+            <h3><i class="fas fa-layer-group"></i> Free, private and on any device</h3>
+            <p>This text expander online free needs no signup, runs in your browser, and never uploads or stores your text.</p>
+        </div>
+    </section>
+
+    <!-- The Three Parts of a Text Expander -->
+    <section id="te-parts" aria-label="The three parts of a text expander">
+        <h2>What a text expander is: abbreviation, snippet, expansion</h2>
+        <p style="margin-bottom:16px">Every text expander has the same three parts. The abbreviation is the short trigger you type, the snippet is the full text it stands for, and the expansion is the swap itself. FreeonTools' Text Expander keeps 2,011 snippets ready, and your own shortcuts work the same way. Give your own shortcuts a prefix such as ; &mdash; ;thx instead of thx &mdash; so the trigger never clashes with a real word. The phrases worth saving are the ones you type again and again: greetings, common replies, your signature, your address, a meeting link.</p>
+        <table class="sp-ref-table" aria-label="The three parts of a text expander">
+            <thead><tr><th>Part</th><th>What it is</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td>Abbreviation</td><td>The short trigger you type</td><td>brb</td></tr>
+                <tr><td>Snippet</td><td>The full text it stands for</td><td>be right back</td></tr>
+                <tr><td>Expansion</td><td>The swap, the moment it happens</td><td>brb &rarr; be right back</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top:16px">Worked example: &ldquo;brb lol omw ttyl idk&rdquo; becomes &ldquo;be right back laugh out loud on my way talk to you later I don&rsquo;t know&rdquo; &mdash; five shortcuts, five expansions, nothing else touched.</p>
+    </section>
+
+    <!-- How-To + Quick Reference Split Card -->
+    <section class="sp-howto-card" aria-label="How to Use Text Expander">
+        <div class="sp-howto-left">
+            <h2>How to expand abbreviations with FreeonTools' Text Expander</h2>
+            <ol class="sp-steps-list">
+                <li><span class="sp-step-num">1</span><span>Click Enter Text, then type or paste shorthand into the box — a message, a chat log or a paragraph. The text expands as you type, or click Expand Now.</span></li>
+                <li><span class="sp-step-num">2</span><span>Or click Upload File and choose a .txt file. Only .txt files work.</span></li>
+                <li><span class="sp-step-num">3</span><span>Add your own shortcuts below the result: type a shortcut and its full text, click Add shortcut, and it expands from then on.</span></li>
+                <li><span class="sp-step-num">4</span><span>Not sure what a shortcut means? Type it in the look-up box to see its full phrase.</span></li>
+                <li><span class="sp-step-num">5</span><span>Read the expanded text, then Copy it or Download it as a .txt file. Words the list does not know stay as you typed them.</span></li>
+            </ol>
+        </div>
+        <div class="sp-howto-right">
+            <div class="sp-showcase-frame" style="margin-bottom: 16px;">
+                <svg class="sp-showcase-svg" viewBox="0 0 460 272" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Text Expander Live Workspace Preview">
+                    <defs>
+                        <filter id="sh_textexpander" x="-8%" y="-8%" width="116%" height="120%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+                        </filter>
+                    </defs>
+                    <rect x="14" y="12" width="432" height="246" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh_textexpander)"/>
+                    <!-- Left Dark Mini Sidebar -->
+                    <rect x="14" y="12" width="38" height="246" rx="10" fill="#0f172a"/>
+                    <rect x="42" y="12" width="10" height="246" fill="#0f172a"/>
+                    <rect x="23" y="24" width="20" height="20" rx="5" fill="#f28c38"/>
+                    <text x="33" y="38" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">F</text>
+                    <rect x="24" y="60" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <rect x="24" y="88" width="18" height="18" rx="4" fill="#f28c38" fill-opacity="0.28"/>
+                    <circle cx="33" cy="97" r="3.5" fill="#f28c38"/>
+                    <rect x="24" y="116" width="18" height="18" rx="4" fill="#1e293b"/>
+                    <!-- Top App Bar -->
+                    <rect x="52" y="12" width="394" height="36" fill="#ffffff"/>
+                    <line x1="52" y1="48" x2="446" y2="48" stroke="#f1f5f9"/>
+                    <text x="66" y="34" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Text Expander</text>
+                    <rect x="338" y="21" width="96" height="19" rx="4" fill="#f28c38"/>
+                    <text x="386" y="33.5" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Enter Text</text>
+                    <!-- Main Tool Controls Area -->
+                    <rect x="66" y="60" width="242" height="126" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="78" y="77" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">INPUT</text>
+                    <rect x="78" y="83" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
+                    <text x="86" y="99" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter Text Expander input...</text>
+                    <text x="78" y="126" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">ACTION</text>
+                    <rect x="78" y="132" width="218" height="26" rx="5" fill="#ffffff" stroke="#dbe2ea"/>
+                    <text x="86" y="148" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8.5" font-weight="500">Enter Text / Upload File / Your Shortcuts</text>
+                    <rect x="78" y="165" width="96" height="13" rx="4" fill="#ffedd5"/>
+                    <text x="126" y="174.5" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600">Text &amp; Content</text>
+                    <!-- Right Live Status Panel -->
+                    <rect x="318" y="60" width="116" height="126" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+                    <text x="328" y="76" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">TOOL DETAILS</text>
+                    <rect x="327" y="84" width="98" height="24" rx="5" fill="#fff7ed"/>
+                    <text x="334" y="99" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">INPUTS</text>
+                    <text x="418" y="99" text-anchor="end" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">4</text>
+                    <rect x="327" y="114" width="98" height="24" rx="5" fill="#f8fafc"/>
+                    <text x="334" y="129" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">ACTIONS</text>
+                    <text x="418" y="129" text-anchor="end" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">6</text>
+                    <rect x="327" y="144" width="98" height="24" rx="5" fill="#f0fdf4"/>
+                    <text x="334" y="159" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.5">Access</text>
+                    <text x="418" y="159" text-anchor="end" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700">Free</text>
+                    <!-- Bottom Output Strip -->
+                    <rect x="66" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="124" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">PRIMARY ACTION</text>
+                    <text x="124" y="231" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">Enter Text</text>
+                    <rect x="192" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="250" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">OUTPUT</text>
+                    <text x="250" y="231" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">Upload File</text>
+                    <rect x="318" y="198" width="116" height="44" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+                    <text x="376" y="214" text-anchor="middle" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">EXECUTION</text>
+                    <text x="376" y="231" text-anchor="middle" fill="#0d9488" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700">In Browser</text>
+                </svg>
+            </div>
+            <h3>Quick Tool Reference</h3>
+            <table class="sp-ref-table" aria-label="Text Expander Quick Reference">
+                <thead>
+                    <tr><th>Detail</th><th>Specification</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Tool</td><td>Text Expander</td></tr>
+                    <tr><td>Category</td><td>Text &amp; Content Tools</td></tr>
+                    <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
+                    <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Shortcuts</td><td>2,011 built-in + your own</td></tr>
+                    <tr><td>Live check</td><td>Yes &mdash; expands as you type</td></tr>
+                    <tr><td>Your shortcuts</td><td>Saved in this browser</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
+    <section class="sp-showcase" aria-label="Text Expander Workflow">
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 440 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Text Expander Options and Workflow Illustration">
+                <path d="M88 48 C158 18, 308 26, 354 92 C394 148, 338 240, 228 250 C128 260, 64 210, 60 142 C58 92, 58 62, 88 48 Z" fill="#fff7ed"/>
+                <!-- Card 1: Real Tool Inputs / Options -->
+                <rect x="42" y="32" width="118" height="122" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="54" y="46" width="94" height="5" rx="2.5" fill="#f28c38"/>
+                <rect x="54" y="62" width="94" height="22" rx="5" fill="#fff7ed"/>
+                <text x="101" y="76" text-anchor="middle" fill="#c2410c" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Enter Text</text>
+                <rect x="54" y="92" width="94" height="22" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+                <text x="101" y="106" text-anchor="middle" fill="#334155" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Upload File</text>
+                <rect x="54" y="124" width="66" height="14" rx="4" fill="#ffedd5"/>
+                <text x="87" y="134" text-anchor="middle" fill="#ea580c" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="700">1. Configure</text>
+
+                <!-- Card 2: Active Processing & Controls -->
+                <rect x="176" y="22" width="120" height="126" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="188" y="36" width="96" height="5" rx="2.5" fill="#4f46e5"/>
+                <text x="236" y="56" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Text Expander</text>
+                <rect x="188" y="68" width="96" height="24" rx="5" fill="#f28c38"/>
+                <text x="236" y="83" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Enter Text</text>
+                <rect x="188" y="102" width="96" height="22" rx="5" fill="#eef2ff"/>
+                <text x="236" y="116" text-anchor="middle" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">Expand Now</text>
+
+                <!-- Card 3: Output & Category -->
+                <rect x="310" y="40" width="104" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="322" y="54" width="80" height="5" rx="2.5" fill="#0d9488"/>
+                <rect x="322" y="68" width="80" height="11" rx="3" fill="#fed7aa"/>
+                <rect x="322" y="86" width="66" height="11" rx="3" fill="#c7d2fe"/>
+                <rect x="322" y="104" width="74" height="11" rx="3" fill="#99f6e4"/>
+                <text x="362" y="140" text-anchor="middle" fill="#0f766e" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="700">Free Online</text>
+
+                <!-- Bottom Summary Card -->
+                <rect x="68" y="170" width="126" height="86" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <rect x="80" y="184" width="102" height="5" rx="2.5" fill="#f28c38"/>
+                <text x="131" y="205" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="8.2" font-weight="700">Text &amp; Content</text>
+                <rect x="80" y="216" width="102" height="24" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+                <text x="131" y="231" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">Instant Result</text>
+
+                <!-- Dashed Target Slot -->
+                <rect x="214" y="174" width="114" height="82" rx="8" fill="#ffffff" fill-opacity="0.75" stroke="#f28c38" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <circle cx="271" cy="215" r="14" fill="#ffedd5"/>
+                <path d="M271 209 V221 M265 215 H277" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Dashed Flow Arrows -->
+                <path d="M128 112 C128 50, 184 50, 206 72" stroke="#f28c38" stroke-width="2.3" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M198 72 L208 74 L205 64" stroke="#f28c38" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M280 136 C288 164, 228 192, 202 192" stroke="#ec4899" stroke-width="2.1" stroke-dasharray="5 4" stroke-linecap="round"/>
+                <path d="M209 186 L200 192 L209 198" stroke="#ec4899" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Floating Accent Badges -->
+                <circle cx="42" cy="110" r="17" fill="#f28c38"/>
+                <text x="42" y="115" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">1</text>
+                <circle cx="360" cy="106" r="16" fill="#0d9488"/>
+                <text x="360" y="111" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700">✓</text>
+                <circle cx="332" cy="236" r="15" fill="#ec4899"/>
+                <text x="332" y="241" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Go</text>
+            </svg>
+        </div>
+        <div class="sp-showcase-copy">
+            <h2>Built for Fast Results with Text Expander</h2>
+            <p>Use Text Expander with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
+            <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
+        </div>
+    </section>
+
+    <!-- Illustrated Section 2: Privacy & Browser-Based Execution -->
+    <section class="sp-showcase sp-mobile-flip" aria-label="Text Expander Browser Privacy">
+        <div class="sp-showcase-copy">
+            <h2>Private, Instant &amp; 100% Browser-Based</h2>
+            <p>All calculations and processing in Text Expander run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
+            <p>Use it confidently for personal, academic, or work projects with zero waiting, no registration, and full control over your data.</p>
+        </div>
+        <div class="sp-showcase-plain sp-showcase-visual">
+            <svg class="sp-showcase-svg" viewBox="0 0 430 266" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Text Expander Browser Privacy Illustration">
+                <rect x="108" y="32" width="184" height="206" rx="10" transform="rotate(-11 108 32)" fill="#ffedd5"/>
+                <rect x="176" y="52" width="184" height="192" rx="10" transform="rotate(9 176 52)" fill="#e0e7ff"/>
+                <rect x="132" y="22" width="212" height="222" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="152" y="50" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">Text Expander</text>
+                <rect x="152" y="62" width="108" height="6" rx="3" fill="#fed7aa"/>
+                <rect x="152" y="88" width="168" height="6" rx="3" fill="#cbd5e1"/>
+                <rect x="152" y="102" width="154" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="116" width="162" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="130" width="138" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="152" y="144" width="156" height="6" rx="3" fill="#e2e8f0"/>
+                <rect x="154" y="180" width="64" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+                <text x="186" y="201" text-anchor="middle" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">LOCAL</text>
+                <text x="186" y="215" text-anchor="middle" fill="#16a34a" font-family="Inter, Arial, sans-serif" font-size="7.2" font-weight="600">IN BROWSER</text>
+                <rect x="230" y="180" width="64" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+                <path d="M255 199 V194 A7 7 0 0 1 269 194 V199" stroke="#2563eb" stroke-width="2" fill="none"/>
+                <rect x="252" y="198" width="20" height="15" rx="3" fill="#2563eb"/>
+                <text x="262" y="209" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="7" font-weight="700">SSL</text>
+                <circle cx="130" cy="106" r="39" fill="#1d4ed8"/>
+                <circle cx="130" cy="106" r="33" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3 4"/>
+                <text x="130" y="102" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">100%</text>
+                <text x="130" y="117" text-anchor="middle" fill="#dbeafe" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="600">Private</text>
+                <circle cx="322" cy="58" r="27" fill="#f28c38"/>
+                <circle cx="322" cy="58" r="22" stroke="#ffedd5" stroke-width="1.5"/>
+                <text x="322" y="56" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700">NO</text>
+                <text x="322" y="67" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700">UPLOAD</text>
+                <circle cx="348" cy="202" r="28" fill="#16a34a"/>
+                <text x="348" y="199" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">0 ms</text>
+                <text x="348" y="213" text-anchor="middle" fill="#dcfce7" font-family="Inter, Arial, sans-serif" font-size="7.8" font-weight="600">Client-Side</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Collapsible FAQ Accordion -->
+    <section class="sp-faq-section" aria-label="Text Expander FAQs">
+        <h2>Text Expander FAQs</h2>
+        <div class="sp-faq-item open">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What abbreviations does FreeonTools' Text Expander support?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The 2,011 shortcuts in its built-in list — brb, ttyl, omw, lol and hundreds of chat, gaming and internet abbreviations — plus any shortcuts you add yourself. A shortcut in neither list stays as it is.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I upload a file with shorthand text?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — click Upload File and choose a .txt file, and the tool expands every abbreviation it recognises. Other file types do not work, and the file is read in your browser, not uploaded.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I add my own abbreviations?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type a shortcut and its full text under “Your own shortcuts” and click Add shortcut. It is saved in your browser, so it is still there next time you visit, and it runs before the built-in list.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is FreeonTools' Text Expander free?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, it is free, with no login and no limits on use. Everything runs in your browser, so nothing you paste is sent to a server or stored.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it work on mobile devices?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Typing, pasting and the .txt upload all work on a phone. Long messages are easier to check on a bigger screen. If the expanded text is long, the <a href="https://www.freeontools.com/word-counter">word counter</a> will count it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I look up what a shortcut means?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Type it in the look-up box above the result. FreeonTools' Text Expander shows the full phrase — or type part of a phrase to find the shortcut for it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools' Text Expander work in Gmail or Word?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. It only expands text you paste on this page. It does not sit in your keyboard or watch what you type in other apps, and nothing is installed.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why did a word come back unchanged?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Either it is not among the 2,011 shortcuts and not one of your own, or it sits inside another word — “u” in “you” never expands. Check the spelling in the look-up box, or add it yourself.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Are my own shortcuts private?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. They are saved in your browser on your device and never sent anywhere. Clear your browser data and they are gone; the built-in 2,011 stay.</div>
+        </div>
+    </section>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "What abbreviations does FreeonTools' Text Expander support?", "acceptedAnswer": {"@type": "Answer", "text": "The 2,011 shortcuts in its built-in list — brb, ttyl, omw, lol and hundreds of chat, gaming and internet abbreviations — plus any shortcuts you add yourself. A shortcut in neither list stays as it is."}},
+            {"@type": "Question", "name": "Can I upload a file with shorthand text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — click Upload File and choose a .txt file, and the tool expands every abbreviation it recognises. Other file types do not work, and the file is read in your browser, not uploaded."}},
+            {"@type": "Question", "name": "Can I add my own abbreviations?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type a shortcut and its full text under \u201cYour own shortcuts\u201d and click Add shortcut. It is saved in your browser, so it is still there next time you visit, and it runs before the built-in list."}},
+            {"@type": "Question", "name": "Is FreeonTools' Text Expander free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is free, with no login and no limits on use. Everything runs in your browser, so nothing you paste is sent to a server or stored."}},
+            {"@type": "Question", "name": "Does it work on mobile devices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Typing, pasting and the .txt upload all work on a phone. Long messages are easier to check on a bigger screen. If the expanded text is long, the word counter will count it."}},
+            {"@type": "Question", "name": "How do I look up what a shortcut means?", "acceptedAnswer": {"@type": "Answer", "text": "Type it in the look-up box above the result. FreeonTools' Text Expander shows the full phrase — or type part of a phrase to find the shortcut for it."}},
+            {"@type": "Question", "name": "Does FreeonTools' Text Expander work in Gmail or Word?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only expands text you paste on this page. It does not sit in your keyboard or watch what you type in other apps, and nothing is installed."}},
+            {"@type": "Question", "name": "Why did a word come back unchanged?", "acceptedAnswer": {"@type": "Answer", "text": "Either it is not among the 2,011 shortcuts and not one of your own, or it sits inside another word — \u201cu\u201d in \u201cyou\u201d never expands. Check the spelling in the look-up box, or add it yourself."}},
+            {"@type": "Question", "name": "Are my own shortcuts private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They are saved in your browser on your device and never sent anywhere. Clear your browser data and they are gone; the built-in 2,011 stay."}}
+        ]
+    }
+    </script>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the three parts of a text expander (abbreviation, snippet, expansion) and the prefix naming tip follow the guides on textexpander.com and blog.ergonis.com. The 2,011 shortcuts are FreeonTools' own built-in list, counted from the page itself.</p>
+    <p class="wc-note">Last Updated: 30 November 2026</p>
+
+    <!-- Neat 4-Column Vertical Tool Directory -->
+    <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
+        <div class="sp-matrix-head">
+            <h2>Explore More Free Online Tools</h2>
+            <a class="sp-matrix-all-link" href="/">Browse all 200+ tools <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="sp-matrix-vertical-grid">
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Text &amp; Content</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/word-counter"><span class="sp-mini-icon ic-text"><i class="fas fa-calculator"></i></span>Word Counter</a></li>
+                        <li><a href="https://www.freeontools.com/readability-score-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-book-open"></i></span>Readability Checker</a></li>
+                        <li><a href="https://www.freeontools.com/sentence-case-converter"><span class="sp-mini-icon ic-text"><i class="fas fa-text-height"></i></span>Sentence Case Converter</a></li>
+                        <li><a href="https://www.freeontools.com/title-capitalization-tool"><span class="sp-mini-icon ic-text"><i class="fas fa-heading"></i></span>Title Capitalization</a></li>
+                        <li><a href="https://www.freeontools.com/text-diff-checker"><span class="sp-mini-icon ic-text"><i class="fas fa-exchange-alt"></i></span>Text Diff Checker</a></li>
+                        <li><a href="https://www.freeontools.com/lorem-ipsum-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-paragraph"></i></span>Lorem Ipsum Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Writing Helpers</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/passive-voice-detector"><span class="sp-mini-icon ic-text"><i class="fas fa-pen-nib"></i></span>Passive Voice Detector</a></li>
+                        <li><a href="https://www.freeontools.com/paraphrase-tool-simple"><span class="sp-mini-icon ic-text"><i class="fas fa-retweet"></i></span>Paraphrase Tool</a></li>
+                        <li><a href="https://www.freeontools.com/synonym-finder"><span class="sp-mini-icon ic-text"><i class="fas fa-book"></i></span>Synonym Finder</a></li>
+                        <li><a href="https://www.freeontools.com/bullet-point-generator"><span class="sp-mini-icon ic-text"><i class="fas fa-list-ul"></i></span>Bullet Point Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>SEO &amp; Marketing</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/meta-tag-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-tags"></i></span>Meta Tag Generator</a></li>
+                        <li><a href="https://www.freeontools.com/keyword-density-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-key"></i></span>Keyword Density Checker</a></li>
+                        <li><a href="https://www.freeontools.com/serp-preview-tool"><span class="sp-mini-icon ic-seo"><i class="fas fa-search"></i></span>SERP Preview Tool</a></li>
+                        <li><a href="https://www.freeontools.com/schema-markup-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-code"></i></span>Schema Markup Generator</a></li>
+                        <li><a href="https://www.freeontools.com/title-tag-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-ruler-horizontal"></i></span>Title Tag Length Checker</a></li>
+                        <li><a href="https://www.freeontools.com/meta-description-length-checker"><span class="sp-mini-icon ic-seo"><i class="fas fa-align-left"></i></span>Meta Description Checker</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Technical SEO</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/301-redirect-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-redo"></i></span>301 Redirect Generator</a></li>
+                        <li><a href="https://www.freeontools.com/robots-txt-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-robot"></i></span>robots.txt Generator</a></li>
+                        <li><a href="https://www.freeontools.com/utm-link-builder"><span class="sp-mini-icon ic-seo"><i class="fas fa-link"></i></span>UTM Link Builder</a></li>
+                        <li><a href="https://www.freeontools.com/slug-generator"><span class="sp-mini-icon ic-seo"><i class="fas fa-slash"></i></span>URL Slug Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Image &amp; Design</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/image-compressor-simple"><span class="sp-mini-icon ic-img"><i class="fas fa-compress-arrows-alt"></i></span>Image Compressor</a></li>
+                        <li><a href="https://www.freeontools.com/image-resizer"><span class="sp-mini-icon ic-img"><i class="fas fa-expand-arrows-alt"></i></span>Image Resizer</a></li>
+                        <li><a href="https://www.freeontools.com/image-cropper"><span class="sp-mini-icon ic-img"><i class="fas fa-crop-alt"></i></span>Image Cropper</a></li>
+                        <li><a href="https://www.freeontools.com/qr-code-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-qrcode"></i></span>QR Code Generator</a></li>
+                        <li><a href="https://www.freeontools.com/favicon-generator"><span class="sp-mini-icon ic-img"><i class="fas fa-icons"></i></span>Favicon Generator</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Developer Tools</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/json-formatter"><span class="sp-mini-icon ic-dev"><i class="fas fa-code"></i></span>JSON Formatter</a></li>
+                        <li><a href="https://www.freeontools.com/html-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-file-code"></i></span>HTML Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/base64-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-lock"></i></span>Base64 Converter</a></li>
+                        <li><a href="https://www.freeontools.com/url-encoder-decoder"><span class="sp-mini-icon ic-dev"><i class="fas fa-link"></i></span>URL Encoder / Decoder</a></li>
+                        <li><a href="https://www.freeontools.com/regex-tester"><span class="sp-mini-icon ic-dev"><i class="fas fa-search-plus"></i></span>Regex Tester</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sp-matrix-stack">
+                <div class="sp-matrix-group">
+                    <h3>Finance &amp; Math</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/percentage-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-percentage"></i></span>Percentage Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/simple-emi-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-calculator"></i></span>EMI Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/gst-vat-tax-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-receipt"></i></span>GST / VAT Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/compound-interest-calculator"><span class="sp-mini-icon ic-fin"><i class="fas fa-chart-line"></i></span>Compound Interest</a></li>
+                    </ul>
+                </div>
+                <div class="sp-matrix-group">
+                    <h3>Productivity &amp; Study</h3>
+                    <ul>
+                        <li><a href="https://www.freeontools.com/reading-time-estimator"><span class="sp-mini-icon ic-prod"><i class="fas fa-clock"></i></span>Reading Time Estimator</a></li>
+                        <li><a href="https://www.freeontools.com/pomodoro-timer"><span class="sp-mini-icon ic-prod"><i class="fas fa-stopwatch"></i></span>Pomodoro Timer</a></li>
+                        <li><a href="https://www.freeontools.com/grade-calculator"><span class="sp-mini-icon ic-edu"><i class="fas fa-graduation-cap"></i></span>Grade Calculator</a></li>
+                        <li><a href="https://www.freeontools.com/citation-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-quote-right"></i></span>Citation Generator</a></li>
+                        <li><a href="https://www.freeontools.com/random-password-generator"><span class="sp-mini-icon ic-edu"><i class="fas fa-key"></i></span>Password Generator</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<footer class="sp-footer">
+    <div class="sp-footer-main">
+        <div class="sp-footer-brand">
+            <a href="https://www.freeontools.com/" class="sp-footer-logo">
+                <img src="/images/logo.svg" alt="FreeonTools" height="36">
+            </a>
+            <p>We make online tools easy.</p>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Popular Tools</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/meta-tag-generator">Meta Tag Generator</a></li>
+                <li><a href="https://www.freeontools.com/youtube-thumbnail-downloader">YouTube Thumbnail Downloader</a></li>
+                <li><a href="https://www.freeontools.com/crypto-price-tracker">Crypto Price Tracker</a></li>
+                <li><a href="https://www.freeontools.com/random-password-generator">Password Generator</a></li>
+                <li><a href="https://www.freeontools.com/word-counter">Word Counter</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/blog">Blog</a></li>
+                <li><a href="https://www.freeontools.com/tutorials">Tutorials</a></li>
+                <li><a href="https://www.freeontools.com/documentation">Documentation</a></li>
+                <li><a href="https://www.freeontools.com/faq">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/help-center">Help Center</a></li>
+                <li><a href="https://www.freeontools.com/contact-support">Contact Support</a></li>
+                <li><a href="https://www.freeontools.com/status">System Status</a></li>
+                <li><a href="https://www.freeontools.com/feedback">Feedback</a></li>
+            </ul>
+        </div>
+        <div class="sp-footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="https://www.freeontools.com/about-us">About Us</a></li>
+                <li><a href="https://www.freeontools.com/contact-us">Contact Us</a></li>
+                <li><a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a></li>
+                <li><a href="https://www.freeontools.com/terms-of-service">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="sp-footer-social-bar">
+        <div class="sp-footer-social-inner">
+            <div class="sp-social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div class="sp-footer-cta-group">
+                <a href="https://www.freeontools.com/" class="sp-footer-cta sp-footer-cta-primary"><i class="fas fa-th-large"></i> Browse 200+ Tools</a>
+                <a href="https://www.freeontools.com/feedback" class="sp-footer-cta sp-footer-cta-dark"><i class="fas fa-lightbulb"></i> Request a Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-footer-legal-bar">
+        <div class="sp-footer-legal-inner">
+            <span>&copy; 2026 FreeonTools &mdash; Crafted with <span class="sp-anim-spark" aria-hidden="true">&#10022;</span> for fast, everyday productivity.</span>
+            <div class="sp-legal-links">
+                <a href="https://www.freeontools.com/privacy-policy">Privacy Policy</a>
+                <a href="https://www.freeontools.com/terms-of-service">Terms of Service</a>
+                <a href="https://www.freeontools.com/disclaimer">Disclaimer</a>
+                <a href="https://www.freeontools.com/contact-us">Contact Us</a>
+                <span class="sp-lang-pill"><i class="fas fa-globe"></i> English</span>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="scroll-up-btn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+</footer>
+
+    <script>
+        // Scroll-up button functionality
+        document.querySelector('.scroll-up-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+<script defer="" src="/js/script.js"></script>
+<script defer="" src="/js/auth.js"></script>
+</body>
+</html>

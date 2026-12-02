@@ -472,7 +472,6 @@ const ALL_TOOLS = [
     ["/task-deadline-calculator", "Task Deadline Calculator", "fas fa-calendar-alt"],
     ["/random-schedule-generator", "Random Schedule Generator", "fas fa-calendar-day"],
     ["/word-goal-tracker", "Word Goal Tracker", "fas fa-pen-alt"],
-    ["/focus-mode-toggle", "Focus Mode Toggle", "fas fa-eye-slash"],
     ["/random-brainstorm-idea-generator", "Random Brainstorm Idea Generator", "fas fa-lightbulb"],
     ["/progress-bar-generator", "Progress Bar Generator", "fas fa-tasks"],
     ["/meeting-cost-calculator", "Meeting Cost Calculator", "fas fa-dollar-sign"],
