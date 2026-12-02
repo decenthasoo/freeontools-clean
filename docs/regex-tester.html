@@ -374,6 +374,12 @@
    sat 12px below the intro. */
 .sp-info-section h2 + p { margin-top: 14px !important; }
 .sp-info-section p + table { margin-top: 20px !important; }
+/* Live test 2 Dec 2026 (buttons round): Test Regex and Copy Results sat 4px apart and
+   read as one joined button — desktop-only margin (phone buttons are width:100%, so a
+   right margin there would overflow). The empty results panel showed as a 100px grey
+   void before the first test; hide it until a test writes into it. */
+@media (min-width: 769px) { button[onclick="testRegex()"] { margin-right: 10px; } }
+.results:not(:has(*)) { display: none; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

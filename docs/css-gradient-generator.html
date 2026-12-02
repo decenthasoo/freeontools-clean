@@ -482,6 +482,10 @@ input[type=range] { accent-color: #f28c38; }
   .color-stop input[type=color] { width: 44px; height: 44px; flex: none; }
   .color-stop input[type=range] { flex: 1; min-width: 0; accent-color: #f28c38; }
 }
+/* Live test 2 Dec 2026 (buttons round): the 8 preset buttons fused into one solid
+   orange strip — 4-5px gaps on desktop, 0px on phone (width:100% stacked, no margin).
+   Flex row with even 10px gaps; phone keeps the full-width stack, now with gaps. */
+.preset-row { display: flex; flex-wrap: wrap; gap: 10px; }
 </style>
 </html>
 <!-- Document body content -->

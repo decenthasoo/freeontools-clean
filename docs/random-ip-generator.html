@@ -374,6 +374,20 @@ body.sp-clean-page .sp-features-grid table.sp-ref-table td{padding:8px 8px !impo
 .sp-feature-item > div[style*="overflow-x:auto"] { margin-top: 18px; margin-bottom: 18px; }
 .sp-feature-item > table.sp-ref-table { margin-top: 18px; margin-bottom: 18px; }
 
+/* Buttons fix 2026-12-02: the four action buttons were width:100% (base button
+   rule) stacked as full-width bars edge to edge, and the "How many" label sat on
+   its own line above a thin 18px-tall full-width number input. Buttons are now
+   compact, sized to their labels and centred (one row desktop, wrapping centred
+   rows on phone); the label + input share one neat row, the input a sensible
+   80px with the same padding/height as the type select above it. */
+.input-group { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.input-group select { flex: 0 0 100%; }
+.input-group label[for="ipCount"] { margin: 0 !important; flex: 0 0 auto; }
+#ipCount { width: 80px !important; flex: 0 0 80px; padding: 12px; box-sizing: border-box; font-size: 1rem; text-align: center; }
+.input-group .button-group { flex: 0 0 100%; }
+.button-group { flex-direction: row; }
+.button-group button { width: auto; }
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

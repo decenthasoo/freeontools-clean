@@ -348,6 +348,24 @@ text-align: left !important;
             button {
                 width: 100%;
             }
+
+            /* Live-test fix 2026-12-02 (Batch 2): a 36-char UUID is ~295px at
+               0.9rem, wider than the phone content box (294px @390, 264px @360),
+               so the last char wrapped onto its own line. Shrink the output
+               and history text on small phones so a full UUID fits on one line.
+               Worst case (all-8s UUID) is 277px at 0.8rem but 260px at 0.75rem,
+               inside the 274px box at 360px wide. The history li needs
+               !important + an ID selector: shared style.css forces
+               `.container li` to 16px !important. */
+            .uuid-output {
+                font-size: 0.75rem;
+                padding: 12px 10px;
+            }
+
+            #historyList li {
+                font-size: 0.72rem !important;
+                padding: 10px 8px;
+            }
         }
   
 .hero {

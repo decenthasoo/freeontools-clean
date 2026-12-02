@@ -422,8 +422,15 @@
 .color-values p { white-space: nowrap; }
 /* Export buttons: fixed 80px squares made "Copy HEX + alpha" wrap onto two lines.
    Size each box to its label (row still wraps on phone). */
+/* Buttons fix 2026-12-02: the 80px fixed height (a leftover of the square colour-
+   swatch design shared with .color-box) made the six Export buttons tall empty
+   orange blocks with the label floating in the middle. A button is one line of
+   text: let the height follow the text (44px minimum, the site's button height),
+   keep the auto width / one row on desktop / 3+3 on phone, and drop the span's
+   5px bottom margin so the label sits truly centred. */
 .export-row { flex-wrap: wrap; }
-.export-box { width: auto; min-width: 84px; height: 80px; padding: 10px 14px; white-space: nowrap; }
+.export-box { width: auto; min-width: 80px; height: auto; min-height: 44px; padding: 10px 12px; white-space: nowrap; }
+.export-box span { margin-bottom: 0; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

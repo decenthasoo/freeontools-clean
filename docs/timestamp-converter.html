@@ -494,6 +494,13 @@
             body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] th { font-size: .68rem !important; padding: 6px 4px !important; }
             body.sp-clean-page table.sp-ref-table[aria-label="Password Entropy by Character Set"] td { padding: 6px 8px !important; }
         }
+
+/* Buttons fix 2026-12-02: on desktop the two Convert buttons sat directly on the
+   inputs above them (0px gap) — the only top margin on a button lived in the
+   max-width:768px rule. Phone already has its 10px gap, so this is desktop-only. */
+@media (min-width: 769px) {
+  .input-group button { margin-top: 12px; }
+}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

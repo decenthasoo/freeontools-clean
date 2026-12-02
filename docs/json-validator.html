@@ -429,6 +429,13 @@
 
             /* POLISH 2026-12-02 (batch 3): wider breathing room between stacked buttons on phone. */
             @media (max-width: 640px) { .button-group { gap: 16px; } }
+
+            /* BUTTON-LAYOUT ROUND 2026-12-02: the Indent / Load Sample row was left-aligned
+               while the button rows below it were centred, so the whole control block looked
+               ragged (desktop: options row started at x=147, button rows centred; phone: Load
+               Sample sat alone left-aligned). Centre the options row on the same axis as the
+               button group, desktop + phone. */
+            .validator-options { justify-content: center; }
         </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

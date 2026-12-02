@@ -132,6 +132,12 @@
             gap: 15px;
             margin-bottom: 20px;
             flex-wrap: wrap;
+            /* Live-test fix 2026-12-02 (Batch 2): the 5th button (Download)
+               wrapped alone onto row 2 at the left edge on desktop. Centring
+               the toolbar puts it centred under the first row, like the
+               JavaScript Beautifier page. Phone is unaffected: the
+               max-width:767px rule below switches this to a stretched column. */
+            justify-content: center;
         }
 
         .options select, .options button {

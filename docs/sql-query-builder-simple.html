@@ -223,6 +223,11 @@ margin-top: 20px;
             transition: border-color 0.3s, box-shadow 0.3s;
         }
 
+        /* Multi-select lists show every option: the browser default shows only 4 rows and slices the last one in half */
+        #columns, #group-by, #order-by {
+            height: 151px;
+        }
+
         select:focus, input:focus, textarea:focus {
             border-color: #f28c38;
             box-shadow: 0 0 8px rgba(242, 140, 56, 0.3);
@@ -444,6 +449,10 @@ margin-top: 20px;
 
             select, input, textarea {
                 font-size: 0.9rem;
+            }
+
+            #columns, #group-by, #order-by {
+                height: 134px;
             }
 
         /* Container styling */

@@ -465,6 +465,16 @@
 /* Preset buttons wrapped 2+2+1+1 with a ragged right edge; a 2-column grid lines them up. */
 .preset-row { display: grid; grid-template-columns: 1fr 1fr; }
 .preset-row button { width: 100%; }
+/* --- Button-layout round (2 Dec 2026) --- */
+/* The 2-column grid had NO gap, so the six presets fused into one solid orange block
+   (desktop: 0px between buttons both ways; "Flex Direction" label sat directly on the
+   last preset row, 0px above it). Even 10px gaps + breathing room above Flex Direction.
+   minmax(0,1fr) also fixes the plain 1fr 1fr tracks resolving uneven (164px vs 152px)
+   and overflowing the panel content box by 17px on desktop. */
+.preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+/* Copy Code / Copy HTML touched the code block above (0px) and the heading below (0px);
+   centre each under its block with even space, desktop + phone. */
+.code-output > button { display: block; margin: 16px auto; }
 /* Preview panel stretched to the tallest column, leaving ~700px of empty white below the
    200px preview box; let the preview canvas fill the panel instead. */
 .preview { display: flex; flex-direction: column; }
