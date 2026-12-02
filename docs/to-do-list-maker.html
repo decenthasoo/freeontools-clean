@@ -453,6 +453,11 @@ margin-top: 20px;
             .input-section, .filter-section { align-items: center; gap: 16px; }
             .input-section button, .filter-section button { width: auto; min-width: 140px; }
             #dueInput, #prioritySelect { width: 100%; max-width: none; }
+            /* Task rows: undo the phone-wide `button { width: 100% }` rule for
+               Edit/Delete so they stay compact and sit in a tidy pair. */
+            .task-item { flex-wrap: wrap; gap: 8px; }
+            .task-item button { width: auto; }
+            .task-item > div:last-child { display: flex; gap: 8px; flex-shrink: 0; margin-left: auto; }
         }
     </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>

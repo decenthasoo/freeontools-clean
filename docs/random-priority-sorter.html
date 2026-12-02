@@ -304,16 +304,29 @@ margin-top: 10px;
             
         }
 
-        li span {
+        #taskList li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f9f9f9;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        #taskList li span {
             font-size: 1rem;
             color: #333;
             flex-grow: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
-        li button {
-            padding: 5px 10px;
-            font-size: 0.9rem;
-            min-width: 80px;
+        #taskList li button {
+            flex-shrink: 0;
+            min-width: 76px;
+            padding: 6px 14px !important;
+            font-size: 0.9rem !important;
             text-align: center;
         }
 
@@ -365,10 +378,10 @@ margin-top: 10px;
                 
                 flex-wrap: nowrap;
             }
-            li button {
-                padding: 5px 8px;
-                font-size: 0.85rem;
+            #taskList li button {
                 min-width: 70px;
+                padding: 5px 12px !important;
+                font-size: 0.85rem !important;
             }
         /* Container styling */
             .content-container ul li,
@@ -399,10 +412,10 @@ margin-top: 10px;
                 
                 flex-wrap: nowrap;
             }
-            li button {
-                padding: 5px 8px;
-                font-size: 0.8rem;
-                min-width: 60px;
+            #taskList li button {
+                min-width: 64px;
+                padding: 5px 10px !important;
+                font-size: 0.8rem !important;
             }
         /* Container styling */
             .content-container ul li,
@@ -798,8 +811,17 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
-   // Load tasks from local storage
-        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+   // Load tasks from local storage.
+        // Own key ('prioritySorterTasks'): the To Do List Maker also uses the
+        // generic key 'tasks' but stores task OBJECTS {text, completed, ...},
+        // which rendered here as "[object Object]". This page never reads 'tasks'.
+        let tasks = JSON.parse(localStorage.getItem('prioritySorterTasks')) || [];
+        // Normalise any legacy/object entries to plain text so nothing can
+        // ever render as "[object Object]".
+        tasks = tasks.map(function (t) {
+            if (t && typeof t === 'object') return (typeof t.text === 'string' ? t.text : '');
+            return String(t);
+        }).filter(function (t) { return t !== ''; });
 
         // Render tasks
         // Function: renderTasks
@@ -808,14 +830,16 @@ gtag('config', 'G-0JHCW4E0ET');
             const taskList = document.getElementById('taskList');
             taskList.innerHTML = '';
             tasks.forEach((task, index) => {
+                // Object-safe: show the task text, never "[object Object]".
+                const label = (task && typeof task === 'object') ? (task.text || '') : task;
                 const li = document.createElement('li');
                 li.innerHTML = `
-                    <span>${task}</span>
+                    <span>${label}</span>
                     <button onclick="removeTask(${index})" aria-label="Remove task">Remove</button>
                 `;
                 taskList.appendChild(li);
             });
-            localStorage.setItem('tasks', JSON.stringify(tasks));
+            localStorage.setItem('prioritySorterTasks', JSON.stringify(tasks));
         }
 
         // Add task
@@ -847,7 +871,10 @@ gtag('config', 'G-0JHCW4E0ET');
                 alert('No tasks to sort.');
                 return;
             }
-            tasks = tasks.map((task) => task.replace(/^\d+\.\s*/, '')).sort(() => Math.random() - 0.5).map((task, index) => `${index + 1}. ${task}`);
+            tasks = tasks.map((task) => {
+                const text = (task && typeof task === 'object') ? (task.text || '') : String(task);
+                return text.replace(/^\d+\.\s*/, '');
+            }).sort(() => Math.random() - 0.5).map((task, index) => `${index + 1}. ${task}`);
             renderTasks();
         }
 

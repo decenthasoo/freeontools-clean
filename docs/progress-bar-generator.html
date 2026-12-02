@@ -348,11 +348,65 @@ margin-top: 20px;
             padding-left: 0 !important;
             padding-right: 0 !important;
         }
-        #color, #track-color {
+        #color, #track-color, #color2 {
             width: 44px !important;
             height: 44px !important;
             padding: 2px !important;
         }
+        /* Item 5 (2 Dec 2026): tidy two-column control grid, theme pills,
+           gradient second colour, radius slider — preview + code below. */
+        .pb-section { margin-bottom: 22px; }
+        .pb-section-title {
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .pb-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 20px;
+        }
+        .pb-grid .form-group { margin-bottom: 0; }
+        .pb-themes { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pb-theme-pill {
+            background: #fff !important;
+            color: #333 !important;
+            border: 1px solid #ddd !important;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            width: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .pb-theme-pill:hover { background: #fff7ed !important; border-color: #f28c38 !important; transform: none; }
+        .pb-theme-pill.active {
+            border-color: #f28c38 !important;
+            box-shadow: 0 0 0 2px rgba(242, 140, 56, 0.3);
+            font-weight: 700;
+        }
+        .pb-theme-pill { cursor: pointer; }
+        .pb-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+        .pb-color-row { display: flex; align-items: center; gap: 10px; }
+        .pb-hex { font-size: 0.9rem; color: #555; font-family: monospace; }
+        .pb-check-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .pb-check-row > label { margin-bottom: 0; }
+        .pb-gradient-2 { display: flex; align-items: center; gap: 8px; }
+        .pb-gradient-2 label { display: inline; margin-bottom: 0; }
+        .pb-gradient-2.pb-disabled { opacity: 0.45; }
+        .pb-checks { display: flex; gap: 28px; flex-wrap: wrap; }
+        .pb-checks .form-group { margin-bottom: 0; }
+        .pb-checks label { margin-bottom: 0; }
+        #radius { width: 100%; accent-color: #f28c38; padding: 0; }
+        #radius-val { font-weight: 700; color: #f28c38; }
+        .pb-actions { text-align: center; margin: 4px 0 6px; }
+        .pb-actions button { width: auto; }
+        .progress-preview { margin: 26px 0 6px; }
+        .progress-preview h3 { margin-bottom: 14px; }
         .code-output .copy-btn {
             position: static !important;
             display: block !important;
@@ -388,6 +442,10 @@ margin-top: 20px;
                 margin-bottom: 10px;
             }
 
+            /* Item 5: theme pills stay compact pills, Generate stays centred */
+            .pb-theme-pill { width: auto !important; margin-bottom: 0 !important; }
+            .pb-actions button { width: auto !important; margin-bottom: 0 !important; }
+
             .copy-btn {
                 width: auto;
                 padding: 8px 16px;
@@ -410,6 +468,9 @@ margin-top: 20px;
             .form-group {
                 margin-bottom: 15px;
             }
+
+            /* Item 5: controls stack to one column on phones */
+            .pb-grid { grid-template-columns: 1fr; }
 
             input[type="number"],
             input[type="color"],
@@ -812,35 +873,17 @@ gtag('config', 'G-0JHCW4E0ET');
 </header>
 <!-- Main content container -->
 <div class="container">
+<!-- Item 5 (2 Dec 2026): controls organised in labelled sections with a
+     tidy two-column grid; theme pills, gradient second colour and corner
+     radius added. All original controls kept with the same ids. -->
+<div class="pb-section">
+<h3 class="pb-section-title">Progress &amp; size</h3>
+<div class="pb-grid">
 <div class="form-group">
 <label for="progress">
      Progress (%):
     </label>
 <input id="progress" max="100" min="0" type="number" value="50"/>
-</div>
-<div class="form-group">
-<label for="color">
-     Bar Color:
-    </label>
-<input id="color" type="color" value="#007bff"/>
-</div>
-<div class="form-group">
-<label for="track-color">
-     Track Color:
-    </label>
-<input id="track-color" type="color" value="#eeeeee"/>
-</div>
-<div class="form-group">
-<label for="width">
-     Bar Width (px):
-    </label>
-<input id="width" max="1000" min="100" type="number" value="300"/>
-</div>
-<div class="form-group">
-<label for="height">
-     Bar Height (px):
-    </label>
-<input id="height" max="100" min="10" type="number" value="20"/>
 </div>
 <div class="form-group">
 <label for="animation">
@@ -862,6 +905,74 @@ gtag('config', 'G-0JHCW4E0ET');
 </select>
 </div>
 <div class="form-group">
+<label for="width">
+     Bar Width (px):
+    </label>
+<input id="width" max="1000" min="100" type="number" value="300"/>
+</div>
+<div class="form-group">
+<label for="height">
+     Bar Height (px):
+    </label>
+<input id="height" max="100" min="10" type="number" value="20"/>
+</div>
+</div>
+</div>
+<div class="pb-section">
+<h3 class="pb-section-title">Colours</h3>
+<div class="form-group">
+<label>
+     Colour theme:
+    </label>
+<div class="pb-themes" id="theme-pills">
+<span class="pb-theme-pill active" role="button" tabindex="0" data-bar="#007bff" data-track="#eeeeee"><span class="pb-dot" style="background:#007bff"></span>Blue</span>
+<span class="pb-theme-pill" role="button" tabindex="0" data-bar="#22c55e" data-track="#dcfce7"><span class="pb-dot" style="background:#22c55e"></span>Green</span>
+<span class="pb-theme-pill" role="button" tabindex="0" data-bar="#f28c38" data-track="#ffedd5"><span class="pb-dot" style="background:#f28c38"></span>Orange</span>
+<span class="pb-theme-pill" role="button" tabindex="0" data-bar="#ef4444" data-track="#fee2e2"><span class="pb-dot" style="background:#ef4444"></span>Red</span>
+<span class="pb-theme-pill" role="button" tabindex="0" data-bar="#8b5cf6" data-track="#ede9fe"><span class="pb-dot" style="background:#8b5cf6"></span>Purple</span>
+</div>
+</div>
+<div class="pb-grid" style="margin-top:16px">
+<div class="form-group">
+<label for="color">
+     Bar Color:
+    </label>
+<div class="pb-color-row">
+<input id="color" type="color" value="#007bff"/>
+<span class="pb-hex" id="color-hex">#007bff</span>
+</div>
+</div>
+<div class="form-group">
+<label for="track-color">
+     Track Color:
+    </label>
+<div class="pb-color-row">
+<input id="track-color" type="color" value="#eeeeee"/>
+<span class="pb-hex" id="track-hex">#eeeeee</span>
+</div>
+</div>
+</div>
+<div class="form-group pb-check-row" style="margin-top:16px">
+<label>
+<input id="gradient" type="checkbox"/> Gradient fill
+    </label>
+<span class="pb-gradient-2 pb-disabled">
+<label for="color2">Second colour:</label>
+<input id="color2" type="color" value="#00c6ff" disabled/>
+<span class="pb-hex" id="color2-hex">#00c6ff</span>
+</span>
+</div>
+</div>
+<div class="pb-section">
+<h3 class="pb-section-title">Style</h3>
+<div class="form-group">
+<label for="radius">
+     Corner radius: <span id="radius-val">5 px</span>
+    </label>
+<input id="radius" max="50" min="0" step="1" type="range" value="5"/>
+</div>
+<div class="pb-checks">
+<div class="form-group">
 <label>
 <input id="stripes" type="checkbox"/> Striped fill
     </label>
@@ -871,9 +982,13 @@ gtag('config', 'G-0JHCW4E0ET');
 <input id="show-pct" type="checkbox"/> Show percentage on the bar
     </label>
 </div>
+</div>
+</div>
+<div class="pb-actions">
 <button onclick="generateProgressBar()">
     Generate Progress Bar
    </button>
+</div>
 <div class="progress-preview">
 <h3>
      Preview
@@ -894,11 +1009,17 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <script>
         // Function: generateProgressBar
+        // Item 5 (2 Dec 2026): radius, gradient (second colour) and theme
+        // pills all feed the preview AND the copied code.
         function generateProgressBar() {
         // DOM element manipulation
             const progress = document.getElementById('progress').value;
         // DOM element manipulation
             const color = document.getElementById('color').value;
+        // DOM element manipulation
+            const color2 = document.getElementById('color2').value;
+        // DOM element manipulation
+            const gradient = document.getElementById('gradient').checked;
         // DOM element manipulation
             const trackColor = document.getElementById('track-color').value;
         // DOM element manipulation
@@ -911,10 +1032,31 @@ gtag('config', 'G-0JHCW4E0ET');
             const height = document.getElementById('height').value;
         // DOM element manipulation
             const animation = document.getElementById('animation').value;
+        // DOM element manipulation
+            const radius = parseInt(document.getElementById('radius').value, 10) || 0;
         // Ensure preview width does not exceed container
         // DOM element manipulation
             const containerWidth = document.querySelector('.container').offsetWidth - 30;
             width = Math.min(width, containerWidth);
+
+        // Hex readouts next to the colour swatches + radius readout
+        // DOM element manipulation
+            document.getElementById('color-hex').textContent = color;
+        // DOM element manipulation
+            document.getElementById('color2-hex').textContent = color2;
+        // DOM element manipulation
+            document.getElementById('track-hex').textContent = trackColor;
+        // DOM element manipulation
+            document.getElementById('radius-val').textContent = radius + ' px';
+
+        // Fill background: solid colour, or a linear gradient; stripes sit
+        // on top as a second background layer in both cases.
+            const stripesBg = 'repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0 10px, transparent 10px 20px)';
+            const gradBg = 'linear-gradient(90deg, ' + color + ', ' + color2 + ')';
+            const fillRadius = (parseInt(progress, 10) === 100)
+                ? radius + 'px'
+                : radius + 'px 0 0 ' + radius + 'px';
+
         // Update preview
         // DOM element manipulation
             const previewBar = document.getElementById('preview-bar');
@@ -923,35 +1065,29 @@ gtag('config', 'G-0JHCW4E0ET');
             previewContainer.style.width = `${width}px`;
             previewContainer.style.height = `${height}px`;
             previewContainer.style.background = trackColor;
+            previewContainer.style.borderRadius = radius + 'px';
             previewContainer.setAttribute('aria-valuenow', progress);
             previewBar.style.width = `${progress}%`;
-            previewBar.style.background = color;
-            previewBar.style.backgroundImage = striped
-                ? 'repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0 10px, transparent 10px 20px)'
-                : 'none';
+            previewBar.style.background = gradient ? 'none' : color;
+            previewBar.style.backgroundImage = gradient
+                ? (striped ? stripesBg + ', ' + gradBg : gradBg)
+                : (striped ? stripesBg : 'none');
+            previewBar.style.borderRadius = fillRadius;
             previewBar.style.lineHeight = `${height}px`;
             previewBar.textContent = showPct ? `${progress}%` : '';
             previewBar.style.transition = `width ${animation}s ease-in-out`;
 
-            // Adjust border-radius for 100% progress
-            if (parseInt(progress) === 100) {
-                previewBar.classList.add('full');
-            } else {
-                previewBar.classList.remove('full');
-            }
-
             // Generate code
-            const borderRadiusStyle = parseInt(progress) === 100 ? 'border-radius: 5px' : 'border-radius: 5px 0 0 5px';
-            const stripeStyle = striped
-                ? ' background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0 10px, transparent 10px 20px);'
-                : '';
+            const fillBgStyle = gradient
+                ? ' background: ' + gradBg + ';' + (striped ? ' background-image: ' + stripesBg + ', ' + gradBg + ';' : '')
+                : ' background: ' + color + ';' + (striped ? ' background-image: ' + stripesBg + ';' : '');
             const labelStyle = showPct
                 ? ' color: #fff; font-size: 12px; line-height: ' + height + 'px; text-align: center; overflow: hidden; white-space: nowrap;'
                 : '';
             const labelText = showPct ? progress + '%' : '';
             const htmlCode = `
-<div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" style="width: ${width}px; height: ${height}px; background: ${trackColor}; border-radius: 5px; overflow: hidden; margin: 0 auto;">
- <div class="progress-bar" style="width: ${progress}%; height: 100%; background: ${color};${stripeStyle} transition: width ${animation}s ease-in-out; ${borderRadiusStyle};${labelText ? labelStyle : ''}">${labelText}</div>
+<div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" style="width: ${width}px; height: ${height}px; background: ${trackColor}; border-radius: ${radius}px; overflow: hidden; margin: 0 auto;">
+ <div class="progress-bar" style="width: ${progress}%; height: 100%;${fillBgStyle} transition: width ${animation}s ease-in-out; border-radius: ${fillRadius};${labelText ? labelStyle : ''}">${labelText}</div>
 </div>`;
         // DOM element manipulation
             document.getElementById('generated-code').textContent = htmlCode;
@@ -965,6 +1101,47 @@ gtag('config', 'G-0JHCW4E0ET');
                 alert('Code copied to clipboard!');
             });
         }
+
+        // Item 5: live updates — every control re-generates the preview and
+        // the code as it changes, so Generate is a refresh, not a gate.
+        ['progress', 'color', 'color2', 'track-color', 'width', 'height', 'animation', 'radius'].forEach(function (id) {
+            const el = document.getElementById(id);
+            el.addEventListener('input', generateProgressBar);
+            el.addEventListener('change', generateProgressBar);
+        });
+        ['stripes', 'show-pct'].forEach(function (id) {
+            document.getElementById(id).addEventListener('change', generateProgressBar);
+        });
+
+        // Gradient toggle: enable/disable the second colour picker.
+        document.getElementById('gradient').addEventListener('change', function () {
+            const on = this.checked;
+            document.getElementById('color2').disabled = !on;
+            document.querySelector('.pb-gradient-2').classList.toggle('pb-disabled', !on);
+            generateProgressBar();
+        });
+
+        // Theme pills: one click sets bar + track colours together.
+        // (Spans, not <button>s, so the site-wide orange button rules in
+        // style.css / clean-template.css cannot paint them orange.)
+        document.querySelectorAll('.pb-theme-pill').forEach(function (pill) {
+            pill.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pill.click(); }
+            });
+            pill.addEventListener('click', function () {
+                document.querySelectorAll('.pb-theme-pill').forEach(function (p) { p.classList.remove('active'); });
+                pill.classList.add('active');
+                document.getElementById('color').value = pill.dataset.bar;
+                document.getElementById('track-color').value = pill.dataset.track;
+                generateProgressBar();
+            });
+        });
+        // A hand-picked colour is no longer a named theme.
+        ['color', 'track-color'].forEach(function (id) {
+            document.getElementById(id).addEventListener('input', function () {
+                document.querySelectorAll('.pb-theme-pill').forEach(function (p) { p.classList.remove('active'); });
+            });
+        });
 
         // Initial generation
         generateProgressBar();

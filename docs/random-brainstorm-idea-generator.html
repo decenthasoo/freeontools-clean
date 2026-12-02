@@ -418,16 +418,53 @@ margin-top: 20px !important;
         #ideaDisplay.show {
             display: block;
         }
+        /* Item 4 fix, 2 Dec 2026: ideas rendered as loose plain-text rows
+           with no card, number or separation. Give each row a tidy card
+           look: light background, border, rounded corners, padding, a
+           numbered badge, and a compact per-idea Copy button. */
         .idea-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            margin: 12px 0;
+            gap: 14px;
+            margin: 10px 0;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
             text-align: left;
+        }
+        .idea-row .idea-num {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f28c38;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .idea-row .idea-text {
             flex: 1;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+        /* NOTE: the #ideaDisplay ID in the selector is deliberate — the
+           shared clean-template.css forces font-size/border-radius on
+           .sp-tool-body buttons with !important at very high specificity,
+           so a plain class selector cannot override it. */
+        #ideaDisplay .idea-row .idea-copy-btn {
+            flex-shrink: 0;
+            width: auto !important;
+            min-height: 0 !important;
+            padding: 8px 16px !important;
+            font-size: 0.85rem !important;
+            border-radius: 999px !important;
+            white-space: nowrap;
         }
         #ideaCount {
             display: flex;
@@ -479,9 +516,20 @@ margin-top: 20px !important;
                 width: auto !important;
             }
             .idea-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
+                gap: 10px;
+                padding: 12px;
+            }
+            .idea-row .idea-num {
+                width: 28px;
+                height: 28px;
+                font-size: 0.85rem;
+            }
+            .idea-row .idea-text {
+                font-size: 0.95rem;
+            }
+            #ideaDisplay .idea-row .idea-copy-btn {
+                padding: 7px 12px !important;
+                font-size: 0.8rem !important;
             }
         }
 
@@ -1439,8 +1487,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     const j = Math.floor(Math.random() * pool.length);
                     picked.push(pool.splice(j, 1)[0]);
                 }
-                ideaDisplay.innerHTML = picked.map(t =>
-                    '<div class="idea-row"><span class="idea-text"></span>' +
+                ideaDisplay.innerHTML = picked.map((t, i) =>
+                    '<div class="idea-row"><span class="idea-num">' + (i + 1) + '</span><span class="idea-text"></span>' +
                     '<button type="button" class="idea-copy-btn" onclick="copyIdea(this)">Copy</button></div>'
                 ).join('');
                 ideaDisplay.querySelectorAll('.idea-text').forEach((el, i) => {
