@@ -267,6 +267,22 @@ button:focus {
     margin-left: 10px; /* Adds spacing to the Save to Favorites button */
 }
 
+/* Phone stacked buttons: below ~432px the two buttons wrap onto two
+   centred lines with a 0px gap (one fused orange block). Give the
+   wrapped button a 16px top gap (checklist rule for phone stacked
+   buttons). The 440px breakpoint sits just above the measured wrap
+   point (stacked at 431px, side by side at 432px) so font-rendering
+   differences cannot leave a stacked pair unfixed; when the buttons
+   are side by side the top margin does not shift them (equal-height
+   inline-blocks share a baseline) and the 15px horizontal gap is
+   untouched. The 10px left margin is kept so the side-by-side gap
+   stays 15px. */
+@media (max-width: 440px) {
+    .favorite-btn {
+        margin-top: 16px;
+    }
+}
+
         /* ID selector + !important: shared clean-template.css forces every
            .sp-tool-body button orange (0,12,2 + !important). Only an ID
            wins that fight, so the unselected pills can stay white. */

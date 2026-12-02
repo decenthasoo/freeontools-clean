@@ -509,9 +509,13 @@ margin-top: 20px
             .detail-card {
                 padding: 10px;
             }
+            /* Phone stacked rows: 16px vertical gap (checklist); column gap stays 10px. */
+            #country-filters { row-gap: 16px; }
         }
         button { background-color: #f28c38; }
-    </style>
+            /* FUN live-test fix: 14px gap between consecutive paragraphs in how-to left column (was 0px — universal *{margin:0} reset in style.css, no shared rule sets it) */
+        body.sp-clean-page .sp-howto-left p + p { margin-top: 14px; }
+</style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];

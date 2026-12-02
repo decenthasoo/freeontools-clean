@@ -347,6 +347,11 @@ button:focus {
     text-align: center;
     box-sizing: border-box;
 }
+
+/* Design fix 2026-12-02 (Fun live test): the page-level bare `p` rule was narrowing the
+   Sources / Last Updated lines to a centred 600px block (and resizing them) - restore the
+   full-width left-aligned 16px lines used on the other tool pages. */
+body.sp-clean-page p.sp-sources,body.sp-clean-page p.sp-last-updated{max-width:none !important;margin-left:0 !important;margin-right:0 !important;text-align:left !important;font-size:16px !important;}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

@@ -387,6 +387,13 @@
                 max-width: 90%;
             }
         }
+
+        /* Desktop only (live-test fix): centre the action-button rows. */
+        @media (min-width: 601px) {
+            .btn-group {
+                justify-content: center;
+            }
+        }
   
 button { background-color: #f28c38; }
 
@@ -398,6 +405,8 @@ button { background-color: #f28c38; }
     text-align: center;
     box-sizing: border-box;
 }
+        /* FUN live-test fix: 14px gap between consecutive paragraphs in how-to left column (was 0px — universal *{margin:0} reset in style.css, no shared rule sets it) */
+        body.sp-clean-page .sp-howto-left p + p { margin-top: 14px; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

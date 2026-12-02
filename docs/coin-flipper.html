@@ -421,6 +421,11 @@
                 font-size: 2rem;
             }
 
+            /* Phone stacked rows: 16px vertical gap (checklist); column gap stays 10px. */
+            .flip-count {
+                row-gap: 16px;
+            }
+
         /* Container styling */
             .content-container {
                 padding-left: 15px;
@@ -438,6 +443,8 @@ button { background-color: #f28c38; }
     text-align: center;
     box-sizing: border-box;
 }
+        /* FUN live-test fix: 14px gap between consecutive paragraphs in how-to left column (was 0px — universal *{margin:0} reset in style.css, no shared rule sets it) */
+        body.sp-clean-page .sp-howto-left p + p { margin-top: 14px; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

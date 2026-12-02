@@ -321,6 +321,8 @@ margin-left: 20px;
    Sources / Last Updated lines to a centred 600px block (and resizing them) - restore the
    full-width left-aligned 16px lines used on the other tool pages. */
 body.sp-clean-page p.wc-note{max-width:none !important;margin-left:0 !important;margin-right:0 !important;text-align:left !important;font-size:16px !important;}
+        /* FUN live-test fix: 14px gap between consecutive paragraphs in how-to left column (was 0px — universal *{margin:0} reset in style.css, no shared rule sets it) */
+        body.sp-clean-page .sp-howto-left p + p { margin-top: 14px; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>

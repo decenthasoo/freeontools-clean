@@ -345,6 +345,8 @@
             #animal-display { font-size: 1.5rem; }
             button { padding: 10px 20px; font-size: 1rem; }
             #generate-btn { margin-right: 10px; }
+            /* Phone stacked rows: 16px vertical gap (checklist); column gap stays 10px. */
+            #animal-filters { row-gap: 16px; }
             .content-container { padding: 20px; padding-left: 15px; padding-right: 15px; }
             .content-container h2 { font-size: 1.5rem; text-align: left !important; }
         }
@@ -368,7 +370,9 @@
             text-align: center;
             box-sizing: border-box;
         }
-    </style>
+            /* FUN live-test fix: 14px gap between consecutive paragraphs in how-to left column (was 0px — universal *{margin:0} reset in style.css, no shared rule sets it) */
+        body.sp-clean-page .sp-howto-left p + p { margin-top: 14px; }
+</style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
