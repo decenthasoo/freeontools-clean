@@ -285,6 +285,21 @@ p {
     outline: none;
 }
 
+/* Fix colour-picker swatches (2 Dec 2026): the .controls input rule above
+   gives colour inputs 10px padding on a 27px-tall input, squeezing the
+   native swatch to a hairline. Size them like the design-7 favicon fix so
+   the orange/black swatches are visible. */
+.controls input[type="color"] {
+    width: 44px;
+    height: 44px;
+    padding: 2px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    flex: none;
+}
+
 button {
     background-color: #f28c38;
     color: #fff;

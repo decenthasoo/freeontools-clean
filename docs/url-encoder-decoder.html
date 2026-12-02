@@ -896,11 +896,11 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-feature-item" style="grid-column: 1 / -1;">
             <h3><i class="fas fa-table"></i> URL component or full URL — which scope should you pick?</h3>
             <p>Most encoding bugs come from using the right idea with the wrong scope. The rule is short: encoding a value, pick URL component; encoding a whole address, pick Full URL. When decoding, use the same scope the string was encoded with.</p>
-            <table class="sp-ref-table" aria-label="URL Encoder Decoder scope comparison">
+            <div style="overflow-x:auto"><table class="sp-ref-table" aria-label="URL Encoder Decoder scope comparison">
                 <tr><th>Scope</th><th>What it escapes</th><th>What it keeps</th><th>Use it for</th><th>JavaScript function</th></tr>
                 <tr><td>URL component</td><td>/ ? &amp; = # + and every other special character</td><td>Letters, digits and - _ . ~ ! * &apos; ( )</td><td>One query value, one path segment, one search term</td><td>encodeURIComponent</td></tr>
                 <tr><td>Full URL</td><td>Only characters illegal in a URL, such as spaces and emoji</td><td>: / ? &amp; = # — the structure of the address</td><td>A complete address that just needs fixing up</td><td>encodeURI</td></tr>
-            </table>
+            </table></div>
             <p>Worked example: the search term <em>magic codex &amp; friends?</em> in URL-component mode becomes <em>magic%20codex%20%26%20friends%3F</em> — the &amp; becomes %26 so it cannot split your query into a fake second parameter. Form encoding is different again: HTML forms write a space as + instead of %20, and FreeonTools’ URL Encoder Decoder does not do form encoding — it always writes %20.</p>
         </div>
     </section>

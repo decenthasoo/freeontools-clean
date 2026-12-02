@@ -849,8 +849,10 @@ gtag('config', 'G-0JHCW4E0ET');
 .api-try-table{width:100%;border-collapse:collapse;margin:12px 0}
 .api-try-table th,.api-try-table td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;font-size:14px;vertical-align:top}
 .api-try-table th{background:#fff7ed}
-.api-try-table code{word-break:break-all}
+.api-try-table code{overflow-wrap:break-word}
 .api-try-btn{background:#f28c38;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sp-steps-list li span:last-child{min-width:0;overflow-wrap:break-word}
+@media (max-width:480px){.api-try-table th,.api-try-table td{padding:8px 7px}.api-try-table code{font-size:12px}}
 </style>
 <script>
    let lastRequest = null;
@@ -881,7 +883,7 @@ gtag('config', 'G-0JHCW4E0ET');
             try {
                 let parsedHeaders = {};
                 try { parsedHeaders = headers ? JSON.parse(headers) : {}; }
-                catch (e) { responseDiv.innerText = 'Error: Headers must be valid JSON, for example {"Content-Type": "application/json"}.'; return; }
+                catch (e) { metaDiv.innerHTML = ''; metaDiv.style.display = 'none'; actionsDiv.style.display = 'none'; headersDiv.style.display = 'none'; responseDiv.innerText = 'Error: Headers must be valid JSON, for example {"Content-Type": "application/json"}.'; return; }
                 if (bearer) { parsedHeaders['Authorization'] = 'Bearer ' + bearer; }
 
                 const options = { method, headers: parsedHeaders };
@@ -910,6 +912,8 @@ gtag('config', 'G-0JHCW4E0ET');
                 headersDiv.textContent = headerLines.length ? 'Response headers\n' + headerLines.join('\n') : 'Response headers\nNo headers were readable from this response.';
                 headersDiv.style.display = 'block';
             } catch (error) {
+                metaDiv.innerHTML = '';
+                metaDiv.style.display = 'none';
                 responseDiv.innerText = 'Error: ' + error.message + ' \u2014 the browser could not reach the API. Many APIs block requests from other websites (CORS); try one of the free test APIs below, or run the same request in Postman or curl.';
             } finally {
                 loading.style.display = 'none';
@@ -1024,7 +1028,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use API Tester Simple</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Choose a method — GET, POST, PUT or DELETE — from the dropdown above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Paste the API endpoint URL, for example https://jsonplaceholder.typicode.com/posts/1.</span></li>
+                <li><span class="sp-step-num">2</span><span>Paste the API endpoint URL, for example https://<wbr>jsonplaceholder.<wbr>typicode.<wbr>com/<wbr>posts/<wbr>1.</span></li>
                 <li><span class="sp-step-num">3</span><span>Add headers as JSON, paste a Bearer token if the endpoint needs one, and add a JSON body for POST or PUT.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Send Request and read the status code, response time and formatted JSON below — then copy the response or copy the request as cURL.</span></li>
             </ol>
@@ -1218,9 +1222,9 @@ gtag('config', 'G-0JHCW4E0ET');
         <p>FreeonTools’ API Tester needs no account of its own, so the fastest way to see it work is a free public test API. Press Try it and FreeonTools’ API Tester sends a GET request to that endpoint and shows the status code, the time taken and the formatted JSON.</p>
         <table class="api-try-table">
             <tr><th>Free test API</th><th>What FreeonTools’ API Tester returns</th><th></th></tr>
-            <tr><td><code>https://jsonplaceholder.typicode.com/posts/1</code></td><td>One sample blog post, with a userId, an id, a title and a body. JSONPlaceholder also accepts POST, PUT and DELETE and answers realistically without storing anything.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://jsonplaceholder.typicode.com/posts/1')">Try it</button></td></tr>
-            <tr><td><code>https://httpbin.org/anything</code></td><td>An echo of the request FreeonTools’ API Tester just sent, so you can see exactly which headers and body arrived at the server.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://httpbin.org/anything')">Try it</button></td></tr>
-            <tr><td><code>https://api.github.com/users/octocat</code></td><td>A real public API response: the GitHub profile of the user octocat, including login, public repository count and profile links.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://api.github.com/users/octocat')">Try it</button></td></tr>
+            <tr><td><code>https://<wbr>jsonplaceholder.<wbr>typicode.<wbr>com/<wbr>posts/<wbr>1</code></td><td>One sample blog post, with a userId, an id, a title and a body. JSONPlaceholder also accepts POST, PUT and DELETE and answers realistically without storing anything.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://jsonplaceholder.typicode.com/posts/1')">Try it</button></td></tr>
+            <tr><td><code>https://<wbr>httpbin.<wbr>org/<wbr>anything</code></td><td>An echo of the request FreeonTools’ API Tester just sent, so you can see exactly which headers and body arrived at the server.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://httpbin.org/anything')">Try it</button></td></tr>
+            <tr><td><code>https://<wbr>api.<wbr>github.<wbr>com/<wbr>users/<wbr>octocat</code></td><td>A real public API response: the GitHub profile of the user octocat, including login, public repository count and profile links.</td><td><button type="button" class="api-try-btn" onclick="tryApi('https://api.github.com/users/octocat')">Try it</button></td></tr>
         </table>
         <p>Responses that are not JSON still work in FreeonTools’ API Tester: an HTML or plain-text answer is shown as it arrived, so you can test endpoints that return a page or an error message too. A response that looks like tangled JSON can be tidied up with FreeonTools’ <a href="https://www.freeontools.com/json-formatter.html">JSON Formatter</a>.</p>
     </section>

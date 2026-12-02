@@ -980,7 +980,8 @@ gtag('config', 'G-0JHCW4E0ET');
     }
 
     function validateInputs() {
-        const elementCount = parseInt(document.getElementById('elementCount').value);
+        const elementCountInput = document.getElementById('elementCount');
+        const elementCount = parseInt(elementCountInput.value);
         const paraWordLimitInput = document.getElementById('paraWordLimit');
         const paraWordLimit = paraWordLimitInput.value ? parseInt(paraWordLimitInput.value) : 0;
         const errorDiv = document.getElementById('error');
@@ -991,8 +992,11 @@ gtag('config', 'G-0JHCW4E0ET');
             return false;
         }
 
-        if (elementCount < 1 || elementCount > 10) {
-            errorDiv.textContent = 'Element count must be between 1 and 10.';
+        // Ceiling is the input's max (10 by default; generateLorem() raises
+        // it only when the text it just generated has more sentences).
+        const maxElements = parseInt(elementCountInput.max) || 10;
+        if (elementCount < 1 || elementCount > maxElements) {
+            errorDiv.textContent = 'Element count must be between 1 and ' + maxElements + '.';
             return false;
         }
 
@@ -1098,7 +1102,18 @@ gtag('config', 'G-0JHCW4E0ET');
         const paras = [];
         if (classic) paras.push(CLASSIC_OPENING);
         while (paras.length < count) paras.push(loremParagraph());
-        document.getElementById('inputText').value = paras.slice(0, count).join('\n\n');
+        const text = paras.slice(0, count).join('\n\n');
+        document.getElementById('inputText').value = text;
+        // Convert everything just generated: raise the element count to the
+        // total number of sentences in the generated text. Generated text can
+        // hold more than the pasted-text ceiling of 10 sentences (3 paras =
+        // 10-14 sentences), so raise the input's max only in this Generate
+        // flow; validateInputs() reads that max, so pasted text is still
+        // capped at 10 until a Generate raises it.
+        const sentenceCount = text.split(/[.!?]+/).filter(function (s) { return s.trim(); }).length;
+        const elementCountInput = document.getElementById('elementCount');
+        elementCountInput.value = String(sentenceCount);
+        if (sentenceCount > 10) elementCountInput.max = String(sentenceCount);
         convertText();
     }
 
@@ -1192,6 +1207,7 @@ ${outputCode}
         document.getElementById('outputCode').textContent = '<!-- Your HTML output will appear here -->';
         document.getElementById('preview').innerHTML = '';
         document.getElementById('elementCount').value = '3';
+        document.getElementById('elementCount').max = '10';
         document.getElementById('outputType').value = 'paragraph';
         document.getElementById('paraClass').value = '';
         document.getElementById('paraAlign').value = '';

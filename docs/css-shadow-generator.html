@@ -236,10 +236,30 @@ margin-top: 20px;
             color: #444;
         }
 
-        .control-group input[type="range"],
-        .control-group input[type="color"] {
+        .control-group input[type="range"] {
             flex: 2;
             margin: 0 10px;
+        }
+
+        /* Fix Shadow Color input (2 Dec 2026): it rendered as a long thin grey
+           box with no visible swatch — same hairline class as the triangle
+           colour pickers; size it as a 44px square swatch. */
+        .control-group input[type="color"] {
+            width: 44px;
+            height: 44px;
+            padding: 2px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            flex: none;
+            margin: 0 10px;
+        }
+
+        /* Fix blue range sliders (2 Dec 2026): browser-default blue on the
+           orange page — same accent-color fix as the Image batch. */
+        .control-group input[type="range"] {
+            accent-color: #f28c38;
         }
 
         .control-group span {

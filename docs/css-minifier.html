@@ -925,7 +925,7 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-feature-item" style="grid-column: 1 / -1;">
             <h3><i class="fas fa-table"></i> What FreeonTools’ CSS Minifier changes — and what it never touches</h3>
             <p>FreeonTools’ CSS Minifier is a safe, mechanical rewrite: it only removes characters it can prove are unnecessary, and it never reorders rules, merges selectors or drops a declaration. If your original CSS is valid, the minified version renders the same — simply shorter.</p>
-            <table class="sp-ref-table" aria-label="CSS minifier changes">
+            <div style="overflow-x:auto"><table class="sp-ref-table" aria-label="CSS minifier changes">
                 <tr><th>Optimisation</th><th>Example</th><th>When it is applied</th></tr>
                 <tr><td>Remove comments</td><td>/* note */ goes; /*! MIT */ stays only with the license option on</td><td>Always, except kept license comments</td></tr>
                 <tr><td>Collapse whitespace</td><td>Line breaks and indents become nothing</td><td>Always</td></tr>
@@ -933,7 +933,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <tr><td>Shorten hex colours</td><td>#ffffff becomes #fff; #aabbcc becomes #abc</td><td>Only when each pair matches</td></tr>
                 <tr><td>Shorten zero lengths</td><td>0px, 0em and 0rem become 0</td><td>Never for 0%, which keyframe selectors need</td></tr>
                 <tr><td>Leave alone</td><td>Strings, url() contents, selectors and the spaces inside calc()</td><td>Always — copied exactly as written</td></tr>
-            </table>
+            </table></div>
             <p>Worked example: the stylesheet <em>.card { color: #ffffff; margin: 0px 16px; }</em> with a /*! MIT */ header minifies to <em>/*! MIT */.card{color:#fff;margin:0 16px}</em> with the license option on — 201 bytes in, about a quarter smaller out. FreeonTools’ CSS Minifier does not merge duplicate selectors or remove unused rules; build tools such as cssnano or Lightning CSS do those structural optimisations with a full CSS parser. To expand minified CSS back into readable code, use FreeonTools’ <a href="https://www.freeontools.com/code-indenter">Code Indenter</a>.</p>
         </div>
     </section>
