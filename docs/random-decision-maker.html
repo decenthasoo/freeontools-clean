@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random decision maker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Stuck choosing? FreeonTools' free random decision maker picks one option fairly — equal chances, copy the result, no signup." name="description"/>
 <meta content="random decision maker" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Random Decision Maker — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random decision maker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Stuck choosing? FreeonTools' free random decision maker picks one option fairly — equal chances, copy the result, no signup." property="og:description">
 <meta content="https://www.freeontools.com/random-decision-maker" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Random Decision Maker — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random decision maker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Stuck choosing? FreeonTools' free random decision maker picks one option fairly — equal chances, copy the result, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -50,6 +50,88 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I add as many options as I want?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' decision maker takes as many lines as you paste in, and every line gets the same chance. There is no fixed limit on the box."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to make an account to use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' decision maker needs no account, no email and no download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for big decisions, too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can, but FreeonTools' decision maker only picks at random — it does not weigh salary, distance or risk. Use it to break a tie between two offers you already like."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I settle several decisions in one go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One decision per press. To settle several choices, clear the box and type the next list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, within the limits of a browser pick. FreeonTools' random choice maker uses your browser’s secure random generator (crypto.getRandomValues) with rejection sampling, so each option has an equal chance and past picks never change the next one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I don’t like the decision it made?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Decide Now again — every press is a new independent draw. Once the decision is made, FreeonTools' To Do List Maker holds the next steps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the pick stay fair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every line gets the same 1-in-N chance. The draw comes from crypto.getRandomValues with rejection sampling, so rounding never favours the options at the top of the list — the first line is exactly as likely as the last."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy the decision?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — Copy Result appears under the answer as soon as a decision is made. It copies the full “Decision: …” line, ready to paste into a message or a note."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it remember past decisions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The last five decisions stay listed under the result until you reload the page or press Clear. They never leave your browser — nothing you type is uploaded or stored anywhere else."
+      }
+    }
+  ]
 }
 </script>
 
@@ -328,6 +410,56 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Prod-A fixes, 2 Dec 2026: 12px button gap (was 8px on phone);
+           copy button on its own centred row; history hidden until content. */
+        .button-group {
+            gap: 12px !important;
+        }
+        .decision-copy-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .decision-copy-row .button {
+            width: auto !important;
+            flex: none !important;
+        }
+        .decision-copy-row .decision-copied-note {
+            display: none;
+            color: #15803d;
+            font-weight: 600;
+        }
+        #decisionHistory {
+            margin-top: 16px;
+            text-align: center;
+        }
+        #decisionHistory .decision-history-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        #decisionHistory .decision-history-row {
+            color: #475569;
+            margin: 2px 0;
+        }
+
+
+        /* Prod-A fix 2: first paragraph after an h2 in a how-to card was
+           centre-aligned by shared CSS while the rest are left. */
+        body.sp-clean-page .sp-howto-left p {
+            text-align: left !important;
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -489,6 +621,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -519,7 +652,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -680,7 +812,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Random Decision Maker
    </h1>
 <p>
-    FreeonTools' Random Decision Maker ends the deadlock — type your options, one per line, and it picks one at random.
+    FreeonTools' Random Decision Maker ends the deadlock — type your options, one per line, and it picks one at random. Every option gets the same chance, drawn with your browser's secure random generator, and you can copy the result.
    </p>
 </header>
 <!-- Main content container -->
@@ -698,10 +830,71 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div id="result">
 </div>
+<div class="decision-copy-row" id="decisionCopyRow" style="display: none;">
+<button type="button" class="button" onclick="copyDecision()">Copy Result</button>
+<span class="decision-copied-note" id="decisionCopiedNote">Copied to clipboard!</span>
+</div>
+<div id="decisionHistory" style="display: none;"></div>
 </div>
 <!-- Informational content container -->
 
 <script>
+        // Secure pick: crypto.getRandomValues with rejection sampling,
+        // so rounding never favours the options at the top of the list.
+        // Falls back to Math.random only where Web Crypto is unavailable.
+        function secureRandomIndex(n) {
+            if (window.crypto && window.crypto.getRandomValues) {
+                const max = Math.floor(4294967296 / n) * n;
+                const buf = new Uint32Array(1);
+                let x;
+                do { window.crypto.getRandomValues(buf); x = buf[0]; } while (x >= max);
+                return x % n;
+            }
+            return Math.floor(Math.random() * n);
+        }
+
+        const decisionHistory = [];
+
+        function renderDecisionHistory() {
+            const box = document.getElementById('decisionHistory');
+            if (decisionHistory.length === 0) {
+                box.style.display = 'none';
+                box.innerHTML = '';
+                return;
+            }
+            box.innerHTML = '<p class="decision-history-title">Recent decisions</p>' +
+                decisionHistory.map(d => '<p class="decision-history-row"></p>').join('');
+            box.querySelectorAll('.decision-history-row').forEach((el, i) => {
+                el.textContent = decisionHistory[i];
+            });
+            box.style.display = 'block';
+        }
+
+        function copyDecision() {
+            const text = document.getElementById('result').textContent;
+            const done = () => {
+                const note = document.getElementById('decisionCopiedNote');
+                note.style.display = 'inline';
+                setTimeout(() => { note.style.display = 'none'; }, 2000);
+            };
+            const fallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                done();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, fallback);
+            } else {
+                fallback();
+            }
+        }
+
         // Function: makeDecision
    function makeDecision() {
         // DOM element manipulation
@@ -720,8 +913,13 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            const randomIndex = Math.floor(Math.random() * options.length);
-            resultDiv.innerHTML = `Decision: ${options[randomIndex]}`;
+            const randomIndex = secureRandomIndex(options.length);
+            const picked = options[randomIndex];
+            resultDiv.innerHTML = `Decision: ${picked}`;
+            document.getElementById('decisionCopyRow').style.display = 'flex';
+            decisionHistory.unshift(picked + ' \u2014 1 in ' + options.length);
+            if (decisionHistory.length > 5) decisionHistory.pop();
+            renderDecisionHistory();
         }
 
         // Function: clearOptions
@@ -730,6 +928,9 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('options').value = '';
         // DOM element manipulation
             document.getElementById('result').innerHTML = '';
+            document.getElementById('decisionCopyRow').style.display = 'none';
+            decisionHistory.length = 0;
+            renderDecisionHistory();
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -755,7 +956,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Every option gets an equal chance</h3>
-            <p>FreeonTools' decision maker picks with your browser’s built-in random generator, so each line has the same 1-in-N chance on every press.</p>
+            <p>FreeonTools' decision maker picks with your browser’s secure random generator (crypto.getRandomValues), so each line has the same 1-in-N chance on every press — no option is ever favoured.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Best for small decisions</h3>
@@ -763,7 +964,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Run it again, instantly</h3>
-            <p>Do not like the answer? Press Decide Now again. FreeonTools' decision maker draws independently every time.</p>
+            <p>Do not like the answer? Press Decide Now again. FreeonTools' decision maker draws independently every time, and the last five decisions stay listed below, so you can see what already came up.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Clear and start over</h3>
@@ -781,7 +982,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Random Decision Maker</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type your options in the box above, one per line.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Decide Now to see the pick shown as the Decision.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click Decide Now to see the pick shown as the Decision, then Copy Result to keep it — the last five decisions stay listed below.</span></li>
                 <li><span class="sp-step-num">3</span><span>Go with the pick, or click Decide Now again for a fresh random choice.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Clear to empty the box, then type a new list for the next decision.</span></li>
             </ol>
@@ -968,6 +1169,32 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Your Chances With N Options -->
+    <section class="sp-howto-card" aria-label="Your Chances With N Options">
+        <div class="sp-howto-left">
+            <h2>Your Chances With N Options</h2>
+            <p>Every line you type gets the same chance. With two options each has a 50% chance; with ten, each has a 10% chance. FreeonTools' random choice maker draws with your browser's secure random generator, so the odds are exactly 1-in-N on every press — the first line is no luckier than the last.</p>
+            <p>Each press is independent, so a run of the same answer never makes another one more likely. That is what makes a random pick fair for dinner, a film or who goes first — and what makes it the wrong tool for money, medical or legal calls, where the options are not equal at all.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Chance Per Option</h3>
+            <table class="sp-ref-table" aria-label="Random Decision Maker Chance Per Option">
+                <thead>
+                    <tr><th>Options</th><th>Chance each</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2</td><td>50%</td></tr>
+                    <tr><td>3</td><td>33.3%</td></tr>
+                    <tr><td>4</td><td>25%</td></tr>
+                    <tr><td>5</td><td>20%</td></tr>
+                    <tr><td>6</td><td>16.7%</td></tr>
+                    <tr><td>10</td><td>10%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Random Decision Maker FAQs">
         <h2>Random Decision Maker FAQs</h2>
@@ -1004,7 +1231,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is it really random?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes, within the limits of a browser pick. FreeonTools' random choice maker uses your browser’s built-in random generator, so each option has an equal chance and past picks never change the next one.</div>
+            <div class="sp-faq-ans">Yes, within the limits of a browser pick. FreeonTools' random choice maker uses your browser’s secure random generator (crypto.getRandomValues) with rejection sampling, so each option has an equal chance and past picks never change the next one.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1013,9 +1240,34 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Press Decide Now again — every press is a new independent draw. Once the decision is made, FreeonTools' <a href="https://www.freeontools.com/to-do-list-maker">To Do List Maker</a> holds the next steps.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does the pick stay fair?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Every line gets the same 1-in-N chance. The draw comes from crypto.getRandomValues with rejection sampling, so rounding never favours the options at the top of the list — the first line is exactly as likely as the last.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy the decision?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — Copy Result appears under the answer as soon as a decision is made. It copies the full “Decision: …” line, ready to paste into a message or a note.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does it remember past decisions?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The last five decisions stay listed under the result until you reload the page or press Clear. They never leave your browser — nothing you type is uploaded or stored anywhere else.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the secure random draw, the Copy Result button and the recent-decisions list follow the leading random decision makers compared for this page; each option gets the same 1-in-N chance on every press, and draws are independent. FreeonTools' Random Decision Maker does not weigh options — it only picks, so keep money, medical and legal calls for real thinking.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

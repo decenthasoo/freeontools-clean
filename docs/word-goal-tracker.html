@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online word goal tracker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Track a daily word goal with quick targets and a live progress bar — see words left, celebrate 100%, and keep going past the goal. Free, in your browser." name="description"/>
 <meta content="word goal tracker" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Word Goal Tracker — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online word goal tracker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Track a daily word goal with quick targets and a live progress bar — see words left, celebrate 100%, and keep going past the goal. Free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/word-goal-tracker" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Word Goal Tracker — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online word goal tracker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Track a daily word goal with quick targets and a live progress bar — see words left, celebrate 100%, and keep going past the goal. Free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -49,6 +49,86 @@
   }
 }
 </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I track more than one project at a time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' goal tracker holds one goal at a time, so a novel and a blog post cannot run side by side. Finish one target, hit Reset, and set the next."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a way to set deadlines too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' goal tracker has no date or deadline field and never works out words-per-day for you. Divide instead: 10,000 words in 10 days means a 1,000-word daily goal. FreeonTools' Reading Time Estimator tells you how long the finished draft takes to read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to keep the page open all day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' word count tracker saves your goal and current count in your browser, so you can close the tab, write elsewhere and pop back to update the numbers — on this device and browser only. A different phone starts from zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reset or edit my goal if things change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Change either number and click Update Progress, or hit Reset to clear both. FreeonTools' goal tracker never locks a goal in — a smaller target on a busy day still counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when I hit my target?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bar fills to 100%, the status flips to Goal Achieved, and FreeonTools' goal tracker fires confetti across the page. Words past the goal still count — the bar simply stays full, and the line underneath flips to words over goal, so you can see by how much you beat it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the quick goals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five one-tap targets under the boxes: 250, 500, 1,000, 1,500 and 2,000 words. Tap one and FreeonTools' word count goal tracker sets it as your daily goal at once — the pill turns orange so you can see which goal is active. Type any other number for a custom target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good daily word goal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the project: 250 words covers an exam answer or an IELTS essay, 500 to 1,000 covers a blog post, and 1,667 a day finishes a 50,000-word novel in 30 days. Start with a number you can hit on a busy day — a smaller goal you keep beats a big one you abandon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does ‘words over goal’ mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means you wrote past the target: 1,128 words against a 1,000-word goal reads as 128 words over goal, and the bar stays full at 100%. The tracker never punishes extra words — the over-goal line is there so the extra work is visible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the tracker count the words in my draft?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' word count goal tracker does not read your draft. Type the count yourself, or count it first with FreeonTools' Word Counter and type the number in. The bar moves only when you click Update Progress."
+      }
+    }
+  ]
+}
+    </script>
 
 
 <style>
@@ -153,6 +233,20 @@
             background-color: #e07b30;
             transform: scale(1.05);
         }
+
+        /* Batch E (2 Dec 2026): quick-goal pills (white until active - shared CSS
+           forces .sp-tool-body buttons orange), centred button row with 16px gaps,
+           remaining-words line, left-aligned full-width source notes. */
+        .wgt-presets { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .wgt-presets span { color: #444; font-size: 1rem; }
+        #goalPresets button { width: auto !important; padding: 10px 18px !important; background: #fff !important; color: #1e293b !important; border: 1px solid #e2e8f0 !important; border-radius: 999px; font-size: 0.95rem; }
+        #goalPresets button.active { background: #f28c38 !important; color: #fff !important; border-color: #f28c38 !important; }
+        #goalPresets button:hover { background: #fff !important; color: #1e293b !important; transform: none; }
+        #goalPresets button.active:hover { background: #f28c38 !important; color: #fff !important; }
+        .wgt-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+        .wgt-actions button { width: auto !important; }
+        .wgt-remaining { text-align: center; font-size: 1rem; margin-top: 8px; color: #475569; }
+        .wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 
         .progress-container {
             margin: 20px 0;
@@ -510,6 +604,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -540,7 +635,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -697,7 +791,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <header>
 <h1>Word Goal Tracker</h1>
-<p>FreeonTools' Word Goal Tracker keeps your writing target in sight: set a daily word goal, type in the words you have written, and watch the progress bar climb to 100%.</p>
+<p>FreeonTools' Word Goal Tracker keeps your writing target in sight: set a daily word goal — or tap a quick goal — type in the words you have written, and watch the progress bar climb to 100%.</p>
 </header>
 <div class="container">
 <div class="input-group">
@@ -708,13 +802,24 @@ gtag('config', 'G-0JHCW4E0ET');
 <label for="current-words">Current Word Count</label>
 <input id="current-words" min="0" placeholder="Enter words written" type="number"/>
 </div>
+<div class="wgt-presets" id="goalPresets" aria-label="Quick goals">
+<span>Quick goals:</span>
+<button data-goal="250" type="button">250</button>
+<button data-goal="500" type="button">500</button>
+<button data-goal="1000" type="button">1,000</button>
+<button data-goal="1500" type="button">1,500</button>
+<button data-goal="2000" type="button">2,000</button>
+</div>
+<div class="wgt-actions">
 <button onclick="updateProgress()">Update Progress</button>
 <button onclick="resetProgress()">Reset</button>
+</div>
 <div class="progress-container">
 <div class="progress-bar">
 <div class="progress" id="progress"></div>
 </div>
 <div class="status" id="status">0% Complete</div>
+<div class="wgt-remaining" id="remaining"></div>
 </div>
 </div>
 
@@ -725,9 +830,23 @@ gtag('config', 'G-0JHCW4E0ET');
         const currentWordsInput = document.getElementById('current-words');
         const progressBar = document.getElementById('progress');
         const statusText = document.getElementById('status');
+        const remainingText = document.getElementById('remaining');
+
+        // Quick goals: one tap sets the target and updates the bar.
+        document.getElementById('goalPresets').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-goal]');
+            if (!btn) return;
+            dailyGoalInput.value = btn.dataset.goal;
+            updateProgress();
+        });
 
         let dailyGoal = localStorage.getItem('dailyGoal') || 0;
         let currentWords = localStorage.getItem('currentWords') || 0;
+
+        // localStorage stores strings; keep the numbers numeric so the pill
+        // sync (strict ===) and the bar maths both work after a reload.
+        dailyGoal = parseInt(dailyGoal) || 0;
+        currentWords = parseInt(currentWords) || 0;
 
         dailyGoalInput.value = dailyGoal;
         currentWordsInput.value = currentWords;
@@ -758,10 +877,19 @@ gtag('config', 'G-0JHCW4E0ET');
                 const percentage = Math.min((currentWords / dailyGoal) * 100, 100);
                 progressBar.style.width = percentage + '%';
                 statusText.textContent = `${Math.round(percentage)}% Complete`;
+                const diff = currentWords - dailyGoal;
+                if (diff < 0) remainingText.textContent = `${-diff} words to go`;
+                else if (diff === 0) remainingText.textContent = 'Goal reached — exactly on target';
+                else remainingText.textContent = `${diff} words over goal`;
             } else {
                 progressBar.style.width = '0%';
                 statusText.textContent = '0% Complete';
+                remainingText.textContent = '';
             }
+            // The pill matching the current goal reads as active; none does for a custom goal.
+            document.querySelectorAll('#goalPresets button').forEach(b => {
+                b.classList.toggle('active', parseInt(b.dataset.goal, 10) === dailyGoal);
+            });
         }
 
         function resetProgress() {
@@ -807,7 +935,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Word Goal Tracker Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Set your custom word goal</h3>
-            <p>500 or 50,000, it is your call — type any target into FreeonTools' word count goal tracker, from a 150-word exam answer to a 50,000-word novel month. Stuck? FreeonTools' <a href="https://www.freeontools.com/random-writing-prompt.html">Random Writing Prompt</a> gives you a first line.</p>
+            <p>500 or 50,000, it is your call — type any target into FreeonTools' word count goal tracker, from a 150-word exam answer to a 50,000-word novel month — or tap a quick goal: 250, 500, 1,000, 1,500 or 2,000 words. Stuck? FreeonTools' <a href="https://www.freeontools.com/random-writing-prompt.html">Random Writing Prompt</a> gives you a first line.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Progress on demand</h3>
@@ -815,7 +943,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Percentage tracker</h3>
-            <p>650 words against a 1,000-word goal reads as 65% Complete, with the bar filled to match.</p>
+            <p>650 words against a 1,000-word goal reads as 65% Complete, with the bar filled to match — and the line underneath says 350 words to go. Pass the goal and it flips to words over goal instead.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> One goal, one number</h3>
@@ -837,9 +965,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Word Goal Tracker</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Open FreeonTools' goal tracker — a goal set before in this browser is already filled in.</span></li>
-                <li><span class="sp-step-num">2</span><span>Type your target in Set Daily Word Goal — say 1,000 words for today, or 500 for a light day.</span></li>
+                <li><span class="sp-step-num">2</span><span>Type your target in Set Daily Word Goal — say 1,000 words for today, or 500 for a light day — or tap a quick goal below the boxes.</span></li>
                 <li><span class="sp-step-num">3</span><span>Write wherever you work — Google Docs, Notion, Scrivener or a notebook — then count the words with FreeonTools' <a href="https://www.freeontools.com/word-counter.html">Word Counter</a>.</span></li>
-                <li><span class="sp-step-num">4</span><span>Type that number into Current Word Count and click Update Progress to move the bar.</span></li>
+                <li><span class="sp-step-num">4</span><span>Type that number into Current Word Count and click Update Progress to move the bar; the line underneath tells you how many words are left — or how many you are over.</span></li>
                 <li><span class="sp-step-num">5</span><span>Hit your target and FreeonTools' goal tracker fires confetti and shows Goal Achieved. Reset clears both numbers.</span></li>
             </ol>
         </div>
@@ -1026,7 +1154,34 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Word Goal Tracker FAQs">
+    
+    <!-- Daily word goals, by project -->
+    <section class="sp-howto-card" aria-label="Daily word goals by project reference">
+        <div class="sp-howto-left">
+            <h2>Daily word goals, by project</h2>
+            <p style="text-align:left; margin-bottom: 14px">A daily word goal only works if it fits the project. A 150-word exam answer is one sitting; a 50,000-word novel in a month is 1,667 words a day, every day, weekends included. The table below is a starting point — pick the row that matches what you are writing, set it as your goal above, and adjust after the first week if you keep missing or beating it.</p>
+            <p style="text-align:left; margin-top: 14px">The goal that sticks is the one you can hit on a bad day. A blog post of 500 words takes most writers under an hour; a 1,000-word day is a solid habit for a novel draft; 250 words is enough for an exam answer or a short journal entry. FreeonTools' word count goal tracker holds one goal at a time, so finish today's target before you set tomorrow's.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Five projects, five daily goals</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Daily word goals by project">
+                <thead>
+                    <tr><th>Project</th><th>Daily goal</th><th>Why it fits</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Exam answer</td><td>150–250 words</td><td>One answer, one sitting</td></tr>
+                    <tr><td>IELTS Writing Task 2</td><td>250 words</td><td>The task asks for at least 250 words</td></tr>
+                    <tr><td>Blog post</td><td>500–1,000 words</td><td>A post a day, or a post every other day</td></tr>
+                    <tr><td>Short story</td><td>1,000 words</td><td>A draft in two to three weeks</td></tr>
+                    <tr><td>Novel (NaNoWriMo)</td><td>1,667 words</td><td>50,000 words in 30 days</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+<section class="sp-faq-section" aria-label="Word Goal Tracker FAQs">
         <h2>Word Goal Tracker FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1061,11 +1216,43 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What happens when I hit my target?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The bar fills to 100%, the status flips to Goal Achieved, and FreeonTools' goal tracker fires confetti across the page. Words past the goal still count — the bar simply stays full.</div>
+            <div class="sp-faq-ans">The bar fills to 100%, the status flips to Goal Achieved, and FreeonTools' goal tracker fires confetti across the page. Words past the goal still count — the bar simply stays full, and the line underneath flips to words over goal, so you can see by how much you beat it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What are the quick goals?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Five one-tap targets under the boxes: 250, 500, 1,000, 1,500 and 2,000 words. Tap one and FreeonTools' word count goal tracker sets it as your daily goal at once — the pill turns orange so you can see which goal is active. Type any other number for a custom target.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a good daily word goal?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It depends on the project: 250 words covers an exam answer or an IELTS essay, 500 to 1,000 covers a blog post, and 1,667 a day finishes a 50,000-word novel in 30 days. Start with a number you can hit on a busy day — a smaller goal you keep beats a big one you abandon.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does ‘words over goal’ mean?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It means you wrote past the target: 1,128 words against a 1,000-word goal reads as 128 words over goal, and the bar stays full at 100%. The tracker never punishes extra words — the over-goal line is there so the extra work is visible.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the tracker count the words in my draft?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — FreeonTools' word count goal tracker does not read your draft. Type the count yourself, or count it first with FreeonTools' Word Counter and type the number in. The bar moves only when you click Update Progress.</div>
         </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+        <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the quick goals, words-remaining and over-goal lines follow the leading word goal trackers compared for this page (realwordcounter.com, toolsbox.io, calcrivo.com); the daily-goal table uses the IELTS Task 2 minimum of 250 words and the NaNoWriMo pace of 1,667 words a day for 50,000 words in 30 days. FreeonTools' Word Goal Tracker holds one goal at a time and does not count words in a draft.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

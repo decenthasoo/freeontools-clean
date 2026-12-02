@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online fast word per minute. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Take a free 1, 3 or 5-minute typing test and check your WPM, accuracy and errors live. See how your speed compares — no signup, runs in your browser." name="description"/>
 <meta content="fast word per minute, free word per minute test, wpm words per minute, test your word per minute, test my word per minute, typing word count per minute" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Fast Word Per Minute — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online fast word per minute. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Take a free 1, 3 or 5-minute typing test and check your WPM, accuracy and errors live. See how your speed compares — no signup, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/word-per-minute-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Fast Word Per Minute — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online fast word per minute. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Take a free 1, 3 or 5-minute typing test and check your WPM, accuracy and errors live. See how your speed compares — no signup, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -58,6 +58,87 @@
 <!-- Favicon -->
 <link href="/favicon-32x32.png" rel="icon" type="image/png"/>
 <!-- Google Fonts: Inter -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How accurate is the WPM Calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ WPM Calculator compares every character with the passage, position by position, so error and accuracy counts are exact. It scores WPM the standard way — five characters, spaces included, count as one word — so 300 characters in one minute is 60 WPM gross, and only correct characters count towards net WPM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this to track my typing speed over time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — your best net WPM is saved in your browser and shown under the buttons after each run, so you can watch it climb. Take this 1 minute typing test three times, note the average, and compare it next week. Clearing your browser data wipes the best score."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to type a specific passage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — one fixed passage per duration: a short one for 1 minute, a longer one for 3 minutes and the longest for 5 minutes. There is no way to load your own text. Finish early and press Stop — extra typing past the end is ignored. To count words in your own drafts, use FreeonTools’ Word Counter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for typing practice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools' WPM Calculator is a typing speed test you can repeat as often as you like: Reset clears the box and the numbers, and the same passage comes back. For longer texts, FreeonTools' Reading Time Estimator works out reading time from a word count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the WPM Calculator really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' fast word per minute test is completely free — no signup, no payment, no subscriptions. Just type and go."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is the typing test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick 1, 3 or 5 minutes above the passage. One minute is the standard quick check; three minutes steadies the score; five minutes tests stamina as well as speed. Exam tests usually run 10 to 15 minutes, so practise with the 5-minute option before the day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good WPM score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Around 40 WPM is the average adult; 50–60 covers most office jobs; 65–80 is professional typist range. Below 20 is beginner. The benchmarks table above the FAQs shows the full scale, up to the 216 WPM world record."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between gross WPM and net WPM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross WPM counts every character you typed, five to a word; net WPM counts only the characters you typed correctly. Net is the score that matters — a fast run full of errors scores lower than a slower, clean one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does backspace fix a mistake?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Backspace removes the character, so it no longer counts as an error — but the seconds you spent are gone, so fixing every slip costs speed. That trade-off is exactly what net WPM measures."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
         /* Reset default styles */
    * {
@@ -359,7 +440,25 @@
     text-align: center;
     box-sizing: border-box;
 }
-</style>
+
+        /* Batch D (2 Dec 2026): duration pills, best score, phone gaps */
+        #durationPills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        #durationPills button { width: auto !important; max-width: none !important; background: #ffffff !important; color: #333333 !important; border: 1px solid #ddd !important; }
+        #durationPills button.active { background: #f28c38 !important; color: #ffffff !important; border-color: #f28c38 !important; }
+        #bestLine { display: none; text-align: center; color: #15803d; font-weight: 600; font-size: 1rem; margin: 0 0 20px; }
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        @media (max-width: 480px) {
+            .controls { gap: 16px; }
+            #durationPills { row-gap: 16px; }
+        }
+    </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -520,6 +619,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -550,7 +650,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -711,7 +810,7 @@ gtag('config', 'G-0JHCW4E0ET');
     WPM Calculator
    </h1>
 <p class="intro-text">
-    FreeonTools' fast word per minute test is a 60-second typing test: type the sample paragraph and FreeonTools' WPM Calculator shows gross WPM, net WPM, errors and accuracy.
+    FreeonTools' fast word per minute test is a 1, 3 or 5-minute typing test: type the sample passage and FreeonTools' WPM Calculator shows gross WPM, net WPM, errors and accuracy — and saves your best score.
    </p>
 </header>
 <!-- Main content container -->
@@ -748,6 +847,11 @@ gtag('config', 'G-0JHCW4E0ET');
      </span>
 </div>
 </div>
+<div id="durationPills" role="group" aria-label="Test duration">
+<button class="active" data-mins="1" type="button">1 minute</button>
+<button data-mins="3" type="button">3 minutes</button>
+<button data-mins="5" type="button">5 minutes</button>
+</div>
 <div class="sample-text" id="sampleText">
     The quick brown fox jumps over the lazy dog. This is a simple test to measure your typing speed and accuracy. Keep practicing to improve your skills!
    </div>
@@ -762,6 +866,7 @@ gtag('config', 'G-0JHCW4E0ET');
      Reset
     </button>
 </div>
+<p id="bestLine">Best net WPM: <span id="bestWPM"></span></p>
 </div>
 <!-- Informational content container -->
 
@@ -769,7 +874,13 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
    const textInput = document.getElementById('textInput');
         // DOM element manipulation
-        const sampleText = document.getElementById('sampleText').textContent.trim();
+        const sampleTextEl = document.getElementById('sampleText');
+        let sampleText = sampleTextEl.textContent.trim();
+        const PASSAGES = {
+            1: sampleText,
+            3: "A steady typist does not chase speed. She keeps her fingers on the home row, looks at the screen instead of the keys, and lets each finger learn its own small patch of keyboard. Mistakes are fixed at once, not left behind, because a wrong letter practised twice is twice as hard to unlearn. Ten minutes a day beats one long session a week: short, calm practice builds the muscle memory that speed is made of. Speed comes last, not first: first the letters land right, then the hands speed up on their own. When the hands know the way, the eyes stay on the words, and the words come out as fast as you can think them.",
+            5: "Typing is a work skill before it is a party trick. Most office jobs ask for fifty to sixty words a minute, and data entry roles ask for more, but the number alone hides half the story: a fast typist who makes a mistake in every line spends the time saved on fixing them. Employers test accuracy first for that reason, and a clean sixty beats a messy eighty every time. The fix is dull and it works. Slow down until nine in ten letters land right, then add speed a little at a time. Use the same keyboard you will use at work, sit up straight, and keep your wrists level with the keys. Short daily sessions beat weekend marathons, because fingers learn by sleeping on it: practice today, rest tonight, and tomorrow the same keys feel closer. After a few weeks the change is plain to see. Words arrive without hunting, the screen fills evenly, and the clock stops being the enemy. That is the whole secret, and there is no shortcut past it: calm hands, correct letters, and one more minute than yesterday."
+        };
         // DOM element manipulation
         const stopBtn = document.getElementById('stopBtn');
         // DOM element manipulation
@@ -798,9 +909,9 @@ gtag('config', 'G-0JHCW4E0ET');
             const timeElapsed = startTime ? (new Date() - startTime) / 1000 : 0;
             const minutes = timeElapsed / 60;
 
-            // Gross WPM: Total words typed / time
-            const words = typedText.trim().split(/\s+/).filter(word => word.length > 0);
-            const grossWPM = minutes > 0 ? Math.round(words.length / minutes) : 0;
+            // Gross WPM, standard way: five characters (spaces included)
+            // count as one word, so results compare across passages.
+            const grossWPM = minutes > 0 ? Math.round((typedText.length / 5) / minutes) : 0;
 
             // Errors: Compare characters with sample text (typedText is
             // already cut off at the end of the sample, so extra typing
@@ -812,8 +923,8 @@ gtag('config', 'G-0JHCW4E0ET');
                 }
             }
 
-            // Net WPM: Adjust for errors
-            const netWPM = Math.max(0, grossWPM - (minutes > 0 ? Math.round(errors / minutes) : 0));
+            // Net WPM: only correctly typed characters count, five to a word.
+            const netWPM = minutes > 0 ? Math.max(0, Math.round(((typedText.length - errors) / 5) / minutes)) : 0;
 
             // Accuracy: Correct characters / total typed
             const totalChars = typedText.length;
@@ -842,6 +953,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 clearInterval(timerInterval);
                 textInput.disabled = true;
                 stopBtn.disabled = true;
+                saveBest(calculateMetrics().netWPM);
             }
         }
 
@@ -867,7 +979,38 @@ gtag('config', 'G-0JHCW4E0ET');
             clearInterval(timerInterval);
             textInput.disabled = true;
             stopBtn.disabled = true;
-            calculateMetrics();
+            saveBest(calculateMetrics().netWPM);
+        }
+
+        // Best net WPM, saved in this browser and shown under the buttons.
+        function saveBest(netWPM) {
+            let best = 0;
+            try { best = parseInt(localStorage.getItem('wpmBest') || '0', 10) || 0; } catch (e) {}
+            if (netWPM > best) {
+                best = netWPM;
+                try { localStorage.setItem('wpmBest', String(best)); } catch (e) {}
+            }
+            showBest();
+        }
+
+        function showBest() {
+            let best = 0;
+            try { best = parseInt(localStorage.getItem('wpmBest') || '0', 10) || 0; } catch (e) {}
+            if (best > 0) {
+                document.getElementById('bestWPM').textContent = best;
+                document.getElementById('bestLine').style.display = 'block';
+            }
+        }
+
+        // Duration pills: 1, 3 or 5 minutes, each with its own passage.
+        function setDuration(mins) {
+            totalTime = mins * 60;
+            sampleText = PASSAGES[mins];
+            sampleTextEl.textContent = sampleText;
+            document.querySelectorAll('#durationPills button').forEach(b => {
+                b.classList.toggle('active', parseInt(b.dataset.mins, 10) === mins);
+            });
+            resetTest();
         }
 
         // Reset test
@@ -881,7 +1024,7 @@ gtag('config', 'G-0JHCW4E0ET');
             netWPMDisplay.textContent = '0';
             errorsDisplay.textContent = '0';
             accuracyDisplay.textContent = '100%';
-            timeLeftDisplay.textContent = '60s';
+            timeLeftDisplay.textContent = `${totalTime}s`;
             startTime = null;
             remainingTime = totalTime;
             isTyping = false;
@@ -908,7 +1051,12 @@ gtag('config', 'G-0JHCW4E0ET');
         // Event listener for user interactions
         textInput.addEventListener('paste', (e) => e.preventDefault());
 
+        document.querySelectorAll('#durationPills button').forEach(b => {
+            b.addEventListener('click', () => setDuration(parseInt(b.dataset.mins, 10)));
+        });
+
         // Initialize
+        showBest();
         resetTest();
   </script>
 <!-- Placeholder for dynamic content -->
@@ -934,7 +1082,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Gross and net WPM</h3>
-            <p>Gross WPM counts every word you typed, and net WPM subtracts your errors — raw speed and clean speed.</p>
+            <p>Gross WPM counts every character you typed, five characters to a word, and net WPM counts only the correct ones — raw speed and clean speed.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Pro tip</h3>
@@ -942,7 +1090,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Simple, Beginner-Friendly UI</h3>
-            <p>One passage, one box, four numbers. FreeonTools' WPM Calculator needs no setup — click the box, type, and check your WPM.</p>
+            <p>One passage per duration, one box, four numbers. Pick 1, 3 or 5 minutes — FreeonTools' WPM Calculator needs no setup — click the box, type, and check your WPM.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> The best part?</h3>
@@ -950,7 +1098,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Instant Browser Results</h3>
-            <p>FreeonTools' WPM Calculator shows gross WPM, net WPM, errors and accuracy with no reloads. The 60-second clock starts on your first keystroke.</p>
+            <p>FreeonTools' WPM Calculator shows gross WPM, net WPM, errors and accuracy with no reloads. The clock starts on your first keystroke, and your best net WPM is saved in your browser.</p>
         </div>
     </section>
 
@@ -959,10 +1107,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use WPM Calculator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click the typing box under the sample paragraph — the 60-second clock starts on your first keystroke.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick 1, 3 or 5 minutes, then click the typing box under the sample passage — the clock starts on your first keystroke.</span></li>
                 <li><span class="sp-step-num">2</span><span>Type the passage exactly as shown, spaces and punctuation included. Pasting is blocked.</span></li>
                 <li><span class="sp-step-num">3</span><span>Watch the live numbers of your words per minute test — gross WPM, net WPM, errors and accuracy — as the seconds count down.</span></li>
-                <li><span class="sp-step-num">4</span><span>Stop early with the Stop button when you finish the passage, or let the clock run out — then Reset for a fresh run.</span></li>
+                <li><span class="sp-step-num">4</span><span>Stop early with the Stop button when you finish the passage, or let the clock run out — then Reset for a fresh run. Your best net WPM is saved and shown under the buttons.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1147,6 +1295,35 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Typing speed benchmarks -->
+    <section class="sp-howto-card" aria-label="Typing speed benchmarks and WPM formula">
+        <div class="sp-howto-left">
+            <h2>What is a good typing speed?</h2>
+            <p style="text-align:left">Most adults type around 40 words per minute, and 60 puts you ahead of most people. Office jobs usually ask for 50 to 60, professional typists reach 65 to 80, and the fastest competitive typists pass 100. The table shows the full scale, from beginner to the 216 WPM world record — compare your net WPM, not your gross, because net is the clean speed.</p>
+            <p style="text-align:left">WPM counts five characters as one word, spaces included, so scores compare across passages. Gross WPM is all characters typed ÷ 5 ÷ minutes; net WPM is correct characters only ÷ 5 ÷ minutes. Worked example: 300 characters in 60 seconds is 300 ÷ 5 ÷ 1 = 60 WPM gross. Get 285 of them right and net WPM is 285 ÷ 5 ÷ 1 = 57.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Typing speed benchmarks</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Typing speed benchmarks">
+                <thead>
+                    <tr><th>Speed (WPM)</th><th>Level</th><th>What it means</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10 – 20</td><td>Beginner</td><td>Learning the keys, frequent pauses</td></tr>
+                    <tr><td>~27</td><td>Hunt-and-peck</td><td>Typical ceiling without touch typing</td></tr>
+                    <tr><td>38 – 42</td><td>Average adult</td><td>Where most large typing-test samples land</td></tr>
+                    <tr><td>50 – 60</td><td>Office-proficient</td><td>The range most clerical job postings ask for</td></tr>
+                    <tr><td>65 – 80</td><td>Professional typist</td><td>Data entry, transcription, admin roles</td></tr>
+                    <tr><td>100 – 120</td><td>Competitive</td><td>Top-tier hobbyists and typing competitors</td></tr>
+                    <tr><td>216</td><td>World record</td><td>Stella Pajunas, IBM electric typewriter, 1946</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="WPM Calculator FAQs">
         <h2>WPM Calculator FAQs</h2>
@@ -1155,21 +1332,21 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How accurate is the WPM Calculator?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools' WPM Calculator compares every character with the passage, position by position, so error and accuracy counts are exact. One honest difference: it counts the words you actually typed, not the five-characters-equals-one-word standard — so on short words its WPM reads a little higher.</div>
+            <div class="sp-faq-ans">FreeonTools’ WPM Calculator compares every character with the passage, position by position, so error and accuracy counts are exact. It scores WPM the standard way — five characters, spaces included, count as one word — so 300 characters in one minute is 60 WPM gross, and only correct characters count towards net WPM.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I use this to track my typing speed over time?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Only by hand. FreeonTools' WPM Calculator saves no history and keeps no best score, so a run is forgotten the moment you reset. Run this 1 minute typing test three times, note the average, and compare it next week.</div>
+            <div class="sp-faq-ans">Yes — your best net WPM is saved in your browser and shown under the buttons after each run, so you can watch it climb. Take this 1 minute typing test three times, note the average, and compare it next week. Clearing your browser data wipes the best score.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Do I have to type a specific passage?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. FreeonTools' WPM Calculator gives you one fixed passage — the quick brown fox and two more sentences, 27 words — and no way to load your own text. Finish early and press Stop — extra typing past the end is ignored. To count words in your own drafts, use FreeonTools' <a href="https://www.freeontools.com/word-counter.html">Word Counter</a>.</div>
+            <div class="sp-faq-ans">Yes — one fixed passage per duration: a short one for 1 minute, a longer one for 3 minutes and the longest for 5 minutes. There is no way to load your own text. Finish early and press Stop — extra typing past the end is ignored. To count words in your own drafts, use FreeonTools’ <a href="https://www.freeontools.com/word-counter.html">Word Counter</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1185,9 +1362,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' fast word per minute test is completely free — no signup, no payment, no subscriptions. Just type and go.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long is the typing test?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pick 1, 3 or 5 minutes above the passage. One minute is the standard quick check; three minutes steadies the score; five minutes tests stamina as well as speed. Exam tests usually run 10 to 15 minutes, so practise with the 5-minute option before the day.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a good WPM score?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Around 40 WPM is the average adult; 50–60 covers most office jobs; 65–80 is professional typist range. Below 20 is beginner. The benchmarks table above the FAQs shows the full scale, up to the 216 WPM world record.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between gross WPM and net WPM?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Gross WPM counts every character you typed, five to a word; net WPM counts only the characters you typed correctly. Net is the score that matters — a fast run full of errors scores lower than a slower, clean one.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does backspace fix a mistake?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Backspace removes the character, so it no longer counts as an error — but the seconds you spent are gone, so fixing every slip costs speed. That trade-off is exactly what net WPM measures.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the 1, 3 and 5-minute durations, the benchmark bands and the five-characters-equals-one-word formula follow the leading typing speed tests compared for this page; the average-adult figure of about 40 WPM and the 216 WPM world record (Stella Pajunas, 1946) are the figures those tests publish. The three passages on this page are original text written for FreeonTools. FreeonTools&apos; WPM Calculator does not offer other languages, custom passages or a leaderboard.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

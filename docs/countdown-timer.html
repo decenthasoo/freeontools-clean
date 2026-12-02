@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online countdown clock timer online. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Count down to any date with FreeonTools' free countdown clock timer online — quick presets, live days, hours, minutes and seconds, no signup." name="description"/>
 <meta content="countdown clock timer online, internet countdown timer, countdown timer online, countdown timer free online, free online timer countdown clock, countdown timer online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Countdown Clock Timer Online — Tool | FreeonTools" property="og:title"/>
-<meta content="Free online countdown clock timer online. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Count down to any date with FreeonTools' free countdown clock timer online — quick presets, live days, hours, minutes and seconds, no signup." property="og:description">
 <meta content="https://www.freeontools.com/countdown-timer" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Countdown Clock Timer Online — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online countdown clock timer online. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Count down to any date with FreeonTools' free countdown clock timer online — quick presets, live days, hours, minutes and seconds, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -50,6 +50,88 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I set more than one countdown at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' Countdown Timer tracks one event at a time. When it ends, or whenever you want to switch, click Reset and start a new one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the colours or style of the countdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Countdown Timer has one clean layout — four time cards and a progress bar — and no theme or colour settings, so there is nothing to configure before you start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share my countdown with others?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — there is no share link. FreeonTools' countdown clock timer online keeps your event on your own device, so open this page on their device and set the same date to show them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Countdown Timer work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Countdown Timer runs in any modern mobile browser — type the event, pick the date, and the same live cards and progress bar appear, sized for a small screen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the timer use my time zone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the date and time you pick are read in your device’s own time zone, as your browser’s local time. There is no separate time-zone setting. To measure the gap between two dates, try FreeonTools' Time Duration Calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I start a 5-minute countdown quickly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — tap +5 min above Start Countdown. The presets fill the date field with a time 5 minutes, 15 minutes, an hour or a day from now, so you only have to press Start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the countdown keep running if I switch tabs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' countdown clock timer online recomputes the time left from your device clock every second, so switching tabs or apps does not slow it down. Keep the tab open until the moment arrives, and the time left also shows in the tab title."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when the countdown ends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' Countdown Timer plays a completion sound, shows that your event has started, and clears the saved event from your browser, so the next countdown starts clean."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I count down to Christmas or New Year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type the holiday name, pick its date — 25 December for Christmas, 1 January for New Year — and press Start. FreeonTools' countdown clock timer online counts down to any date you pick."
+      }
+    }
+  ]
 }
 </script>
 
@@ -417,6 +499,86 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Prod-A fixes, 2 Dec 2026: flatten the nested white .container panel
+           inside the outer white card; centre the buttons; hide the empty
+           result until it has text; phone cards in a 2x2 grid. */
+        body.sp-clean-page .sp-tool-body main section.container {
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            max-width: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        #cdPresets {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 20px;
+        }
+        #cdPresets .cd-presets-label {
+            font-weight: 600;
+            color: #333;
+        }
+        #cdPresets .cd-preset {
+            background: #fff !important;
+            color: #f28c38 !important;
+            border: 2px solid #f28c38 !important;
+            border-radius: 999px !important;
+            padding: 8px 16px !important;
+            font-weight: 600 !important;
+            width: auto !important;
+        }
+        .cd-btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .cd-btn-row button {
+            width: auto !important;
+        }
+        #countdownResult {
+            display: none;
+        }
+        #countdownResult.show {
+            display: block;
+        }
+        @media (max-width: 600px) {
+            .cd-btn-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+            .countdown-display {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .countdown-card {
+                max-width: none !important;
+            }
+        }
+
+
+        /* Prod-A fix 2: first paragraph after an h2 in a how-to card was
+           centre-aligned by shared CSS while the rest are left. */
+        body.sp-clean-page .sp-howto-left p {
+            text-align: left !important;
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -578,6 +740,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -608,7 +771,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -769,7 +931,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Countdown Timer
    </h1>
 <p>
-    FreeonTools' countdown clock timer online counts down to any date and time you pick — birthdays, exams, launches and deadlines — showing the days, hours, minutes and seconds left, live.
+    FreeonTools' countdown clock timer online counts down to any date and time you pick — birthdays, exams, launches and deadlines — showing the days, hours, minutes and seconds left, live. Or tap a preset — 5 minutes, 15 minutes, an hour or a day from now.
    </p>
 </header>
 <main>
@@ -787,12 +949,21 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <input aria-label="Select target date and time" id="targetDate" type="datetime-local"/>
 </div>
+<div class="cd-presets" id="cdPresets" role="group" aria-label="Quick countdown presets">
+<span class="cd-presets-label">Quick start:</span>
+<button type="button" class="cd-preset" data-minutes="5">+5 min</button>
+<button type="button" class="cd-preset" data-minutes="15">+15 min</button>
+<button type="button" class="cd-preset" data-minutes="60">+1 hour</button>
+<button type="button" class="cd-preset" data-minutes="1440">+1 day</button>
+</div>
+<div class="cd-btn-row">
 <button onclick="startCountdown()">
      Start Countdown
     </button>
 <button onclick="resetCountdown()">
      Reset Countdown
     </button>
+</div>
 <div class="progress-bar">
 <div id="progress">
 </div>
@@ -842,6 +1013,27 @@ gtag('config', 'G-0JHCW4E0ET');
 </audio>
 <script>
    let countdownInterval = null;
+        const cdPageTitle = document.title;
+
+        // Quick presets: fill the date field with now (floored to the minute)
+        // plus the preset length. The date field has minute precision, so
+        // seconds are dropped, matching how the presets are measured.
+        function setCountdownPreset(minutes) {
+            const now = new Date();
+            now.setSeconds(0, 0);
+            const target = new Date(now.getTime() + minutes * 60000);
+            const pad = n => String(n).padStart(2, '0');
+            document.getElementById('targetDate').value =
+                target.getFullYear() + '-' + pad(target.getMonth() + 1) + '-' +
+                pad(target.getDate()) + 'T' + pad(target.getHours()) + ':' +
+                pad(target.getMinutes());
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#cdPresets .cd-preset').forEach(btn => {
+                btn.addEventListener('click', () => setCountdownPreset(
+                    parseInt(btn.getAttribute('data-minutes'), 10)));
+            });
+        });
 
         // Load saved settings from localStorage
         // Event listener for user interactions
@@ -912,6 +1104,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     updateCountdownDisplay(0, 0, 0, 0);
                     progressBar.style.width = '100%';
                     playCompletionSound();
+                    document.title = cdPageTitle;
                     localStorage.removeItem('countdownEventName');
                     localStorage.removeItem('countdownTargetDate');
                     return;
@@ -924,6 +1117,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
                 updateCountdownDisplay(days, hours, minutes, seconds);
                 updateProgressBar(currentTime, targetDate, totalDuration);
+                document.title = days + 'd ' + String(hours).padStart(2, '0') + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0') + ' left \u2014 Countdown Timer';
             }, 1000);
         }
 
@@ -991,6 +1185,7 @@ gtag('config', 'G-0JHCW4E0ET');
             if (countdownInterval) {
                 clearInterval(countdownInterval);
             }
+            document.title = cdPageTitle;
         // DOM element manipulation
             document.getElementById('eventName').value = '';
         // DOM element manipulation
@@ -1070,7 +1265,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Countdown Timer</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type an event name, such as “Final exam” or “Mum’s birthday”, in the Event Name box above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Pick a future date and time in the Target Date and Time field — past dates are rejected with a message.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a future date and time in the Target Date and Time field — or tap a quick preset (+5 min, +15 min, +1 hour, +1 day) to fill it in from now. Past dates are rejected with a message.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Start Countdown and watch the days, hours, minutes and seconds tick down.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Reset to clear the timer and start a new countdown whenever you are ready.</span></li>
             </ol>
@@ -1257,6 +1452,30 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Quick Countdown Presets Reference -->
+    <section class="sp-howto-card" aria-label="Quick Countdown Presets">
+        <div class="sp-howto-left">
+            <h2>Quick Countdowns, Ready in One Tap</h2>
+            <p>Not every countdown is a birthday months away. FreeonTools' countdown clock timer online has four quick presets for the short waits: tap one and the date field fills itself in, measured from now and rounded down to the minute, because the date field holds minutes, not seconds.</p>
+            <p>Use a preset for tea, a short break, a workout or tomorrow at this time, and use the date picker for the bigger dates — exams, launches, holidays and deadlines. Either way, FreeonTools' Countdown Timer shows the same four live cards and the same progress bar.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Quick Preset Reference</h3>
+            <table class="sp-ref-table" aria-label="Countdown Timer Quick Preset Reference">
+                <thead>
+                    <tr><th>Preset</th><th>Sets the date to</th><th>Good for</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>+5 min</td><td>5 minutes from now</td><td>A short break, steeping tea</td></tr>
+                    <tr><td>+15 min</td><td>15 minutes from now</td><td>A focused work burst</td></tr>
+                    <tr><td>+1 hour</td><td>1 hour from now</td><td>A workout or a class period</td></tr>
+                    <tr><td>+1 day</td><td>24 hours from now</td><td>Tomorrow at this time</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Countdown Timer FAQs">
         <h2>Countdown Timer FAQs</h2>
@@ -1295,10 +1514,42 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — the date and time you pick are read in your device’s own time zone, as your browser’s local time. There is no separate time-zone setting. To measure the gap between two dates, try FreeonTools' <a href="https://www.freeontools.com/time-duration-calculator">Time Duration Calculator</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I start a 5-minute countdown quickly?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — tap +5 min above Start Countdown. The presets fill the date field with a time 5 minutes, 15 minutes, an hour or a day from now, so you only have to press Start.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the countdown keep running if I switch tabs?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools' countdown clock timer online recomputes the time left from your device clock every second, so switching tabs or apps does not slow it down. Keep the tab open until the moment arrives, and the time left also shows in the tab title.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens when the countdown ends?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools' Countdown Timer plays a completion sound, shows that your event has started, and clears the saved event from your browser, so the next countdown starts clean.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I count down to Christmas or New Year?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type the holiday name, pick its date — 25 December for Christmas, 1 January for New Year — and press Start. FreeonTools' countdown clock timer online counts down to any date you pick.</div>
+        </div>
     </section>
 
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the quick presets (+5 min, +15 min, +1 hour, +1 day) and the tab-title countdown follow the leading online countdown timers compared for this page; the timer recomputes the time left from your device clock on every tick, so it stays exact in background tabs. FreeonTools' Countdown Timer counts down to one date at a time — it has no stopwatch mode and no share link.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

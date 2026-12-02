@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online progress bar generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free progress bar generator: set the percentage, colours and size, preview the animated bar and copy the HTML code. No signup needed." name="description"/>
 <meta content="progress bar generator, progress bar generator online free" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Progress Bar Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online progress bar generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free progress bar generator: set the percentage, colours and size, preview the animated bar and copy the HTML code. No signup needed." property="og:description">
 <meta content="https://www.freeontools.com/progress-bar-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Progress Bar Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online progress bar generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free progress bar generator: set the percentage, colours and size, preview the animated bar and copy the HTML code. No signup needed." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' Progress Bar Generator without signing up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Progress Bar Generator is free with no login — open it, set a percentage and generate a bar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download or embed the progress bar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can embed it, but not download it. FreeonTools' Progress Bar Generator is an HTML progress bar generator: press Copy Code and paste the HTML snippet into your page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the colour or size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick any fill colour and set the width and height in pixels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Progress Bar Generator save my progress over time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Progress Bar Generator does not save anything — close the page and the settings are gone. Generate a new bar whenever your numbers change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I use a progress bar for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anything with a start and a finish: word-count goals, savings targets, course lessons, habit streaks or project status."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the track colour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick a track colour as well as the fill colour. The track is the empty part of the bar behind the fill, and the copied code carries both colours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a striped progress bar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — tick Striped fill and the fill gets diagonal stripes. The copied code includes the same stripes, so the bar on your page matches the preview."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the bar show the percentage on it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — tick “Show percentage on the bar” and the number sits inside the fill. The copied code includes it, so the label shows on your page too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the generated progress bar accessible?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the code uses role=“progressbar” with aria-valuemin, aria-valuemax and aria-valuenow, so a screen reader announces the bar's value instead of just showing a coloured box."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -256,6 +336,35 @@ margin-top: 20px;
             font-size: 0.9rem;
         }
 
+        /* Batch C fixes: Sources note; colour pickers render as blank strips
+           at width:100% + padding, so size them 44x44 explicitly; the Copy Code
+           button was absolutely positioned over the code text, so make it a
+           normal centred button below the code block. */
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        #color, #track-color {
+            width: 44px !important;
+            height: 44px !important;
+            padding: 2px !important;
+        }
+        .code-output .copy-btn {
+            position: static !important;
+            display: block !important;
+            margin: 12px auto 0 !important;
+        }
+        .progress-bar {
+            overflow: hidden;
+            white-space: nowrap;
+            color: #fff;
+            font-size: 12px;
+            text-align: center;
+        }
         /* Responsive Design */
         /* Responsive media queries */
         @media (max-width: 768px) {
@@ -507,6 +616,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -537,7 +647,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -698,7 +807,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Progress Bar Generator
    </h1>
 <p>
-    FreeonTools' Progress Bar Generator builds an animated progress bar for your website — set the percentage, pick a colour and size, and copy the HTML code to paste into your page.
+    FreeonTools' Progress Bar Generator builds an animated progress bar for your website — set the percentage, pick a colour and size, and copy the HTML code to paste into your page. Add a striped fill, a track colour, or a percentage label on the bar.
    </p>
 </header>
 <!-- Main content container -->
@@ -714,6 +823,12 @@ gtag('config', 'G-0JHCW4E0ET');
      Bar Color:
     </label>
 <input id="color" type="color" value="#007bff"/>
+</div>
+<div class="form-group">
+<label for="track-color">
+     Track Color:
+    </label>
+<input id="track-color" type="color" value="#eeeeee"/>
 </div>
 <div class="form-group">
 <label for="width">
@@ -746,6 +861,16 @@ gtag('config', 'G-0JHCW4E0ET');
      </option>
 </select>
 </div>
+<div class="form-group">
+<label>
+<input id="stripes" type="checkbox"/> Striped fill
+    </label>
+</div>
+<div class="form-group">
+<label>
+<input id="show-pct" type="checkbox"/> Show percentage on the bar
+    </label>
+</div>
 <button onclick="generateProgressBar()">
     Generate Progress Bar
    </button>
@@ -753,7 +878,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <h3>
      Preview
     </h3>
-<div class="progress-bar-container" id="preview-container">
+<div class="progress-bar-container" id="preview-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Progress bar preview">
 <div class="progress-bar" id="preview-bar">
 </div>
 </div>
@@ -769,32 +894,43 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <script>
         // Function: generateProgressBar
-   function generateProgressBar() {
+        function generateProgressBar() {
         // DOM element manipulation
             const progress = document.getElementById('progress').value;
         // DOM element manipulation
             const color = document.getElementById('color').value;
+        // DOM element manipulation
+            const trackColor = document.getElementById('track-color').value;
+        // DOM element manipulation
+            const striped = document.getElementById('stripes').checked;
+        // DOM element manipulation
+            const showPct = document.getElementById('show-pct').checked;
         // DOM element manipulation
             let width = document.getElementById('width').value;
         // DOM element manipulation
             const height = document.getElementById('height').value;
         // DOM element manipulation
             const animation = document.getElementById('animation').value;
-
-            // Ensure preview width does not exceed container
+        // Ensure preview width does not exceed container
         // DOM element manipulation
             const containerWidth = document.querySelector('.container').offsetWidth - 30;
             width = Math.min(width, containerWidth);
-
-            // Update preview
+        // Update preview
         // DOM element manipulation
             const previewBar = document.getElementById('preview-bar');
         // DOM element manipulation
             const previewContainer = document.getElementById('preview-container');
             previewContainer.style.width = `${width}px`;
             previewContainer.style.height = `${height}px`;
+            previewContainer.style.background = trackColor;
+            previewContainer.setAttribute('aria-valuenow', progress);
             previewBar.style.width = `${progress}%`;
             previewBar.style.background = color;
+            previewBar.style.backgroundImage = striped
+                ? 'repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0 10px, transparent 10px 20px)'
+                : 'none';
+            previewBar.style.lineHeight = `${height}px`;
+            previewBar.textContent = showPct ? `${progress}%` : '';
             previewBar.style.transition = `width ${animation}s ease-in-out`;
 
             // Adjust border-radius for 100% progress
@@ -806,9 +942,16 @@ gtag('config', 'G-0JHCW4E0ET');
 
             // Generate code
             const borderRadiusStyle = parseInt(progress) === 100 ? 'border-radius: 5px' : 'border-radius: 5px 0 0 5px';
+            const stripeStyle = striped
+                ? ' background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0 10px, transparent 10px 20px);'
+                : '';
+            const labelStyle = showPct
+                ? ' color: #fff; font-size: 12px; line-height: ' + height + 'px; text-align: center; overflow: hidden; white-space: nowrap;'
+                : '';
+            const labelText = showPct ? progress + '%' : '';
             const htmlCode = `
-<div class="progress-bar-container" style="width: ${width}px; height: ${height}px; background: #eee; border-radius: 5px; overflow: hidden; margin: 0 auto;">
-    <div class="progress-bar" style="width: ${progress}%; height: 100%; background: ${color}; transition: width ${animation}s ease-in-out; ${borderRadiusStyle};"></div>
+<div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" style="width: ${width}px; height: ${height}px; background: ${trackColor}; border-radius: 5px; overflow: hidden; margin: 0 auto;">
+ <div class="progress-bar" style="width: ${progress}%; height: 100%; background: ${color};${stripeStyle} transition: width ${animation}s ease-in-out; ${borderRadiusStyle};${labelText ? labelStyle : ''}">${labelText}</div>
 </div>`;
         // DOM element manipulation
             document.getElementById('generated-code').textContent = htmlCode;
@@ -849,11 +992,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Colour, width and height are yours</h3>
-            <p>Pick any fill colour, set the bar width in pixels (100 to 1,000) and the height (10 to 100 pixels). FreeonTools' Progress Bar Generator previews every change, so the bar you see is the bar the code builds.</p>
+            <p>Pick any fill colour and track colour, set the bar width in pixels (100 to 1,000) and the height (10 to 100 pixels). FreeonTools' Progress Bar Generator previews every change, so the bar you see is the bar the code builds.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> An animated progress bar, not a static image</h3>
-            <p>Choose an animation duration from 0.5 to 2 seconds and the fill glides to its new width instead of jumping there. That smooth glide is what makes a bar from the generator feel finished on a page.</p>
+            <p>Choose an animation duration from 0.5 to 2 seconds and the fill glides to its new width instead of jumping there. Tick Striped fill for diagonal stripes across the fill, or Show percentage to put the number on the bar — that smooth glide is what makes a bar from the generator feel finished on a page.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Copy ready-to-paste HTML code</h3>
@@ -876,9 +1019,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Open the tool — a 50% blue bar is ready to preview.</span></li>
                 <li><span class="sp-step-num">2</span><span>Type your progress as a percentage from 0 to 100.</span></li>
-                <li><span class="sp-step-num">3</span><span>Pick a bar colour, then set the width and height in pixels.</span></li>
+                <li><span class="sp-step-num">3</span><span>Pick a bar colour and a track colour, then set the width and height in pixels.</span></li>
                 <li><span class="sp-step-num">4</span><span>Choose an animation duration — 0.5, 1, 1.5 or 2 seconds — for how fast the fill glides.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Generate Progress Bar to update the preview.</span></li>
+                <li><span class="sp-step-num">5</span><span>Tick Striped fill or Show percentage if you want them, then click Generate Progress Bar to update the preview.</span></li>
                 <li><span class="sp-step-num">6</span><span>Press Copy Code to copy the HTML snippet, then paste it into your page.</span></li>
             </ol>
         </div>
@@ -1065,7 +1208,31 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Progress Bar Generator FAQs">
+    <!-- Progress bar styles -->
+    <section class="sp-howto-card" aria-label="Progress bar styles">
+        <div class="sp-howto-left">
+            <h2>Progress bar styles</h2>
+            <p style="text-align:left">FreeonTools' Progress Bar Generator makes three styles from the same bar: a solid fill, a striped fill, and an animated fill. A solid bar is one flat colour from 0 to the percentage — the plainest way to show how far along something is. Tick Striped fill and the same bar gets diagonal stripes across the fill, the look loading screens and "work in progress" bars use. The animation is separate from both: whatever style you pick, the fill glides to its new width over the duration you choose instead of jumping there.</p>
+            <p style="text-align:left">Pick the style by what the bar has to say. A solid bar suits a dashboard or a course page, where the number matters and the bar should stay quiet. Stripes suit something still running, where the bar itself should say "not finished yet". The percentage label belongs on bars people read at a glance — a savings goal or a word count — and the copied code carries the style you picked, so the bar on your page looks exactly like the preview.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Which style, and when</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Progress bar styles">
+                <thead>
+                    <tr><th>Style</th><th>What it is</th><th>Best for</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Solid</td><td>One flat fill colour</td><td>Dashboards, course progress</td></tr>
+                    <tr><td>Striped</td><td>Diagonal stripes across the fill</td><td>Loading states, work in progress</td></tr>
+                    <tr><td>Animated</td><td>The fill glides to its new width</td><td>A bar whose value changes on the page</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Progress Bar Generator FAQs">
         <h2>Progress Bar Generator FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1102,9 +1269,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Anything with a start and a finish: word-count goals, savings targets, course lessons, <a href="https://www.freeontools.com/habit-tracker-simple">habit streaks</a> or project status.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I change the track colour?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — pick a track colour as well as the fill colour. The track is the empty part of the bar behind the fill, and the copied code carries both colours.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I make a striped progress bar?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — tick Striped fill and the fill gets diagonal stripes. The copied code includes the same stripes, so the bar on your page matches the preview.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can the bar show the percentage on it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — tick “Show percentage on the bar” and the number sits inside the fill. The copied code includes it, so the label shows on your page too.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is the generated progress bar accessible?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — the code uses role=“progressbar” with aria-valuemin, aria-valuemax and aria-valuenow, so a screen reader announces the bar's value instead of just showing a coloured box.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the track colour, striped fill, percentage label and accessible markup follow the leading progress bar generators compared for this page; the code the tool copies is plain HTML with inline styles, as already described on this page. FreeonTools' Progress Bar Generator offers no PNG download or multi-bar styles.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

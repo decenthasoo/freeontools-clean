@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online to do list maker. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online to-do list maker with due dates and priorities. Add tasks, tick them off, copy a clean checklist or print it — saved in your browser, no signup." name="description"/>
 <meta content="online to do list maker, to do list maker, to do list maker printable, aesthetic to do list maker, to do list maker online, to do list creator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Online to Do List Maker — Tool | FreeonTools" property="og:title"/>
-<meta content="Free online to do list maker. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online to-do list maker with due dates and priorities. Add tasks, tick them off, copy a clean checklist or print it — saved in your browser, no signup." property="og:description">
 <meta content="https://www.freeontools.com/to-do-list-maker" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Online to Do List Maker — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online to do list maker. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online to-do list maker with due dates and priorities. Add tasks, tick them off, copy a clean checklist or print it — saved in your browser, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -53,6 +53,87 @@
 }
 </script>
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I prioritize tasks in the To-Do List Maker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick High, Medium or Low when you add a task — the tag shows on the task line — and add a due date if it has one. Overdue tasks show in red. Tasks still stay in the order you added them: there is no drag-to-reorder, so type the most important job first and use the Active filter to see what is still to do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this list private? Can others see it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools' To-Do List Maker saves your list in your browser's local storage on this device, and nothing is uploaded to any server. There is no share button. Clearing your browser data wipes the list, so print a copy if it matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I set reminders for my tasks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' To-Do List Maker sends no reminders — it is a plain checklist, not a calendar. For anything time-critical, write the time into the task, like “Call the bank before 3 PM”, or start FreeonTools' Countdown Timer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools' online to do list maker opens in any phone browser and works the same way. One limit: your list lives in that browser on that device, so a list made on your laptop will not appear on your phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I set a due date for a task?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick a date in the Due box when you add the task and it shows on the task line, for example “Due 3 Dec”. Past the date and still unticked, it shows “Overdue” in red. Leave the box blank for jobs with no deadline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I copy my list to paste elsewhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Copy List. FreeonTools’ To-Do List Maker copies every task as plain text — “- [ ] Call the bank (Due 3 Dec, High)” — ready to paste into notes, email or chat. Ticked tasks copy as “- [x]”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sort tasks by due date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Tasks stay in the order you added them, so the list never rearranges itself under you. The due badge on each line shows what is urgent, and the Active filter hides everything already done."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add many tasks at once by pasting a list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — one task per line in the box. Type a task and press Enter, then the next; ten jobs take under a minute. Each task can still get its own due date and priority as you add it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my due dates and priorities survive closing the tab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Due dates and priorities are saved with each task in your browser’s local storage on this device, so they are still there when you come back. Clearing your browser data wipes them, so print a copy if the list matters."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
    /* Inlined Google Fonts (Inter) */
@@ -328,7 +409,52 @@ margin-top: 20px;
     text-align: center;
     box-sizing: border-box;
 }
-</style>
+
+        /* Batch D (2 Dec 2026): due date + priority controls, badges, centred buttons */
+        #dueInput, #prioritySelect {
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+            color: #333;
+            font-family: inherit;
+        }
+        #dueInput:focus, #prioritySelect:focus { border-color: #f28c38; }
+        .input-section button { height: 48px; align-self: center; }
+        #prioritySelect { max-width: 130px; }
+        .task-main { flex: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+        .task-main > span { overflow-wrap: anywhere; }
+        .due-badge, .prio-badge {
+            flex: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .due-badge { color: #475569; background: #f1f5f9; }
+        .due-badge.overdue { color: #b91c1c; background: #fee2e2; }
+        .prio-badge.prio-high { color: #b91c1c; background: #fee2e2; }
+        .prio-badge.prio-medium { color: #c2410c; background: #ffedd5; }
+        .prio-badge.prio-low { color: #475569; background: #f1f5f9; }
+        .task-item.completed .due-badge, .task-item.completed .prio-badge { text-decoration: none; }
+        .copy-note { text-align: center; color: #15803d; font-size: 0.95rem; margin: -8px 0 20px; }
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        @media (max-width: 768px) {
+            .input-section, .filter-section { align-items: center; gap: 16px; }
+            .input-section button, .filter-section button { width: auto; min-width: 140px; }
+            #dueInput, #prioritySelect { width: 100%; max-width: none; }
+        }
+    </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -489,6 +615,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -519,7 +646,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -678,12 +804,19 @@ gtag('config', 'G-0JHCW4E0ET');
    To-Do List Maker
   </h1>
 <p>
-   FreeonTools' online to do list maker keeps every task in one place: type it, tick it off, and your list is still there when you come back.
+   FreeonTools' online to do list maker keeps every task in one place: type it, give it a due date and a priority, tick it off, and your list is still there when you come back.
   </p>
 <!-- Main content container -->
 <div class="container">
 <div class="input-section">
 <input aria-label="New task input" id="taskInput" placeholder="Add a new task..." type="text"/>
+<input aria-label="Due date" id="dueInput" type="date"/>
+<select aria-label="Priority" id="prioritySelect">
+<option value="">Priority</option>
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+<option value="Low">Low</option>
+</select>
 <button onclick="addTask()">
      Add Task
     </button>
@@ -701,7 +834,11 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="printTasks()">
      Print/PDF
     </button>
+<button onclick="copyChecklist()">
+     Copy List
+    </button>
 </div>
+<div class="copy-note" id="copyNote" style="display: none;">Copied to clipboard!</div>
 <ul class="task-list" id="taskList">
 </ul>
 </div>
@@ -728,7 +865,10 @@ gtag('config', 'G-0JHCW4E0ET');
                 filteredTasks = tasks.filter(task => task.completed);
             }
 
-            filteredTasks.forEach((task, index) => {
+            filteredTasks.forEach((task) => {
+                // Use the index in the full list, not the filtered view:
+                // in the Active/Completed view the filtered index is wrong.
+                const index = tasks.indexOf(task);
                 const li = document.createElement('li');
                 li.className = 'task-item' + (task.completed ? ' completed' : '');
                 li.innerHTML = task.editing ? `
@@ -736,7 +876,11 @@ gtag('config', 'G-0JHCW4E0ET');
                     <button onclick="saveEdit(${index})">Save</button>
                 ` : `
                     <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleComplete(${index})" aria-label="Mark task as complete">
+                    <div class="task-main">
                     <span>${task.text}</span>
+                    ${dueBadge(task)}
+                    ${priorityBadge(task)}
+                    </div>
                     <div>
                         <button onclick="editTask(${index})">Edit</button>
                         <button onclick="deleteTask(${index})">Delete</button>
@@ -752,11 +896,73 @@ gtag('config', 'G-0JHCW4E0ET');
             const taskInput = document.getElementById('taskInput');
             const text = taskInput.value.trim();
             if (text) {
-                tasks.push({ text, completed: false, editing: false });
+                const due = document.getElementById('dueInput').value || '';
+                const priority = document.getElementById('prioritySelect').value || '';
+                tasks.push({ text, completed: false, editing: false, due, priority });
                 taskInput.value = '';
+                document.getElementById('dueInput').value = '';
+                document.getElementById('prioritySelect').value = '';
                 saveTasks();
                 renderTasks();
             }
+        }
+
+        // Due badge: "Due 3 Dec", or "Overdue 3 Dec" in red when the date
+        // has passed and the task is still unticked.
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        function dueBadge(task) {
+            if (!task.due) return '';
+            const parts = task.due.split('-');
+            const label = parts[2].replace(/^0/, '') + ' ' + MONTHS[parseInt(parts[1], 10) - 1];
+            const today = new Date();
+            const todayStr = today.getFullYear() + '-' +
+                String(today.getMonth() + 1).padStart(2, '0') + '-' +
+                String(today.getDate()).padStart(2, '0');
+            const overdue = !task.completed && task.due < todayStr;
+            return '<span class="due-badge' + (overdue ? ' overdue' : '') + '">' +
+                (overdue ? 'Overdue ' : 'Due ') + label + '</span>';
+        }
+
+        function priorityBadge(task) {
+            if (!task.priority) return '';
+            return '<span class="prio-badge prio-' + task.priority.toLowerCase() + '">' +
+                task.priority + '</span>';
+        }
+
+        // Function: copyChecklist
+        function copyChecklist() {
+            const lines = tasks.map(task => {
+                let line = '- [' + (task.completed ? 'x' : ' ') + '] ' + task.text;
+                const bits = [];
+                if (task.due) {
+                    const badge = dueBadge(task).replace(/<[^>]+>/g, '');
+                    bits.push(badge);
+                }
+                if (task.priority) bits.push(task.priority);
+                if (bits.length) line += ' (' + bits.join(', ') + ')';
+                return line;
+            });
+            const text = lines.join('\n');
+            const done = () => {
+                const note = document.getElementById('copyNote');
+                note.style.display = 'block';
+                setTimeout(() => { note.style.display = 'none'; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
         }
 
         // Function: toggleComplete
@@ -837,7 +1043,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Tick off, edit, delete</h3>
-            <p>Finished a job? Tick its box and FreeonTools' To-Do List Maker strikes it through. Changed your mind? Edit the wording or delete the line.</p>
+            <p>Finished a job? Tick its box and FreeonTools' To-Do List Maker strikes it through. Changed your mind? Edit the wording or delete the line. Give every task a due date and a High, Medium or Low priority when you add it — overdue jobs show in red.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> All, Active, Completed filters</h3>
@@ -849,7 +1055,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> A checklist maker that prints</h3>
-            <p>The Print/PDF button turns FreeonTools' To-Do List Maker into a paper checklist — handy for a shopping run.</p>
+            <p>The Print/PDF button turns FreeonTools' To-Do List Maker into a paper checklist — handy for a shopping run. Copy List copies the same list as plain text to paste anywhere.</p>
         </div>
     </section>
 
@@ -859,10 +1065,10 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use To-Do List Maker</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Open FreeonTools' To-Do List Maker — a saved list from this browser is already there.</span></li>
-                <li><span class="sp-step-num">2</span><span>Type a task in the box and press Enter or click Add Task. Repeat until the whole day is down.</span></li>
+                <li><span class="sp-step-num">2</span><span>Type a task in the box, pick a due date and a priority if it has them, and press Enter or click Add Task. Repeat until the whole day is down.</span></li>
                 <li><span class="sp-step-num">3</span><span>Work down the list, ticking each checkbox as you finish a job.</span></li>
                 <li><span class="sp-step-num">4</span><span>Use All, Active and Completed to hide finished jobs and see only what is left.</span></li>
-                <li><span class="sp-step-num">5</span><span>Edit wording with the Edit button, delete a task when it no longer matters, or hit Print/PDF.</span></li>
+                <li><span class="sp-step-num">5</span><span>Edit wording with the Edit button, delete a task when it no longer matters, hit Print/PDF for paper, or Copy List to copy the checklist.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1047,6 +1253,31 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Due dates and priorities -->
+    <section class="sp-howto-card" aria-label="Due dates and priorities in To-Do List Maker">
+        <div class="sp-howto-left">
+            <h2>Due dates and priorities, at a glance</h2>
+            <p style="text-align:left">A due date turns a vague job into a dated one: pick the date when you add the task and it shows on the line, for example “Due 3 Dec”. Leave the date blank for jobs with no deadline and no badge appears. A task past its date and still unticked shows “Overdue” in red, so the late jobs find you instead of the other way round.</p>
+            <p style="text-align:left">Priorities work the same way. High means it matters today, Medium means it matters this week, Low means it waits for a spare hour. The tag sits on the task line next to the due date, so one glance at the list tells you what to do next — no sorting, no colour code to learn, no second app.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>What each priority means</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="To-do list priority levels">
+                <thead>
+                    <tr><th>Priority</th><th>Means</th><th>Use it for</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>High</td><td>Do it today</td><td>Deadlines, bills, replies owed</td></tr>
+                    <tr><td>Medium</td><td>Due this week</td><td>Jobs that matter but can wait a day</td></tr>
+                    <tr><td>Low</td><td>When free</td><td>Nice-to-haves, tidy-ups, someday jobs</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="To-Do List Maker FAQs">
         <h2>To-Do List Maker FAQs</h2>
@@ -1055,7 +1286,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I prioritize tasks in the To-Do List Maker?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not with priority levels: FreeonTools' To-Do List Maker has no High, Medium or Low tags, no due dates and no drag-to-reorder. Tasks stay in the order you added them, so type the most important job first and use the Active filter to see what is still to do.</div>
+            <div class="sp-faq-ans">Yes. Pick High, Medium or Low when you add a task — the tag shows on the task line — and add a due date if it has one. Overdue tasks show in red. Tasks still stay in the order you added them: there is no drag-to-reorder, so type the most important job first and use the Active filter to see what is still to do.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1078,9 +1309,48 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — FreeonTools' online to do list maker opens in any phone browser and works the same way. One limit: your list lives in that browser on that device, so a list made on your laptop will not appear on your phone.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I set a due date for a task?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick a date in the Due box when you add the task and it shows on the task line, for example “Due 3 Dec”. Past the date and still unticked, it shows “Overdue” in red. Leave the box blank for jobs with no deadline.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I copy my list to paste elsewhere?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press Copy List. FreeonTools’ To-Do List Maker copies every task as plain text — “- [ ] Call the bank (Due 3 Dec, High)” — ready to paste into notes, email or chat. Ticked tasks copy as “- [x]”.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I sort tasks by due date?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. Tasks stay in the order you added them, so the list never rearranges itself under you. The due badge on each line shows what is urgent, and the Active filter hides everything already done.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I add many tasks at once by pasting a list?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — one task per line in the box. Type a task and press Enter, then the next; ten jobs take under a minute. Each task can still get its own due date and priority as you add it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do my due dates and priorities survive closing the tab?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Due dates and priorities are saved with each task in your browser’s local storage on this device, so they are still there when you come back. Clearing your browser data wipes them, so print a copy if the list matters.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the due-date picker, priority tags and Copy List button follow the leading online to-do list makers compared for this page, which all offer due dates, priorities and a way to copy the list out; the priority meanings in the table above are FreeonTools&apos; own definitions. FreeonTools&apos; To-Do List Maker keeps one list in added order — it does not offer drag-to-reorder, multiple lists, reminders or sync between devices.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

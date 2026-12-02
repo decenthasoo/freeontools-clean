@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online email subject line generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free email subject line generator: four lines in four tones, with character counts and one-click copy. No signup, no download." name="description"/>
 <meta content="email subject line generator, email subject line capitalization tool, email subject capitalization tool" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Email Subject Line Generator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online email subject line generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free email subject line generator: four lines in four tones, with character counts and one-click copy. No signup, no download." property="og:description">
 <meta content="https://www.freeontools.com/email-subject-line-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Email Subject Line Generator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online email subject line generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free email subject line generator: four lines in four tones, with character counts and one-click copy. No signup, no download." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' subject-line generator for newsletters, sales emails and follow-ups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — for any email where the subject line has to earn the open: newsletters, product updates, sale announcements, event invites and simple reminders. Once the subject line is set, finish the email with a matching email signature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' subject-line generator help with A/B testing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as the source of the test pair: three lines in one tone, three in another, each sent to a small part of your list, with the winner going to everyone else. FreeonTools' subject-line generator does not run the test or count opens — your email app does that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the subject lines short enough for mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Short option is your safest pick: phone inboxes cut the preview off at around 40 characters, so put the offer or the hook first and keep the line under 50 characters. Every line FreeonTools’ subject-line generator returns shows its character count, so you can check the winner before sending."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to sign up or pay anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Email Subject Line Generator is free to use with no signup, no email address and no download — open the page, type a keyword and generate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit the subject lines FreeonTools' subject-line generator gives me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — treat the three lines as starting points: swap in your own number, date or offer, combine the opening of one with the ending of another, and keep the best lines for your next email."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many subject lines do I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four lines per click, in the tone and length you picked. Generate again for a fresh set of four — the same keyword in a different tone reads like a different email."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy a subject line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — every line has its own Copy button. Click it and the line goes to your clipboard; paste it straight into your email app. The character count next to the line stays on the page and is not copied."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good length for a subject line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under 50 characters is the safe target: phone inboxes cut the preview off at around 40 characters, so lead with the offer or the hook. Every line shows its character count — pick Short for the tightest lines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for cold email subject lines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick the Professional tone and Short length for a cold email — a direct line that says what the email is about, under 50 characters, with no all-caps and no exclamation marks. Add the person’s name by hand for a personal touch."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -290,6 +370,54 @@
             }
         }
   
+/* Gap fill 2 Dec 2026: Generate button centred and compact (was
+           width:100%, a 1087px full-width bar). Page rule `button { width:
+           100% }` is (0,0,1); this selector wins without !important. Shared
+           clean-template.css sets no width on tool buttons. */
+.sp-tool-body .container > button {
+    width: auto;
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 36px;
+    min-height: 48px;
+}
+
+/* Result rows: line + character count + Copy button. The Copy button only
+   appears after a generate, so it must be checked on phone after the
+   action: the row wraps, the line takes its own row when space is short. */
+#result li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+.sl-line {
+    flex: 1 1 220px;
+}
+
+.sl-count {
+    font-size: 0.85rem;
+    color: #666;
+    white-space: nowrap;
+}
+
+#result .sl-copy {
+    width: auto;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    min-height: 36px;
+}
+
+.wc-note {
+    text-align: left !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
 .hero {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -298,6 +426,35 @@
     text-align: center;
     box-sizing: border-box;
 }
+        /* Phone-only fixed layout for the patterns table (4 columns):
+           without it the table is 411px wide in a 320px wrapper on a 390px
+           phone and the last column hides behind a horizontal scroll with
+           no cue. Shared .sp-ref-table rules are !important, so this needs
+           the longer section-qualified selector to win. */
+        @media (max-width: 640px) {
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table {
+                table-layout: fixed !important;
+            }
+
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table th,
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table td {
+                font-size: 0.75rem !important;
+                padding: 8px 5px !important;
+                overflow-wrap: break-word;
+            }
+
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table th:nth-child(1),
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table td:nth-child(1) { width: 22%; }
+
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table th:nth-child(2),
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table td:nth-child(2) { width: 25%; }
+
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table th:nth-child(3),
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table td:nth-child(3) { width: 26%; }
+
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table th:nth-child(4),
+            body.sp-clean-page section[aria-label="Subject-line patterns"] .sp-ref-table td:nth-child(4) { width: 27%; }
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -459,6 +616,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -489,7 +647,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -648,7 +805,7 @@ gtag('config', 'G-0JHCW4E0ET');
    Email Subject Line Generator
   </h1>
 <p>
-   FreeonTools' Email Subject Line Generator turns one keyword into three ready-to-send subject lines in seconds.
+   FreeonTools' Email Subject Line Generator turns one keyword into four ready-to-send subject lines in seconds.
   </p>
 <!-- Main content container -->
 <div class="container">
@@ -732,68 +889,80 @@ gtag('config', 'G-0JHCW4E0ET');
                     short: [
                         `${keyword} Update: Key Insights`,
                         `New ${keyword} Opportunities Await`,
-                        `${keyword} Report Now Available`
+                        `${keyword} Report Now Available`,
+                        `${keyword}: What You Need to Know`
                     ],
                     medium: [
                         `Discover Our Latest ${keyword} Solutions`,
                         `Unlock ${keyword} Benefits Today`,
-                        `Exclusive ${keyword} Insights for You`
+                        `Exclusive ${keyword} Insights for You`,
+                        `A Smarter Way to Handle ${keyword}`
                     ],
                     long: [
                         `Transform Your Business with ${keyword} Strategies`,
                         `Join Our ${keyword} Webinar for Expert Insights`,
-                        `Explore New ${keyword} Features and Benefits Today`
+                        `Explore New ${keyword} Features and Benefits Today`,
+                        `How Leading Teams Use ${keyword} to Get Ahead`
                     ]
                 },
                 friendly: {
                     short: [
                         `Hey, Check Out ${keyword}!`,
                         `${keyword} Goodies Await You`,
-                        `New ${keyword} Just Dropped`
+                        `New ${keyword} Just Dropped`,
+                        `${keyword} News You Will Love`
                     ],
                     medium: [
                         `Let’s Dive Into ${keyword} Together`,
                         `Your ${keyword} Surprise Is Here`,
-                        `Explore ${keyword} with a Smile`
+                        `Explore ${keyword} with a Smile`,
+                        `A Little ${keyword} Joy for Your Day`
                     ],
                     long: [
                         `We’re Excited to Share ${keyword} with You`,
                         `Join the Fun with Our ${keyword} Updates`,
-                        `Your Next Favorite ${keyword} Awaits You Today`
+                        `Your Next Favorite ${keyword} Awaits You Today`,
+                        `Come See What Is New with ${keyword} Today`
                     ]
                 },
                 urgent: {
                     short: [
                         `${keyword} Ends Soon!`,
                         `Act Now: ${keyword} Offer`,
-                        `${keyword} Deadline Approaching`
+                        `${keyword} Deadline Approaching`,
+                        `Only Hours Left: ${keyword}`
                     ],
                     medium: [
                         `Don’t Miss Our ${keyword} Deal`,
                         `Last Chance for ${keyword} Savings`,
-                        `Hurry! ${keyword} Offer Ends`
+                        `Hurry! ${keyword} Offer Ends`,
+                        `Your ${keyword} Window Is Closing Fast`
                     ],
                     long: [
                         `Time’s Running Out for ${keyword} Discounts`,
                         `Secure Your ${keyword} Spot Before It’s Gone`,
-                        `Act Fast: Limited ${keyword} Offer Ends Soon`
+                        `Act Fast: Limited ${keyword} Offer Ends Soon`,
+                        `Do Not Wait: Your ${keyword} Chance Ends Soon`
                     ]
                 },
                 curious: {
                     short: [
                         `What’s New with ${keyword}?`,
                         `Curious About ${keyword}?`,
-                        `${keyword} Secrets Revealed`
+                        `${keyword} Secrets Revealed`,
+                        `The ${keyword} Twist Nobody Saw`
                     ],
                     medium: [
                         `Have You Seen Our ${keyword}?`,
                         `What Makes ${keyword} Special?`,
-                        `Uncover ${keyword} Mysteries Now`
+                        `Uncover ${keyword} Mysteries Now`,
+                        `Why Everyone Is Talking About ${keyword}`
                     ],
                     long: [
                         `Ever Wondered What ${keyword} Can Do?`,
                         `Dive Into the World of ${keyword} Today`,
-                        `Unlock the Hidden Potential of ${keyword} Now`
+                        `Unlock the Hidden Potential of ${keyword} Now`,
+                        `The ${keyword} Detail That Changes Everything`
                     ]
                 }
             };
@@ -811,11 +980,57 @@ gtag('config', 'G-0JHCW4E0ET');
 
             lines.forEach(line => {
                 const li = document.createElement('li');
-                li.textContent = line;
+
+                const lineEl = document.createElement('span');
+                lineEl.className = 'sl-line';
+                lineEl.textContent = line;
+                li.appendChild(lineEl);
+
+                const countEl = document.createElement('span');
+                countEl.className = 'sl-count';
+                countEl.textContent = line.length + (line.length === 1 ? ' character' : ' characters');
+                li.appendChild(countEl);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'sl-copy';
+                copyBtn.textContent = 'Copy';
+                copyBtn.addEventListener('click', function () {
+                    copySubjectLine(line, copyBtn);
+                });
+                li.appendChild(copyBtn);
+
                 ul.appendChild(li);
             });
 
             resultDiv.style.display = 'block';
+        }
+
+        // Function: copySubjectLine (clipboard API with a textarea fallback)
+        function copySubjectLine(line, btn) {
+            function done() {
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(line).then(done, function () {
+                    fallbackCopySubjectLine(line, done);
+                });
+            } else {
+                fallbackCopySubjectLine(line, done);
+            }
+        }
+
+        function fallbackCopySubjectLine(line, done) {
+            const ta = document.createElement('textarea');
+            ta.value = line;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) { /* copy failed */ }
+            document.body.removeChild(ta);
+            done();
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -825,7 +1040,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Email Subject Line Generator Overview">
-        <p class="sp-summary-text">Stuck on the first line of your email? Type your topic, pick a tone and a length, and FreeonTools' subject-line generator drops your keyword into three proven patterns — direct, curious or urgent.</p>
+        <p class="sp-summary-text">Stuck on the first line of your email? Type your topic, pick a tone and a length, and FreeonTools' subject-line generator drops your keyword into four ready-made lines — direct, curious, urgent or benefit — so you can pick a favourite in seconds.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -841,15 +1056,15 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Three lengths, phone-friendly</h3>
-            <p>Short, Medium or Long sets the length. Short lines fit a phone inbox, where the preview cuts off at around 40 characters — lead with the words that matter most, and tidy the capitalisation with FreeonTools' <a href="https://www.freeontools.com/title-capitalization-tool">title capitalization tool</a>.</p>
+            <p>Short, Medium or Long sets the length. Short lines fit a phone inbox, where the preview cuts off at around 40 characters — lead with the words that matter most, and check the character count shown next to each line. Tidy the capitalisation with FreeonTools' <a href="https://www.freeontools.com/title-capitalization-tool">title capitalization tool</a>.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> Three lines every time</h3>
-            <p>Every click returns exactly three email subject line examples for your keyword, tone and length — enough to pick a favourite, few enough to choose in seconds.</p>
+            <h3><i class="fas fa-sliders-h"></i> Four lines every time</h3>
+            <p>Every click returns exactly four email subject line examples for your keyword, tone and length — enough to pick a favourite, few enough to choose in seconds. Every line shows its character count, and each one has its own Copy button.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Built for A/B testing</h3>
-            <p>Generate one batch in a professional tone and one in a curious tone, send each to a small slice of your list, and keep the winner — the test pair takes under a minute.</p>
+            <p>Generate one batch in a professional tone and one in a curious tone — four lines each — send each to a small slice of your list, and keep the winner. The test pair takes under a minute.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> No signup, nothing stored</h3>
@@ -868,8 +1083,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type your keyword or topic — the product, offer or event, such as “Spring Sale”.</span></li>
                 <li><span class="sp-step-num">2</span><span>Pick a tone and a length: Short, Medium or Long.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Generate Subject Lines and read the three lines FreeonTools' subject-line generator returns.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy the line you like into your email app, or change the tone and generate a fresh set of three.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Generate Subject Lines and read the four lines FreeonTools' subject-line generator returns, each with its character count.</span></li>
+                <li><span class="sp-step-num">4</span><span>Copy the line you like with its Copy button, or change the tone and generate a fresh set of four.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1055,7 +1270,33 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Email Subject Line Generator FAQs">
+    <!-- Five subject-line patterns -->
+    <section class="sp-howto-card" aria-label="Subject-line patterns">
+        <div class="sp-howto-left">
+            <h2>Five subject-line patterns, and when each one works</h2>
+            <p style="text-align:left">Every line this generator writes follows one of five patterns, because nearly every subject line that earns an open is a version of one of them. A direct line says what the email is; a benefit line says what the reader gets; a question line asks something the reader can answer; a curiosity line hints at something worth opening; an urgency line adds a reason to open it now. Pick the pattern that fits the email, not the one that sounds cleverest — a last-chance offer written as a riddle reads as spam.</p>
+            <p style="text-align:left">A sixth pattern, Personal, puts the reader’s name in the line — this generator does not add names, so add one by hand when you know who is reading. Whatever the pattern, keep the line under 50 characters: phone inboxes cut the preview off at around 40, and the character count next to each line shows where yours lands.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Patterns at a glance (keyword: Spring Sale)</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Subject-line patterns">
+                <thead>
+                    <tr><th>Pattern</th><th>What it does</th><th>Example</th><th>Best for</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Direct</td><td>Says plainly what the email is about</td><td>Spring Sale Update: Key Insights</td><td>Launches, updates, receipts</td></tr>
+                    <tr><td>Benefit</td><td>Leads with what the reader gets</td><td>Unlock Spring Sale Benefits Today</td><td>Sales, offers, product updates</td></tr>
+                    <tr><td>Question</td><td>Asks something the reader can answer</td><td>What’s New with Spring Sale?</td><td>Follow-ups</td></tr>
+                    <tr><td>Curiosity</td><td>Hints at something worth opening</td><td>Spring Sale Secrets Revealed</td><td>Newsletters</td></tr>
+                    <tr><td>Urgency</td><td>Adds a reason to open it now</td><td>Spring Sale Ends Soon!</td><td>Last-chance offers, deadlines</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Email Subject Line Generator FAQs">
         <h2>Email Subject Line Generator FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1076,7 +1317,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Are the subject lines short enough for mobile?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The Short option is your safest pick: phone inboxes cut the preview off at around 40 characters, so put the offer or the hook first and keep the line under 50 characters. FreeonTools' subject-line generator does not count characters, so check the winner before sending.</div>
+            <div class="sp-faq-ans">The Short option is your safest pick: phone inboxes cut the preview off at around 40 characters, so put the offer or the hook first and keep the line under 50 characters. Every line FreeonTools’ subject-line generator returns shows its character count, so you can check the winner before sending.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1092,9 +1333,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — treat the three lines as starting points: swap in your own number, date or offer, combine the opening of one with the ending of another, and keep the best lines for your next email.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many subject lines do I get?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Four lines per click, in the tone and length you picked. Generate again for a fresh set of four — the same keyword in a different tone reads like a different email.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy a subject line?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — every line has its own Copy button. Click it and the line goes to your clipboard; paste it straight into your email app. The character count next to the line stays on the page and is not copied.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a good length for a subject line?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Under 50 characters is the safe target: phone inboxes cut the preview off at around 40 characters, so lead with the offer or the hook. Every line shows its character count — pick Short for the tightest lines.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use it for cold email subject lines?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick the Professional tone and Short length for a cold email — a direct line that says what the email is about, under 50 characters, with no all-caps and no exclamation marks. Add the person’s name by hand for a personal touch.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the character counts, per-line copy, the fourth line per tone and length, and the five-pattern table follow the leading email subject line generators compared for this page; every example in the patterns table is a line FreeonTools&apos; Email Subject Line Generator itself produces for the keyword Spring Sale. The generator writes template lines, not AI copy — it does not score lines, preview inboxes, or add preheaders.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

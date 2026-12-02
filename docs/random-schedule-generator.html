@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random schedule generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build a random daily schedule in seconds: set your hours, task count and length, name each task, and shuffle it into timed slots. Export as text or CSV. Free." name="description"/>
 <meta content="random schedule generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Random Schedule Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random schedule generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build a random daily schedule in seconds: set your hours, task count and length, name each task, and shuffle it into timed slots. Export as text or CSV. Free." property="og:description">
 <meta content="https://www.freeontools.com/random-schedule-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Random Schedule Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random schedule generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build a random daily schedule in seconds: set your hours, task count and length, name each task, and shuffle it into timed slots. Export as text or CSV. Free." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -53,6 +53,87 @@
 }
 </script>
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I set different durations for each task?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' schedule generator uses one duration for every task, from 15 to 120 minutes. For mixed lengths, generate one plan for the 30-minute jobs and another for the 60-minute ones, then stitch the lists together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work if I only have a few hours free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter your start and end time and FreeonTools' schedule generator fills only that window — with Avoid Task Overlap ticked and too many tasks for the hours, it warns you there is not enough time. Use FreeonTools' Countdown Timer to time each block."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I don’t finish everything on the list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is fine. FreeonTools' schedule generator gives you a guide, not a contract — unfinished jobs roll over to tomorrow's draw. For long blocks, FreeonTools' Pomodoro Timer breaks the work into focused sprints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I include breaks or free time blocks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — now that tasks have names, count a break as one of your 10 tasks: type “Lunch break” as one of the task names and it gets its own timed slot, just like any other job."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can two tasks overlap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Avoid Task Overlap ticked, FreeonTools' schedule generator gives each task its own slot — no two tasks share a time, because every slot is used only once. With the box unticked, two tasks can land in the same slot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I name my tasks instead of Task 1, Task 2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type one name per line in the task-names box, in the order you want them used — the first name goes to the first task drawn, and so on. Leave the box blank and FreeonTools’ schedule generator labels the blocks Task 1 to Task 10, as before."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export my schedule as a spreadsheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Export CSV downloads schedule.csv with Task, Start and End columns, which opens in Excel, Google Sheets and Numbers. Export Schedule downloads the same plan as plain text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my schedule saved anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ schedule generator runs entirely in your browser: nothing is stored, uploaded or synced. Close the tab and the plan is gone, so export it first if you want to keep it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I plan a whole week at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — one day at a time, up to 10 tasks per day. Generate one day, export it, then run the next day. List the week’s jobs first in the To-Do List Maker, then feed them into the generator day by day."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Reset default styles */
@@ -267,7 +348,30 @@
     text-align: center;
     box-sizing: border-box;
 }
-</style>
+
+        /* Batch D (2 Dec 2026): centred compact buttons, inline checkbox */
+        #scheduleForm { text-align: center; }
+        #scheduleForm .form-group { text-align: left; }
+        #scheduleForm > button { margin: 8px 5px 0; }
+        #scheduleForm input[type="checkbox"] { width: auto !important; margin-right: 8px; vertical-align: middle; }
+        #scheduleForm label[for="avoidOverlap"] { display: inline-flex; align-items: center; }
+        #scheduleOutput h2 { margin-bottom: 20px !important; }
+        #taskNames { width: 100%; padding: 0.75rem; font-size: 1rem; border: 1px solid #ddd; border-radius: 5px; min-height: 88px; resize: vertical; font-family: inherit; }
+        #taskNames:focus { outline: none; border-color: #f28c38; }
+        .field-hint { color: #666; font-size: 0.9rem; margin-top: 0.5rem; }
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        @media (max-width: 600px) {
+            #scheduleForm > button { display: block; margin: 0 auto 16px; min-width: 200px; }
+            #scheduleForm > button:last-of-type { margin-bottom: 0; }
+        }
+    </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -428,6 +532,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -458,7 +563,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -619,7 +723,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Random Schedule Generator
    </h1>
 <p class="intro">
-    FreeonTools' Random Schedule Generator turns a pile of jobs into timed slots: tell it how many tasks you have, your start and end times and one task length, and it deals out a random schedule in one click.
+    FreeonTools' Random Schedule Generator turns a pile of jobs into timed slots: tell it how many tasks you have, your start and end times and one task length, name each task if you like, and it deals out a random schedule in one click — export it as text or CSV.
    </p>
 </header>
 <!-- Main content container -->
@@ -660,6 +764,13 @@ gtag('config', 'G-0JHCW4E0ET');
      </div>
 </div>
 <div class="form-group">
+<label for="taskNames">
+      Task names (optional, one per line):
+     </label>
+<textarea id="taskNames" placeholder="e.g. Reply to emails&#10;Gym&#10;Read 20 pages" rows="3"></textarea>
+<p class="field-hint">Leave blank for Task 1, Task 2&hellip; &mdash; names are used in order; extra names are ignored.</p>
+</div>
+<div class="form-group">
 <label for="avoidOverlap">
 <input id="avoidOverlap" type="checkbox"/>
       Avoid Task Overlap
@@ -673,6 +784,9 @@ gtag('config', 'G-0JHCW4E0ET');
     </button>
 <button id="exportSchedule" style="display: none;" type="button">
      Export Schedule
+    </button>
+<button id="exportScheduleCsv" style="display: none;" type="button">
+     Export CSV
     </button>
 </form>
 <div id="scheduleOutput" style="display: none;">
@@ -696,6 +810,8 @@ gtag('config', 'G-0JHCW4E0ET');
         document.getElementById('clearSchedule').addEventListener('click', clearSchedule);
         // Event listener for user interactions
         document.getElementById('exportSchedule').addEventListener('click', exportSchedule);
+        // Event listener for user interactions
+        document.getElementById('exportScheduleCsv').addEventListener('click', exportScheduleCsv);
 
         // Function: generateSchedule
         function generateSchedule() {
@@ -744,6 +860,10 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
+            // Task names, one per line, used in order; blank = Task N
+            const nameLines = document.getElementById('taskNames').value
+                .split('\n').map(n => n.trim());
+
             // Generate random schedule
             const schedule = [];
             // Build the pool of non-overlapping slots ONCE, before the loop:
@@ -773,7 +893,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     taskStart = start + Math.floor(Math.random() * (totalMinutes - taskDuration + 1));
                 }
                 schedule.push({
-                    task: `Task ${i + 1}`,
+                    task: nameLines[i] || `Task ${i + 1}`,
                     start: minutesToTime(taskStart),
                     end: minutesToTime(taskStart + taskDuration)
                 });
@@ -795,7 +915,9 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             document.getElementById('scheduleOutput').style.display = 'block';
         // DOM element manipulation
-            document.getElementById('exportSchedule').style.display = 'inline-block';
+            document.getElementById('exportSchedule').style.display = '';
+        // DOM element manipulation
+            document.getElementById('exportScheduleCsv').style.display = '';
         }
 
         // Function: timeToMinutes
@@ -820,7 +942,26 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
             document.getElementById('exportSchedule').style.display = 'none';
         // DOM element manipulation
+            document.getElementById('exportScheduleCsv').style.display = 'none';
+        // DOM element manipulation
             document.querySelectorAll('.error').forEach(err => err.style.display = 'none');
+        }
+
+        // Function: exportScheduleCsv
+        function exportScheduleCsv() {
+            const rows = [['Task', 'Start', 'End']];
+            document.querySelectorAll('#scheduleList li').forEach(li => {
+                const m = li.textContent.match(/^(.*): (\d\d:\d\d) - (\d\d:\d\d)$/);
+                if (m) rows.push([m[1], m[2], m[3]]);
+            });
+            const csv = rows.map(r => r.map(c => '"' + c.replace(/"/g, '""') + '"').join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'schedule.csv';
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         // Function: exportSchedule
@@ -870,8 +1011,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>Tick Avoid Task Overlap and FreeonTools' schedule generator deals each task its own slot instead of stacking two tasks at the same time.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> Numbered tasks, any day</h3>
-            <p>FreeonTools' schedule generator labels your blocks Task 1 to Task 10 — chores, study, workouts or errands, you decide what each block means. List the jobs first in FreeonTools' <a href="https://www.freeontools.com/to-do-list-maker.html">To-Do List Maker</a>.</p>
+            <h3><i class="fas fa-mobile-alt"></i> Named tasks, any day</h3>
+            <p>Type each job's name — chores, study, workouts or errands — and FreeonTools' schedule generator prints it in its slot. Leave the names blank and the blocks stay Task 1 to Task 10. List the jobs first in FreeonTools' <a href="https://www.freeontools.com/to-do-list-maker.html">To-Do List Maker</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> No signup, no strings</h3>
@@ -885,11 +1026,11 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Random Schedule Generator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Open the generator — boxes for task count, times and one task duration.</span></li>
-                <li><span class="sp-step-num">2</span><span>Type how many tasks you have, from 1 to 10.</span></li>
+                <li><span class="sp-step-num">2</span><span>Type how many tasks you have, from 1 to 10, and name each one in the task-names box if you like, one per line.</span></li>
                 <li><span class="sp-step-num">3</span><span>Set your available hours, like 9 AM to 5 PM or 1 PM to 10 PM.</span></li>
                 <li><span class="sp-step-num">4</span><span>Choose one duration for every task, 15 to 120 minutes, and tick Avoid Task Overlap for separate slots.</span></li>
                 <li><span class="sp-step-num">5</span><span>Click Generate Schedule and read your random timetable, sorted earliest first.</span></li>
-                <li><span class="sp-step-num">6</span><span>Unhappy with the draw? Click again to reshuffle, or Export Schedule to download the plan as schedule.txt.</span></li>
+                <li><span class="sp-step-num">6</span><span>Unhappy with the draw? Click again to reshuffle, or Export Schedule to download the plan as schedule.txt, or Export CSV for a spreadsheet.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1074,6 +1215,33 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- A sample day -->
+    <section class="sp-howto-card" aria-label="Sample day from Random Schedule Generator">
+        <div class="sp-howto-left">
+            <h2>A sample day with Random Schedule Generator</h2>
+            <p style="text-align:left">One possible draw for 5 tasks of 60 minutes between 09:00 and 17:00, with Avoid Task Overlap ticked: the generator deals each named task its own hour, earliest first. The gaps are hours no task was drawn into — the generator only fills the slots it draws, so a break is simply an hour left empty.</p>
+            <p style="text-align:left">Press Generate Schedule again and the same five jobs land in different hours. Nothing about the day is fixed except the window you set and the length you chose, which is the point: the shuffle breaks the habit of doing the same job at the same hour every day.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Example draw — 5 tasks, 60 minutes each</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Example random schedule">
+                <thead>
+                    <tr><th>Time</th><th>Task</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>09:00 – 10:00</td><td>Reply to emails</td></tr>
+                    <tr><td>10:00 – 11:00</td><td>Gym</td></tr>
+                    <tr><td>11:00 – 12:00</td><td>Read 20 pages</td></tr>
+                    <tr><td>13:00 – 14:00</td><td>Finish the report</td></tr>
+                    <tr><td>15:00 – 16:00</td><td>Cook dinner</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Random Schedule Generator FAQs">
         <h2>Random Schedule Generator FAQs</h2>
@@ -1103,7 +1271,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I include breaks or free time blocks?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not directly — FreeonTools' schedule generator has no break button and never names your tasks, so you cannot add “break” as one of them. Count a break as one of your 10 tasks instead: a 30-minute Task 4 becomes your lunch slot.</div>
+            <div class="sp-faq-ans">Yes — now that tasks have names, count a break as one of your 10 tasks: type “Lunch break” as one of the task names and it gets its own timed slot, just like any other job.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1112,9 +1280,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">With Avoid Task Overlap ticked, FreeonTools' schedule generator gives each task its own slot — no two tasks share a time, because every slot is used only once. With the box unticked, two tasks can land in the same slot.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I name my tasks instead of Task 1, Task 2?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Type one name per line in the task-names box, in the order you want them used — the first name goes to the first task drawn, and so on. Leave the box blank and FreeonTools’ schedule generator labels the blocks Task 1 to Task 10, as before.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I export my schedule as a spreadsheet?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Export CSV downloads schedule.csv with Task, Start and End columns, which opens in Excel, Google Sheets and Numbers. Export Schedule downloads the same plan as plain text.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is my schedule saved anywhere?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ schedule generator runs entirely in your browser: nothing is stored, uploaded or synced. Close the tab and the plan is gone, so export it first if you want to keep it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I plan a whole week at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — one day at a time, up to 10 tasks per day. Generate one day, export it, then run the next day. List the week’s jobs first in the To-Do List Maker, then feed them into the generator day by day.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the task-names box and CSV export follow the leading random schedule generator compared for this page, which lets users name activities and export the plan as a spreadsheet; the sample day above is one possible draw for 5 tasks of 60 minutes between 09:00 and 17:00 with no-overlap ticked. FreeonTools&apos; Random Schedule Generator plans one day at a time, up to 10 tasks — it does not offer per-task durations, category weights or weekly planning.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

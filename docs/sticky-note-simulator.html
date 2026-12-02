@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online sticky notes online. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online sticky notes — a digital corkboard that saves in your browser. Add, colour, drag and resize notes, no signup." name="description"/>
 <meta content="sticky notes online" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Sticky Notes Online — Free Tool | FreeonTools" property="og:title"/>
-<meta content="Free online sticky notes online. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online sticky notes — a digital corkboard that saves in your browser. Add, colour, drag and resize notes, no signup." property="og:description">
 <meta content="https://www.freeontools.com/sticky-note-simulator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Sticky Notes Online — Free Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online sticky notes online. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online sticky notes — a digital corkboard that saves in your browser. Add, colour, drag and resize notes, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -50,6 +50,88 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use this tool to organize big projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for one working session. FreeonTools' Sticky Note Simulator lets you make a note per task and colour-code them by project or priority, all visible on one board. To turn a repeated note into a daily routine, FreeonTools' Habit Tracker is the companion tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I set reminders for my sticky notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Sticky Note Simulator has no reminders or pop-ups — it is a board for notes you can see, not a notification tool. If a note is urgent, put it at the top of the board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this on mobile devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' online sticky notes run in any modern mobile browser, and the notes and buttons work by touch. Dragging and resizing are easiest with a mouse, so a desktop suits long sessions best."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save my notes for later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Sticky Note Simulator saves every note in this browser as you type, drag or resize it, so closing the tab and coming back brings the same board back. The notes live only on this device — clearing your browser's site data removes them, so copy anything important into a notes app first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I have more than one sticky note at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — as many as you need. Every press of + New Note adds another, each with its own colour, size and place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are my notes saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In your browser's local storage, on this device only. Nothing is uploaded to a server, there is no account, and no one else can see your board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my notes sync to my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The board lives in the browser you made it in, so notes on your computer do not appear on your phone. Open this page on your phone to start a separate board there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a note back after Clear All?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — Clear All asks you to confirm, then removes the whole board, including the saved copy. Copy anything important elsewhere first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change a note's colour later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — every note has its own colour picker at the bottom left. Pick a new colour any time; the change saves with the note."
+      }
+    }
+  ]
 }
 </script>
 
@@ -289,6 +371,61 @@ button { background-color: #f28c38; }
     text-align: center;
     box-sizing: border-box;
 }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Prod-A fixes, 2 Dec 2026: 44x44 colour pickers; compact centred
+           phone buttons; empty-board hint. */
+        .color-picker {
+            width: 44px !important;
+            height: 44px !important;
+        }
+        .board-hint {
+            text-align: center;
+            color: #64748b;
+            margin: 0 0 8px;
+        }
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 16px !important;
+            }
+            .controls button {
+                width: auto !important;
+            }
+        }
+
+
+        /* Prod-A fix 2: first paragraph after an h2 in a how-to card was
+           centre-aligned by shared CSS while the rest are left. */
+        body.sp-clean-page .sp-howto-left p {
+            text-align: left !important;
+        }
+
+        /* Prod-A fix 3: the note delete button rendered as a 50x48 orange
+           block — shared CSS overrides the page's 24px white circle with
+           padding + orange background. ID selector beats it. */
+        #notesContainer .delete-btn {
+            width: 24px !important;
+            height: 24px !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: #f28c38 !important;
+            border: 2px solid #f28c38 !important;
+            border-radius: 50% !important;
+            font-size: 14px !important;
+            line-height: 1 !important;
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -450,6 +587,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -480,7 +618,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -640,7 +777,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Sticky Note Simulator
    </h1>
 <p class="intro-text">
-    FreeonTools' sticky notes online are a digital corkboard in your browser — add a note, type on it, pick its colour, drag it, and resize it.
+    FreeonTools' sticky notes online are a digital corkboard in your browser — add a note, type on it, pick its colour, drag it, and resize it. Your board saves automatically in this browser.
    </p>
 </header>
 <!-- Main content container -->
@@ -653,6 +790,7 @@ gtag('config', 'G-0JHCW4E0ET');
      Clear All
     </button>
 </div>
+<p class="board-hint" id="boardHint">No notes yet — press + New Note to add your first one. Notes save automatically in this browser.</p>
 <div class="notes-grid" id="notesContainer">
 </div>
 <!-- Informational content container -->
@@ -668,6 +806,7 @@ gtag('config', 'G-0JHCW4E0ET');
             note.style.touchAction = 'none';
             note.addEventListener('pointerdown', function (e) {
                 if (e.target.closest('.delete-btn') || e.target.closest('.color-picker')) return;
+                note.style.zIndex = ++stickyTopZ;
                 var rect = note.getBoundingClientRect();
                 var EDGE = 10;
                 var onLeft = e.clientX - rect.left <= EDGE;
@@ -713,12 +852,74 @@ gtag('config', 'G-0JHCW4E0ET');
                     note.removeEventListener('pointercancel', onUp);
                     note.style.transition = '';
                     note.style.cursor = 'grab';
+                    saveNotes();
                 }
                 note.addEventListener('pointermove', onMove);
                 note.addEventListener('pointerup', onUp);
                 note.addEventListener('pointercancel', onUp);
             });
         }
+
+        // Board persistence: every note (text, colour, size, position)
+        // is saved to this browser's local storage on every change, and
+        // restored when the page loads. Nothing is uploaded anywhere.
+        const STICKY_KEY = 'freeontoolsStickyNotes';
+        let stickyTopZ = 10;
+
+        function updateBoardHint() {
+            const hint = document.getElementById('boardHint');
+            if (hint) hint.style.display =
+                document.querySelectorAll('.note').length ? 'none' : 'block';
+        }
+
+        function saveNotes() {
+            try {
+                const notes = Array.from(document.querySelectorAll('.note')).map(note => {
+                    const picker = note.querySelector('.color-picker');
+                    const content = note.querySelector('.note-content');
+                    return {
+                        text: content ? content.innerHTML : '',
+                        color: picker ? picker.value : '#fff9e6',
+                        w: parseInt(note.style.width, 10) || 0,
+                        h: parseInt(note.style.height, 10) || 0,
+                        x: parseFloat(note.getAttribute('data-x')) || 0,
+                        y: parseFloat(note.getAttribute('data-y')) || 0,
+                        z: parseInt(note.style.zIndex, 10) || 0
+                    };
+                });
+                localStorage.setItem(STICKY_KEY, JSON.stringify(notes));
+            } catch (e) {}
+            updateBoardHint();
+        }
+
+        function restoreNote(data) {
+            addNote();
+            const notes = document.querySelectorAll('.note');
+            const note = notes[notes.length - 1];
+            if (!note) return;
+            const content = note.querySelector('.note-content');
+            const picker = note.querySelector('.color-picker');
+            if (data.text) content.innerHTML = data.text;
+            if (data.color) { picker.value = data.color; note.style.background = data.color; }
+            if (data.w) note.style.width = data.w + 'px';
+            if (data.h) note.style.height = data.h + 'px';
+            const x = data.x || 0, y = data.y || 0;
+            note.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+            note.setAttribute('data-x', x);
+            note.setAttribute('data-y', y);
+            if (data.z) {
+                note.style.zIndex = data.z;
+                if (data.z > stickyTopZ) stickyTopZ = data.z;
+                saveNotes();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let saved = [];
+            try { saved = JSON.parse(localStorage.getItem(STICKY_KEY) || '[]'); } catch (e) {}
+            if (Array.isArray(saved)) saved.forEach(restoreNote);
+            updateBoardHint();
+        });
 
         // Function: addNote
 
@@ -731,12 +932,13 @@ gtag('config', 'G-0JHCW4E0ET');
             colorPicker.type = 'color';
             colorPicker.className = 'color-picker';
             colorPicker.value = '#fff9e6';
-            colorPicker.oninput = (e) => note.style.background = e.target.value;
+            colorPicker.oninput = (e) => { note.style.background = e.target.value; saveNotes(); };
             
             const content = document.createElement('div');
             content.className = 'note-content';
             content.contentEditable = true;
             content.placeholder = 'Start typing...';
+            content.addEventListener('input', saveNotes);
             
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'delete-btn';
@@ -757,6 +959,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     listeners: {
                         start(event) {
                             event.target.style.cursor = 'grabbing';
+                            event.target.style.zIndex = ++stickyTopZ;
                         },
                         move(event) {
                             const target = event.target;
@@ -769,12 +972,16 @@ gtag('config', 'G-0JHCW4E0ET');
                         },
                         end(event) {
                             event.target.style.cursor = 'grab';
+                            saveNotes();
                         }
                     }
                 })
                 .resizable({
                     edges: { left: true, right: true, bottom: true, top: true },
                     listeners: {
+                        end(event) {
+                            saveNotes();
+                        },
                         move(event) {
                             let { x, y } = event.target.dataset;
                             x = (parseFloat(x) || 0);
@@ -792,13 +999,14 @@ gtag('config', 'G-0JHCW4E0ET');
             } else {
                 enableLocalDragResize(note);
             }
+            saveNotes();
         }
 
         // Function: deleteNote
         function deleteNote(note) {
             note.style.transform = 'scale(0.8)';
             note.style.opacity = '0';
-            setTimeout(() => note.remove(), 300);
+            setTimeout(() => { note.remove(); saveNotes(); }, 300);
         }
 
         // Function: clearAllNotes
@@ -811,6 +1019,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     note.style.opacity = '0';
                     setTimeout(() => note.remove(), 300);
                 });
+                try { localStorage.removeItem(STICKY_KEY); } catch (e) {}
+                setTimeout(saveNotes, 350);
             }
         }
    </script>
@@ -850,7 +1060,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> As many notes as you need</h3>
-            <p>Press + New Note as often as you like — FreeonTools' sticky notes online put no limit on the board. To turn one note into a goal for today, try FreeonTools' <a href="https://www.freeontools.com/daily-goal-setter">Daily Goal Setter</a>.</p>
+            <p>Press + New Note as often as you like — FreeonTools' sticky notes online put no limit on the board, and every note saves automatically in this browser, so a reload brings the board back. To turn one note into a goal for today, try FreeonTools' <a href="https://www.freeontools.com/daily-goal-setter">Daily Goal Setter</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Delete one, or clear them all</h3>
@@ -868,6 +1078,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">3</span><span>Use the colour picker on the note to recolour it.</span></li>
                 <li><span class="sp-step-num">4</span><span>Drag the note to move it, or pull any edge to resize it.</span></li>
                 <li><span class="sp-step-num">5</span><span>Click the × on a note to delete it, or Clear All to empty the board after confirming.</span></li>
+                <li><span class="sp-step-num">6</span><span>Leave the tab whenever you like — your notes save themselves in this browser and are back when you return.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1052,6 +1263,30 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Your Board, Saved in This Browser -->
+    <section class="sp-howto-card" aria-label="Your Board Saved in This Browser">
+        <div class="sp-howto-left">
+            <h2>Your Board, Saved in This Browser</h2>
+            <p>FreeonTools' sticky notes online save themselves. Type a word, pick a colour, drag a note or resize it, and the board is stored in your browser straight away — close the tab, come back tomorrow, and the same notes are where you left them. There is no account to create and nothing to remember to press.</p>
+            <p>The board lives on this device only: notes made on your computer do not appear on your phone, and clearing your browser's site data removes them. Copy anything important into a notes app first, and use Clear All only when you mean it — deleted notes cannot come back.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>What Is Saved</h3>
+            <table class="sp-ref-table" aria-label="Sticky Note Simulator Saved Details">
+                <thead>
+                    <tr><th>Detail</th><th>Saved</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Text</td><td>Everything you type, as you type</td></tr>
+                    <tr><td>Colour</td><td>Each note's colour</td></tr>
+                    <tr><td>Size &amp; place</td><td>Width, height and position after drag or resize</td></tr>
+                    <tr><td>What is not saved</td><td>Nothing leaves this browser — no account, no sync</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Sticky Note Simulator FAQs">
         <h2>Sticky Note Simulator FAQs</h2>
@@ -1081,7 +1316,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I save my notes for later?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — and this matters. FreeonTools' Sticky Note Simulator does not save your notes anywhere, so they disappear when you close or reload the page. Copy anything important into a notes app first.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools' Sticky Note Simulator saves every note in this browser as you type, drag or resize it, so closing the tab and coming back brings the same board back. The notes live only on this device — clearing your browser's site data removes them, so copy anything important into a notes app first.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1090,9 +1325,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — as many as you need. Every press of + New Note adds another, each with its own colour, size and place.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Where are my notes saved?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">In your browser's local storage, on this device only. Nothing is uploaded to a server, there is no account, and no one else can see your board.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do my notes sync to my phone?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. The board lives in the browser you made it in, so notes on your computer do not appear on your phone. Open this page on your phone to start a separate board there.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get a note back after Clear All?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — Clear All asks you to confirm, then removes the whole board, including the saved copy. Copy anything important elsewhere first.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I change a note's colour later?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — every note has its own colour picker at the bottom left. Pick a new colour any time; the change saves with the note.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the automatic browser save, the per-note colour picker and the drag-and-resize board follow the leading online sticky notes apps compared for this page; notes are stored in this browser only, never uploaded. FreeonTools' Sticky Note Simulator has no reminders, no sync and no export — it is a board for notes you can see.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

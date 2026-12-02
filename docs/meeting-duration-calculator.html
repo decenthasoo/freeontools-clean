@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online meeting calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online meeting calculator: add up start and end times into one total in hours and minutes, with each session listed. No signup, runs in your browser." name="description"/>
 <meta content="meeting calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Meeting Calculator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online meeting calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online meeting calculator: add up start and end times into one total in hours and minutes, with each session listed. No signup, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/meeting-duration-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Meeting Calculator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online meeting calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online meeting calculator: add up start and end times into one total in hours and minutes, with each session listed. No signup, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Meeting Calculator work with AM/PM and 24-hour time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The time fields use your browser’s own time picker, so FreeonTools' Meeting Calculator accepts the time the way your browser shows it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' Meeting Calculator handle a meeting from 11 PM to 1 AM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' Meeting Calculator only counts sessions that end on the same day they start. Split an overnight meeting into two sessions, 11 PM to midnight and midnight to 1 AM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it round up or show exact minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exact minutes. FreeonTools' Meeting Duration Calculator shows the total in hours and minutes — 2 hours and 37 minutes stays 2 hours and 37 minutes, never rounded to 2.5 hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' Meeting Calculator for things other than meetings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Meeting Calculator works for anything with a start and end time — classes, events, workouts or focus blocks — and adds several sessions into one total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to download anything, and is my data saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No download and no account. FreeonTools' Meeting Calculator runs in the browser and saves sessions only in your browser’s storage — nothing is sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate the duration between two times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type the start time and the end time, then press Calculate — FreeonTools' Meeting Calculator shows the length in hours and minutes. 09:30 to 10:15 is 45 minutes, and 10:00 to 11:30 is 1 hour and 30 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator show each session's length as well as the total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — after you press Calculate, each session's length is listed under the total, so you can see which session ran long as well as how long the day added up to."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy the total to paste into an email or agenda?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — press Copy Total after calculating and it copies a line like “Total meeting time: 2 hours and 15 minutes” to your clipboard, ready to paste into an email, a calendar note or an agenda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save my sessions and come back later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools' Meeting Calculator saves your sessions in your browser whenever you add or remove one, so the list is still there when you come back. Press Reset to clear them all."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -260,6 +340,29 @@ margin-top: 10px !important;
             animation: fadeIn 0.5s ease-in;
         }
 
+        /* Batch C fixes: Sources note; flatten the nested white tool panel
+           (the outer <main> is already the card) without moving the tool;
+           16px gaps for stacked phone buttons. */
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .sp-tool-body main .container {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+        }
+        #copy-total-btn { display: none; }
+        #result .session-breakdown {
+            display: block;
+            font-size: 1rem;
+            color: #555;
+            margin-top: 8px;
+        }
         /* Responsive media queries */
         @media (max-width: 600px) {
             h1 {
@@ -286,6 +389,7 @@ margin-top: 10px !important;
 
             .actions {
                 flex-direction: column;
+                gap: 16px;
             }
 
             .actions button {
@@ -483,6 +587,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -513,7 +618,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -674,7 +778,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Meeting Duration Calculator
    </h1>
 <p>
-    FreeonTools' Meeting Calculator adds up one or more sessions from their start and end times — 09:30 to 10:15 is 45 minutes, and two sessions add into one total.
+    FreeonTools' Meeting Calculator adds up one or more sessions from their start and end times — 09:30 to 10:15 is 45 minutes, and two sessions add into one total, with each session's length listed beside it.
    </p>
 </header>
 <main>
@@ -699,11 +803,14 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="calculateDuration()">
       Calculate
      </button>
+<button id="copy-total-btn" onclick="copyTotal()" type="button">
+      Copy Total
+     </button>
 <button onclick="resetForm()">
       Reset
      </button>
 </div>
-<div id="result">
+<div id="result" style="display:none">
 </div>
 </div>
 <!-- Informational content container -->
@@ -763,6 +870,7 @@ gtag('config', 'G-0JHCW4E0ET');
         function calculateDuration() {
             let totalMinutes = 0;
             let valid = true;
+            const sessionLines = [];
 
         // DOM element manipulation
             document.querySelectorAll('.session').forEach(session => {
@@ -786,18 +894,54 @@ gtag('config', 'G-0JHCW4E0ET');
 
                 const diff = (endTime - startTime) / 1000 / 60;
                 totalMinutes += diff;
+                sessionLines.push({ label: 'Session ' + (sessionLines.length + 1) + ' (' + start + ' to ' + end + ')', mins: diff });
             });
 
         // DOM element manipulation
             const resultDiv = document.getElementById('result');
             if (!valid) {
                 resultDiv.textContent = 'Please ensure all times are valid and end times are after start times.';
+                resultDiv.style.display = 'block';
+                document.getElementById('copy-total-btn').style.display = 'none';
                 return;
             }
 
             const hours = Math.floor(totalMinutes / 60);
             const minutes = totalMinutes % 60;
-            resultDiv.textContent = `Total Duration: ${hours} hour${hours !== 1 ? 's' : ''} and ${minutes} minute${minutes !== 1 ? 's' : ''}`;
+            const totalText = `Total Duration: ${hours} hour${hours !== 1 ? 's' : ''} and ${minutes} minute${minutes !== 1 ? 's' : ''}`;
+            const parts = sessionLines.map(l => `${l.label}: ${l.mins} minute${l.mins !== 1 ? 's' : ''}`);
+            resultDiv.innerHTML = totalText +
+                '<span class="session-breakdown">' + parts.join(' &middot; ') + '</span>';
+            resultDiv.style.display = 'block';
+            lastCopyText = `Total meeting time: ${hours} hour${hours !== 1 ? 's' : ''} and ${minutes} minute${minutes !== 1 ? 's' : ''} (${parts.join('; ')})`;
+            document.getElementById('copy-total-btn').style.display = 'inline-block';
+        }
+
+        // Copy text of the last successful calculation.
+        let lastCopyText = '';
+        function copyTotal() {
+            const btn = document.getElementById('copy-total-btn');
+            const done = () => {
+                const label = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = label; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lastCopyText).then(done).catch(() => fallbackCopy(lastCopyText, done));
+            } else {
+                fallbackCopy(lastCopyText, done);
+            }
+        }
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
         }
 
         // Function: resetForm
@@ -813,6 +957,8 @@ gtag('config', 'G-0JHCW4E0ET');
             `;
         // DOM element manipulation
             document.getElementById('result').textContent = '';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('copy-total-btn').style.display = 'none';
             localStorage.removeItem('sessions');
         }
   </script>
@@ -866,7 +1012,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Enter a start time and an end time in HH:MM (for example, 09:30 and 14:00) in the workspace above.</span></li>
                 <li><span class="sp-step-num">2</span><span>Press Add Session for another pair, or X to remove a row.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Calculate to see the total duration in hours and minutes.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Calculate to see the total duration in hours and minutes, with each session's length listed underneath — then press Copy Total to copy the result.</span></li>
                 <li><span class="sp-step-num">4</span><span>Adjust any time and calculate again, or press Reset to clear all sessions and start over.</span></li>
             </ol>
         </div>
@@ -1053,7 +1199,32 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Meeting Duration Calculator FAQs">
+    <!-- How the total is worked out -->
+    <section class="sp-howto-card" aria-label="How the meeting total is worked out">
+        <div class="sp-howto-left">
+            <h2>How the total is worked out</h2>
+            <p style="text-align:left">FreeonTools' Meeting Calculator adds durations, never averages them: each session is its end time minus its start time, and the total is the sum of every session. Minutes stay exact all the way through — nothing is rounded to the nearest half hour, so 2 hours and 37 minutes stays 2 hours and 37 minutes. The result line shows the total in hours and minutes, and the line underneath lists each session's own length, so you can see which session ran long.</p>
+            <p style="text-align:left">That is the whole formula: total = (end &minus; start) for session 1 + (end &minus; start) for session 2, and so on. A meeting that crosses midnight cannot be one session, because the tool counts same-day sessions only — split it at midnight into two sessions, and the two halves add up to the same total.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Worked example &mdash; three sessions</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Meeting duration worked example">
+                <thead>
+                    <tr><th>Session</th><th>Length</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>09:30 to 10:15</td><td>45 minutes</td></tr>
+                    <tr><td>11:00 to 11:30</td><td>30 minutes</td></tr>
+                    <tr><td>14:00 to 15:00</td><td>60 minutes</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>2 hours 15 minutes</strong></td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Meeting Duration Calculator FAQs">
         <h2>Meeting Duration Calculator FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1090,9 +1261,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No download and no account. FreeonTools' Meeting Calculator runs in the browser and saves sessions only in your browser’s storage — nothing is sent to a server.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I calculate the duration between two times?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Type the start time and the end time, then press Calculate — FreeonTools' Meeting Calculator shows the length in hours and minutes. 09:30 to 10:15 is 45 minutes, and 10:00 to 11:30 is 1 hour and 30 minutes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the calculator show each session's length as well as the total?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — after you press Calculate, each session's length is listed under the total, so you can see which session ran long as well as how long the day added up to.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy the total to paste into an email or agenda?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — press Copy Total after calculating and it copies a line like “Total meeting time: 2 hours and 15 minutes” to your clipboard, ready to paste into an email, a calendar note or an agenda.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I save my sessions and come back later?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — FreeonTools' Meeting Calculator saves your sessions in your browser whenever you add or remove one, so the list is still there when you come back. Press Reset to clear them all.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the per-session breakdown and Copy Total follow the leading meeting calculators compared for this page, which show an itemised result and a copyable summary; the worked example on this page is calculated from the same formula the tool uses. FreeonTools' Meeting Calculator adds durations only — it does not work out meeting costs.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

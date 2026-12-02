@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online sleep cycle calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Find the best time to sleep with FreeonTools' free sleep cycle calculator — 90-minute cycles, your fall-asleep time included, no signup." name="description"/>
 <meta content="sleep cycle calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Sleep Cycle Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online sleep cycle calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Find the best time to sleep with FreeonTools' free sleep cycle calculator — 90-minute cycles, your fall-asleep time included, no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/sleep-cycle-calculator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Sleep Cycle Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online sleep cycle calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Find the best time to sleep with FreeonTools' free sleep cycle calculator — 90-minute cycles, your fall-asleep time included, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,88 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many sleep cycles do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most adults do best with 5 or 6 full cycles — 7.5 or 9 hours. The calculator offers 4, 5 or 6 cycles; 4 cycles (6 hours) works for one night, not as a habit. To make it a routine, try FreeonTools' Habit Tracker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to fall asleep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most adults take 10–20 minutes, and the calculator builds in a fixed 15 minutes for every result. If you fall asleep in 5 minutes or need 30, shift the suggested time by the difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I wake up during the night?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One waking does not ruin the plan, but the times the calculator gives you assume you fall asleep once and stay asleep. If you wake often, treat the result as a starting point, not a promise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work for naps too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not really. FreeonTools' sleep calculator only offers 4, 5 or 6 cycles — 6 to 9 hours — so it has no short-nap option. It is built for whole nights, not naps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this an exact science?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Ninety minutes is a population average — real cycles run roughly 80 to 120 minutes — so the calculator gives you a good default to test for a week. If the early alarm is for study, FreeonTools' Study Timer times the session once you are up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I change the fall-asleep time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Minutes to Fall Asleep box above Calculate — any number from 0 to 45. FreeonTools' sleep cycle calculator uses 15 minutes by default; if you fall asleep in 5 minutes, set 5, and every suggested time moves 10 minutes later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which result row is recommended?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 5- and 6-cycle rows, marked ★ Recommended. Five cycles is 7.5 hours and six is 9 hours — both inside the 7–9 hours most adults need — while 4 cycles (6 hours) is a bare minimum for one night."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What time should I go to bed to wake at 7:00 AM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 5 cycles, 11:15 PM; for 6 cycles, 9:45 PM — both with the 15-minute fall-asleep time already inside them, so be in bed, lights out, at the time shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator work if I fall asleep fast?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — set Minutes to Fall Asleep to your own number. The suggested times shift by the difference: falling asleep in 5 minutes instead of 15 moves every bedtime 10 minutes later."
+      }
+    }
+  ]
 }
 </script>
 
@@ -356,6 +438,47 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Prod-A fixes, 2 Dec 2026: centred compact Calculate button;
+           white inactive / orange active mode pills (shared CSS forces
+           every tool-body button orange). */
+        #modeWakeBtn, #modeBedBtn {
+            background: #fff !important;
+            color: #f28c38 !important;
+        }
+        #modeWakeBtn.active, #modeBedBtn.active {
+            background: #f28c38 !important;
+            color: #fff !important;
+        }
+        body.sp-clean-page .sp-tool-body button.calculate {
+            width: auto !important;
+            display: block !important;
+            margin: 0 auto !important;
+            padding: 12px 36px !important;
+        }
+        #fall-asleep {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+
+        /* Prod-A fix 2: first paragraph after an h2 in a how-to card was
+           centre-aligned by shared CSS while the rest are left. */
+        body.sp-clean-page .sp-howto-left p {
+            text-align: left !important;
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -517,6 +640,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -547,7 +671,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -708,16 +831,16 @@ gtag('config', 'G-0JHCW4E0ET');
     Sleep Cycle Calculator
    </h1>
 <p class="intro">
-    FreeonTools' Sleep Cycle Calculator finds the best time to sleep or wake up, using 90-minute sleep cycles.
+    FreeonTools' Sleep Cycle Calculator finds the best time to sleep or wake up, using 90-minute sleep cycles, with your own fall-asleep time built in.
    </p>
 </header>
 <!-- Main content container -->
 <div class="container">
 <div class="toggle-buttons">
-<button class="active" onclick="toggleMode('wake')">
+<button id="modeWakeBtn" class="active" onclick="toggleMode('wake')">
      Wake-Up Time
     </button>
-<button onclick="toggleMode('bed')">
+<button id="modeBedBtn" onclick="toggleMode('bed')">
      Bedtime
     </button>
 </div>
@@ -742,6 +865,12 @@ gtag('config', 'G-0JHCW4E0ET');
       6 Cycles (9 hours)
      </option>
 </select>
+</div>
+<div class="input-group">
+<label for="fall-asleep">
+     Minutes to Fall Asleep (0–45)
+    </label>
+<input id="fall-asleep" type="number" min="0" max="45" value="15" />
 </div>
 <button class="calculate" onclick="calculateSleep()">
     Calculate
@@ -795,7 +924,10 @@ gtag('config', 'G-0JHCW4E0ET');
         inputDate.setHours(hours, minutes, 0, 0);
 
         const cycleDuration = 90; // 90 minutes per cycle
-        const fallAsleepTime = 15; // 15 minutes to fall asleep
+        const fallAsleepInput = document.getElementById('fall-asleep');
+        let fallAsleepTime = fallAsleepInput ? parseInt(fallAsleepInput.value, 10) : 15;
+        if (isNaN(fallAsleepTime) || fallAsleepTime < 0) fallAsleepTime = 0;
+        if (fallAsleepTime > 45) fallAsleepTime = 45; // minutes to fall asleep
         let results = [];
 
         if (mode === 'wake') {
@@ -805,7 +937,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 const bedtime = new Date(inputDate.getTime() - totalMinutes * 60 * 1000);
                 const timeString = bedtime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const n = cycles - i + 1;
-                results.push(`For ${n} cycle${n === 1 ? '' : 's'}: Go to bed at ${timeString}`);
+                results.push(`For ${n} cycle${n === 1 ? '' : 's'}: Go to bed at ${timeString}${n >= 5 ? ' \u2605 Recommended' : ''}`);
             }
         } else {
             // Calculate wake-up time
@@ -813,7 +945,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 const totalMinutes = i * cycleDuration + fallAsleepTime;
                 const wakeTime = new Date(inputDate.getTime() + totalMinutes * 60 * 1000);
                 const timeString = wakeTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                results.push(`For ${i} cycle${i === 1 ? '' : 's'}: Wake up at ${timeString}`);
+                results.push(`For ${i} cycle${i === 1 ? '' : 's'}: Wake up at ${timeString}${i >= 5 ? ' \u2605 Recommended' : ''}`);
             }
         }
 
@@ -848,7 +980,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> 15 minutes to fall asleep, built in</h3>
-            <p>FreeonTools' sleep calculator adds a fixed 15 minutes for falling asleep to every result.</p>
+            <p>FreeonTools' sleep calculator adds your own fall-asleep time — 15 minutes by default, 0 to 45 if you change it — to every result.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Wake at the end of a cycle</h3>
@@ -870,7 +1002,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Sleep Cycle Calculator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Tap Wake-Up Time if your alarm is fixed, or Bedtime if you know when you are going to bed.</span></li>
-                <li><span class="sp-step-num">2</span><span>Enter the time, then pick 4, 5 or 6 cycles — 5 cycles is the default.</span></li>
+                <li><span class="sp-step-num">2</span><span>Enter the time, then pick 4, 5 or 6 cycles and set how many minutes you take to fall asleep — 5 cycles and 15 minutes are the defaults</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Calculate to see the matching times.</span></li>
                 <li><span class="sp-step-num">4</span><span>Set your alarm for the time shown, and be in bed, lights out, at the suggested bedtime.</span></li>
             </ol>
@@ -943,7 +1075,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Productivity Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>3 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>Wake/bedtime mode, 4–6 cycles, 0–45 fall-asleep minutes</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1057,6 +1189,31 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Wake-Up Time Quick Chart -->
+    <section class="sp-howto-card" aria-label="Bedtimes for Common Wake-Up Times">
+        <div class="sp-howto-left">
+            <h2>Bedtimes for Common Wake-Up Times</h2>
+            <p>Most adults need 7 to 9 hours of sleep, which is 5 or 6 full 90-minute cycles. FreeonTools' sleep cycle calculator counts back from your alarm and adds 15 minutes to fall asleep, so the times below are the ones to be in bed, lights out — not the ones to start getting ready.</p>
+            <p>Five cycles (7.5 hours) is the sweet spot for most adults; six cycles (9 hours) is the choice for heavy training, illness recovery, or catching up on sleep debt. Four cycles (6 hours) works for one night, not as a habit.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Quick Chart</h3>
+            <table class="sp-ref-table" aria-label="Sleep Cycle Calculator Bedtime Quick Chart">
+                <thead>
+                    <tr><th>Wake up</th><th>Bedtime — 6 cycles (9 h)</th><th>Bedtime — 5 cycles (7.5 h)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>5:30 AM</td><td>8:15 PM</td><td>9:45 PM</td></tr>
+                    <tr><td>6:00 AM</td><td>8:45 PM</td><td>10:15 PM</td></tr>
+                    <tr><td>6:30 AM</td><td>9:15 PM</td><td>10:45 PM</td></tr>
+                    <tr><td>7:00 AM</td><td>9:45 PM</td><td>11:15 PM</td></tr>
+                    <tr><td>7:30 AM</td><td>10:15 PM</td><td>11:45 PM</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Sleep Cycle Calculator FAQs">
         <h2>Sleep Cycle Calculator FAQs</h2>
@@ -1095,9 +1252,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. Ninety minutes is a population average — real cycles run roughly 80 to 120 minutes — so the calculator gives you a good default to test for a week. If the early alarm is for study, FreeonTools' <a href="https://www.freeontools.com/study-timer">Study Timer</a> times the session once you are up.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I change the fall-asleep time?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Use the Minutes to Fall Asleep box above Calculate — any number from 0 to 45. FreeonTools' sleep cycle calculator uses 15 minutes by default; if you fall asleep in 5 minutes, set 5, and every suggested time moves 10 minutes later.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which result row is recommended?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The 5- and 6-cycle rows, marked ★ Recommended. Five cycles is 7.5 hours and six is 9 hours — both inside the 7–9 hours most adults need — while 4 cycles (6 hours) is a bare minimum for one night.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What time should I go to bed to wake at 7:00 AM?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">For 5 cycles, 11:15 PM; for 6 cycles, 9:45 PM — both with the 15-minute fall-asleep time already inside them, so be in bed, lights out, at the time shown.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the calculator work if I fall asleep fast?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — set Minutes to Fall Asleep to your own number. The suggested times shift by the difference: falling asleep in 5 minutes instead of 15 moves every bedtime 10 minutes later.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the adjustable fall-asleep time (0–45 minutes, 15 by default), the Recommended marking on the 5- and 6-cycle rows, and the bedtimes-for-common-wake-up-times chart follow the leading sleep cycle calculators compared for this page; the 90-minute cycle and the 7–9 hour adult range are the population averages those calculators use. FreeonTools' Sleep Cycle Calculator gives a planning estimate, not medical advice.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

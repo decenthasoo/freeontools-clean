@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online daily goal setter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Set today’s goals the 1-3-5 way: one big goal, three medium, five small. Add a note, tick goals off and watch your progress — free, no signup." name="description"/>
 <meta content="daily goal setter" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Daily Goal Setter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online daily goal setter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Set today’s goals the 1-3-5 way: one big goal, three medium, five small. Add a note, tick goals off and watch your progress — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/daily-goal-setter" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Daily Goal Setter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online daily goal setter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Set today’s goals the 1-3-5 way: one big goal, three medium, five small. Add a note, tick goals off and watch your progress — free, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -53,6 +53,87 @@
 }
 </script>
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I set a time for each goal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Daily Goal Setter has no time or reminder fields. If a goal must happen at a set hour, write it in the description, for example “Call the bank at 10 AM”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my goals disappear when I close the tab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your list is saved in your browser on this device, so it is still there when you reopen the page. It does not sync to another browser or phone, and clearing your browser data erases it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the list reset every morning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The same list stays until you delete goals, so at the end of the day remove the finished ones and add tomorrow’s. There is no date, history, or streak view."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many goals should I set for one day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three to five. Guides on how to set daily goals agree on this: one most important task plus two or three smaller ones beats a list of twelve. The 1-3-5 rule — one big goal, three medium, five small — is a good shape to copy. For a timed work block, run the goal with FreeonTools’ Pomodoro Timer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Daily Goal Setter is 100% free, with no signup, no account, and nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should a goal be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick Big, Medium or Small when you add it. Big is 60–90 minutes of focused work; Medium is 20–45 minutes; Small is under 15 minutes. The size shows as a tag on the goal, and you can change it later with Edit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 1-3-5 rule?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One big goal, three medium goals and five small goals per day. The big goal gets your best energy; the medium ones move important work forward; the small ones clear maintenance. The count line under the progress bar shows your shape as you add goals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the most important task?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your most important task is the one goal that makes the day a success — usually your big goal. Put it at the top of the list and do it first, before the small jobs fill the day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change a goal’s size later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Edit on the goal, pick a new size, and press Save. The tag and the count line update at once."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Reset default styles */
@@ -503,7 +584,43 @@ margin-top: 10px;
     text-align: center;
     box-sizing: border-box;
 }
-</style>
+
+        /* Batch D (2 Dec 2026): centred Add Goal, goal sizes, 1-3-5 counts */
+        .input-section > button { width: fit-content; min-width: 180px; margin: 4px auto 0; padding: 12px 28px; }
+        #goal-size, #edit-size {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: #fff;
+            color: #333;
+            font-family: inherit;
+        }
+        #goal-size:focus, #edit-size:focus { outline: none; border-color: #f28c38; }
+        .size-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            margin-top: 4px;
+        }
+        .size-badge.size-big { color: #c2410c; background: #ffedd5; }
+        .size-badge.size-medium { color: #475569; background: #f1f5f9; }
+        .size-badge.size-small { color: #15803d; background: #dcfce7; }
+        #sizeCounts { text-align: center; color: #555; font-size: 0.95rem; margin: 8px 0 0; }
+        .goal-actions { gap: 10px !important; }
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+    </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -664,6 +781,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -694,7 +812,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -855,7 +972,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Daily Goal Setter
    </h1>
 <p>
-    Write down today's goals, tick them off as you finish them, and watch your progress bar fill up.
+    Write down today's goals — one big, three medium, five small — tick them off as you finish them, and watch your progress bar fill up.
    </p>
 </header>
 <!-- Main content container -->
@@ -863,6 +980,11 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="input-section">
 <input id="goal-title" placeholder="Enter your goal" required="" type="text"/>
 <textarea id="goal-description" placeholder="Add a description (optional)"></textarea>
+<select aria-label="Goal size" id="goal-size">
+<option value="Medium" selected>Medium goal</option>
+<option value="Big">Big goal (60–90 min)</option>
+<option value="Small">Small goal (under 15 min)</option>
+</select>
 <button onclick="addGoal()">
      Add Goal
     </button>
@@ -875,6 +997,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="progress" id="progress">
 </div>
 </div>
+<p id="sizeCounts"></p>
 </div>
 <ul class="goal-list" id="goal-list">
 </ul>
@@ -888,6 +1011,11 @@ gtag('config', 'G-0JHCW4E0ET');
     </h2>
 <input id="edit-title" placeholder="Goal title" required="" type="text"/>
 <textarea id="edit-description" placeholder="Goal description"></textarea>
+<select aria-label="Goal size" id="edit-size">
+<option value="Medium" selected>Medium goal</option>
+<option value="Big">Big goal (60–90 min)</option>
+<option value="Small">Small goal (under 15 min)</option>
+</select>
 <button onclick="saveEdit()">
      Save
     </button>
@@ -909,13 +1037,15 @@ gtag('config', 'G-0JHCW4E0ET');
 
             if (!title) return;
 
-            goals.push({ title, description, completed: false });
+            const size = document.getElementById('goal-size').value || 'Medium';
+            goals.push({ title, description, completed: false, size });
             saveGoals();
             renderGoals();
         // DOM element manipulation
             document.getElementById('goal-title').value = '';
         // DOM element manipulation
             document.getElementById('goal-description').value = '';
+            document.getElementById('goal-size').value = 'Medium';
         }
 
         // Function: renderGoals
@@ -927,9 +1057,11 @@ gtag('config', 'G-0JHCW4E0ET');
             goals.forEach((goal, index) => {
                 const li = document.createElement('li');
                 li.className = `goal-item ${goal.completed ? 'completed' : ''}`;
+                const size = goal.size || 'Medium';
                 li.innerHTML = `
                     <div class="goal-details">
                         <h3>${goal.title}</h3>
+                        <span class="size-badge size-${size.toLowerCase()}">${size}</span>
                         ${goal.description ? `<p>${goal.description}</p>` : ''}
                     </div>
                     <div class="goal-actions">
@@ -959,6 +1091,7 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('edit-title').value = goal.title;
         // DOM element manipulation
             document.getElementById('edit-description').value = goal.description;
+            document.getElementById('edit-size').value = goal.size || 'Medium';
         // DOM element manipulation
             document.getElementById('edit-modal').style.display = 'flex';
         }
@@ -972,7 +1105,8 @@ gtag('config', 'G-0JHCW4E0ET');
 
             if (!title) return;
 
-            goals[editIndex] = { ...goals[editIndex], title, description };
+            goals[editIndex] = { ...goals[editIndex], title, description,
+                size: document.getElementById('edit-size').value || 'Medium' };
             saveGoals();
             renderGoals();
             closeModal();
@@ -999,6 +1133,11 @@ gtag('config', 'G-0JHCW4E0ET');
             const progress = total ? (completed / total) * 100 : 0;
         // DOM element manipulation
             document.getElementById('progress').style.width = `${progress}%`;
+            const big = goals.filter(g => (g.size || 'Medium') === 'Big').length;
+            const medium = goals.filter(g => (g.size || 'Medium') === 'Medium').length;
+            const small = goals.filter(g => (g.size || 'Medium') === 'Small').length;
+            document.getElementById('sizeCounts').textContent =
+                `${big} big \u00b7 ${medium} medium \u00b7 ${small} small`;
         }
 
         // Function: saveGoals
@@ -1048,7 +1187,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> A progress bar you can see</h3>
-            <p>The bar shows the share of today’s goals already done — two of four finished reads as 50% — so a half-finished day still looks like progress.</p>
+            <p>The bar shows the share of today’s goals already done — two of four finished reads as 50% — so a half-finished day still looks like progress. Each goal carries a Big, Medium or Small tag, and the count line shows the 1-3-5 shape: 1 big, 3 medium, 5 small.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Your list survives closing the tab</h3>
@@ -1062,8 +1201,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Daily Goal Setter</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type your first goal in the box at the top. “Finish the report” beats a vague “Work on report”.</span></li>
-                <li><span class="sp-step-num">2</span><span>Add an optional description if the goal needs a detail, then press Add Goal.</span></li>
-                <li><span class="sp-step-num">3</span><span>Add the rest of today’s goals, but keep the list short — three to five, with one most important task at the top.</span></li>
+                <li><span class="sp-step-num">2</span><span>Add an optional description if the goal needs a detail, pick its size — Big, Medium or Small — then press Add Goal.</span></li>
+                <li><span class="sp-step-num">3</span><span>Add the rest of today’s goals in the 1-3-5 shape — one big, three medium, five small — with the most important task at the top.</span></li>
                 <li><span class="sp-step-num">4</span><span>As you finish each goal, press Complete. The goal is crossed out and the progress bar moves up.</span></li>
                 <li><span class="sp-step-num">5</span><span>Use Edit to fix a goal or Delete to drop it. At the end of the day, delete the finished goals and start tomorrow with a fresh list.</span></li>
             </ol>
@@ -1250,6 +1389,31 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Set goals the 1-3-5 way -->
+    <section class="sp-howto-card" aria-label="Set daily goals the 1-3-5 way">
+        <div class="sp-howto-left">
+            <h2>Set goals the 1-3-5 way</h2>
+            <p style="text-align:left">The 1-3-5 rule is the simplest daily goal framework that works: one big goal, three medium goals and five small goals. The big goal gets your best energy, the medium ones advance important work, and the small ones handle necessary maintenance. The shape stops both failure modes at once — too many big goals, which means nothing gets finished, and a day of only small jobs, which feels busy and achieves nothing.</p>
+            <p style="text-align:left">Your most important task is the big goal. Pick it first, put it at the top of the list, and do it before the small jobs fill the day. Make each goal specific enough to finish in one sitting — “Finish the report”, not “Work on report” — and keep the whole list to nine goals or fewer, so the day stays achievable.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>The 1-3-5 shape</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Daily goals by size, the 1-3-5 rule">
+                <thead>
+                    <tr><th>Size</th><th>How many</th><th>Time each</th><th>Example</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Big</td><td>1</td><td>60–90 minutes</td><td>Draft the first section of the report</td></tr>
+                    <tr><td>Medium</td><td>3</td><td>20–45 minutes</td><td>Prepare slides for Monday’s call</td></tr>
+                    <tr><td>Small</td><td>5</td><td>Under 15 minutes</td><td>Reply to three emails</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Daily Goal Setter FAQs">
         <h2>Daily Goal Setter FAQs</h2>
@@ -1288,9 +1452,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ Daily Goal Setter is 100% free, with no signup, no account, and nothing to install.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What size should a goal be?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pick Big, Medium or Small when you add it. Big is 60–90 minutes of focused work; Medium is 20–45 minutes; Small is under 15 minutes. The size shows as a tag on the goal, and you can change it later with Edit.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the 1-3-5 rule?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">One big goal, three medium goals and five small goals per day. The big goal gets your best energy; the medium ones move important work forward; the small ones clear maintenance. The count line under the progress bar shows your shape as you add goals.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the most important task?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Your most important task is the one goal that makes the day a success — usually your big goal. Put it at the top of the list and do it first, before the small jobs fill the day.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I change a goal’s size later?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Edit on the goal, pick a new size, and press Save. The tag and the count line update at once.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the Big / Medium / Small size picker and the 1-3-5 shape follow the leading daily goal-setting guides compared for this page, which teach one big goal (60–90 minutes), three medium goals (20–45 minutes) and five small goals (under 15 minutes) plus a single most important task per day. FreeonTools&apos; Daily Goal Setter does not offer reminders, time blocking, streaks or sync between devices.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

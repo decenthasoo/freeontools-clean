@@ -11,17 +11,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online idea generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Get a fresh idea in one click with FreeonTools' free idea generator — 506 prompts, batches of 1, 3 or 5, copy any idea, no signup." name="description"/>
 <meta content="idea generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Idea Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online idea generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Get a fresh idea in one click with FreeonTools' free idea generator — 506 prompts, batches of 1, 3 or 5, copy any idea, no signup." property="og:description">
 <meta content="https://www.freeontools.com/random-brainstorm-idea-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Idea Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online idea generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Get a fresh idea in one click with FreeonTools' free idea generator — 506 prompts, batches of 1, 3 or 5, copy any idea, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -47,6 +47,88 @@
     "price": 0.0,
     "priceCurrency": "USD"
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I choose the type of idea it gives me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' brainstorm tool has no theme or category picker — every press draws at random from the same 506 prompts. That randomness is the whole method."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this only for creative writing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' brainstorm tool covers business concepts, apps, stories, podcasts and class assignments — any job where a fresh starting point helps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save the ideas I like?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with the Copy button on each idea, or Copy All Ideas for the whole batch. FreeonTools' brainstorm tool still keeps no account and no saved list, so paste a good idea into your own notes before you click Generate again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the ideas always serious?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and that is deliberate. Some prompts are practical, some are playful — a strange idea is easier to argue with than a blank page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many ideas can I generate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As many as you like, one, three or five at a time. FreeonTools' brainstorm tool draws from 506 prompts and never runs out — click again for another. No idea repeats inside one batch, but the same prompt can come up again in a later batch. Once an idea lands, FreeonTools' Essay Outline Generator turns it into a structured plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get more than one idea at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — pick 1, 3 or 5 above Generate Idea. A batch of three gives you a shortlist to compare; five is a full brainstorm round, with no idea repeated inside the batch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the ideas ever repeat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not inside one batch: each batch is drawn without replacement from the 506 prompts. Across batches a prompt can come up again, because every press is a fresh, independent draw."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy an idea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every idea has its own Copy button, and Copy All Ideas copies the whole batch as lines of text, ready to paste into your notes or a document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kinds of ideas are in the list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Business concepts, apps, stories, podcasts and class assignments, among others — 506 prompts mixing practical ones, like a sustainable urban garden app, with playful ones, like a novel set in a desktop trash bin."
+      }
+    }
+  ]
 }
 </script>
 
@@ -317,7 +399,99 @@ margin-top: 20px !important;
             text-align: center;
             box-sizing: border-box;
         }
-    </style>
+    
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        /* Prod-A fixes, 2 Dec 2026: hide the empty idea display until it
+           has content; compact centred phone buttons; count pills and
+           per-idea copy rows. */
+        #ideaDisplay {
+            display: none;
+        }
+        #ideaDisplay.show {
+            display: block;
+        }
+        .idea-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 12px 0;
+            text-align: left;
+        }
+        .idea-row .idea-text {
+            flex: 1;
+        }
+        #ideaCount {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        #ideaCount .idea-count-label {
+            font-weight: 600;
+            color: #333;
+        }
+        #ideaCount .idea-count-btn {
+            background: #fff !important;
+            color: #f28c38 !important;
+            border: 2px solid #f28c38 !important;
+            border-radius: 999px !important;
+            padding: 8px 18px !important;
+            font-weight: 600 !important;
+            width: auto !important;
+        }
+        #ideaCount .idea-count-btn.active {
+            background: #f28c38 !important;
+            color: #fff !important;
+        }
+        .idea-copy-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .idea-copy-row .idea-copied-note {
+            display: none;
+            color: #15803d;
+            font-weight: 600;
+        }
+        .idea-copy-row #copyAllBtn {
+            width: auto !important;
+        }
+        @media (max-width: 600px) {
+            .button-container {
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 16px !important;
+            }
+            .button-container button {
+                width: auto !important;
+            }
+            .idea-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+
+
+        /* Prod-A fix 2: first paragraph after an h2 in a how-to card was
+           centre-aligned by shared CSS while the rest are left. */
+        body.sp-clean-page .sp-howto-left p {
+            text-align: left !important;
+        }
+</style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -476,6 +650,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -506,7 +681,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -662,13 +836,23 @@ gtag('config', 'G-0JHCW4E0ET');
     <div class="sp-tool-body">
 
 <h1>Random Brainstorm Idea Generator</h1>
-<p class="intro">FreeonTools' Random Brainstorm Idea Generator turns a blank page into a starting point — one click, one fresh idea from a list of over 500.</p>
+<p class="intro">FreeonTools' Random Brainstorm Idea Generator turns a blank page into a starting point — one click, one to five fresh ideas from a list of 506 — copy the ones you like.</p>
 <div class="container">
-<div id="ideaDisplay"></div>
-<div class="loader" id="loader"></div>
+<div class="idea-count" id="ideaCount" role="group" aria-label="How many ideas">
+<span class="idea-count-label">How many ideas?</span>
+<button type="button" class="idea-count-btn active" data-count="1">1</button>
+<button type="button" class="idea-count-btn" data-count="3">3</button>
+<button type="button" class="idea-count-btn" data-count="5">5</button>
+</div>
 <div class="button-container">
 <button onclick="generateIdea()">Generate Idea</button>
 <button onclick="clearIdea()">Clear</button>
+</div>
+<div class="loader" id="loader"></div>
+<div id="ideaDisplay"></div>
+<div class="idea-copy-row" id="ideaCopyRow" style="display: none;">
+<button type="button" id="copyAllBtn" onclick="copyAllIdeas()">Copy All Ideas</button>
+<span class="idea-copied-note" id="ideaCopiedNote">Copied to clipboard!</span>
 </div>
 </div>
 
@@ -1185,6 +1369,55 @@ gtag('config', 'G-0JHCW4E0ET');
         const ideaDisplay = document.getElementById('ideaDisplay');
         const loader = document.getElementById('loader');
 
+        let ideaBatchSize = 1;
+
+        function setIdeaBatchSize(n, btn) {
+            ideaBatchSize = n;
+            document.querySelectorAll('#ideaCount .idea-count-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#ideaCount .idea-count-btn').forEach(b => {
+                b.addEventListener('click', () => setIdeaBatchSize(parseInt(b.getAttribute('data-count'), 10), b));
+            });
+        });
+
+        function copyTextToClipboard(text, done) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            if (done) done();
+        }
+        function copyIdea(btn) {
+            const row = btn.closest('.idea-row');
+            const text = row ? row.querySelector('.idea-text').textContent : '';
+            copyTextToClipboard(text, () => {
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+            });
+        }
+        function copyAllIdeas() {
+            const texts = Array.from(document.querySelectorAll('#ideaDisplay .idea-text'))
+                .map(el => el.textContent);
+            copyTextToClipboard(texts.join('\n'), () => {
+                const note = document.getElementById('ideaCopiedNote');
+                note.style.display = 'inline';
+                setTimeout(() => { note.style.display = 'none'; }, 2000);
+            });
+        }
+
         function generateIdea() {
             if (ideas.length === 0) {
                 ideaDisplay.textContent = "No more ideas available!";
@@ -1193,20 +1426,37 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             ideaDisplay.classList.remove('show');
+            document.getElementById('ideaCopyRow').style.display = 'none';
             loader.classList.add('show');
 
             setTimeout(() => {
-                const randomIndex = Math.floor(Math.random() * ideas.length);
-                ideaDisplay.textContent = ideas[randomIndex];
+                // Draw without replacement inside this batch, so no idea
+                // repeats in one batch. Across batches a prompt can recur.
+                const n = Math.min(ideaBatchSize, ideas.length);
+                const pool = ideas.slice();
+                const picked = [];
+                for (let i = 0; i < n; i++) {
+                    const j = Math.floor(Math.random() * pool.length);
+                    picked.push(pool.splice(j, 1)[0]);
+                }
+                ideaDisplay.innerHTML = picked.map(t =>
+                    '<div class="idea-row"><span class="idea-text"></span>' +
+                    '<button type="button" class="idea-copy-btn" onclick="copyIdea(this)">Copy</button></div>'
+                ).join('');
+                ideaDisplay.querySelectorAll('.idea-text').forEach((el, i) => {
+                    el.textContent = picked[i];
+                });
                 ideaDisplay.classList.add('show');
+                document.getElementById('ideaCopyRow').style.display = 'flex';
                 loader.classList.remove('show');
             }, 1000);
         }
 
         function clearIdea() {
             ideaDisplay.classList.remove('show');
+            document.getElementById('ideaCopyRow').style.display = 'none';
             setTimeout(() => {
-                ideaDisplay.textContent = '';
+                ideaDisplay.innerHTML = '';
             }, 500);
         }
     </script>
@@ -1228,11 +1478,11 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Random Brainstorm Idea Generator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Instant idea jolts</h3>
-            <p>Press Generate Idea and FreeonTools' brainstorm tool shows a single idea after a short pause. React to it, use it, or click again.</p>
+            <p>Press Generate Idea and FreeonTools' brainstorm tool shows one, three or five ideas after a short pause — each with its own Copy button. React to one, use it, or click again.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Wild variety</h3>
-            <p>FreeonTools' brainstorm tool draws from a list of 506 different prompts, so you can click dozens of times before the ideas start feeling familiar.</p>
+            <p>FreeonTools' brainstorm tool draws from a list of 506 different prompts, and no idea repeats inside one batch, so you can click dozens of times before the ideas start feeling familiar.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Serious, silly and in between</h3>
@@ -1257,8 +1507,8 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Random Brainstorm Idea Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click the Generate Idea button above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Wait a second for the loader, then read the idea it shows.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick how many ideas you want — 1, 3 or 5 — then click the Generate Idea button above.</span></li>
+                <li><span class="sp-step-num">2</span><span>Wait a second for the loader, then read the ideas it shows — copy any one with its Copy button, or all of them with Copy All Ideas.</span></li>
                 <li><span class="sp-step-num">3</span><span>Use the idea as it is, or twist it — change the setting or the audience — until it fits.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Generate Idea again for a fresh prompt, as many times as you like.</span></li>
                 <li><span class="sp-step-num">5</span><span>Click Clear to hide the idea and start from a blank display.</span></li>
@@ -1400,7 +1650,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Random Brainstorm Idea Generator</h2>
-            <p>Press Generate Idea and FreeonTools' Random Brainstorm Idea Generator shows one prompt from its list of 506, after a short pause — no forms, no settings, no waiting.</p>
+            <p>Press Generate Idea and FreeonTools' Random Brainstorm Idea Generator shows one, three or five prompts from its list of 506, after a short pause — no forms, no settings, no waiting, and every idea has its own Copy button.</p>
             <p>Everything stays on one uncluttered page, so you can generate, react, and generate again until something sticks.</p>
         </div>
     </section>
@@ -1446,6 +1696,29 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- How to Use a Generated Idea -->
+    <section class="sp-howto-card" aria-label="How to Use a Generated Idea">
+        <div class="sp-howto-left">
+            <h2>How to Use a Generated Idea</h2>
+            <p>A random idea is not the answer — it is a spark to react to. Keep the ones that excite you, reject the ones that do not, and notice what you actually wanted while you were rejecting them: the idea you argue with often points at the one worth building.</p>
+            <p>Copy a keeper before you click Generate again, and generate a batch of three or five when you want a shortlist to compare instead of one spark at a time. The prompts are starting points, not finished plans — a business idea from this page is not validated, so check the demand before you invest in it.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Idea Batch Sizes</h3>
+            <table class="sp-ref-table" aria-label="Idea Generator Batch Sizes">
+                <thead>
+                    <tr><th>Batch</th><th>Best for</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 idea</td><td>One spark to react to</td></tr>
+                    <tr><td>3 ideas</td><td>A shortlist to compare</td></tr>
+                    <tr><td>5 ideas</td><td>A brainstorm round</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Random Brainstorm Idea Generator FAQs">
         <h2>Random Brainstorm Idea Generator FAQs</h2>
@@ -1468,7 +1741,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I save the ideas I like?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not in the tool — FreeonTools' brainstorm tool has no save or copy button, so copy a good idea into your own notes before you click Generate again.</div>
+            <div class="sp-faq-ans">Yes, with the Copy button on each idea, or Copy All Ideas for the whole batch. FreeonTools' brainstorm tool still keeps no account and no saved list, so paste a good idea into your own notes before you click Generate again.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1482,11 +1755,43 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How many ideas can I generate?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">As many as you like. FreeonTools' brainstorm tool draws from 506 prompts and never runs out — click again for another. Once an idea lands, FreeonTools' <a href="https://www.freeontools.com/essay-outline-generator">Essay Outline Generator</a> turns it into a structured plan.</div>
+            <div class="sp-faq-ans">As many as you like, one, three or five at a time. FreeonTools' brainstorm tool draws from 506 prompts and never runs out — click again for another. No idea repeats inside one batch, but the same prompt can come up again in a later batch. Once an idea lands, FreeonTools' <a href="https://www.freeontools.com/essay-outline-generator">Essay Outline Generator</a> turns it into a structured plan.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I get more than one idea at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — pick 1, 3 or 5 above Generate Idea. A batch of three gives you a shortlist to compare; five is a full brainstorm round, with no idea repeated inside the batch.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do the ideas ever repeat?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not inside one batch: each batch is drawn without replacement from the 506 prompts. Across batches a prompt can come up again, because every press is a fresh, independent draw.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy an idea?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Every idea has its own Copy button, and Copy All Ideas copies the whole batch as lines of text, ready to paste into your notes or a document.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What kinds of ideas are in the list?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Business concepts, apps, stories, podcasts and class assignments, among others — 506 prompts mixing practical ones, like a sustainable urban garden app, with playful ones, like a novel set in a desktop trash bin.</div>
         </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the 1, 3 and 5 idea batches, the per-idea Copy button and Copy All follow the leading idea generators compared for this page; every batch is drawn without repeats from the same 506 prompts, in your browser. FreeonTools' idea generator does not judge or validate ideas — a generated idea is a starting point, not a tested plan.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

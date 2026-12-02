@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online meeting cost calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free meeting cost calculator: what one meeting costs per meeting, per minute and per year, with person-hours and refocus time. No signup." name="description"/>
 <meta content="meeting cost calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Meeting Cost Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online meeting cost calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free meeting cost calculator: what one meeting costs per meeting, per minute and per year, with person-hours and refocus time. No signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/meeting-cost-calculator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Meeting Cost Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online meeting cost calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free meeting cost calculator: what one meeting costs per meeting, per minute and per year, with person-hours and refocus time. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -70,6 +70,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What do I need to use the calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Just three things: the number of attendees, the duration in hours, and an estimated average hourly rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Meeting Cost Calculator work in other currencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The result is shown in US dollars ($), and FreeonTools' Meeting Cost Calculator does not convert currencies. Enter the rate in your own currency and read the figure, treating the $ as your currency symbol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I don’t know everyone’s hourly wage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use an average or a rough estimate — FreeonTools' Meeting Cost Calculator only needs one rate. Add everyone’s hourly pay, divide by the headcount, and enter that average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' Meeting Cost Calculator price a recurring meeting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Weekly or Monthly above the button and FreeonTools’ Meeting Cost Calculator shows the yearly cost next to the cost of one meeting — 52 meetings a year for weekly, 12 for monthly. Pick Once for a one-off meeting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free, with no account and no hidden fees. FreeonTools' Meeting Cost Calculator runs in the browser, so your numbers stay on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I turn a salary into an hourly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the yearly salary by the hours worked in a year. A full-time year is about 2,080 hours (40 hours × 52 weeks), so a $104,000 salary is about $50 an hour. Add up everyone’s hourly figure, divide by the headcount, and enter that average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the refocus time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The minutes each person needs to get back to full speed after the meeting ends. Research from UC Irvine is often quoted as about 23 minutes on average, so the box shows 23 as an example — enter 0 if you only want the time spent in the room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the cost include benefits and overhead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Meeting Cost Calculator counts pay for time spent only — not benefits, payroll taxes, office costs or equipment. Treat the figure as a planning estimate of the meeting’s pay cost, not its full cost to the business."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are person-hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The total hours of people’s time a meeting uses: attendees × hours. Five people in a one-hour meeting is 5 person-hours; held weekly, that is 260 person-hours a year. The result shows both figures."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -318,6 +398,100 @@
             }
         }
   
+/* Gap fill 2 Dec 2026: buttons centred and compact (were flex:1, two
+           536px bars stretched edge to edge). Page `button { flex: 1 }` is
+           (0,0,1); these selectors win. Shared clean-template.css sets no
+           width on tool buttons. */
+        .button-group {
+            justify-content: center;
+        }
+
+        .button-group button {
+            flex: 0 0 auto;
+            width: auto;
+            min-width: 170px;
+            padding: 12px 32px;
+            min-height: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .button-group {
+                align-items: center;
+                gap: 16px;
+            }
+
+            .button-group button {
+                min-width: 220px;
+            }
+        }
+
+        /* Frequency pills: white/inactive + orange/active. Shared
+           clean-template.css forces every .sp-tool-body button orange
+           (0,12,2 + !important), so the unselected pills need an ID
+           selector + !important. */
+        .mc-freq {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 20px;
+        }
+
+        .mc-freq-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        #mc-freq .mc-pill {
+            background-color: #fff !important;
+            color: #f28c38 !important;
+            border: 1.5px solid #f28c38 !important;
+            border-radius: 50px !important;
+            box-shadow: none !important;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-weight: 600;
+            min-height: 40px;
+            flex: 0 0 auto;
+            width: auto !important;
+        }
+
+        #mc-freq .mc-pill.active {
+            background-color: #f28c38 !important;
+            color: #fff !important;
+        }
+
+        .mc-sub {
+            display: block;
+            margin-top: 6px;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #444;
+            text-align: center;
+        }
+
+        /* Empty #result kept a 1.5rem dead gap under the buttons before the
+           first calculation (opacity:0 still takes space). No margin until
+           there is a result to show. */
+        #result {
+            margin-top: 0;
+        }
+
+        #result.show {
+            margin-top: 1.5rem;
+        }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
 .hero {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -326,6 +500,35 @@
     text-align: center;
     box-sizing: border-box;
 }
+        /* Phone-only fixed layout for the worked-examples table (4 columns):
+           without it the table is 339px wide in a 320px wrapper on a 390px
+           phone and the last column hides behind a horizontal scroll with
+           no cue. Shared .sp-ref-table rules are !important, so this needs
+           the longer section-qualified selector to win. */
+        @media (max-width: 640px) {
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table {
+                table-layout: fixed !important;
+            }
+
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table th,
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table td {
+                font-size: 0.8rem !important;
+                padding: 8px 6px !important;
+                overflow-wrap: break-word;
+            }
+
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table th:nth-child(1),
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table td:nth-child(1) { width: 28%; }
+
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table th:nth-child(2),
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table td:nth-child(2) { width: 24%; }
+
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table th:nth-child(3),
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table td:nth-child(3) { width: 24%; }
+
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table th:nth-child(4),
+            body.sp-clean-page section[aria-label="How meeting cost is calculated"] .sp-ref-table td:nth-child(4) { width: 24%; }
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -487,6 +690,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -517,7 +721,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -677,7 +880,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Meeting Cost Calculator
    </h1>
 <p>
-    FreeonTools' Meeting Cost Calculator prices one meeting from its attendees, their average hourly rate and its length — 5 people at $50 an hour for 1 hour costs $250.
+    FreeonTools' Meeting Cost Calculator prices a meeting from its attendees, their average hourly rate and its length — and what it costs over a year if it repeats. 5 people at $50 an hour for 1 hour costs $250 a meeting, $13,000 a year weekly.
    </p>
 </div>
 <!-- Main content container -->
@@ -702,6 +905,18 @@ gtag('config', 'G-0JHCW4E0ET');
      </label>
 <input id="duration" min="0" placeholder="e.g., 1.5" required="" step="0.01" type="number"/>
 </div>
+<div class="form-group">
+<label for="refocus">
+      Minutes to get back to work, per person (optional)
+     </label>
+<input id="refocus" min="0" placeholder="e.g., 23" step="1" type="number"/>
+</div>
+<div class="mc-freq" id="mc-freq" role="group" aria-label="How often the meeting repeats">
+    <span class="mc-freq-label">How often</span>
+    <button type="button" class="mc-pill" data-freq="once">Once</button>
+    <button type="button" class="mc-pill active" data-freq="weekly">Weekly</button>
+    <button type="button" class="mc-pill" data-freq="monthly">Monthly</button>
+</div>
 <div class="button-group">
 <button type="submit">
       Calculate Cost
@@ -719,7 +934,23 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
-        // Event listener for user interactions
+        // Frequency pills: once / weekly / monthly. Weekly is the default so
+   // the yearly cost is visible on the first calculation.
+   let mcFreq = 'weekly';
+   const MC_PER_YEAR = { once: 1, weekly: 52, monthly: 12 };
+   const MC_FREQ_LABEL = { once: 'once', weekly: 'weekly, 52 meetings', monthly: 'monthly, 12 meetings' };
+
+   document.querySelectorAll('#mc-freq .mc-pill').forEach(function (btn) {
+       btn.addEventListener('click', function () {
+           document.querySelectorAll('#mc-freq .mc-pill').forEach(function (b) {
+               b.classList.remove('active');
+           });
+           btn.classList.add('active');
+           mcFreq = btn.getAttribute('data-freq');
+       });
+   });
+
+   // Event listener for user interactions
    document.getElementById('calculator-form').addEventListener('submit', function(e) {
             e.preventDefault();
             calculateCost();
@@ -735,6 +966,10 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('result').classList.remove('show');
         // DOM element manipulation
             document.getElementById('error').style.display = 'none';
+            document.querySelectorAll('#mc-freq .mc-pill').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-freq') === 'weekly');
+            });
+            mcFreq = 'weekly';
         });
 
         // Function: calculateCost
@@ -745,6 +980,9 @@ gtag('config', 'G-0JHCW4E0ET');
             const hourlyRate = parseFloat(document.getElementById('hourly-rate').value);
         // DOM element manipulation
             const duration = parseFloat(document.getElementById('duration').value);
+        // DOM element manipulation
+            const refocusRaw = parseFloat(document.getElementById('refocus').value);
+            const refocus = isNaN(refocusRaw) ? 0 : refocusRaw;
         // DOM element manipulation
             const resultDiv = document.getElementById('result');
         // DOM element manipulation
@@ -770,16 +1008,57 @@ gtag('config', 'G-0JHCW4E0ET');
                 errorDiv.style.display = 'block';
                 return;
             }
+            if (refocus < 0) {
+                errorDiv.textContent = 'Please enter a valid refocus time.';
+                errorDiv.style.display = 'block';
+                return;
+            }
 
-            // Calculate cost
-            const cost = attendees * hourlyRate * duration;
+            // Calculate cost: room time + refocus time, both at the average rate
+            const totalHours = duration + refocus / 60;
+            const cost = attendees * hourlyRate * totalHours;
             const formattedCost = cost.toLocaleString('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            });
+            const perMinute = cost / (totalHours * 60);
+            const formattedPerMinute = perMinute.toLocaleString('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            });
+            const personHours = attendees * totalHours;
+            const perYear = cost * MC_PER_YEAR[mcFreq];
+            const formattedPerYear = perYear.toLocaleString('en-US', {
                 style: 'currency',
                 currency: 'USD'
             });
 
             // Display result
-            resultDiv.textContent = `Total Meeting Cost: ${formattedCost}`;
+            resultDiv.innerHTML = '';
+            const mainLine = document.createElement('div');
+            mainLine.textContent = 'Total Meeting Cost: ' + formattedCost + ' per meeting';
+            resultDiv.appendChild(mainLine);
+            if (mcFreq !== 'once') {
+                const yearLine = document.createElement('span');
+                yearLine.className = 'mc-sub';
+                yearLine.textContent = 'Per year (' + MC_FREQ_LABEL[mcFreq] + '): ' + formattedPerYear;
+                resultDiv.appendChild(yearLine);
+            }
+            const detailLine = document.createElement('span');
+            detailLine.className = 'mc-sub';
+            let detail = formattedPerMinute + ' per minute \u00b7 ' +
+                personHours.toFixed(1) + ' person-hours per meeting';
+            if (mcFreq !== 'once') {
+                detail += ' \u00b7 ' + (personHours * MC_PER_YEAR[mcFreq]).toFixed(1) + ' person-hours a year';
+            }
+            detailLine.textContent = detail;
+            resultDiv.appendChild(detailLine);
+            if (refocus > 0) {
+                const refocusLine = document.createElement('span');
+                refocusLine.className = 'mc-sub';
+                refocusLine.textContent = 'Includes ' + refocus + ' minutes of refocus time per person.';
+                resultDiv.appendChild(refocusLine);
+            }
             resultDiv.classList.add('show');
         }
   </script>
@@ -806,11 +1085,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> The meeting cost formula</h3>
-            <p>Cost = attendees × hourly rate × hours. Six people at $45 an hour for 30 minutes costs 6 × 45 × 0.5 = $135. FreeonTools' Meeting Cost Calculator runs exactly that sum in your browser.</p>
+            <p>Cost = attendees × hourly rate × hours — plus any refocus minutes you add. Six people at $45 an hour for 30 minutes costs 6 × 45 × 0.5 = $135; add 23 minutes to get back to work and it is $238.50. FreeonTools' Meeting Cost Calculator runs exactly that sum in your browser.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> How much does a meeting cost each week?</h3>
-            <p>One meeting is rarely the problem — the weekly repeat is. FreeonTools' Meeting Cost Calculator prices a single meeting; multiply by how often it happens. A $250 weekly meeting costs $13,000 a year.</p>
+            <p>One meeting is rarely the problem — the weekly repeat is. Pick Weekly or Monthly above the button and FreeonTools' Meeting Cost Calculator shows the yearly cost next to the cost of one meeting. A $250 weekly meeting costs $13,000 a year.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Use an average rate when pay differs</h3>
@@ -832,8 +1111,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Meeting Cost Calculator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Enter the number of attendees, the average hourly rate in dollars, and the duration in hours above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Calculate Cost to see the total for that one meeting.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the result — 5 people at $50 an hour for 1.5 hours shows $375.00.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick how often it meets — Once, Weekly or Monthly — add refocus minutes if people need time to get back to work, then click Calculate Cost.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the result — 5 people at $50 an hour for 1.5 hours shows $375.00 per meeting, with the cost per minute, the person-hours, and the yearly cost when it repeats.</span></li>
                 <li><span class="sp-step-num">4</span><span>Change any number and calculate again, or press Clear to start over.</span></li>
             </ol>
         </div>
@@ -1020,7 +1299,31 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Meeting Cost Calculator FAQs">
+    <!-- How meeting cost is calculated -->
+    <section class="sp-howto-card" aria-label="How meeting cost is calculated">
+        <div class="sp-howto-left">
+            <h2>How meeting cost is calculated</h2>
+            <p style="text-align:left">A meeting costs the pay of everyone in it for as long as it lasts. FreeonTools’ Meeting Cost Calculator adds up one hourly rate per person — enter the average when pay differs — multiplies by the length in hours, and adds any refocus minutes you enter for the time each person needs to get back to work afterwards. The result is the cost of one meeting; pick Weekly or Monthly and the calculator multiplies it by 52 or 12 meetings a year.</p>
+            <p style="text-align:left">Salaries turn into hourly rates at about 2,080 working hours a year (40 hours × 52 weeks), so a $104,000 salary is about $50 an hour. Person-hours are the same sum in time instead of money: attendees × hours. The figure counts pay for time spent only — not benefits, payroll taxes, office costs or equipment — so treat it as a planning estimate, not the meeting’s full cost to the business.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Worked examples you can check</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Meeting cost worked examples">
+                <thead>
+                    <tr><th>Meeting</th><th>Cost</th><th>Per year</th><th>Person-hours</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>5 people × $50 an hour × 1 hour</td><td>$250</td><td>$13,000</td><td>260</td></tr>
+                    <tr><td>8 people × $50 an hour × 1 hour</td><td>$400</td><td>$20,800</td><td>416</td></tr>
+                    <tr><td>6 people × $45 an hour × 30 min + 23 min refocus</td><td>$238.50</td><td>$12,402</td><td>275.6</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Meeting Cost Calculator FAQs">
         <h2>Meeting Cost Calculator FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1048,7 +1351,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can FreeonTools' Meeting Cost Calculator price a recurring meeting?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools' Meeting Cost Calculator prices one meeting at a time. Multiply the result by how often it happens — 52 for weekly, 12 for monthly — to get the yearly cost.</div>
+            <div class="sp-faq-ans">Yes. Pick Weekly or Monthly above the button and FreeonTools’ Meeting Cost Calculator shows the yearly cost next to the cost of one meeting — 52 meetings a year for weekly, 12 for monthly. Pick Once for a one-off meeting.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1057,9 +1360,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — free, with no account and no hidden fees. FreeonTools' Meeting Cost Calculator runs in the browser, so your numbers stay on your device.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I turn a salary into an hourly rate?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Divide the yearly salary by the hours worked in a year. A full-time year is about 2,080 hours (40 hours × 52 weeks), so a $104,000 salary is about $50 an hour. Add up everyone’s hourly figure, divide by the headcount, and enter that average.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the refocus time?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The minutes each person needs to get back to full speed after the meeting ends. Research from UC Irvine is often quoted as about 23 minutes on average, so the box shows 23 as an example — enter 0 if you only want the time spent in the room.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the cost include benefits and overhead?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ Meeting Cost Calculator counts pay for time spent only — not benefits, payroll taxes, office costs or equipment. Treat the figure as a planning estimate of the meeting’s pay cost, not its full cost to the business.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What are person-hours?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The total hours of people’s time a meeting uses: attendees × hours. Five people in a one-hour meeting is 5 person-hours; held weekly, that is 260 person-hours a year. The result shows both figures.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the per-year and per-minute figures, the person-hours, the 2,080-hour salary conversion and the refocus time follow the leading meeting cost calculators compared for this page; the 23-minute refocus figure is the widely quoted UC Irvine average (Gloria Mark); the worked examples were checked by hand. FreeonTools&apos; Meeting Cost Calculator counts pay for time spent only — it does not add benefits or overhead, and it has no live meeting timer.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

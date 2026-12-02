@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online focus mode toggle. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free focus mode toggle with a distraction-free writing pad. Flip the switch or press F, write without clutter, exit with Esc. In your browser, no signup." name="description"/>
 <meta content="focus mode toggle" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Focus Mode Toggle — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online focus mode toggle. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free focus mode toggle with a distraction-free writing pad. Flip the switch or press F, write without clutter, exit with Esc. In your browser, no signup." property="og:description">
 <meta content="https://www.freeontools.com/focus-mode-toggle" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Focus Mode Toggle — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online focus mode toggle. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free focus mode toggle with a distraction-free writing pad. Flip the switch or press F, write without clutter, exit with Esc. In your browser, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -52,6 +52,86 @@
   }
 }
 </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' focus-mode toggle work on any website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' Focus Mode Toggle changes this page only. Real focus modes for writing live inside the app you write in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What exactly gets hidden when I switch it on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing is hidden. The switch itself turns orange and its circle slides right, and the page background dims to a dark blue-grey view. There are no sidebars, banners or menus on this page to remove. The writing pad below the switch stays bright inside the white card, so it is the one place to write while focus is on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' focus-mode toggle the same as Dark Mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — and it does less than either. Dark Mode recolours a page for comfortable viewing; a full focus mode also removes interface clutter. FreeonTools' focus-mode toggle dims the page and changes the switch, but it hides nothing, so it is still less than a full focus mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' focus-mode toggle with a Pomodoro timer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — switch it on, run a 25-minute Pomodoro session, then switch it off during your break — or time the session with FreeonTools' study timer instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' focus-mode toggle save my work or track my time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — it saves nothing and tracks nothing. It is a switch, not a timer or a notes app. Words typed in the writing pad stay in the page and disappear when you leave it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the keyboard shortcut for focus mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press F anywhere on the page to switch focus on or off, and Esc to switch it off. Enter or Space work too when the switch itself has keyboard focus. The F shortcut never fires while you are typing in the writing pad, so it cannot interrupt a sentence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I write in the focus-mode toggle's writing pad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — type or paste into the pad below the switch and the word count underneath updates as you write. The pad is for trying focus mode on real words; it saves nothing, so copy your text out before you leave the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is sentence focus, and does this page have it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sentence focus brightens only the sentence you are writing and dims the rest of the page; paragraph focus does the same for a whole paragraph. This page does neither — its switch dims the whole page and the pad stays bright — so for sentence or paragraph focus, use a writing app such as iA Writer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I turn on focus mode for writing in Word or WordPress?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Word, use the Focus button on the View tab; in WordPress, the editor's distraction-free mode hides the sidebars and toolbars around your post. Both hide the interface around your words — this page's switch is only a demo of the idea, so practise the real one where you write."
+      }
+    }
+  ]
+}
+    </script>
 
 
 <style>
@@ -131,6 +211,24 @@
         html:not([data-theme="dark"]) body.sp-clean-page.focus-mode .sp-showcase-copy p a {
             color: #fdba74 !important;
         }
+
+        /* Batch E (2 Dec 2026): the toggle must stay grey until switched on
+           (shared clean-template.css forces .sp-tool-body buttons orange);
+           writing-pad styles; left-aligned full-width source notes. */
+        .sp-tool-body .container { flex-direction: column; }
+        /* ID selector beats shared clean-template.css (0,12,2) + !important, which
+           forces every .sp-tool-body button orange, 8px radius, 48px min-height
+           and padding - the switch must stay a grey pill until switched on. */
+        body.sp-clean-page .sp-tool-body .container #focusToggle { background-color: #ccc !important; min-height: 0 !important; padding: 0 !important; border-radius: 25px !important; box-shadow: none !important; }
+        body.sp-clean-page .sp-tool-body .container #focusToggle.active { background-color: #f28c38 !important; }
+        .focus-pad-wrap { width: 100%; margin-top: 1.5rem; text-align: left; }
+        .focus-pad-wrap label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #1e293b; }
+        #focusPad { width: 100%; min-height: 140px; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; font-family: Inter, Arial, sans-serif; font-size: 1rem; line-height: 1.6; resize: vertical; }
+        #focusPad:focus { outline: none; border-color: #f28c38; }
+        .focus-wordcount { margin-top: 0.5rem; color: #555; font-size: 0.95rem; }
+        .focus-hint { margin-top: 0.25rem; color: #64748b; font-size: 0.9rem; }
+        body.focus-mode #focusPad { border-color: #f28c38; box-shadow: 0 0 0 3px rgba(242,140,56,0.25); }
+        .wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 
         .header-content {
             text-align: center;
@@ -540,6 +638,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -570,7 +669,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -730,15 +828,21 @@ gtag('config', 'G-0JHCW4E0ET');
     Focus Mode Toggle
    </h1>
 <p>
-    FreeonTools' Focus Mode Toggle is a one-switch demo of focus mode: flip it on and the switch turns orange, marking the moment you start focusing.
+    FreeonTools' Focus Mode Toggle is a one-switch demo of focus mode: flip it on and the switch turns orange, marking the moment you start focusing. Write in the pad below, and press F to toggle focus without leaving the keyboard.
    </p>
 </div>
 <!-- Main content container -->
 <div class="container">
-<button aria-label="Toggle Focus Mode" class="toggle-button">
+<button aria-label="Toggle Focus Mode" class="toggle-button" id="focusToggle">
 <span class="toggle-circle">
 </span>
 </button>
+<div class="focus-pad-wrap">
+<label for="focusPad">Distraction-free writing pad</label>
+<textarea id="focusPad" placeholder="Write here while focus is on…" rows="6"></textarea>
+<p class="focus-wordcount" id="focusWordCount">0 words</p>
+<p class="focus-hint">Press F to toggle focus, Esc to exit. Your words stay on this page only — nothing is saved.</p>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -760,6 +864,23 @@ gtag('config', 'G-0JHCW4E0ET');
                 toggleButton.click();
             }
         });
+
+        // Keyboard shortcut: F toggles focus, Esc switches it off. Never fires
+        // while typing in the writing pad (or any other input).
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+            if (e.key === 'f' || e.key === 'F') toggleButton.click();
+            if (e.key === 'Escape' && body.classList.contains('focus-mode')) toggleButton.click();
+        });
+
+        // Live word count for the writing pad (words split on whitespace).
+        const focusPad = document.getElementById('focusPad');
+        const focusWordCount = document.getElementById('focusWordCount');
+        focusPad.addEventListener('input', () => {
+            const words = focusPad.value.trim().split(/\s+/).filter(Boolean).length;
+            focusWordCount.textContent = words + (words === 1 ? ' word' : ' words');
+        });
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -780,7 +901,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Focus Mode Toggle Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> One switch, nothing to set up</h3>
-            <p>No menu, no account, no settings page: click the round switch and FreeonTools' focus-mode toggle flips at once; click again and it flips back.</p>
+            <p>No menu, no account, no settings page: click the round switch and FreeonTools' focus-mode toggle flips at once; click again and it flips back. A writing pad sits below the switch, so you can try focus mode on real words.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> What the switch changes</h3>
@@ -788,11 +909,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Honest about what it hides</h3>
-            <p>This page has no sidebars, banners or menus to hide, so FreeonTools' focus-mode toggle does not claim to remove them. It dims the page background and changes the switch — nothing else moves.</p>
+            <p>This page has no sidebars, banners or menus to hide, so FreeonTools' focus-mode toggle does not claim to remove them. It dims the page background and changes the switch — nothing else moves. The writing pad below the switch is the one place to write: it stays bright inside the white card while the page around it dims.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Keyboard friendly</h3>
-            <p>Click it with a mouse, or press Enter or Space when FreeonTools' focus-mode toggle has keyboard focus.</p>
+            <p>Click it with a mouse, press Enter or Space when FreeonTools' focus-mode toggle has keyboard focus, or press F anywhere on the page — Esc switches focus off again. The shortcut never fires while you are typing in the writing pad.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Pairs with a timer</h3>
@@ -810,10 +931,10 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Focus Mode Toggle</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Find the round toggle switch at the top of the page.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click the round switch once, or press Enter or Space.</span></li>
-                <li><span class="sp-step-num">3</span><span>Watch the switch turn orange, its circle slide right, and the page dim to a dark blue-grey view.</span></li>
-                <li><span class="sp-step-num">4</span><span>Leave it orange while you work, as a signal that focus is on.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click the switch again to turn it off — the switch goes grey again.</span></li>
+                <li><span class="sp-step-num">2</span><span>Click the round switch once, press F, or press Enter or Space.</span></li>
+                <li><span class="sp-step-num">3</span><span>Watch the switch turn orange, its circle slide right, and the page dim to a dark blue-grey view — then type in the writing pad below the switch.</span></li>
+                <li><span class="sp-step-num">4</span><span>Leave it orange while you write in the pad, as a signal that focus is on.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click the switch again, or press Esc, to turn it off — the switch goes grey again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -999,7 +1120,34 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Focus Mode Toggle FAQs">
+    
+    <!-- Focus modes, compared -->
+    <section class="sp-howto-card" aria-label="Focus modes compared reference">
+        <div class="sp-howto-left">
+            <h2>Focus modes, compared</h2>
+            <p style="text-align:left">Not every focus mode works the same way. The simplest kind — the one on this page — is a switch: on, the page dims and the switch turns orange; off, everything returns. Writing apps go further: they hide the sidebars, toolbars and menus around your text, so the words are the only thing left on screen. That is distraction-free writing — the clutter goes, the text stays.</p>
+            <p style="text-align:left; margin-top: 14px">Two refinements sit on top of that. Sentence focus brightens only the sentence you are writing and dims the rest of the page; paragraph focus does the same for the whole paragraph. Typewriter scrolling keeps the line you are writing in the middle of the screen as the page scrolls under it. FreeonTools' focus-mode toggle does none of those three — it dims the page and gives you a pad to write in — so use the comparison below to pick the real focus mode in the app where you write.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Five ways to focus</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Focus modes compared">
+                <thead>
+                    <tr><th>Mode</th><th>What it does</th><th>Where you find it</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Switch / dim</td><td>Dims the page, marks focus on</td><td>This page</td></tr>
+                    <tr><td>Full focus mode</td><td>Hides sidebars, toolbars and menus</td><td>Word, WordPress, Wryters Desk</td></tr>
+                    <tr><td>Sentence focus</td><td>Brightens the sentence you are writing, dims the rest</td><td>iA Writer</td></tr>
+                    <tr><td>Paragraph focus</td><td>Brightens the paragraph you are writing</td><td>iA Writer</td></tr>
+                    <tr><td>Typewriter scrolling</td><td>Keeps the writing line centred as you type</td><td>iA Writer, AnySlate</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+<section class="sp-faq-section" aria-label="Focus Mode Toggle FAQs">
         <h2>Focus Mode Toggle FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1013,7 +1161,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What exactly gets hidden when I switch it on?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Nothing is hidden. The switch itself turns orange and its circle slides right, and the page background dims to a dark blue-grey view. There are no sidebars, banners or menus on this page to remove.</div>
+            <div class="sp-faq-ans">Nothing is hidden. The switch itself turns orange and its circle slides right, and the page background dims to a dark blue-grey view. There are no sidebars, banners or menus on this page to remove. The writing pad below the switch stays bright inside the white card, so it is the one place to write while focus is on.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1034,11 +1182,43 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does FreeonTools' focus-mode toggle save my work or track my time?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — it saves nothing and tracks nothing. It is a switch, not a timer or a notes app.</div>
+            <div class="sp-faq-ans">No — it saves nothing and tracks nothing. It is a switch, not a timer or a notes app. Words typed in the writing pad stay in the page and disappear when you leave it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the keyboard shortcut for focus mode?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Press F anywhere on the page to switch focus on or off, and Esc to switch it off. Enter or Space work too when the switch itself has keyboard focus. The F shortcut never fires while you are typing in the writing pad, so it cannot interrupt a sentence.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I write in the focus-mode toggle's writing pad?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — type or paste into the pad below the switch and the word count underneath updates as you write. The pad is for trying focus mode on real words; it saves nothing, so copy your text out before you leave the page.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is sentence focus, and does this page have it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Sentence focus brightens only the sentence you are writing and dims the rest of the page; paragraph focus does the same for a whole paragraph. This page does neither — its switch dims the whole page and the pad stays bright — so for sentence or paragraph focus, use a writing app such as iA Writer.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I turn on focus mode for writing in Word or WordPress?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">In Word, use the Focus button on the View tab; in WordPress, the editor's distraction-free mode hides the sidebars and toolbars around your post. Both hide the interface around your words — this page's switch is only a demo of the idea, so practise the real one where you write.</div>
         </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+        <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the F shortcut, Esc to exit and the writing pad follow the focus modes in the writing apps compared for this page (Genio, Wryters Desk, iA Writer, AnySlate); sentence focus, paragraph focus and typewriter scrolling are features of those apps, not of this page. FreeonTools' Focus Mode Toggle changes this page only — it hides no sidebars, banners or menus.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

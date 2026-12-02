@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online deadline calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free deadline calculator: add calendar or business days to a start date, or count back from a due date. Weekday shown. No signup." name="description"/>
 <meta content="deadline calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Deadline Calculator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online deadline calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free deadline calculator: add calendar or business days to a start date, or count back from a due date. Weekday shown. No signup." property="og:description">
 <meta content="https://www.freeontools.com/task-deadline-calculator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Deadline Calculator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online deadline calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free deadline calculator: add calendar or business days to a start date, or count back from a due date. Weekday shown. No signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I enter hours or minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ Deadline Calculator works in whole days only — the duration box takes a number of days, and the answer is a date, not a time. For a deadline with a time of day, work out the date here first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it skip weekends or holidays?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the mode you pick. In calendar-days mode it adds every day, so Saturdays, Sundays, and holidays all count. In business-days mode it skips Saturdays and Sundays — holidays still count, so check the result against a work calendar when a holiday falls inside the task."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I work backwards from a due date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick “Back from deadline” above the button, enter the due date and the number of days the work takes, and FreeonTools’ Deadline Calculator shows the latest day you can start. In business-days mode it steps back over weekdays only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What date is 30 days from today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the month. Add 30 days to 1 November 2026 and you land on 1 December 2026; add 30 to 1 January 2026 and you land on 31 January 2026. Put your own start date in to get your exact date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account to use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is 100% free, with no signup, no account, and nothing to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What day of the week is my deadline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Deadline Calculator shows the weekday with the date — for example, “Monday, 19 January 2026” — so you can see at a glance whether the due date lands on a weekend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many days are left until my deadline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The result line under the date tells you: “That’s 47 days from today”, or “That date was 3 days ago” if it has already passed. Once the date is set, FreeonTools’ Countdown Timer can count down to it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the business-days mode skip holidays?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Business-days mode skips Saturdays and Sundays only. Public holidays still count, so check the result against your own work calendar when a holiday falls inside the task."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I count in weeks or months instead of days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in this calculator — the duration box takes whole days only. For a rough conversion, 7 days is one week and 30 days is about a month, then enter the days here for the exact date."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -279,6 +359,74 @@
 }
         }
   
+/* Gap fill 2 Dec 2026: centred compact action button (was width:100%,
+           a 1087px full-width bar). Page rule `button { width: 100% }` is
+           (0,0,1); this selector wins without !important. Shared
+           clean-template.css sets no width on tool buttons. */
+.sp-tool-body .container > button {
+    width: auto;
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 36px;
+    min-height: 48px;
+}
+
+/* Mode pills: white/inactive + orange/active. Shared clean-template.css
+   forces every .sp-tool-body button orange (0,12,2 + !important), so the
+   unselected pills need an ID selector + !important. */
+.dl-opts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 16px;
+}
+
+.dl-opts-label {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+#dl-direction .dl-pill,
+#dl-count .dl-pill {
+    background-color: #fff !important;
+    color: #f28c38 !important;
+    border: 1.5px solid #f28c38 !important;
+    border-radius: 50px !important;
+    box-shadow: none !important;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 40px;
+    width: auto !important;
+}
+
+#dl-direction .dl-pill.active,
+#dl-count .dl-pill.active {
+    background-color: #f28c38 !important;
+    color: #fff !important;
+}
+
+.deadline-sub {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    color: #555;
+    font-weight: 400;
+    text-align: center;
+}
+
+.wc-note {
+    text-align: left !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
 .hero {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -448,6 +596,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -478,7 +627,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -637,12 +785,12 @@ gtag('config', 'G-0JHCW4E0ET');
    Task Deadline Calculator
   </h1>
 <p>
-   Enter a start date and a number of days, and get the deadline date back.
+   Enter a start date and a number of days, and get the deadline date back — calendar or business days, forward from a start or back from a due date.
   </p>
 <!-- Main content container -->
 <div class="container">
 <div class="form-group">
-<label for="startDate">
+<label for="startDate" id="startDateLabel">
      Start Date
     </label>
 <input id="startDate" required="" type="date"/>
@@ -656,6 +804,16 @@ gtag('config', 'G-0JHCW4E0ET');
      Please enter a valid number of days.
     </div>
 </div>
+<div class="dl-opts" id="dl-direction" role="group" aria-label="Direction">
+    <span class="dl-opts-label">Direction</span>
+    <button type="button" class="dl-pill active" data-direction="forward">Forward from start</button>
+    <button type="button" class="dl-pill" data-direction="backward">Back from deadline</button>
+</div>
+<div class="dl-opts" id="dl-count" role="group" aria-label="How days are counted">
+    <span class="dl-opts-label">Count</span>
+    <button type="button" class="dl-pill active" data-count="calendar">Calendar days</button>
+    <button type="button" class="dl-pill" data-count="business">Business days (Mon&ndash;Fri)</button>
+</div>
 <button onclick="calculateDeadline()">
     Calculate Deadline
    </button>
@@ -666,6 +824,56 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <script>
         // Function: calculateDeadline
+   let dlDirection = 'forward';
+   let dlCount = 'calendar';
+
+   document.querySelectorAll('#dl-direction .dl-pill').forEach(function (btn) {
+       btn.addEventListener('click', function () {
+           document.querySelectorAll('#dl-direction .dl-pill').forEach(function (b) {
+               b.classList.remove('active');
+           });
+           btn.classList.add('active');
+           dlDirection = btn.getAttribute('data-direction');
+           document.getElementById('startDateLabel').textContent =
+               dlDirection === 'backward' ? 'Deadline Date' : 'Start Date';
+           document.getElementById('result').style.display = 'none';
+       });
+   });
+
+   document.querySelectorAll('#dl-count .dl-pill').forEach(function (btn) {
+       btn.addEventListener('click', function () {
+           document.querySelectorAll('#dl-count .dl-pill').forEach(function (b) {
+               b.classList.remove('active');
+           });
+           btn.classList.add('active');
+           dlCount = btn.getAttribute('data-count');
+           document.getElementById('result').style.display = 'none';
+       });
+   });
+
+   // Day-count helpers. Dates are handled as UTC midnights so daylight
+   // saving never shifts a date by a day.
+   function dlParseDate(value) {
+       const parts = value.split('-');
+       return new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
+   }
+
+   function dlAddDays(date, n) {
+       const out = new Date(date.getTime());
+       if (dlCount === 'calendar') {
+           out.setUTCDate(out.getUTCDate() + n);
+           return out;
+       }
+       let remaining = Math.abs(n);
+       const step = n >= 0 ? 1 : -1;
+       while (remaining > 0) {
+           out.setUTCDate(out.getUTCDate() + step);
+           const day = out.getUTCDay();
+           if (day !== 0 && day !== 6) { remaining--; }
+       }
+       return out;
+   }
+
    function calculateDeadline() {
         // DOM element manipulation
             const startDateInput = document.getElementById('startDate').value;
@@ -682,7 +890,9 @@ gtag('config', 'G-0JHCW4E0ET');
 
             // Validate inputs
             if (!startDateInput) {
-                errorDiv.textContent = 'Please select a start date.';
+                errorDiv.textContent = dlDirection === 'backward'
+                    ? 'Please select a deadline date.'
+                    : 'Please select a start date.';
                 errorDiv.style.display = 'block';
                 return;
             }
@@ -694,16 +904,42 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            // Calculate deadline
-            const startDate = new Date(startDateInput);
-            startDate.setDate(startDate.getDate() + duration);
-            
-            // Format the result
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const formattedDate = startDate.toLocaleDateString('en-US', options);
+            // Calculate deadline (forward) or latest start (backward)
+            const anchorDate = dlParseDate(startDateInput);
+            const step = dlDirection === 'backward' ? -duration : duration;
+            const resultDate = dlAddDays(anchorDate, step);
+
+            // Format the result with its weekday
+            const options = { weekday: 'long', year: 'numeric', month: 'long',
+                              day: 'numeric', timeZone: 'UTC' };
+            const formattedDate = resultDate.toLocaleDateString('en-GB', options);
+
+            // Days from today to the deadline (the date entered in backward
+            // mode, the date worked out in forward mode)
+            const now = new Date();
+            const todayUTC = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+            const deadlineUTC = dlDirection === 'backward' ? anchorDate : resultDate;
+            const daysLeft = Math.round((deadlineUTC - todayUTC) / 86400000);
+            let sub;
+            if (daysLeft > 0) {
+                sub = 'That\u2019s ' + daysLeft + (daysLeft === 1 ? ' day' : ' days') + ' from today.';
+            } else if (daysLeft === 0) {
+                sub = 'That\u2019s today.';
+            } else {
+                const ago = -daysLeft;
+                sub = 'That date was ' + ago + (ago === 1 ? ' day' : ' days') + ' ago.';
+            }
 
             // Display result
-            resultDiv.textContent = `Your task deadline is ${formattedDate}.`;
+            const mainLine = dlDirection === 'backward'
+                ? 'Your latest start date is ' + formattedDate + '.'
+                : 'Your task deadline is ' + formattedDate + '.';
+            resultDiv.innerHTML = '';
+            resultDiv.appendChild(document.createTextNode(mainLine));
+            const subEl = document.createElement('span');
+            subEl.className = 'deadline-sub';
+            subEl.textContent = sub;
+            resultDiv.appendChild(subEl);
             resultDiv.style.display = 'block';
         }
   </script>
@@ -714,7 +950,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Task Deadline Calculator Overview">
-        <p class="sp-summary-text">FreeonTools’ Deadline Calculator — a simple due date calculator — answers one question: if a task starts on this date and takes this many days, when is it due? Type the start date and the days, press Calculate Deadline, and the due date appears.</p>
+        <p class="sp-summary-text">FreeonTools’ Deadline Calculator — a simple due date calculator — answers one question: if a task starts on this date and takes this many days, when is it due? Type the start date and the days, press Calculate Deadline, and the due date appears. Track the task itself with FreeonTools’ <a href="https://www.freeontools.com/to-do-list-maker">To-Do List Maker</a>.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -730,7 +966,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Calendar days, weekends included</h3>
-            <p>Every day counts, Saturday and Sunday included. A 10-day task starting on a Monday lands on a Thursday the following week — if you need business days only, check the result against your own calendar.</p>
+            <p>Every day counts in calendar-days mode, Saturday and Sunday included. A 10-day task starting on a Monday lands on a Thursday the following week. Pick business days instead and Saturdays and Sundays are skipped — a 10-day task starting on a Monday lands on a Monday two weeks later.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> A worked example you can check</h3>
@@ -755,10 +991,11 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Task Deadline Calculator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Pick the start date in the date field — the day the work begins.</span></li>
-                <li><span class="sp-step-num">2</span><span>Type the duration in whole days, for example 30 for a 30-day task.</span></li>
-                <li><span class="sp-step-num">3</span><span>Press Calculate Deadline. The due date appears as a full date, like 31 January 2026.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick the direction above the button: forward from a start date, or back from a deadline. Then pick the start date in the date field — the day the work begins, or the due date in backward mode.</span></li>
+                <li><span class="sp-step-num">2</span><span>Type the duration in whole days, for example 30 for a 30-day task, and choose calendar days or business days (Monday to Friday).</span></li>
+                <li><span class="sp-step-num">3</span><span>Press Calculate Deadline. The due date appears as a full date with its weekday, like Monday, 19 January 2026, with how many days away it is.</span></li>
                 <li><span class="sp-step-num">4</span><span>Change either input and press the button again to work out a different deadline. Once the date is set, FreeonTools’ <a href="https://www.freeontools.com/countdown-timer">Countdown Timer</a> can count down to it.</span></li>
+                <li><span class="sp-step-num">5</span><span>Count backwards: pick Back from deadline, enter the due date and the days of work, and the calculator shows the latest day you can start.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -944,7 +1181,31 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Task Deadline Calculator FAQs">
+    <!-- How the deadline is worked out -->
+    <section class="sp-howto-card" aria-label="How the deadline is worked out">
+        <div class="sp-howto-left">
+            <h2>How the deadline is worked out</h2>
+            <p style="text-align:left">FreeonTools’ Deadline Calculator adds days to a date in one of two ways. In calendar-days mode every day counts, so the deadline is the start date plus the number of days you typed. In business-days mode only Monday to Friday count: the calculator steps forward one weekday at a time and skips Saturdays and Sundays, so ten business days from a Monday lands two Mondays later, not the Thursday after next.</p>
+            <p style="text-align:left">Counting back works the same way in reverse. Give the calculator a due date and the days of work, and it steps back over the same days to find the latest day you can start. The start date itself is day zero and is never counted — the first day counted is the day after the start, or the day before the deadline when counting back. Public holidays are never skipped: business-days mode skips weekends only.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Worked examples you can check</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Deadline worked examples">
+                <thead>
+                    <tr><th>From</th><th>Days</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 January 2026</td><td>30 calendar days</td><td>Saturday, 31 January 2026</td></tr>
+                    <tr><td>Monday, 5 January 2026</td><td>10 business days</td><td>Monday, 19 January 2026</td></tr>
+                    <tr><td>Monday, 19 January 2026</td><td>10 business days back</td><td>Monday, 5 January 2026</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Task Deadline Calculator FAQs">
         <h2>Task Deadline Calculator FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -958,14 +1219,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does it skip weekends or holidays?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. It adds calendar days, so Saturdays, Sundays, and holidays all count. If your deadline is written in business days, count only Monday to Friday yourself, or check the result against a work calendar.</div>
+            <div class="sp-faq-ans">It depends on the mode you pick. In calendar-days mode it adds every day, so Saturdays, Sundays, and holidays all count. In business-days mode it skips Saturdays and Sundays — holidays still count, so check the result against a work calendar when a holiday falls inside the task.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I work backwards from a due date?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not with this calculator — it only counts forward from a start date. To find a start date from a fixed deadline, subtract the days on a calendar or use a date calculator that counts backwards.</div>
+            <div class="sp-faq-ans">Yes. Pick “Back from deadline” above the button, enter the due date and the number of days the work takes, and FreeonTools’ Deadline Calculator shows the latest day you can start. In business-days mode it steps back over weekdays only.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -981,9 +1242,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. It is 100% free, with no signup, no account, and nothing to install.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What day of the week is my deadline?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Deadline Calculator shows the weekday with the date — for example, “Monday, 19 January 2026” — so you can see at a glance whether the due date lands on a weekend.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many days are left until my deadline?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The result line under the date tells you: “That’s 47 days from today”, or “That date was 3 days ago” if it has already passed. Once the date is set, FreeonTools’ Countdown Timer can count down to it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the business-days mode skip holidays?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. Business-days mode skips Saturdays and Sundays only. Public holidays still count, so check the result against your own work calendar when a holiday falls inside the task.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I count in weeks or months instead of days?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not in this calculator — the duration box takes whole days only. For a rough conversion, 7 days is one week and 30 days is about a month, then enter the days here for the exact date.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the business-days mode, backward counting, weekday and days-left result and the worked examples follow the leading deadline calculators compared for this page; the worked examples were checked by hand against a 2026 calendar. FreeonTools&apos; Deadline Calculator counts calendar or business days, forward or back — it does not skip public holidays and it does not count in weeks or months.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online pomodoro timer. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online Pomodoro timer: 25-minute focus sessions, 5-minute breaks and a long break after four. Name your task, press Space to start." name="description"/>
 <meta content="free online pomodoro timer, pomodoro timer online free, pomodoro timer web, pomodoro timer online, pomodoro technique online timer, aesthetic pomodoro timer online" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Free Online Pomodoro Timer — Tool | FreeonTools" property="og:title"/>
-<meta content="Free online pomodoro timer. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online Pomodoro timer: 25-minute focus sessions, 5-minute breaks and a long break after four. Name your task, press Space to start." property="og:description">
 <meta content="https://www.freeontools.com/pomodoro-timer" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Free Online Pomodoro Timer — Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online pomodoro timer. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online Pomodoro timer: 25-minute focus sessions, 5-minute breaks and a long break after four. Name your task, press Space to start." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I adjust the timer to longer or shorter sessions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open Settings in FreeonTools’ Pomodoro Timer and type any work, short-break, or long-break length you want. The 25/5 rhythm is the classic default from Francesco Cirillo’s Pomodoro Technique, not a fixed rule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to take a break after each 25 minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The method says yes — a 5-minute break after each 25-minute block is what keeps the next block fresh. If you are deep in flow, you can press Start again and skip it, but do not skip every break."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the timer make a sound when a session ends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you turn sound on in Settings — it is off by default. With sound on, the timer plays a short beep at the end of each session; with it off, the display and counter are the only signals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Pomodoro Technique?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A time-management method created by Francesco Cirillo in the late 1980s: pick one task, work for 25 minutes, take a 5-minute break, and after four rounds take a longer break of 15 to 30 minutes. FreeonTools’ free online Pomodoro Timer runs that cycle for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I name the task I am working on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — type it in the “What are you working on?” box above the timer. It shows under the clock while the session runs and stays in the box when you switch between Work and Break."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What keyboard shortcuts does the Pomodoro Timer have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Space starts or pauses the timer, R resets the current session, and S skips to the next phase. The shortcuts do not fire while you are typing in the task box or in Settings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the timer show when my session ends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — while a session is running, “Ends at” under the clock shows the clock time it finishes, worked out from the moment you pressed Start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is one full set of four Pomodoros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About two hours and ten minutes on the classic schedule: four 25-minute focus sessions (100 minutes) plus three 5-minute breaks and one 15-minute long break (30 minutes)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the Pomodoro Timer for studying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — FreeonTools' Pomodoro Timer is a 25-minute timer for studying as much as for work: one subject per session, a 5-minute break, and a longer break after four sessions."
+      }
+    }
+  ]
+}
+</script>
 <style>
 * {
     margin: 0;
@@ -225,6 +305,49 @@ button:active {
     box-shadow: none;
 }
 
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .task-field {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .task-field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #333;
+        }
+        .task-field input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .task-field input:focus {
+            border-color: #f28c38;
+            box-shadow: 0 0 5px rgba(242, 140, 56, 0.5);
+            outline: none;
+        }
+        .current-task {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            color: #555;
+            text-align: center;
+        }
+        .ends-at {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            color: #888;
+            text-align: center;
+        }
 .settings {
     margin-top: 20px;
     cursor: pointer;
@@ -731,6 +854,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -761,7 +885,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -922,11 +1045,15 @@ gtag('config', 'G-0JHCW4E0ET');
     Pomodoro Timer
    </h1>
 <p>
-    Work in 25-minute focus sessions with 5-minute breaks — and a longer break after every four sessions.
+    Work in 25-minute focus sessions with 5-minute breaks — and a longer break after every four sessions. Name your task and press Space to start or pause.
    </p>
 </header>
 <!-- Main content container -->
 <div class="container">
+<div class="task-field">
+<label for="task-input">What are you working on?</label>
+<input id="task-input" type="text" placeholder="e.g. Study chapter 4" maxlength="80" autocomplete="off"/>
+</div>
 <div class="mode-buttons">
 <button onclick="setMode('work')">
      Work
@@ -947,6 +1074,8 @@ gtag('config', 'G-0JHCW4E0ET');
      25:00
     </span>
 </div>
+<div class="current-task" id="current-task" style="display:none">Working on: <span id="current-task-text"></span></div>
+<div class="ends-at" id="ends-at" style="display:none"></div>
 <div class="control-buttons">
 <button onclick="startTimer()">
      Start
@@ -1051,6 +1180,7 @@ gtag('config', 'G-0JHCW4E0ET');
             if (timeLeft <= 0) {
                 clearInterval(interval);
                 isRunning = false;
+                hideEndsAt();
                 if (mode === 'work') {
                     sessions++;
                     sessionCount.textContent = sessions;
@@ -1075,6 +1205,29 @@ gtag('config', 'G-0JHCW4E0ET');
                 isRunning = true;
                 endTime = Date.now() + timeLeft * 1000;
                 interval = setInterval(updateTimer, 250);
+                showEndsAt();
+            }
+        }
+
+        // Show "Ends at HH:MM" while a session is running.
+        function showEndsAt() {
+            const endsAt = document.getElementById('ends-at');
+            const d = new Date(endTime);
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            endsAt.textContent = 'Ends at ' + hh + ':' + mm;
+            endsAt.style.display = 'block';
+        }
+        function hideEndsAt() {
+            document.getElementById('ends-at').style.display = 'none';
+        }
+
+        // Skip to the next phase without counting a finished session.
+        function skipPhase() {
+            if (mode === 'work') {
+                setMode(sessions % 4 === 3 ? 'longBreak' : 'shortBreak');
+            } else {
+                setMode('work');
             }
         }
 
@@ -1085,6 +1238,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 isRunning = false;
                 timeLeft = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
                 timeDisplay.textContent = formatTime(timeLeft);
+                hideEndsAt();
             }
         }
 
@@ -1095,6 +1249,7 @@ gtag('config', 'G-0JHCW4E0ET');
             timeLeft = durations[mode] * 60;
             timeDisplay.textContent = formatTime(timeLeft);
             setProgress(0);
+            hideEndsAt();
         }
 
         // Function: setMode
@@ -1153,6 +1308,32 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Close modal when clicking outside
         // Event listener for user interactions
+        // Task field: show the current task under the clock; hide when empty.
+        const taskInput = document.getElementById('task-input');
+        const currentTask = document.getElementById('current-task');
+        const currentTaskText = document.getElementById('current-task-text');
+        taskInput.addEventListener('input', () => {
+            const t = taskInput.value.trim();
+            currentTaskText.textContent = t;
+            currentTask.style.display = t ? 'block' : 'none';
+        });
+
+        // Keyboard shortcuts: Space start/pause, R reset, S skip to next phase.
+        // Never fire while typing in a field or while the settings modal is open.
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            if (document.getElementById('settings-modal').style.display === 'flex') return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (isRunning) { pauseTimer(); } else { startTimer(); }
+            } else if (e.key === 'r' || e.key === 'R') {
+                resetTimer();
+            } else if (e.key === 's' || e.key === 'S') {
+                skipPhase();
+            }
+        });
+
         document.getElementById('settings-modal').addEventListener('click', (e) => {
         // DOM element manipulation
             if (e.target === document.getElementById('settings-modal')) {
@@ -1168,7 +1349,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Pomodoro Timer Overview">
-        <p class="sp-summary-text">FreeonTools’ free online Pomodoro Timer runs the classic Pomodoro Technique in your browser: 25 minutes of focused work, a 5-minute break, and a 15-minute long break after four sessions. Press Start and work on one thing until the timer ends.</p>
+        <p class="sp-summary-text">FreeonTools’ free online Pomodoro Timer runs the classic Pomodoro Technique in your browser: 25 minutes of focused work, a 5-minute break, and a 15-minute long break after four sessions. Press Start and work on one thing until the timer ends. For a plain count-down with no work sessions, use FreeonTools’ <a href="https://www.freeontools.com/countdown-timer">Countdown Timer</a>.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1209,8 +1390,8 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Pomodoro Timer</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Pick the one task — study, writing, or your most important task from FreeonTools’ <a href="https://www.freeontools.com/daily-goal-setter">Daily Goal Setter</a>.</span></li>
-                <li><span class="sp-step-num">2</span><span>Press Start. Work on that task only until the timer ends — no phone, no other tabs.</span></li>
+                <li><span class="sp-step-num">1</span><span>Type what you are working on in the task box — study, writing, or your most important task from FreeonTools’ <a href="https://www.freeontools.com/daily-goal-setter">Daily Goal Setter</a>.</span></li>
+                <li><span class="sp-step-num">2</span><span>Press Start — or the Space bar. Work on that task only until the timer ends — no phone, no other tabs.</span></li>
                 <li><span class="sp-step-num">3</span><span>When the session ends, take the 5-minute break — the timer beeps if you turned sound on in Settings.</span></li>
                 <li><span class="sp-step-num">4</span><span>Press Start again for the next focus session.</span></li>
                 <li><span class="sp-step-num">5</span><span>After four focus sessions, take the 15-minute Long Break — or turn on auto-start and let the timer switch for you.</span></li>
@@ -1400,7 +1581,32 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Pomodoro Timer FAQs">
+    <!-- Common Pomodoro schedules -->
+    <section class="sp-howto-card" aria-label="Common Pomodoro schedules">
+        <div class="sp-howto-left">
+            <h2>Common Pomodoro schedules</h2>
+            <p style="text-align:left">The 25/5 rhythm is the classic default from Francesco Cirillo's Pomodoro Technique, not a fixed rule — it is the schedule most people start with because a 25-minute block is short enough to begin and long enough to get into a task. FreeonTools' Pomodoro Timer opens on that classic schedule, and Settings lets you change any length, so a 50-minute deep-work block or a 15-minute starter session works the same way.</p>
+            <p style="text-align:left">One full set is always four focus sessions with three short breaks and one long break. A classic set takes about two hours and ten minutes; a 50-minute deep-work set takes about four hours and twenty. Pick the schedule that fits the work in front of you, not the one that sounds most impressive — a short set you finish beats a long set you abandon.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Four schedules, one set each</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Common Pomodoro schedules">
+                <thead>
+                    <tr><th>Schedule</th><th>Focus</th><th>Breaks</th><th>One set</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Classic 25/5/15</td><td>25 min</td><td>5 min, then 15 min</td><td>2 h 10 min</td></tr>
+                    <tr><td>Deep work 50/10/30</td><td>50 min</td><td>10 min, then 30 min</td><td>4 h 20 min</td></tr>
+                    <tr><td>Short sprint 15/5/15</td><td>15 min</td><td>5 min, then 15 min</td><td>1 h 30 min</td></tr>
+                    <tr><td>Long focus 90/20/30</td><td>90 min</td><td>20 min, then 30 min</td><td>7 h 30 min</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Pomodoro Timer FAQs">
         <h2>Pomodoro Timer FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1430,9 +1636,48 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">A time-management method created by Francesco Cirillo in the late 1980s: pick one task, work for 25 minutes, take a 5-minute break, and after four rounds take a longer break of 15 to 30 minutes. FreeonTools’ free online Pomodoro Timer runs that cycle for you.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I name the task I am working on?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — type it in the “What are you working on?” box above the timer. It shows under the clock while the session runs and stays in the box when you switch between Work and Break.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What keyboard shortcuts does the Pomodoro Timer have?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Space starts or pauses the timer, R resets the current session, and S skips to the next phase. The shortcuts do not fire while you are typing in the task box or in Settings.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the timer show when my session ends?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — while a session is running, “Ends at” under the clock shows the clock time it finishes, worked out from the moment you pressed Start.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How long is one full set of four Pomodoros?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">About two hours and ten minutes on the classic schedule: four 25-minute focus sessions (100 minutes) plus three 5-minute breaks and one 15-minute long break (30 minutes).</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use the Pomodoro Timer for studying?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — FreeonTools' Pomodoro Timer is a 25-minute timer for studying as much as for work: one subject per session, a 5-minute break, and a longer break after four sessions.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the task field, keyboard shortcuts, end-time display and schedule table follow the leading free online Pomodoro timers compared for this page; the Pomodoro Technique dates to Francesco Cirillo in the late 1980s, as already described on this page. FreeonTools' Pomodoro Timer keeps no account, history or stats beyond the session counter.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

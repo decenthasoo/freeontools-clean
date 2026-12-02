@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online habit tracker web. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free habit tracker web app: add daily habits, tick them off each day and watch your streak grow. No signup, no app to install." name="description"/>
 <meta content="habit tracker web, habit tracker website free, habit tracker online, habit tracker web app, free habit tracker online, best habit tracker website" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Habit Tracker Web — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online habit tracker web. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free habit tracker web app: add daily habits, tick them off each day and watch your streak grow. No signup, no app to install." property="og:description">
 <meta content="https://www.freeontools.com/habit-tracker-simple" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Habit Tracker Web — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online habit tracker web. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free habit tracker web app: add daily habits, tick them off each day and watch your streak grow. No signup, no app to install." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -54,6 +54,86 @@
 </script>
 
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it track streaks or show a calendar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Streaks, yes — each habit shows its current streak next to it, counting consecutive days ending today. No calendar and no heatmap: FreeonTools’ Habit Tracker keeps one simple list with a done or not-done state for each habit today. The progress ring shows how much of the current list is done, and that is all it claims to do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my habits stay saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, on this device. Your habits are stored in your browser, so they are still there when you reopen the page. They do not sync to your phone or another browser, and clearing your browser data removes them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many habits should I start with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two or three. Research on habit formation (Lally, 2009) found new habits took 18 to 254 days to become automatic, with a median of 66 — and missing a single day did not matter much. Small, specific habits you can do daily beat a long list you abandon in a week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. As a habit tracker web page, FreeonTools’ Habit Tracker runs in any mobile browser with nothing to install — but your habits stay in that browser, so they will not appear on your computer. For timed habit sessions like reading or study, pair it with FreeonTools’ Pomodoro Timer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the streak work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A streak counts consecutive days ending today: tick a habit today and its streak is 1; tick it again tomorrow and it is 2. The count stops at the first day you missed, so ticking daily is the only way to keep it growing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I miss a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The streak goes back to zero — the habit shows no streak until you tick it again, and the next tick starts a new 1-day streak. Your habit stays in the list; only the run resets. Missing one day does not matter much for building the habit itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my habits reset every morning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ticks do: each morning the list starts fresh and yesterday’s ticks no longer show as done. Your habits and their streaks carry over — a habit ticked yesterday and today shows a 2-day streak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I track a habit a few times a week?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as a weekly target — FreeonTools’ Habit Tracker is a daily habit tracker: each habit is either done today or not. For a habit you only do on some days, tick it on the days you do it; the streak counts the days in a row you ticked it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I print or export my habits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Your habits live in this browser’s local storage, with no print or export button on the page. They stay on this device and do not sync to your phone or another browser."
+      }
+    }
+  ]
+}
+</script>
 <style>
         /* Reset default styles */
    * {
@@ -472,6 +552,39 @@ margin-top: 20px;
             }
         }
   
+/* Gap fill 2 Dec 2026: streak label next to each habit. */
+        .streak-label {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Phone Add Habit was a full-width 324px bar (page media query
+           `button { width: 100% }`). Centred and compact instead, with a
+           16px gap under the input. */
+        @media (max-width: 768px) {
+            .input-section {
+                gap: 16px;
+            }
+
+            .input-section button {
+                width: auto;
+                align-self: center;
+                padding: 12px 32px;
+                min-height: 48px;
+            }
+        }
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
 .hero {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
@@ -641,6 +754,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -671,7 +785,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -832,7 +945,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Habit Tracker (Simple)
    </h1>
 <p class="intro">
-    A simple list for daily habits — add them, tick them off, and see your progress at a glance.
+    A simple list for daily habits — add them, tick them off, and watch each habit’s streak grow.
    </p>
 </header>
 <!-- Main content container -->
@@ -872,10 +985,42 @@ gtag('config', 'G-0JHCW4E0ET');
         const progressCircle = document.querySelector('.progress-circle .progress');
         let habits = JSON.parse(localStorage.getItem('habits')) || [];
 
+        // Gap fill 2 Dec 2026: habits now keep the dates they were ticked
+        // (local YYYY-MM-DD), so each habit can show a streak. Old saved
+        // entries used a single `completed` flag with no date: a habit that
+        // was completed counts as ticked today, one that was not counts as
+        // never ticked.
+        function habitTodayStr(date) {
+            const d = date || new Date();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return d.getFullYear() + '-' + m + '-' + day;
+        }
+
+        habits = habits.map(function (h) {
+            if (Array.isArray(h.dates)) { return h; }
+            return { text: h.text, dates: h.completed ? [habitTodayStr()] : [] };
+        });
+
+        function habitIsDoneToday(habit) {
+            return habit.dates.indexOf(habitTodayStr()) !== -1;
+        }
+
+        // Consecutive ticked days ending today. Not ticked today = 0.
+        function habitStreak(habit) {
+            let streak = 0;
+            const d = new Date();
+            while (habit.dates.indexOf(habitTodayStr(d)) !== -1) {
+                streak++;
+                d.setDate(d.getDate() - 1);
+            }
+            return streak;
+        }
+
         // Function: updateProgress
         function updateProgress() {
             const total = habits.length;
-            const completed = habits.filter(h => h.completed).length;
+            const completed = habits.filter(habitIsDoneToday).length;
             const percentage = total ? Math.round((completed / total) * 100) : 0;
             progressText.textContent = `${percentage}%`;
 
@@ -888,11 +1033,14 @@ gtag('config', 'G-0JHCW4E0ET');
         function renderHabits() {
             habitList.innerHTML = '';
             habits.forEach((habit, index) => {
+                const doneToday = habitIsDoneToday(habit);
+                const streak = habitStreak(habit);
                 const li = document.createElement('li');
                 li.innerHTML = `
-                    <span class="habit-text ${habit.completed ? 'completed' : ''}">${habit.text}</span>
+                    <span class="habit-text ${doneToday ? 'completed' : ''}">${habit.text}</span>
+                    ${streak >= 1 ? `<span class="streak-label">\uD83D\uDD25 ${streak}-day streak</span>` : ''}
                     <div>
-                        <button onclick="toggleHabit(${index})">${habit.completed ? 'Undo' : 'Complete'}</button>
+                        <button onclick="toggleHabit(${index})">${doneToday ? 'Undo' : 'Complete'}</button>
                         <button onclick="editHabit(${index})">Edit</button>
                         <button onclick="deleteHabit(${index})">Delete</button>
                     </div>
@@ -907,15 +1055,21 @@ gtag('config', 'G-0JHCW4E0ET');
         function addHabit() {
             const text = habitInput.value.trim();
             if (text) {
-                habits.push({ text, completed: false });
+                habits.push({ text, dates: [] });
                 habitInput.value = '';
                 renderHabits();
             }
         }
 
-        // Function: toggleHabit
+        // Function: toggleHabit (ticks or unticks today)
         function toggleHabit(index) {
-            habits[index].completed = !habits[index].completed;
+            const today = habitTodayStr();
+            const at = habits[index].dates.indexOf(today);
+            if (at === -1) {
+                habits[index].dates.push(today);
+            } else {
+                habits[index].dates.splice(at, 1);
+            }
             renderHabits();
         }
 
@@ -966,11 +1120,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> One tap to mark a habit done</h3>
-            <p>Tap Complete when you have done a habit and it is crossed out; tap Undo to reset it for tomorrow. FreeonTools’ Habit Tracker is a habit tracker web page, so it works in any browser with no app to install.</p>
+            <p>Tap Complete when you have done a habit and it is crossed out, with its streak next to it — one day done, one day on the run. Tap Undo to clear today’s tick. FreeonTools’ Habit Tracker is a habit tracker web page, so it works in any browser with no app to install.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> A progress ring, not a score</h3>
-            <p>The ring shows the share of habits marked done — three of four reads as 75%. A plain count of the current list, not a streak or a grade.</p>
+            <p>The ring shows the share of habits marked done today — three of four reads as 75%. A plain count of today’s list, not a grade; the streak next to each habit counts the consecutive days behind it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Free, with no account</h3>
@@ -993,8 +1147,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type a habit in the box — “Read 10 pages” works better than “Read more”.</span></li>
                 <li><span class="sp-step-num">2</span><span>Press Add Habit. Repeat for each habit you want to track — start with two or three, not ten.</span></li>
-                <li><span class="sp-step-num">3</span><span>When you do a habit, press Complete next to it. The progress ring moves up with every tick.</span></li>
-                <li><span class="sp-step-num">4</span><span>Each morning, press Undo on yesterday’s completed habits — the tracker keeps one list, not a dated log.</span></li>
+                <li><span class="sp-step-num">3</span><span>When you do a habit, press Complete next to it. The progress ring moves up with every tick, and a streak appears next to the habit — 1 day today, 2 if you ticked it yesterday too.</span></li>
+                <li><span class="sp-step-num">4</span><span>Each morning the list starts fresh — tick today’s habits again. Your streak counts consecutive days ending today, so ticking daily keeps it growing and missing a day starts it back at zero.</span></li>
                 <li><span class="sp-step-num">5</span><span>Use Edit to rename a habit or Delete to remove one you no longer want.</span></li>
             </ol>
         </div>
@@ -1181,14 +1335,39 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Habit Tracker (Simple) FAQs">
+    <!-- How streaks work -->
+    <section class="sp-howto-card" aria-label="How habit streaks work">
+        <div class="sp-howto-left">
+            <h2>How streaks work</h2>
+            <p style="text-align:left">A streak is the number of days in a row you have ticked a habit, counting back from today. Tick a habit today and its streak is 1. Tick it again tomorrow and it is 2. The count stops at the first day you missed, so a habit ticked every day for a week shows a 7-day streak, and a habit you missed yesterday shows none — even if you ticked it every day before that.</p>
+            <p style="text-align:left">Missing one day does not erase the habit. Research on habit formation (Lally, 2009) found new habits took 18 to 254 days to become automatic, with a median of 66 — and missing a single day did not matter much. The streak is a count, not a grade: start again tomorrow and it builds back up.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Streak examples</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Habit streak examples">
+                <thead>
+                    <tr><th>What you ticked</th><th>Streak shown</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Today only</td><td>1-day streak</td></tr>
+                    <tr><td>Today and yesterday</td><td>2-day streak</td></tr>
+                    <tr><td>Every day for a week</td><td>7-day streak</td></tr>
+                    <tr><td>Not ticked today</td><td>No streak shown</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+        <section class="sp-faq-section" aria-label="Habit Tracker (Simple) FAQs">
         <h2>Habit Tracker (Simple) FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does it track streaks or show a calendar?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools’ Habit Tracker keeps one simple list with a done or not-done state for each habit — no streaks, no calendar, no heatmap. The progress ring shows how much of the current list is done, and that is all it claims to do.</div>
+            <div class="sp-faq-ans">Streaks, yes — each habit shows its current streak next to it, counting consecutive days ending today. No calendar and no heatmap: FreeonTools’ Habit Tracker keeps one simple list with a done or not-done state for each habit today. The progress ring shows how much of the current list is done, and that is all it claims to do.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1211,9 +1390,48 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. As a habit tracker web page, FreeonTools’ Habit Tracker runs in any mobile browser with nothing to install — but your habits stay in that browser, so they will not appear on your computer. For timed habit sessions like reading or study, pair it with FreeonTools’ <a href="https://www.freeontools.com/pomodoro-timer">Pomodoro Timer</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How does the streak work?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A streak counts consecutive days ending today: tick a habit today and its streak is 1; tick it again tomorrow and it is 2. The count stops at the first day you missed, so ticking daily is the only way to keep it growing.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens if I miss a day?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The streak goes back to zero — the habit shows no streak until you tick it again, and the next tick starts a new 1-day streak. Your habit stays in the list; only the run resets. Missing one day does not matter much for building the habit itself.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Do my habits reset every morning?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The ticks do: each morning the list starts fresh and yesterday’s ticks no longer show as done. Your habits and their streaks carry over — a habit ticked yesterday and today shows a 2-day streak.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I track a habit a few times a week?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not as a weekly target — FreeonTools’ Habit Tracker is a daily habit tracker: each habit is either done today or not. For a habit you only do on some days, tick it on the days you do it; the streak counts the days in a row you ticked it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I print or export my habits?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not yet. Your habits live in this browser’s local storage, with no print or export button on the page. They stay on this device and do not sync to your phone or another browser.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the per-habit streak, the dated log behind it and the how-streaks-work explainer follow the leading habit tracker websites compared for this page; the 18-to-254-day habit-formation range with a median of 66 days comes from the 2009 Lally study already cited on this page. FreeonTools&apos; Habit Tracker tracks daily streaks only — it has no calendar grid, no graph or heatmap, and no print or PDF export.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

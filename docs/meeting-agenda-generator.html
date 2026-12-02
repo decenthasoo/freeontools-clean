@@ -14,17 +14,17 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online meeting agenda generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Build a timed meeting agenda in seconds — pick a team, one-on-one or standup template, give topics their own minutes, and print it. Free, in your browser." name="description"/>
 <meta content="meeting agenda generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Meeting Agenda Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online meeting agenda generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Build a timed meeting agenda in seconds — pick a team, one-on-one or standup template, give topics their own minutes, and print it. Free, in your browser." property="og:description">
 <meta content="https://www.freeontools.com/meeting-agenda-generator" property="og:url">
 <meta content="website" property="og:type"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Meeting Agenda Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online meeting agenda generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Build a timed meeting agenda in seconds — pick a team, one-on-one or standup template, give topics their own minutes, and print it. Free, in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="https://www.freeontools.com" name="twitter:url"/>
 <script type="application/ld+json">
@@ -52,6 +52,86 @@
   }
 }
 </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' meeting-agenda generator save recurring agendas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — it does not save anything. But pick the meeting type — team weekly, one-on-one, standup, kickoff, client or brainstorming — and the starter topics fill in again, so a recurring meeting takes seconds to rebuild. Keep the printed agenda as a meeting agenda template for next week and retype only what changed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I give each agenda item its own time slot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — write the minutes on the topic itself, like Budget: 15, and FreeonTools' meeting-agenda generator gives that topic 15 time-boxed minutes. Topics without minutes share the time that is left, leftover minutes going to the first ones. If the timed topics add up to more than the meeting, the agenda warns you how many minutes over it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I share the agenda with others?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — through the Print Agenda button: a print view you can print on paper or save as a PDF and send. FreeonTools' meeting-agenda generator has no email sharing and no download file of its own. Check the price of the hour with FreeonTools' meeting cost calculator first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to sign up or create an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' Meeting Agenda Generator is free with no signup and no download. Open the page, type the title, time and topics, and generate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' meeting-agenda generator work for one-on-ones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — the same timed list fits a weekly team meeting agenda, a project update, a brainstorming session or a one-on-one meeting agenda. Only the title and topics change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my topics add up to more than the meeting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The agenda still builds, but it warns you at the top — for example, “Topics add up to 75 minutes — 15 minutes over the 60-minute meeting” — and the untimed topics show 0 minutes. Trim a topic, cut some minutes, or raise the total until the warning clears."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add a wrap-up to the agenda?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add it as a last topic with its own minutes — Wrap-up: decisions and next steps: 5. The templates already end with one. A wrap-up is where decisions and owners are read back, so the meeting ends with a list, not a drift."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which template should I use for a weekly team meeting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Team weekly: wins and updates, blockers, next week's priorities, decisions and a wrap-up, 60 minutes in all. For a quick daily check-in use the standup template instead — yesterday, today and blockers in 15 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the agenda show start times for each item?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' meeting-agenda generator shows each item's minutes, not clock times. Read the minutes top to bottom against your start time: in a 10:00 meeting, a 10-minute first item ends at 10:10. For a printed agenda with clock times, add them by hand after printing."
+      }
+    }
+  ]
+}
+    </script>
 
 
 <style>
@@ -188,8 +268,19 @@
             margin-bottom: 1rem;
         }
 
+        /* Batch E (2 Dec 2026): meeting-type select, over-time warning, one centred
+           button row (16px gaps), empty result hidden until content, source notes. */
+        .input-section { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+        .input-section .meeting-section { flex: 1 1 100%; }
+        .input-section .add-meeting-btn, .input-section .generate-btn { margin: 0; flex: 0 0 auto; width: auto !important; } /* page media query forces .generate-btn width:100% on phone; the row stays compact */
+        .agenda-warning { color: #92400e; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+        .agenda-total { font-weight: 600; }
+        .agenda-result { display: none; }
+        .wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+
         .input-group input,
-        .input-group textarea {
+        .input-group textarea,
+        .input-group select {
             width: 100%;
             padding: 1rem;
             border: 2px solid #e0e0e0;
@@ -199,7 +290,8 @@
         }
 
         .input-group input:focus,
-        .input-group textarea:focus {
+        .input-group textarea:focus,
+        .input-group select:focus {
             border-color: #f28c38;
             outline: none;
             box-shadow: 0 0 0 3px rgba(242,140,56,0.1);
@@ -529,6 +621,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/hex-to-rgb-converter"><i class="fas fa-palette"></i>Hex to RGB Converter</a>
                     <a href="https://www.freeontools.com/json-validator"><i class="fas fa-check-circle"></i>JSON Validator</a>
                     <a href="https://www.freeontools.com/random-password-strength-checker"><i class="fas fa-shield-alt"></i>Random Password Strength Checker</a>
+                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/css-flexbox-generator"><i class="fas fa-th-large"></i>CSS Flexbox Generator</a>
                     <a href="https://www.freeontools.com/html-previewer"><i class="fas fa-eye"></i>HTML Previewer</a>
                     <a href="https://www.freeontools.com/code-indenter"><i class="fas fa-align-left"></i>Code Indenter</a>
@@ -559,7 +652,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/pickup-line-generator"><i class="fas fa-heart"></i>Pickup Line Generator</a>
                     <a href="https://www.freeontools.com/random-movie-quote-generator"><i class="fas fa-film"></i>Random Movie Quote Generator</a>
                     <a href="https://www.freeontools.com/superhero-name-generator"><i class="fas fa-mask"></i>Superhero Name Generator</a>
-                    <a href="https://www.freeontools.com/random-password-generator"><i class="fas fa-lock"></i>Random Password Generator</a>
                     <a href="https://www.freeontools.com/riddle-generator"><i class="fas fa-question-circle"></i>Riddle Generator</a>
                     <a href="https://www.freeontools.com/random-fact-generator"><i class="fas fa-lightbulb"></i>Random Fact Generator</a>
                     <a href="https://www.freeontools.com/nickname-generator"><i class="fas fa-user-tag"></i>Nickname Generator</a>
@@ -719,7 +811,7 @@ gtag('config', 'G-0JHCW4E0ET');
     Meeting Agenda Generator
    </h1>
 <p>
-    FreeonTools' Meeting Agenda Generator turns a title, a total time and a list of topics into a timed agenda you can print.
+    FreeonTools' Meeting Agenda Generator turns a title, a total time and a list of topics into a timed agenda you can print — pick a meeting type for starter topics, or give any topic its own minutes.
    </p>
 </div>
 <!-- Main content container -->
@@ -733,7 +825,18 @@ gtag('config', 'G-0JHCW4E0ET');
 <input class="duration" placeholder="Meeting Duration (minutes)" type="number"/>
 </div>
 <div class="input-group">
-<textarea class="topics" placeholder="Enter discussion topics (comma separated)" rows="4"></textarea>
+<select aria-label="Meeting type" class="meetingType">
+<option value="custom">Meeting type: Custom</option>
+<option value="team">Team weekly</option>
+<option value="one-on-one">One-on-one</option>
+<option value="standup">Daily standup</option>
+<option value="kickoff">Project kickoff</option>
+<option value="client">Client check-in</option>
+<option value="brainstorm">Brainstorming</option>
+</select>
+</div>
+<div class="input-group">
+<textarea class="topics" placeholder="Enter discussion topics (comma separated — add minutes like Budget: 15)" rows="4"></textarea>
 </div>
 </div>
 <button class="add-meeting-btn" onclick="addMeetingSection()">
@@ -749,14 +852,39 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
-        // Function: addMeetingSection
+        // Meeting-type starter topics (minutes sum to the template length).
+        const MEETING_TEMPLATES = {
+            team: 'Wins and updates: 5, Blockers and help needed: 10, Next week’s priorities: 15, Decisions needed: 15, Risks and owners: 10, Wrap-up: decisions and next steps: 5',
+            'one-on-one': 'Check-in: 5, Progress since last time: 10, Blockers and help needed: 10, Next steps: 5',
+            standup: 'Yesterday: 5, Today: 5, Blockers: 5',
+            kickoff: 'Goal and success measures: 10, Roles and owners: 10, Plan and milestones: 15, Risks: 5, Wrap-up: decisions and next steps: 5',
+            client: 'Recap: 5, Progress update: 10, Feedback and questions: 10, Next steps: 5',
+            brainstorm: 'Goal: 5, Ideas: 20, Shortlist: 15, Next steps: 5'
+        };
+
+        // Picking a meeting type fills that section's topics box with its starters.
+        document.addEventListener('change', (e) => {
+            if (!e.target.classList || !e.target.classList.contains('meetingType')) return;
+            const preset = MEETING_TEMPLATES[e.target.value];
+            if (preset) e.target.closest('.meeting-section').querySelector('.topics').value = preset;
+        });
+
+// Function: addMeetingSection
    function addMeetingSection() {
             const meetingSections = document.querySelector('.input-section');
             const lastMeeting = document.querySelector('.meeting-section:last-of-type');
             const newMeeting = lastMeeting.cloneNode(true);
             newMeeting.querySelectorAll('input, textarea').forEach(input => input.value = '');
+            newMeeting.querySelectorAll('select').forEach(sel => sel.value = 'custom');
             meetingSections.insertBefore(newMeeting, document.querySelector('.add-meeting-btn'));
         }
+
+// A topic may carry its own minutes: "Budget: 15". Returns { name, minutes }.
+function parseTopic(raw) {
+    const m = raw.match(/^(.*?):\s*(\d+)\s*$/);
+    if (m) return { name: m[1].trim(), minutes: parseInt(m[2], 10) };
+    return { name: raw, minutes: null };
+}
 
 // Function: printAgenda
 function printAgenda(content) {
@@ -783,37 +911,62 @@ function generateAgenda() {
     const meetings = document.querySelectorAll('.meeting-section');
     const agendaResult = document.getElementById('agendaResult');
     agendaResult.innerHTML = '';
+    let built = false;
 
     meetings.forEach((meeting, index) => {
         const title = meeting.querySelector('.meetingTitle').value;
         const duration = parseInt(meeting.querySelector('.duration').value);
-        const topics = meeting.querySelector('.topics').value.split(',').map(t => t.trim());
+        const topics = meeting.querySelector('.topics').value.split(',').map(t => t.trim()).filter(Boolean).map(parseTopic);
 
         if (!title || !duration || topics.length < 1) {
             alert(`Please fill all fields in Meeting ${index + 1}`);
             return;
         }
 
-        const baseMinutes = Math.floor(duration / topics.length);
-        const extraMinutes = duration % topics.length;
+        // Topics with their own minutes keep them; the rest share what is left,
+        // leftover minutes going to the first untimed topics (as before).
+        const fixed = topics.reduce((sum, t) => sum + (t.minutes || 0), 0);
+        const untimed = topics.filter(t => t.minutes === null);
+        let warning = '';
+        let minutes;
+        if (fixed > duration) {
+            warning = `Topics add up to ${fixed} minutes — ${fixed - duration} minutes over the ${duration}-minute meeting. Trim a topic or raise the total.`;
+            minutes = topics.map(t => t.minutes === null ? 0 : t.minutes);
+        } else {
+            const rest = duration - fixed;
+            const baseMinutes = untimed.length ? Math.floor(rest / untimed.length) : 0;
+            const extraMinutes = untimed.length ? rest % untimed.length : 0;
+            let seen = 0;
+            minutes = topics.map(t => {
+                if (t.minutes !== null) return t.minutes;
+                const m = baseMinutes + (seen < extraMinutes ? 1 : 0); seen++; return m;
+            });
+        }
+        const total = minutes.reduce((a, b) => a + b, 0);
         const agendaHTML = `
             <div class="agenda-meeting">
                 <h3>${title} Agenda</h3>
+                ${warning ? `<p class="agenda-warning">${warning}</p>` : ''}
                 ${topics.map((topic, idx) => `
                     <div class="agenda-item">
-                        <h4>${idx + 1}. ${topic}</h4>
-                        <p>Duration: ${baseMinutes + (idx < extraMinutes ? 1 : 0)} minutes</p>
+                        <h4>${idx + 1}. ${topic.name}</h4>
+                        <p>Duration: ${minutes[idx]} minutes</p>
                     </div>
                 `).join('')}
+                <p class="agenda-total">Total: ${total} minutes of ${duration} planned.</p>
                 <button class="generate-btn" onclick="printAgenda(this.parentElement.outerHTML)">Print Agenda ${index + 1}</button>
             </div>
         `;
 
         agendaResult.innerHTML += agendaHTML;
+        built = true;
     });
 
-    agendaResult.style.opacity = '1';
-    agendaResult.style.transform = 'translateY(0)';
+    if (built) {
+        agendaResult.style.display = 'block';
+        agendaResult.style.opacity = '1';
+        agendaResult.style.transform = 'translateY(0)';
+    }
     document.querySelectorAll('.agenda-item').forEach((item, index) => {
         item.style.animationDelay = `${index * 0.1}s`;
     });
@@ -838,11 +991,11 @@ function generateAgenda() {
     <section class="sp-features-grid" aria-label="Meeting Agenda Generator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Title, time and topics — that is all</h3>
-            <p>FreeonTools' meeting-agenda generator asks for three things: the meeting title, the total duration in minutes, and the topics, comma-separated. No accounts, no templates to learn, nothing else to fill in.</p>
+            <p>FreeonTools' meeting-agenda generator asks for three things: the meeting title, the total duration in minutes, and the topics, comma-separated. Pick a meeting type — team weekly, one-on-one, standup, kickoff, client or brainstorming — and the starter topics fill themselves in. No accounts, nothing else to fill in.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Time shared automatically</h3>
-            <p>A 60-minute meeting with four topics gives each topic 15 minutes — FreeonTools' meeting-agenda generator divides the total by the number of topics, leftover minutes going to the first topics, so the maths is done before the meeting starts.</p>
+            <p>A 60-minute meeting with four topics gives each topic 15 minutes — FreeonTools' meeting-agenda generator divides the total by the number of topics, leftover minutes going to the first topics. Give a topic its own minutes instead — write Budget: 15 — and the rest share what is left; if the timed topics run over the total, the agenda warns you.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Several meetings at once</h3>
@@ -867,9 +1020,9 @@ function generateAgenda() {
         <div class="sp-howto-left">
             <h2>How to Use Meeting Agenda Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type the meeting title and the total duration in minutes — or work out the length first with FreeonTools' <a href="https://www.freeontools.com/meeting-duration-calculator">meeting duration calculator</a>.</span></li>
-                <li><span class="sp-step-num">2</span><span>List the topics, separated by commas.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Generate All Agendas and read the timed list FreeonTools' meeting-agenda generator builds.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a meeting type for starter topics, then type the meeting title and the total duration in minutes — or work out the length first with FreeonTools' <a href="https://www.freeontools.com/meeting-duration-calculator">meeting duration calculator</a>.</span></li>
+                <li><span class="sp-step-num">2</span><span>List the topics, separated by commas. Add minutes to any topic — Budget: 15 — and the rest share the time that is left.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Generate All Agendas and read the timed list FreeonTools' meeting-agenda generator builds. If the timed topics run over the total, the agenda warns you how many minutes over it is.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Print Agenda to print an agenda or save it as a PDF; click Add Another Meeting to build the next one.</span></li>
             </ol>
         </div>
@@ -1056,21 +1209,49 @@ function generateAgenda() {
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Meeting Agenda Generator FAQs">
+    
+    <!-- Meeting agenda templates -->
+    <section class="sp-howto-card" aria-label="Meeting agenda templates reference">
+        <div class="sp-howto-left">
+            <h2>Meeting agenda templates</h2>
+            <p style="text-align:left">A meeting agenda template is a starting point, not a script: the same bones every week, with the topics changed to fit this meeting. A team weekly needs room for blockers and decisions; a one-on-one needs check-in time and next steps; a standup needs fifteen minutes and nothing else. Pick the type on the form and FreeonTools' meeting-agenda generator fills in the starter topics — edit the words, keep the shape.</p>
+            <p style="text-align:left; margin-top: 14px">Every item in the templates below is a time-boxed agenda item: the minutes are written on the topic itself, so the total always adds up to the meeting length. A 60-minute team meeting gives 15 minutes to next week's priorities and 5 to the wrap-up; a 15-minute standup gives 5 minutes each to yesterday, today and blockers. Change any number — the rest share what is left, and the agenda warns you if the timed topics run over the total.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Six templates, six lengths</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Meeting agenda templates">
+                <thead>
+                    <tr><th>Meeting type</th><th>Starter topics</th><th>Length</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Team weekly</td><td>Wins, blockers, priorities, decisions, risks, wrap-up</td><td>60 min</td></tr>
+                    <tr><td>One-on-one</td><td>Check-in, progress, blockers, next steps</td><td>30 min</td></tr>
+                    <tr><td>Daily standup</td><td>Yesterday, today, blockers</td><td>15 min</td></tr>
+                    <tr><td>Project kickoff</td><td>Goal, roles, plan, risks, wrap-up</td><td>45 min</td></tr>
+                    <tr><td>Client check-in</td><td>Recap, progress, feedback, next steps</td><td>30 min</td></tr>
+                    <tr><td>Brainstorming</td><td>Goal, ideas, shortlist, next steps</td><td>45 min</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+<section class="sp-faq-section" aria-label="Meeting Agenda Generator FAQs">
         <h2>Meeting Agenda Generator FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does FreeonTools' meeting-agenda generator save recurring agendas?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — it does not save anything. Keep the printed agenda as a meeting agenda template for next week and retype the same title and topics; the split is worked out in seconds.</div>
+            <div class="sp-faq-ans">No — it does not save anything. But pick the meeting type — team weekly, one-on-one, standup, kickoff, client or brainstorming — and the starter topics fill in again, so a recurring meeting takes seconds to rebuild. Keep the printed agenda as a meeting agenda template for next week and retype only what changed.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I give each agenda item its own time slot?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not individually — FreeonTools' meeting-agenda generator divides the total time into time-boxed agenda items, leftover minutes going to the first topics: 60 minutes across four topics means 15 minutes each. If one topic needs more, split it in two.</div>
+            <div class="sp-faq-ans">Yes — write the minutes on the topic itself, like Budget: 15, and FreeonTools' meeting-agenda generator gives that topic 15 time-boxed minutes. Topics without minutes share the time that is left, leftover minutes going to the first ones. If the timed topics add up to more than the meeting, the agenda warns you how many minutes over it is.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1093,9 +1274,41 @@ function generateAgenda() {
             </button>
             <div class="sp-faq-ans">Yes — the same timed list fits a weekly team meeting agenda, a project update, a brainstorming session or a one-on-one meeting agenda. Only the title and topics change.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What happens if my topics add up to more than the meeting?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The agenda still builds, but it warns you at the top — for example, “Topics add up to 75 minutes — 15 minutes over the 60-minute meeting” — and the untimed topics show 0 minutes. Trim a topic, cut some minutes, or raise the total until the warning clears.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I add a wrap-up to the agenda?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Add it as a last topic with its own minutes — Wrap-up: decisions and next steps: 5. The templates already end with one. A wrap-up is where decisions and owners are read back, so the meeting ends with a list, not a drift.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Which template should I use for a weekly team meeting?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Team weekly: wins and updates, blockers, next week's priorities, decisions and a wrap-up, 60 minutes in all. For a quick daily check-in use the standup template instead — yesterday, today and blockers in 15 minutes.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the agenda show start times for each item?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — FreeonTools' meeting-agenda generator shows each item's minutes, not clock times. Read the minutes top to bottom against your start time: in a 10:00 meeting, a 10-minute first item ends at 10:10. For a printed agenda with clock times, add them by hand after printing.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+        <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the meeting-type templates, per-topic minutes and over-time warning follow the leading meeting agenda generators compared for this page (reline.so, laxis.com, wave.co); the template minute splits are the ones this page fills in. FreeonTools' Meeting Agenda Generator shows minutes per item, not clock times, and has no email sharing or saved agendas.</p>
+    <p class="wc-note">Last Updated: 2 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>
