@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online periodic table reference. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Look up any of the 118 elements in FreeonTools' Periodic Table Reference — atomic number, symbol and atomic mass, searchable by name, symbol or number." name="description"/>
 <meta content="periodic table reference" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Periodic Table Reference — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online periodic table reference. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Look up any of the 118 elements in FreeonTools' Periodic Table Reference — atomic number, symbol and atomic mass, searchable by name, symbol or number." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/periodic-table-reference" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Periodic Table Reference — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online periodic table reference. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Look up any of the 118 elements in FreeonTools' Periodic Table Reference — atomic number, symbol and atomic mass, searchable by name, symbol or number." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -204,6 +204,15 @@ margin-top: 20px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .element .number, .element .symbol, .element .name {
+            line-height: 1.25;
+            flex-shrink: 0;
+        }
+
+        body.sp-clean-page .sp-table-hint {
+            display: none;
         }
 
         .modal {
@@ -409,7 +418,7 @@ margin-top: 20px;
 
             input[type="text"], select {
                 width: 100%;
-                max-width: 250px;
+                max-width: 300px;
                 font-size: 0.9rem;
             }
 
@@ -430,7 +439,7 @@ margin-top: 20px;
 
             .element {
                 width: 60px;
-                height: 60px;
+                height: 72px;
                 padding: 3px;
                 border: none;
                 box-sizing: border-box;
@@ -448,6 +457,24 @@ margin-top: 20px;
 
             .element .name {
                 font-size: 0.45rem;
+            }
+
+            body.sp-clean-page .sp-ref-table.sp-ref-wide {
+                table-layout: fixed !important;
+                width: 100% !important;
+                font-size: 0.75rem !important;
+            }
+
+            body.sp-clean-page .sp-ref-table.sp-ref-wide th, body.sp-clean-page .sp-ref-table.sp-ref-wide td {
+                padding: 8px 3px !important;
+                overflow-wrap: break-word;
+            }
+
+            body.sp-clean-page .sp-table-hint {
+                display: block !important;
+                font-size: 0.85rem !important;
+                color: #64748b !important;
+                margin: 8px 0 0 !important;
             }
         }
   
@@ -468,6 +495,86 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this Periodic Table Reference include all the known elements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Periodic Table Reference includes all 118 known elements, from hydrogen (1, H) to oganesson (118, Og), including the newest, tennessine (117, Ts). Elements 95 to 118 were made in laboratories, and the reference lists each one's longest-lived isotope mass — 294 for oganesson."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' Periodic Table Reference on my phone or tablet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The reference is mobile-friendly: the table, search box and category filter all work on a phone or tablet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there extra info beyond atomic number and mass?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each pop-up shows atomic number, symbol, atomic mass and category — nothing else. FreeonTools' Periodic Table Reference does not show electron configuration or melting and boiling points, so use a full chemistry reference for those. For quick science revision, FreeonTools' Random Science Fact serves one fact at a time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this okay for middle/high school students?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The reference is clear and readable, with only four facts per element, so it suits classroom learning and homework. For timed revision, pair it with FreeonTools' Study Timer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' Periodic Table Reference require any downloads or logins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Periodic Table Reference is free — no signup, no downloads, no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the atomic number tell me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The atomic number is the number of protons in an atom, and it is what defines the element: hydrogen has 1, carbon has 6, gold has 79. In a neutral atom the number of electrons is the same as the atomic number, so the number also tells you how the electrons are arranged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search by symbol or atomic number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Periodic Table Reference matches names, symbols and atomic numbers, so “Fe”, “iron” and “26” all find iron. Type a symbol in capitals or lower case — “au” finds gold just as “Au” does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a group and a period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A group is a column of the table, and a period is a row. Elements in the same group have the same number of outer-shell electrons, so they behave alike — that is why the alkali metals all react strongly with water. Elements in the same period have the same number of electron shells."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the atomic mass a decimal, like 12.011 for carbon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The atomic mass is a weighted average of the masses of an element's naturally occurring isotopes. Carbon is mostly carbon-12 with a little carbon-13, so the average comes out at 12.011 rather than a whole number. Elements made only in laboratories, such as oganesson, show the mass number of their longest-lived isotope instead."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -816,7 +923,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Main content container -->
 <div class="container">
 <div class="controls">
-<input id="search" placeholder="Search by name" type="text"/>
+<input id="search" placeholder="Search by name, symbol or number" type="text"/>
 <select id="category">
 <option value="all">
       All Categories
@@ -1066,7 +1173,9 @@ gtag('config', 'G-0JHCW4E0ET');
 
             if (search) {
                 filtered = filtered.filter(el =>
-                    el.name.toLowerCase().includes(search)
+                    el.name.toLowerCase().includes(search) ||
+                    el.symbol.toLowerCase() === search ||
+                    String(el.number) === search
                 );
             }
 
@@ -1150,7 +1259,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">1</span><span>Open FreeonTools' Periodic Table Reference – no install, no signup.</span></li>
                 <li><span class="sp-step-num">2</span><span>Browse the table – scroll through all 118 elements in the familiar rows and columns.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click an element – a pop-up shows its atomic number, symbol, atomic mass and category.</span></li>
-                <li><span class="sp-step-num">4</span><span>Search by name – type “iron” to jump straight to iron; the search matches names, not symbols.</span></li>
+                <li><span class="sp-step-num">4</span><span>Search by name, symbol or number – type “iron”, “Fe” or “26” to jump straight to iron.</span></li>
                 <li><span class="sp-step-num">5</span><span>Filter by category – pick Alkali Metals or Noble Gases to compare elements side by side.</span></li>
             </ol>
         </div>
@@ -1337,6 +1446,76 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
+
+    <!-- How to Read the Periodic Table -->
+    <section class="sp-howto-card" aria-label="How to Read the Periodic Table">
+        <div class="sp-howto-left">
+            <h2>How to Read the Periodic Table</h2>
+            <p style="text-align:left">Every tile in FreeonTools' Periodic Table Reference shows three facts: the atomic number at the top, the chemical symbol in the middle and the element's name underneath. Click or tap a tile and a pop-up adds the two facts a tile cannot fit — the atomic mass and the category the element belongs to.</p>
+            <p style="text-align:left">The table's shape is the chemistry. Rows are called periods: every element in one period has the same number of electron shells. Columns are called groups: every element in one group has the same number of electrons in its outer shell, so the members of a group behave alike. Four groups have names of their own, and the table on this page lists them. When a homework question asks for a mass, use it with <a href="https://www.freeontools.com/simple-calculator">FreeonTools' Simple Calculator</a> for mole calculations.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>The four named groups</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table sp-ref-wide" aria-label="The four named groups of the periodic table">
+                <colgroup><col style="width:14%"><col style="width:20%"><col style="width:28%"><col style="width:38%"></colgroup>
+                <thead>
+                    <tr><th>Group</th><th>Name</th><th>Members</th><th>What they share</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Alkali metals</td><td>Lithium, sodium, potassium</td><td>One outer electron; reactivity rises down the group</td></tr>
+                    <tr><td>2</td><td>Alkaline earth metals</td><td>Beryllium, magnesium, calcium</td><td>Two outer electrons; form 2+ ions</td></tr>
+                    <tr><td>17</td><td>Halogens</td><td>Fluorine, chlorine, bromine, iodine</td><td>Seven outer electrons; reactivity falls down the group</td></tr>
+                    <tr><td>18</td><td>Noble gases</td><td>Helium, neon, argon</td><td>Full outer shell; almost never react</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- The First 20 Elements at a Glance -->
+    <section class="sp-howto-card" aria-label="The First 20 Elements at a Glance">
+        <div class="sp-howto-left">
+            <h2>The First 20 Elements at a Glance</h2>
+            <p style="text-align:left">The first 20 elements are the ones school chemistry uses most, from hydrogen to calcium. FreeonTools' Periodic Table Reference lists all 118, but these twenty cover almost every equation, test question and lab sheet up to the end of school.</p>
+            <p style="text-align:left">The masses below are the standard atomic weights the reference itself uses, so they match the pop-up for each element. The electron arrangement counts the electrons in each shell — oxygen's 2.6 means two electrons in the first shell and six in the second, which is why oxygen sits in group 16.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>First 20 elements</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="First 20 elements with atomic mass, electron arrangement, group and period">
+                <thead>
+                    <tr><th>Element</th><th>Symbol</th><th>Atomic mass</th><th>Electrons</th><th>Group</th><th>Period</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Hydrogen</td><td>H</td><td>1.008</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><td>Helium</td><td>He</td><td>4.0026</td><td>2</td><td>18</td><td>1</td></tr>
+                    <tr><td>Lithium</td><td>Li</td><td>6.941</td><td>2.1</td><td>1</td><td>2</td></tr>
+                    <tr><td>Beryllium</td><td>Be</td><td>9.0122</td><td>2.2</td><td>2</td><td>2</td></tr>
+                    <tr><td>Boron</td><td>B</td><td>10.811</td><td>2.3</td><td>13</td><td>2</td></tr>
+                    <tr><td>Carbon</td><td>C</td><td>12.0107</td><td>2.4</td><td>14</td><td>2</td></tr>
+                    <tr><td>Nitrogen</td><td>N</td><td>14.0067</td><td>2.5</td><td>15</td><td>2</td></tr>
+                    <tr><td>Oxygen</td><td>O</td><td>15.9994</td><td>2.6</td><td>16</td><td>2</td></tr>
+                    <tr><td>Fluorine</td><td>F</td><td>18.9984</td><td>2.7</td><td>17</td><td>2</td></tr>
+                    <tr><td>Neon</td><td>Ne</td><td>20.1797</td><td>2.8</td><td>18</td><td>2</td></tr>
+                    <tr><td>Sodium</td><td>Na</td><td>22.9898</td><td>2.8.1</td><td>1</td><td>3</td></tr>
+                    <tr><td>Magnesium</td><td>Mg</td><td>24.305</td><td>2.8.2</td><td>2</td><td>3</td></tr>
+                    <tr><td>Aluminium</td><td>Al</td><td>26.9815</td><td>2.8.3</td><td>13</td><td>3</td></tr>
+                    <tr><td>Silicon</td><td>Si</td><td>28.085</td><td>2.8.4</td><td>14</td><td>3</td></tr>
+                    <tr><td>Phosphorus</td><td>P</td><td>30.9738</td><td>2.8.5</td><td>15</td><td>3</td></tr>
+                    <tr><td>Sulfur</td><td>S</td><td>32.06</td><td>2.8.6</td><td>16</td><td>3</td></tr>
+                    <tr><td>Chlorine</td><td>Cl</td><td>35.45</td><td>2.8.7</td><td>17</td><td>3</td></tr>
+                    <tr><td>Argon</td><td>Ar</td><td>39.948</td><td>2.8.8</td><td>18</td><td>3</td></tr>
+                    <tr><td>Potassium</td><td>K</td><td>39.0983</td><td>2.8.8.1</td><td>1</td><td>4</td></tr>
+                    <tr><td>Calcium</td><td>Ca</td><td>40.078</td><td>2.8.8.2</td><td>2</td><td>4</td></tr>
+                    
+                </tbody>
+            </table>
+            
+            <p class="sp-table-hint">Scroll sideways to see all six columns &rarr;</p></div>
+        </div>
+    </section>
+
     <section class="sp-faq-section" aria-label="Periodic Table Reference FAQs">
         <h2>Periodic Table Reference FAQs</h2>
         <div class="sp-faq-item open">
@@ -1374,7 +1553,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. FreeonTools' Periodic Table Reference is free — no signup, no downloads, no account.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the atomic number tell me?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The atomic number is the number of protons in an atom, and it is what defines the element: hydrogen has 1, carbon has 6, gold has 79. In a neutral atom the number of electrons is the same as the atomic number, so the number also tells you how the electrons are arranged.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I search by symbol or atomic number?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools' Periodic Table Reference matches names, symbols and atomic numbers, so “Fe”, “iron” and “26” all find iron. Type a symbol in capitals or lower case — “au” finds gold just as “Au” does.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between a group and a period?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A group is a column of the table, and a period is a row. Elements in the same group have the same number of outer-shell electrons, so they behave alike — that is why the alkali metals all react strongly with water. Elements in the same period have the same number of electron shells.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why is the atomic mass a decimal, like 12.011 for carbon?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The atomic mass is a weighted average of the masses of an element's naturally occurring isotopes. Carbon is mostly carbon-12 with a little carbon-13, so the average comes out at 12.011 rather than a whole number. Elements made only in laboratories, such as oganesson, show the mass number of their longest-lived isotope instead.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: element data follows the standard periodic table of 118 elements with IUPAC standard atomic weights; group names and first-20 electron arrangements follow the standard chemistry references compared for this page.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

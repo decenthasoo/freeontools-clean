@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online number to words converter. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free number to words converter: spell numbers in words, ordinals like twenty-first, or cheque amounts with cents. No sign-up." name="description"/>
 <meta content="number to words converter, typing test number of words per minute" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Number to Words Converter — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online number to words converter. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free number to words converter: spell numbers in words, ordinals like twenty-first, or cheque amounts with cents. No sign-up." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/number-to-words-converter" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Number to Words Converter — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online number to words converter. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free number to words converter: spell numbers in words, ordinals like twenty-first, or cheque amounts with cents. No sign-up." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -68,6 +68,88 @@
   }
 }
 </script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I write numbers in words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Split the number into groups of three digits — thousand, million, billion, trillion, quadrillion — and write each group in words, biggest first: 3251 becomes ‘Three Thousand Two Hundred Fifty One’."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ converter handle decimals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as cents: 15.75 becomes ‘Fifteen and Seventy Five Cents’. It does not read decimals digit by digit, so ‘point seven five’ is not what you get."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for a cheque amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as a draft. FreeonTools’ converter writes the amount in words; you add the currency and ‘only’ yourself, then read the line once more before it goes on a real cheque."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the biggest number it can spell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scales run to quadrillions: 1,000,000,000,000 is ‘One Trillion’. The largest exact whole number is 9,007,199,254,740,991 — above that, JavaScript cannot hold the number exactly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ converter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free, with no signup, no download and no account. Your numbers stay in your browser, never sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I write an ordinal number in words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick Ordinal above the Convert button, then enter a whole number: 1 becomes ‘First’, 21 becomes ‘Twenty First’ and 100 becomes ‘One Hundredth’. FreeonTools’ number to words converter changes only the last word, so 1,234 becomes ‘One Thousand Two Hundred Thirty Fourth’."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is 1,000,000 in words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One Million. FreeonTools’ converter names scales up to quadrillions: 1,000,000,000 is ‘One Billion’ and 1,000,000,000,000 is ‘One Trillion’."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does 21 come out as ‘Twenty One’ without a hyphen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ converter writes compound numbers without hyphens: 21 is ‘Twenty One’, 45 is ‘Forty Five’. Many style guides hyphenate them as twenty-one, so add the hyphen yourself if your document needs it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy the words to paste into a cheque?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — click Copy under the result and paste the words into your cheque, invoice or form. FreeonTools’ converter writes the number itself; add the currency and ‘only’ yourself, and check the line before it goes on a real cheque."
+      }
+    }
+  ]
+}
+</script>
+
 
 
 <style>
@@ -222,6 +304,27 @@
             width: 100%;
         }
 
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .ntw-btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ntw-btn-row button {
+            width: auto;
+            min-width: 160px;
+        }
+
         button:hover {
             background-color: #e07b30;
             transform: scale(1.05);
@@ -276,6 +379,12 @@
 
             button {
                 padding: 10px;
+            }
+
+            .ntw-btn-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
             }
         }
 
@@ -679,9 +788,23 @@ gtag('config', 'G-0JHCW4E0ET');
     </label>
 <input aria-describedby="numberHelp" id="numberInput" placeholder="e.g., 123.45 or -678" type="text"/>
 </div>
+<div class="input-group">
+<label for="outputMode">
+     Output:
+    </label>
+<select id="outputMode">
+<option value="cardinal">Cardinal &mdash; one, two, three</option>
+<option value="ordinal">Ordinal &mdash; first, second, third</option>
+</select>
+</div>
+<div class="ntw-btn-row">
 <button onclick="convertNumber()">
     Convert
    </button>
+<button id="copy-btn" onclick="copyResult()" type="button">
+    Copy
+   </button>
+</div>
 <div id="result" role="alert">
 </div>
 </div>
@@ -703,8 +826,64 @@ gtag('config', 'G-0JHCW4E0ET');
         }
 
         const number = parseFloat(input);
-        resultDiv.textContent = numberToWords(number);
+        const mode = document.getElementById('outputMode').value;
+        if (mode === 'ordinal') {
+            if (!Number.isInteger(number)) {
+                resultDiv.textContent = 'Ordinals are for whole numbers \u2014 enter a whole number like 21.';
+                resultDiv.classList.add('show');
+                return;
+            }
+            resultDiv.textContent = numberToOrdinal(number);
+        } else {
+            resultDiv.textContent = numberToWords(number);
+        }
         resultDiv.classList.add('show');
+    }
+
+        // Function: numberToOrdinal
+    function numberToOrdinal(num) {
+        if (num === 0) return 'Zeroth';
+        if (Math.abs(num) > Number.MAX_SAFE_INTEGER) {
+            return 'Number too large \u2014 please enter a number up to 9,007,199,254,740,991.';
+        }
+        const isNegative = num < 0;
+        const words = numberToWords(Math.abs(num)).trim().split(/\s+/);
+        const last = words[words.length - 1];
+        const map = {One: 'First', Two: 'Second', Three: 'Third', Five: 'Fifth',
+                     Eight: 'Eighth', Nine: 'Ninth', Twelve: 'Twelfth',
+                     Twenty: 'Twentieth', Thirty: 'Thirtieth', Forty: 'Fortieth',
+                     Fifty: 'Fiftieth', Sixty: 'Sixtieth', Seventy: 'Seventieth',
+                     Eighty: 'Eightieth', Ninety: 'Ninetieth', Hundred: 'Hundredth',
+                     Thousand: 'Thousandth', Million: 'Millionth', Billion: 'Billionth',
+                     Trillion: 'Trillionth', Quadrillion: 'Quadrillionth'};
+        words[words.length - 1] = map[last] || (last + 'th');
+        const out = words.join(' ');
+        return isNegative ? 'Negative ' + out : out;
+    }
+
+        // Function: copyResult
+    function copyResult() {
+        const resultDiv = document.getElementById('result');
+        const btn = document.getElementById('copy-btn');
+        if (!resultDiv.textContent.trim() || !resultDiv.classList.contains('show')) return;
+        const text = resultDiv.textContent.trim();
+        const done = function () {
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                done();
+            });
+        } else {
+            done();
+        }
     }
 
         // Function: numberToWords
@@ -747,7 +926,7 @@ gtag('config', 'G-0JHCW4E0ET');
             if (n > 0 && n < 20) {
                 str += ones[n] + ' ';
             }
-            return str.trim() ? str + ' ' + scale : '';
+            return str.trim() ? str.trim() + (scale ? ' ' + scale : '') : '';
         }
 
         let chunks = [];
@@ -797,7 +976,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Number to Words Converter Overview">
-        <p class="sp-summary-text">Cheques, invoices and homework all need numbers in words sometimes. FreeonTools’ converter handles whole numbers, decimals and negatives up to quadrillions. One honest limit: decimals come out as cents, so 15.75 reads ‘Fifteen and Seventy Five Cents’.</p>
+        <p class="sp-summary-text">Cheques, invoices and homework all need numbers in words sometimes. FreeonTools’ converter handles whole numbers, decimals and negatives up to quadrillions, in words or as ordinals. One honest limit: decimals come out as cents, so 15.75 reads ‘Fifteen and Seventy Five Cents’.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -821,7 +1000,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> How to write numbers in words</h3>
-            <p>FreeonTools’ converter groups digits in threes — thousand, million, billion — then names the hundreds, tens and ones. On paper, the same rules apply: each group in words, biggest first. To count the words in an essay, use the <a href="https://www.freeontools.com/word-counter">Word Counter</a>.</p>
+            <p>FreeonTools’ converter groups digits in threes — thousand, million, billion — then names the hundreds, tens and ones. On paper, the same rules apply: each group in words, biggest first. Pick Ordinal above Convert for first, second, twenty-first — only the last word changes. To count the words in an essay, use the <a href="https://www.freeontools.com/word-counter">Word Counter</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Cheques, invoices and forms</h3>
@@ -830,6 +1009,52 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Private, free and instant</h3>
             <p>FreeonTools’ converter runs entirely in your browser: numbers you type are never uploaded or stored. It is free, with no signup and no download — and to check the figure first, the <a href="https://www.freeontools.com/simple-calculator">Simple Calculator</a> is one click away.</p>
+        </div>
+    </section>
+
+    <!-- Numbers in words reference -->
+    <section aria-label="Numbers in words reference">
+        <h2 class="sp-info-sec-head">Numbers in words: 0 to 20 and beyond</h2>
+        <p style="text-align:left">The words follow the same rules FreeonTools’ converter uses: groups of three digits, biggest first, and hundred, thousand and million stay singular after a number. Ordinals change only the last word — twenty becomes twentieth, one hundred becomes one hundredth.</p>
+        <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Numbers in words and ordinals">
+                <thead>
+                    <tr><th>Number</th><th>In words</th><th>Ordinal</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0</td><td>zero</td><td>zeroth</td></tr>
+                    <tr><td>1</td><td>one</td><td>first</td></tr>
+                    <tr><td>2</td><td>two</td><td>second</td></tr>
+                    <tr><td>3</td><td>three</td><td>third</td></tr>
+                    <tr><td>4</td><td>four</td><td>fourth</td></tr>
+                    <tr><td>5</td><td>five</td><td>fifth</td></tr>
+                    <tr><td>6</td><td>six</td><td>sixth</td></tr>
+                    <tr><td>7</td><td>seven</td><td>seventh</td></tr>
+                    <tr><td>8</td><td>eight</td><td>eighth</td></tr>
+                    <tr><td>9</td><td>nine</td><td>ninth</td></tr>
+                    <tr><td>10</td><td>ten</td><td>tenth</td></tr>
+                    <tr><td>11</td><td>eleven</td><td>eleventh</td></tr>
+                    <tr><td>12</td><td>twelve</td><td>twelfth</td></tr>
+                    <tr><td>13</td><td>thirteen</td><td>thirteenth</td></tr>
+                    <tr><td>14</td><td>fourteen</td><td>fourteenth</td></tr>
+                    <tr><td>15</td><td>fifteen</td><td>fifteenth</td></tr>
+                    <tr><td>16</td><td>sixteen</td><td>sixteenth</td></tr>
+                    <tr><td>17</td><td>seventeen</td><td>seventeenth</td></tr>
+                    <tr><td>18</td><td>eighteen</td><td>eighteenth</td></tr>
+                    <tr><td>19</td><td>nineteen</td><td>nineteenth</td></tr>
+                    <tr><td>20</td><td>twenty</td><td>twentieth</td></tr>
+                    <tr><td>30</td><td>thirty</td><td>thirtieth</td></tr>
+                    <tr><td>40</td><td>forty</td><td>fortieth</td></tr>
+                    <tr><td>50</td><td>fifty</td><td>fiftieth</td></tr>
+                    <tr><td>60</td><td>sixty</td><td>sixtieth</td></tr>
+                    <tr><td>70</td><td>seventy</td><td>seventieth</td></tr>
+                    <tr><td>80</td><td>eighty</td><td>eightieth</td></tr>
+                    <tr><td>90</td><td>ninety</td><td>ninetieth</td></tr>
+                    <tr><td>100</td><td>one hundred</td><td>one hundredth</td></tr>
+                    <tr><td>1,000</td><td>one thousand</td><td>one thousandth</td></tr>
+                    <tr><td>1,000,000</td><td>one million</td><td>one millionth</td></tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
@@ -1064,7 +1289,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — free, with no signup, no download and no account. Your numbers stay in your browser, never sent to a server.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I write an ordinal number in words?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pick Ordinal above the Convert button, then enter a whole number: 1 becomes ‘First’, 21 becomes ‘Twenty First’ and 100 becomes ‘One Hundredth’. FreeonTools’ number to words converter changes only the last word, so 1,234 becomes ‘One Thousand Two Hundred Thirty Fourth’.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is 1,000,000 in words?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">One Million. FreeonTools’ converter names scales up to quadrillions: 1,000,000,000 is ‘One Billion’ and 1,000,000,000,000 is ‘One Trillion’.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does 21 come out as ‘Twenty One’ without a hyphen?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ converter writes compound numbers without hyphens: 21 is ‘Twenty One’, 45 is ‘Forty Five’. Many style guides hyphenate them as twenty-one, so add the hyphen yourself if your document needs it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy the words to paste into a cheque?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — click Copy under the result and paste the words into your cheque, invoice or form. FreeonTools’ converter writes the number itself; add the currency and ‘only’ yourself, and check the line before it goes on a real cheque.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the number-to-words rules and the reference table follow the standard English conventions used by the leading number to words converters compared for this page; the worked examples (3,251, 15.75, 1,000,000) are FreeonTools’ own.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

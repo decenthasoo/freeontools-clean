@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online grade calculator. Turn your marks into a percentage and a letter grade — fast, accurate, no sign-up." name="description"/>
+<meta content="Free grade calculator: turn marks into a percentage and a letter grade, or work out the score you need on your final exam. No sign-up, nothing to install." name="description"/>
 <meta content="grade calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Grade Calculator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online grade calculator. Turn your marks into a percentage and a letter grade — fast, accurate, no sign-up." property="og:description">
+<meta content="Free grade calculator: turn marks into a percentage and a letter grade, or work out the score you need on your final exam. No sign-up, nothing to install." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/grade-calculator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Grade Calculator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online grade calculator. Turn your marks into a percentage and a letter grade — fast, accurate, no sign-up." name="twitter:description"/>
+<meta content="Free grade calculator: turn marks into a percentage and a letter grade, or work out the score you need on your final exam. No sign-up, nothing to install." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -69,6 +69,87 @@
 }
 </script>
 
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ Grade Calculator work out a weighted GPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A weighted gpa calculator needs grade points and credits for each course, which FreeonTools’ Grade Calculator never asks for. It gives you a percentage and a letter grade; treat your school’s transcript as the official number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does FreeonTools’ Grade Calculator work out my grade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Obtained ÷ total × 100, matched to the grade scale: A+ from 90, A from 80, B from 70, C from 60, D from 50, F below 50. You can edit every range."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools’ Grade Calculator for several subjects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the Advanced tab, one row per subject. Maths 85 and English 90 out of 100 is 175 out of 200: 87.50%, grade A."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ Grade Calculator tell me what I need on my final exam?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — open the Final Exam tab and enter your current grade, the final exam’s weight and the grade you want. FreeonTools’ Grade Calculator works out the score you need on the final; if it is above 100%, it says the target is out of reach and shows the best grade you can still finish with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Grade Calculator save my grades?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nothing is stored, which keeps your marks private — so copy the result or screenshot it before you close the page. FreeonTools’ Grade Calculator is free, with no signup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What score do I need on my final to get an A?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on your current grade and the final’s weight. With 88% now, a final worth 30% and a target of 90%, FreeonTools’ Grade Calculator says you need 94.67% on the final: (90 − 88 × 0.70) ÷ 0.30. Try your own numbers in the Final Exam tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the grade scale to match my school?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the Advanced tab and edit the Min and Max boxes under Grade Distribution: FreeonTools’ Grade Calculator grades every result from your ranges, so A+ 90–100, A 80–89.99 and the rest can match your school’s cut-offs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What grade is 0 out of 100?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0.00% and grade F. Zero obtained marks is allowed: FreeonTools’ Grade Calculator accepts 0 and still gives a percentage and a letter grade."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ Grade Calculator work for college?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For percentages and letter grades, yes — but college GPA comes from grade points and credits, not percentages. For that, use FreeonTools’ GPA calculator, which works out semester, cumulative and weighted GPA."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
         /* Reset default styles */
@@ -278,8 +359,12 @@
             transform: scale(1.05);
         }
 
-        #advanced-calculator button:nth-child(3) {
-            margin-top: 10px;
+        .calculator > button {
+            display: block;
+            width: auto;
+            min-width: 200px;
+            margin: 16px auto 0;
+            padding: 12px 28px;
         }
 
         .subject-entry {
@@ -396,6 +481,15 @@
             .tab-btn {
                 padding: 8px 15px;
                 font-size: 0.9rem;
+            }
+
+            /* Phone: three tabs must fit the card — shared CSS forces min-width:120px !important on .tab-btn, which overflows with 3 tabs. */
+            .container .tabs .tab-btn {
+                min-width: 0 !important;
+                flex: 1 1 0 !important;
+                padding: 0 6px !important;
+                margin: 0 4px !important;
+                font-size: 0.85rem !important;
             }
 
             .subject-entry, .grade-entry {
@@ -804,6 +898,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <button class="tab-btn" onclick="showCalculator('advanced')">
      Advanced
     </button>
+<button class="tab-btn" onclick="showCalculator('final')">
+     Final Exam
+    </button>
 </div>
 <div class="calculator active" id="simple-calculator">
 <div class="input-group">
@@ -900,6 +997,40 @@ gtag('config', 'G-0JHCW4E0ET');
 <p id="advanced-percentage">
 </p>
 <p id="advanced-grade">
+</p>
+</div>
+</div>
+<div class="calculator" id="final-calculator">
+<div class="input-group">
+<label for="final-current">
+      Current Grade (%)
+     </label>
+<input id="final-current" placeholder="e.g., 88" type="number"/>
+</div>
+<div class="input-group">
+<label for="final-weight">
+      Final Exam Weight (%)
+     </label>
+<input id="final-weight" placeholder="e.g., 30" type="number"/>
+</div>
+<div class="input-group">
+<label for="final-target">
+      Target Grade (%)
+     </label>
+<input id="final-target" placeholder="e.g., 90" type="number"/>
+</div>
+<button onclick="calculateFinalGrade()">
+     Calculate
+    </button>
+<div class="error" id="final-error">
+</div>
+<div class="result" id="final-result">
+<h3>
+      Result
+     </h3>
+<p id="final-required">
+</p>
+<p id="final-best">
 </p>
 </div>
 </div>
@@ -1072,6 +1203,45 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('advanced-grade').textContent = `Overall Grade: ${calculateGrade(percentage)}`;
             resultDiv.classList.add('show');
         }
+
+        // Function: calculateFinalGrade
+        function calculateFinalGrade() {
+        // DOM element manipulation
+            const current = parseFloat(document.getElementById('final-current').value);
+        // DOM element manipulation
+            const weight = parseFloat(document.getElementById('final-weight').value);
+        // DOM element manipulation
+            const target = parseFloat(document.getElementById('final-target').value);
+        // DOM element manipulation
+            const errorDiv = document.getElementById('final-error');
+        // DOM element manipulation
+            const resultDiv = document.getElementById('final-result');
+
+            errorDiv.classList.remove('show');
+            resultDiv.classList.remove('show');
+
+            if (isNaN(current) || isNaN(weight) || isNaN(target) || current < 0 || current > 100 || weight <= 0 || weight > 100 || target < 0 || target > 100) {
+                errorDiv.textContent = 'Please enter a current grade and target grade between 0 and 100, and a final exam weight above 0 and up to 100.';
+                errorDiv.classList.add('show');
+                return;
+            }
+
+            const w = weight / 100;
+            const required = (target - current * (1 - w)) / w;
+            const best = current * (1 - w) + 100 * w;
+
+            if (required > 100) {
+                document.getElementById('final-required').textContent = `You would need ${required.toFixed(2)}% on the final \u2014 above 100%, so ${target}% is out of reach.`;
+                document.getElementById('final-best').textContent = `Best you can finish with: ${best.toFixed(2)}% (grade ${calculateGrade(best)}).`;
+            } else if (required < 0) {
+                document.getElementById('final-required').textContent = `You have already reached ${target}% \u2014 even 0% on the final leaves you at ${(current * (1 - w)).toFixed(2)}%.`;
+                document.getElementById('final-best').textContent = '';
+            } else {
+                document.getElementById('final-required').textContent = `You need ${required.toFixed(2)}% on the final exam (grade ${calculateGrade(required)}).`;
+                document.getElementById('final-best').textContent = `Your current grade is ${current.toFixed(2)}% and the final is worth ${weight}%.`;
+            }
+            resultDiv.classList.add('show');
+        }
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -1080,7 +1250,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Grade Calculator Overview">
-        <p class="sp-summary-text">85 out of 100? FreeonTools’ Grade Calculator gives 85.00% and a grade A. Use Simple for one subject, or Advanced to combine several into one overall percentage and grade.</p>
+        <p class="sp-summary-text">85 out of 100? FreeonTools’ Grade Calculator gives 85.00% and a grade A. Use Simple for one subject, Advanced to combine several into one overall percentage and grade, or Final Exam to work out the score you need on the final.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1108,7 +1278,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> What do I need on my final?</h3>
-            <p>FreeonTools’ Grade Calculator cannot answer that — it has no weights and no target-grade box. Try it as a subject row with the score you hope for, and watch the overall percentage move. A final grade calculator works from your current grade, the final’s weight and the grade you want.</p>
+            <p>Open the Final Exam tab and enter your current grade, the final exam’s weight and the grade you want. FreeonTools’ Grade Calculator works out the score you need on the final — and says so plainly if the target is out of reach, showing the best grade you can still finish with.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Private, free and nothing saved</h3>
@@ -1125,6 +1295,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Type your total marks and the marks you obtained — in Advanced, one row per subject.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Calculate: 85 out of 100 reads 85.00% and grade A.</span></li>
                 <li><span class="sp-step-num">4</span><span>Change the grade-scale ranges first if your school uses different cut-offs.</span></li>
+                <li><span class="sp-step-num">5</span><span>Open Final Exam, enter your current grade, the final's weight and your target grade, then click Calculate.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1338,7 +1509,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can FreeonTools’ Grade Calculator tell me what I need on my final exam?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not directly: add the final as a subject row with a trial score instead.</div>
+            <div class="sp-faq-ans">Yes — open the Final Exam tab and enter your current grade, the final exam’s weight and the grade you want. FreeonTools’ Grade Calculator works out the score you need on the final; if it is above 100%, it says the target is out of reach and shows the best grade you can still finish with.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1347,7 +1518,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">No. Nothing is stored, which keeps your marks private — so copy the result or screenshot it before you close the page. FreeonTools’ Grade Calculator is free, with no signup.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What score do I need on my final to get an A?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It depends on your current grade and the final’s weight. With 88% now, a final worth 30% and a target of 90%, FreeonTools’ Grade Calculator says you need 94.67% on the final: (90 − 88 × 0.70) ÷ 0.30. Try your own numbers in the Final Exam tab.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I change the grade scale to match my school?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Open the Advanced tab and edit the Min and Max boxes under Grade Distribution: FreeonTools’ Grade Calculator grades every result from your ranges, so A+ 90–100, A 80–89.99 and the rest can match your school’s cut-offs.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What grade is 0 out of 100?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">0.00% and grade F. Zero obtained marks is allowed: FreeonTools’ Grade Calculator accepts 0 and still gives a percentage and a letter grade.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools’ Grade Calculator work for college?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">For percentages and letter grades, yes — but college GPA comes from grade points and credits, not percentages. For that, use <a href="https://www.freeontools.com/gpa-calculator">FreeonTools’ GPA calculator</a>, which works out semester, cumulative and weighted GPA.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the final-exam maths follows the standard weighted-grade formula used by the leading grade calculators compared for this page; the letter-grade scale on this page is FreeonTools’ own editable default, so check your school’s cut-offs.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

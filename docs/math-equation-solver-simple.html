@@ -11,16 +11,16 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online math equation solver. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free math equation solver — solve linear and quadratic equations for x with steps, a substitution check and history. No signup, runs in your browser." name="description"/>
 <meta content="math equation solver, math equation solver online free, math equation solver step by step" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Math Equation Solver — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online math equation solver. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free math equation solver — solve linear and quadratic equations for x with steps, a substitution check and history. No signup, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/math-equation-solver-simple" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="Math Equation Solver — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online math equation solver. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free math equation solver — solve linear and quadratic equations for x with steps, a substitution check and history. No signup, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <script type="application/ld+json">
@@ -59,6 +59,88 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of equations can FreeonTools' solver solve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Linear equations and quadratics in one variable, x. FreeonTools' solver handles 2x - 3 = 7, which gives x = 5.00, and x^2 + 5x + 6 = 0, which gives x = -2.00 and x = -3.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' solver show steps, or just the answer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. FreeonTools' solver shows the answer first, and when Show Steps is on it lists the moves that turn 2x + 5 = 15 into x = 10 / 2 = 5.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools' solver handle more than one variable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' solver works with x only, so a system of equations or an equation in x and y is outside what FreeonTools' solver can do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' solver runs in the browser, and its history is stored on your own device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' solver free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' solver is free to use, with no signup and no download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the solver check its own answer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under every answer FreeonTools’ solver shows a Check line: it puts the answer back into both sides of the equation and shows the two values. For 2x + 5 = 15 with x = 5.00, the check reads 2(5.00) + 5 = 15.00 and 15 = 15.00 ✓. Matching values mean the answer is right."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I type fractions or division, like x/2 = 5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use / to divide by a number, so x/2 = 5 gives x = 10.00. Division by x is not supported: 6/x = 3 gives an error, so clear the fraction first. Brackets are not supported either; type the equation as a plain sum of terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does “No real roots” mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It means the quadratic has no answer on the number line. FreeonTools’ solver works out the discriminant, b^2 - 4ac: if it is negative, the quadratic formula would need the square root of a negative number, so there is no real root. The solver shows the discriminant in the steps, so you can see why."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I type x squared?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type x^2 — the caret means \"to the power of\". So x^2 + 5x + 6 = 0 is typed exactly as x^2 + 5x + 6 = 0, and x^2 = 9 gives x = 3.00 and x = -3.00. Powers higher than 2 are not supported."
+      }
+    }
+  ]
 }
 </script>
 
@@ -422,7 +504,40 @@
             margin: 0;
             padding: 0;
         }
-    </style>
+    
+        /* Gap-fill 3 Dec 2026: centred compact buttons, not full-width bars */
+        .toggle-group { justify-content: center; }
+        .toggle-group button { width: auto; flex: 0 0 auto; }
+        .container > button { width: auto; display: block; margin: 0 auto; }
+        /* Gap-fill 3 Dec 2026: substitution check line */
+        #check { margin-top: 20px; font-size: 1.1rem; color: #333; background: #f9f9f9; padding: 15px; border-radius: 8px; display: none; }
+        #check .check-line { margin: 0 0 8px; }
+        #check .check-line:last-child { margin-bottom: 0; }
+        /* Gap-fill 3 Dec 2026: showcase paragraph spacing 12px -> 14px */
+        /* Checklist: all paragraphs left-aligned (shared css centres h2+p) and p->p gaps 14px.
+           Sections sit under .sp-page-shell, NOT .sp-tool-body. Specificity (0,3,2) beats
+           body.sp-clean-page .sp-showcase-copy p (0,2,2) in clean-template.css. */
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p { text-align: left !important; margin-bottom: 14px !important; }
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p:last-child,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p:last-child { margin-bottom: 0 !important; }
+        @media (max-width: 768px) {
+            .toggle-group { flex-direction: column; align-items: center; gap: 16px; }
+            .toggle-group button { width: auto; }
+            .container > button { width: auto; }
+        }
+
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+</style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -782,6 +897,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <button aria-label="Solve the entered equation" onclick="solveEquation()">Solve Equation</button>
 <div aria-live="polite" id="result" role="region"></div>
 <div aria-live="polite" id="steps" role="region"></div>
+<div aria-live="polite" id="check" role="region"></div>
 <div aria-live="polite" id="history" role="region"></div>
 <div id="error" role="alert"></div>
 </div>
@@ -856,6 +972,8 @@ gtag('config', 'G-0JHCW4E0ET');
             resultDiv.style.display = 'none';
             stepsDiv.style.display = 'none';
             errorDiv.style.display = 'none';
+            const checkDiv = document.getElementById('check');
+            if (checkDiv) { checkDiv.style.display = 'none'; checkDiv.innerHTML = ''; }
             resultDiv.innerHTML = '';
             stepsDiv.innerHTML = '';
             errorDiv.innerHTML = '';
@@ -865,7 +983,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            if (!equation.includes('x') || /[^0-9x^+\-.= *]/.test(equation) || /\^(?!2(?![0-9]))/.test(equation)) {
+            if (!equation.includes('x') || /[^0-9x^+\-.= *\/]/.test(equation) || /\^(?!2(?![0-9]))/.test(equation)) {
                 showError('Enter an equation with x, like 2x + 5 = 15');
                 return;
             }
@@ -876,6 +994,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 if (showSteps) {
                     showStepsResult(steps);
                 }
+                showCheck(equation, type, result);
                 history.push({ equation, result: result.join(', ') });
                 localStorage.setItem('mathHistory', JSON.stringify(history));
                 updateHistory();
@@ -972,16 +1091,28 @@ gtag('config', 'G-0JHCW4E0ET');
                 term = term.trim();
                 if (!term) continue;
 
+                // Division: "x/2" or "6/2" divides the term by a plain number.
+                let div = 1;
+                if (term.includes('/')) {
+                    const parts = term.split('/');
+                    if (parts.length !== 2) throw new Error('Use one division per term, like x/2.');
+                    const den = parseFloat(parts[1]);
+                    if (isNaN(den) || parts[1].includes('x')) throw new Error('Division by x is not supported — divide by a number, like x/2.');
+                    if (den === 0) throw new Error('Cannot divide by zero.');
+                    div = den;
+                    term = parts[0];
+                }
+
                 if (term === 'x' || term === '+x') {
-                    xCoeff += 1;
+                    xCoeff += 1 / div;
                 } else if (term === '-x') {
-                    xCoeff -= 1;
+                    xCoeff -= 1 / div;
                 } else if (term.includes('x')) {
                     const coeff = parseFloat(term.replace('x', '')) || 1;
-                    xCoeff += coeff;
+                    xCoeff += coeff / div;
                 } else {
                     const num = parseFloat(term);
-                    if (!isNaN(num)) constant += num;
+                    if (!isNaN(num)) constant += num / div;
                 }
             }
 
@@ -997,23 +1128,66 @@ gtag('config', 'G-0JHCW4E0ET');
                 term = term.trim();
                 if (!term) continue;
 
+                // Division: "x^2/2" or "6/2" divides the term by a plain number.
+                let div = 1;
+                if (term.includes('/')) {
+                    const parts = term.split('/');
+                    if (parts.length !== 2) throw new Error('Use one division per term, like x^2/2.');
+                    const den = parseFloat(parts[1]);
+                    if (isNaN(den) || parts[1].includes('x')) throw new Error('Division by x is not supported — divide by a number, like x/2.');
+                    if (den === 0) throw new Error('Cannot divide by zero.');
+                    div = den;
+                    term = parts[0];
+                }
+
                 if (term.includes('x^2')) {
                     const coeff = parseFloat(term.replace('x^2', '')) || 1;
-                    a += coeff;
+                    a += coeff / div;
                 } else if (term === 'x' || term === '+x') {
-                    b += 1;
+                    b += 1 / div;
                 } else if (term === '-x') {
-                    b -= 1;
+                    b -= 1 / div;
                 } else if (term.includes('x') && !term.includes('^')) {
                     const coeff = parseFloat(term.replace('x', '')) || 1;
-                    b += coeff;
+                    b += coeff / div;
                 } else {
                     const num = parseFloat(term);
-                    if (!isNaN(num)) c += num;
+                    if (!isNaN(num)) c += num / div;
                 }
             }
 
             return { a, b, c };
+        }
+
+        function sideValue(expr, xVal, quadratic) {
+            const p = quadratic ? parseQuadraticExpression(expr) : parseExpression(expr);
+            if (quadratic) return p.a * xVal * xVal + p.b * xVal + p.c;
+            return p.xCoeff * xVal + p.constant;
+        }
+
+        function showCheck(equation, type, result) {
+            const checkDiv = document.getElementById('check');
+            if (!checkDiv) return;
+            const numeric = result.filter(r => !isNaN(parseFloat(r))).map(r => parseFloat(r));
+            if (!numeric.length) { checkDiv.style.display = 'none'; checkDiv.innerHTML = ''; return; }
+            const sides = parseEquation(equation);
+            const quadratic = type === 'quadratic';
+            const lines = numeric.map((xVal) => {
+                const shown = xVal.toFixed(2);
+                const leftText = sides[0].replace(/x/g, '(' + shown + ')');
+                const rightText = sides[1].replace(/x/g, '(' + shown + ')');
+                let leftVal, rightVal;
+                try {
+                    leftVal = sideValue(sides[0], xVal, quadratic);
+                    rightVal = sideValue(sides[1], xVal, quadratic);
+                } catch (e) { return ''; }
+                const ok = Math.abs(leftVal - rightVal) < 0.02;
+                return '<p class="check-line">Check: ' + leftText + ' = ' + leftVal.toFixed(2) +
+                    ' and ' + rightText + ' = ' + rightVal.toFixed(2) + ' ' + (ok ? '✓' : '✗') + '</p>';
+            }).filter(Boolean);
+            if (!lines.length) { checkDiv.style.display = 'none'; checkDiv.innerHTML = ''; return; }
+            checkDiv.innerHTML = lines.join('');
+            checkDiv.style.display = 'block';
         }
 
         function showResult(message) {
@@ -1064,7 +1238,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Check answers by substitution</h3>
-            <p>FreeonTools' solver makes checking easy: put x = 5.00 back into 2x + 5 and the left side is 15, matching the right side. A matching check means the answer is right.</p>
+            <p>FreeonTools' solver checks its own answer and shows the check under the result: put x = 5.00 back into 2x + 5 and the left side is 15.00, matching the right side. A matching check means the answer is right.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Calculation history that stays</h3>
@@ -1084,7 +1258,8 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">1</span><span>Type an equation in x, for example 2x + 5 = 15 or x^2 + 5x + 6 = 0.</span></li>
                 <li><span class="sp-step-num">2</span><span>Press Show Steps first if you want to see the working, not just the answer.</span></li>
                 <li><span class="sp-step-num">3</span><span>Press Solve Equation and FreeonTools' solver shows the answer on the page.</span></li>
-                <li><span class="sp-step-num">4</span><span>Press Show History to find an earlier equation, or Clear History to empty the list.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the Check line under the answer — it puts x back into both sides to prove the answer.</span></li>
+                <li><span class="sp-step-num">5</span><span>Press Show History to find an earlier equation, or Clear History to empty the list.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1155,6 +1330,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Answer check</td><td>Substituted back into both sides</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
             </table>
@@ -1269,6 +1445,56 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Equation Syntax Reference -->
+    <section class="sp-howto-card" aria-label="How to Type an Equation">
+        <div class="sp-howto-left">
+            <h2>How to Type an Equation</h2>
+            <p>FreeonTools&apos; math equation solver reads an equation the way you would write it on paper, with a few plain rules. Use x for the unknown, ^2 for a square, / for division and * for multiplication — or leave the * out, since 2x means the same as 2*x. One equals sign only, and no brackets: the solver works with the terms as written, so keep each side a plain sum of terms.</p>
+            <p>The table on the right is the whole syntax. If the solver says the format is invalid, check the table first: a second equals sign, a letter other than x, or a division by x are the usual causes. Fractions with x underneath, such as 6/x = 3, are not supported — clear the fraction yourself first, or use FreeonTools&apos; simple calculator for the arithmetic.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Equation Syntax Reference</h3>
+            <table class="sp-ref-table" aria-label="Math Equation Solver Syntax Reference">
+                <thead>
+                    <tr><th>What you want</th><th>Type</th><th>Example</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>x squared</td><td>x^2</td><td>x^2 + 5x + 6 = 0</td></tr>
+                    <tr><td>Divide by a number</td><td>/</td><td>x/2 = 5</td></tr>
+                    <tr><td>Multiply</td><td>2x or 2*x</td><td>2x + 5 = 15</td></tr>
+                    <tr><td>Decimals</td><td>0.5</td><td>0.5x = 3</td></tr>
+                    <tr><td>Negative numbers</td><td>-</td><td>3x - 7 = 8</td></tr>
+                    <tr><td>Equals sign</td><td>= (one only)</td><td>2x + 5 = 15</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Worked Examples Reference -->
+    <section class="sp-howto-card" aria-label="Worked Equation Examples">
+        <div class="sp-howto-left">
+            <h2>Worked Examples</h2>
+            <p>Five equations FreeonTools&apos; math equation solver handles, with the answers it gives. The linear ones are solved by moving the numbers to one side and dividing; the quadratics go through the discriminant, b^2 - 4ac, and the quadratic formula. Each answer comes with its own Check line on the page, so you can see the substitution that proves it.</p>
+            <p>Try them yourself before your own equation: type one in, press Solve Equation, and compare the steps with the table. The discriminant tells you what to expect from a quadratic before the formula runs — positive means two real roots, zero means one repeated root, and negative means no real roots at all.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Worked Examples</h3>
+            <table class="sp-ref-table" aria-label="Math Equation Solver Worked Examples">
+                <thead>
+                    <tr><th>Equation</th><th>Answer</th><th>Why</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2x + 5 = 15</td><td>x = 5.00</td><td>Subtract 5, divide by 2</td></tr>
+                    <tr><td>x/2 = 5</td><td>x = 10.00</td><td>Multiply both sides by 2</td></tr>
+                    <tr><td>3x - 7 = 8</td><td>x = 5.00</td><td>Add 7, divide by 3</td></tr>
+                    <tr><td>x^2 + 5x + 6 = 0</td><td>x = -2.00, -3.00</td><td>Discriminant 1</td></tr>
+                    <tr><td>x^2 = 9</td><td>x = 3.00, -3.00</td><td>Discriminant 36</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Math Equation Solver (Simple) FAQs">
         <h2>Math Equation Solver (Simple) FAQs</h2>
@@ -1307,9 +1533,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' solver is free to use, with no signup and no download.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the solver check its own answer?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Under every answer FreeonTools’ solver shows a Check line: it puts the answer back into both sides of the equation and shows the two values. For 2x + 5 = 15 with x = 5.00, the check reads 2(5.00) + 5 = 15.00 and 15 = 15.00 ✓. Matching values mean the answer is right.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I type fractions or division, like x/2 = 5?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — use / to divide by a number, so x/2 = 5 gives x = 10.00. Division by x is not supported: 6/x = 3 gives an error, so clear the fraction first. Brackets are not supported either; type the equation as a plain sum of terms.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does “No real roots” mean?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It means the quadratic has no answer on the number line. FreeonTools’ solver works out the discriminant, b^2 - 4ac: if it is negative, the quadratic formula would need the square root of a negative number, so there is no real root. The solver shows the discriminant in the steps, so you can see why.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I type x squared?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Type x^2 — the caret means "to the power of". So x^2 + 5x + 6 = 0 is typed exactly as x^2 + 5x + 6 = 0, and x^2 = 9 gives x = 3.00 and x = -3.00. Powers higher than 2 are not supported.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the substitution check, syntax guide and worked examples follow the leading math equation solvers compared for this page — EffortlessMath, Otoolia and MathSolverr — which all show the answer checked by substitution, explain how to type an equation, and list worked examples; the examples in the tables above were solved and checked on FreeonTools’ own solver.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

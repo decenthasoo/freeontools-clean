@@ -220,6 +220,15 @@
             background-color: #e07a2f;
         }
 
+        #add-course-btn, #calculate-btn {
+            display: block;
+            width: auto;
+            min-width: 220px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 12px 28px;
+        }
+
         #result {
             margin-top: 20px;
             font-size: 1.5em;
@@ -334,7 +343,14 @@
         }
 
         .gpa-scale-row{margin-bottom:12px;}
-        .gpa-share-row{display:flex;gap:8px;margin-top:12px;}
+        .gpa-share-row{display:flex;gap:12px;margin-top:12px;}
+        .gpa-pct{margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;}
+        .gpa-pct-note{font-size:0.9em;color:#555;margin:0 0 8px;}
+        .gpa-pct-row{display:flex;gap:10px;align-items:stretch;}
+        .gpa-pct-row input{flex:1;min-width:0;}
+        .gpa-pct-row button{flex-shrink:0;margin-top:0;width:auto;white-space:nowrap;}
+        .gpa-pct-out{margin:8px 0 0;font-size:0.95em;display:none;}
+        .gpa-pct-out.show{display:block;}
         .gpa-share-row .gpa-secondary{flex:1;margin-top:0;width:auto;}
         .gpa-note{font-size:13px;color:#64748b;line-height:1.6;text-align:left;max-width:820px;margin:0 auto 8px;}
 
@@ -842,6 +858,15 @@ gtag('config', 'G-0JHCW4E0ET');
 <button id="print-btn" type="button" class="gpa-secondary">Print</button>
 </div>
 <div id="result"><div id="gpa-result"></div></div>
+<div class="gpa-pct">
+<p class="gpa-cum-title">Percentage to GPA</p>
+<p class="gpa-pct-note">Report card shows percentages? Turn one into grade points first, then pick that letter grade above.</p>
+<div class="gpa-pct-row">
+<input id="pct-input" type="number" min="0" max="100" step="any" placeholder="e.g., 87"/>
+<button id="pct-btn" type="button" class="gpa-secondary">Convert</button>
+</div>
+<p class="gpa-pct-out" id="pct-out"></p>
+</div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -1082,6 +1107,41 @@ gtag('config', 'G-0JHCW4E0ET');
         document.getElementById('share-btn').addEventListener('click', shareLink);
         document.getElementById('print-btn').addEventListener('click', function() { window.print(); });
         document.getElementById('calculate-btn').addEventListener('click', calculate);
+        // Percentage to GPA: standard plus/minus bands, points from the
+        // scale currently selected (4.0, 4.3 or thirds).
+        function pctToLetter(p) {
+            if (p >= 97) return 'A+';
+            if (p >= 93) return 'A';
+            if (p >= 90) return 'A-';
+            if (p >= 87) return 'B+';
+            if (p >= 83) return 'B';
+            if (p >= 80) return 'B-';
+            if (p >= 77) return 'C+';
+            if (p >= 73) return 'C';
+            if (p >= 70) return 'C-';
+            if (p >= 67) return 'D+';
+            if (p >= 63) return 'D';
+            if (p >= 60) return 'D-';
+            return 'F';
+        }
+        document.getElementById('pct-btn').addEventListener('click', function() {
+            const p = parseFloat(document.getElementById('pct-input').value);
+            const out = document.getElementById('pct-out');
+            if (isNaN(p) || p < 0 || p > 100) {
+                out.textContent = 'Enter a percentage between 0 and 100.';
+                out.classList.add('show');
+                return;
+            }
+            const scale = document.getElementById('gpa-scale').value;
+            const letter = pctToLetter(p);
+            const points = gradePointsFor(scale)[letter];
+            const scaleName = document.getElementById('gpa-scale').selectedOptions[0].textContent;
+            out.textContent = p + '% is a ' + letter + ' \u2014 ' + points.toFixed(2) + ' grade points on the ' + scaleName + '. Pick ' + letter + ' in a course row above to use it.';
+            out.classList.add('show');
+        });
+        document.getElementById('pct-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') document.getElementById('pct-btn').click();
+        });
         readShareParams();
         calculate();
   </script>
@@ -1116,7 +1176,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> The 4.0 scale, plain and simple</h3>
-            <p>FreeonTools’ GPA tool uses the 4.0 scale: A and A+ are 4.0, A− 3.7, B+ 3.3, B 3.0, down to F at 0.0. The table below lists them all.</p>
+            <p>FreeonTools’ GPA tool uses the 4.0 scale: A and A+ are 4.0, A− 3.7, B+ 3.3, B 3.0, down to F at 0.0. The table below lists them all. If your report card shows percentages, the Percentage to GPA box under the calculator turns them into grade points first.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> What your GPA means</h3>
@@ -1153,6 +1213,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">3</span><span>Click Calculate GPA to see semester GPA, weighted GPA, credits and quality points.</span></li>
                 <li><span class="sp-step-num">4</span><span>For a cumulative GPA, add previous GPA and credits, then calculate again.</span></li>
                 <li><span class="sp-step-num">5</span><span>Change any grade and calculate again.</span></li>
+                <li><span class="sp-step-num">6</span><span>If a grade is a percentage, use the Percentage to GPA box below the result to turn it into grade points first.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1428,7 +1489,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Sources & Last Updated -->
     <p class="gpa-note">Sources: FreeonTools’ GPA Calculator follows the common US 4.0 scale and grade points (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0).</p>
-    <p class="gpa-note">Last Updated: 30 November 2026</p>
+    <p class="gpa-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

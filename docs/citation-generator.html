@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online citation generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free citation generator: format books in APA 7, MLA 9 or Chicago style, with in-text citations and a bibliography you can copy. No sign-up." name="description"/>
 <meta content="citation generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Citation Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online citation generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free citation generator: format books in APA 7, MLA 9 or Chicago style, with in-text citations and a bibliography you can copy. No sign-up." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/citation-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Citation Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online citation generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free citation generator: format books in APA 7, MLA 9 or Chicago style, with in-text citations and a bibliography you can copy. No sign-up." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -68,6 +68,88 @@
   }
 }
 </script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What citation styles does the Citation Generator support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Citation Generator supports three styles: APA 7th edition, MLA 9th edition and the Chicago 18th edition bibliography entry. The Citation Generator is one of the Education Tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the Citation Generator cite a YouTube video or a tweet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Citation Generator formats books by one author only, and has no fields for a video creator, a channel or a post date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Citation Generator store my citations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The citation itself is not saved — but entries you add to the bibliography are kept in your browser’s local storage on this device until you clear the bibliography or your browser data. Copy the citation or the whole bibliography before you leave, to be safe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Citation Generator okay for academic papers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a book by one author, yes. The Citation Generator follows the APA 7th, MLA 9th and Chicago 18th edition rules for that source type. Always check the finished citation against your school's style guide. Plan the paper itself with the Essay Outline Generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I do not have all the source details?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter what you have. If the year is missing, the Citation Generator shows (n.d.) in APA and leaves the year out in MLA and Chicago; a missing publisher is left out in all three styles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the Citation Generator fill in the details from a DOI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Paste the DOI — for example 10.1037/ppm0000185 — and click Look up DOI: FreeonTools’ Citation Generator fetches the author, title, year and publisher from Crossref’s public database and fills the form. If the lookup fails, enter the details by hand; the formatter works fully offline. The reference is still formatted as a book."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I build a bibliography with the Citation Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generate a citation, click Add to Bibliography, then repeat for each source. The list stays saved in your browser, and Copy Bibliography copies every entry at once. Entries keep the style they were made in, so pick the style first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Citation Generator show the in-text citation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under every reference FreeonTools’ Citation Generator shows the matching in-text citation: (Austen, 1813) in APA and (Austen) in MLA. Chicago bibliography style uses footnotes instead, so the page says so rather than inventing one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the Citation Generator cite a book with two authors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — books by one author only. For two authors, format the first author in the tool and add the second by hand following your style guide: in APA the reference lists both, as Smith, J., & Jones, A. (2023)."
+      }
+    }
+  ]
+}
+</script>
+
 
 
 <style>
@@ -219,6 +301,90 @@
             display: flex;
             gap: 10px;
             margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .doi-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .doi-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .doi-row button {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .doi-hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .doi-msg {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .doi-msg.show {
+            display: block;
+        }
+
+        .doi-msg.err {
+            color: #d32f2f;
+        }
+
+        .doi-msg.ok {
+            color: #2e7d32;
+        }
+
+        .citation-intext {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        #bibliography {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            color: #333;
+            display: none;
+        }
+
+        #bibliography.show {
+            display: block;
+        }
+
+        #bibliography h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .bib-note {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        #bib-list {
+            margin: 10px 0 5px 20px;
+        }
+
+        #bib-list li {
+            margin-bottom: 10px;
+            line-height: 1.6;
         }
 
         button {
@@ -323,6 +489,13 @@
 
             .button-group {
                 flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .button-group button {
+                width: auto;
+                min-width: 200px;
             }
 
             button {
@@ -743,6 +916,20 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- User input form -->
 <form id="citation-form">
 <div class="form-group">
+<label for="doi-input">
+       DOI (optional — fills the form from Crossref)
+      </label>
+<div class="doi-row">
+<input id="doi-input" placeholder="e.g., 10.1037/ppm0000185" type="text"/>
+<button id="doi-btn" type="button">
+       Look up DOI
+      </button>
+</div>
+<div class="doi-msg" id="doi-msg">
+</div>
+<p class="doi-hint">The lookup fills the author, title, year and publisher from Crossref’s public database. The reference is still formatted as a book.</p>
+</div>
+<div class="form-group">
 <label for="style">
        Citation Style
       </label>
@@ -801,6 +988,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <button id="copy-btn" type="button">
        Copy Citation
       </button>
+<button id="add-bib-btn" type="button">
+       Add to Bibliography
+      </button>
 <button id="clear-btn" type="button">
        Clear Form
       </button>
@@ -813,6 +1003,22 @@ gtag('config', 'G-0JHCW4E0ET');
      </div>
 </form>
 <div id="citation-preview">
+</div>
+<div id="bibliography">
+<h3>Bibliography</h3>
+<p class="bib-note">Entries keep the style they were made in, and stay saved in this browser until you clear them.</p>
+<ol id="bib-list">
+</ol>
+<div class="button-group">
+<button id="copy-bib-btn" type="button">
+       Copy Bibliography
+      </button>
+<button id="clear-bib-btn" type="button">
+       Clear Bibliography
+      </button>
+</div>
+<div class="success" id="bib-msg">
+</div>
 </div>
 </div>
 <!-- Informational content container -->
@@ -930,10 +1136,130 @@ gtag('config', 'G-0JHCW4E0ET');
 
             errorMsg.style.display = 'none';
 
-            preview.innerHTML = '<div class="citation-result">' +
-                formatCitation(style, author, title, year, publisher, place, url) +
-                '</div>';
+            var refHtml = formatCitation(style, author, title, year, publisher, place, url);
+            var inText = formatInText(style, author, year);
+            preview.innerHTML = '<div class="citation-result">' + refHtml + '</div>' +
+                '<div class="citation-intext"><strong>In-text citation:</strong> ' + inText + '</div>';
+            lastCitation = { html: refHtml, text: preview.innerText.trim() };
             preview.classList.add('show');
+        });
+
+        // In-text citation for the reference just made. APA uses
+        // (Surname, Year); MLA uses (Surname). Chicago bibliography
+        // style uses footnotes, so no in-text form is invented.
+        function formatInText(style, author, year) {
+            var a = parseAuthor(author);
+            var y = year ? String(year).trim() : '';
+            if (style === 'apa') return '(' + a.surname + ', ' + (y || 'n.d.') + ')';
+            if (style === 'mla') return '(' + a.surname + ')';
+            return 'Chicago bibliography style uses footnotes \u2014 add the entry above to your bibliography and cite it with a footnote, not an in-text citation.';
+        }
+
+        // ---- Bibliography: collected entries, saved in localStorage ----
+        var bibKey = 'citationBibliography';
+        var bibEntries = [];
+        try { bibEntries = JSON.parse(localStorage.getItem(bibKey) || '[]'); } catch (e) { bibEntries = []; }
+        var lastCitation = null;
+        var bibSection = document.getElementById('bibliography');
+        var bibList = document.getElementById('bib-list');
+        var bibMsg = document.getElementById('bib-msg');
+        var bibTimer = null;
+
+        function showBibMsg(text) {
+            bibMsg.textContent = text;
+            bibMsg.style.display = 'block';
+            if (bibTimer) clearTimeout(bibTimer);
+            bibTimer = setTimeout(function () { bibMsg.style.display = 'none'; }, 2000);
+        }
+
+        function renderBib() {
+            bibList.innerHTML = bibEntries.map(function (e) {
+                return '<li>' + e.html + '</li>';
+            }).join('');
+            if (bibEntries.length) bibSection.classList.add('show');
+            else bibSection.classList.remove('show');
+        }
+
+        function saveBib() {
+            try { localStorage.setItem(bibKey, JSON.stringify(bibEntries)); } catch (e) {}
+        }
+
+        document.getElementById('add-bib-btn').addEventListener('click', function () {
+            if (!lastCitation) {
+                errorMsg.textContent = 'Generate a citation first, then add it to the bibliography.';
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+            bibEntries.push(lastCitation);
+            saveBib();
+            renderBib();
+            showBibMsg('Added to your bibliography.');
+        });
+
+        document.getElementById('copy-bib-btn').addEventListener('click', function () {
+            if (!bibEntries.length) return;
+            var text = bibEntries.map(function (e) { return e.text; }).join('\n');
+            navigator.clipboard.writeText(text).then(function () {
+                showBibMsg('Bibliography copied to clipboard!');
+            });
+        });
+
+        document.getElementById('clear-bib-btn').addEventListener('click', function () {
+            bibEntries = [];
+            saveBib();
+            renderBib();
+            bibMsg.style.display = 'none';
+        });
+
+        renderBib();
+
+        // ---- DOI lookup (Crossref, public API, no key) ----
+        function fillFromCrossref(msg) {
+            var out = {};
+            if (msg.author && msg.author.length) {
+                var a0 = msg.author[0];
+                out.author = (a0.family || '') + (a0.given ? ', ' + a0.given : '');
+            }
+            if (msg.title && msg.title.length) out.title = msg.title[0];
+            var parts = (msg.published && msg.published['date-parts'] && msg.published['date-parts'][0]) ||
+                        (msg['published-print'] && msg['published-print']['date-parts'] && msg['published-print']['date-parts'][0]) ||
+                        (msg.created && msg.created['date-parts'] && msg.created['date-parts'][0]);
+            if (parts && parts.length) out.year = String(parts[0]);
+            if (msg.publisher) out.publisher = msg.publisher;
+            if (msg.URL) out.url = msg.URL;
+            return out;
+        }
+
+        function showDoiMsg(text, ok) {
+            var m = document.getElementById('doi-msg');
+            m.textContent = text;
+            m.className = 'doi-msg show ' + (ok ? 'ok' : 'err');
+        }
+
+        document.getElementById('doi-btn').addEventListener('click', function () {
+            var doi = document.getElementById('doi-input').value.trim()
+                .replace(/^https?:\/\/doi\.org\//, '').replace(/^doi:/i, '');
+            if (!doi) {
+                showDoiMsg('Enter a DOI first, for example 10.1037/ppm0000185.', false);
+                return;
+            }
+            showDoiMsg('Looking up the DOI\u2026', true);
+            fetch('https://api.crossref.org/works/' + encodeURIComponent(doi)).then(function (r) {
+                if (!r.ok) throw new Error('not found');
+                return r.json();
+            }).then(function (data) {
+                var f = fillFromCrossref(data.message || {});
+                if (!f.title && !f.author) throw new Error('empty');
+                if (f.author) document.getElementById('author').value = f.author;
+                if (f.title) document.getElementById('title').value = f.title;
+                if (f.year) document.getElementById('year').value = f.year;
+                if (f.publisher) document.getElementById('publisher').value = f.publisher;
+                if (f.url) document.getElementById('url').value = f.url;
+                showDoiMsg('Details filled in from Crossref \u2014 check them, then Generate.', true);
+            }).catch(function () {
+                showDoiMsg('Could not find that DOI \u2014 check it and try again, or enter the details by hand.', false);
+            });
         });
 
         // Event listener for user interactions
@@ -955,6 +1281,10 @@ gtag('config', 'G-0JHCW4E0ET');
             preview.classList.remove('show');
             errorMsg.style.display = 'none';
             successMsg.style.display = 'none';
+            lastCitation = null;
+            var dm = document.getElementById('doi-msg');
+            dm.className = 'doi-msg';
+            dm.textContent = '';
         });
   </script>
 <!-- Placeholder for dynamic content -->
@@ -964,7 +1294,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Citation Generator Overview">
-        <p class="sp-summary-text">Stuck on the reference list? The Citation Generator turns the details of a book by one author into a formatted citation in APA, MLA or Chicago style. Enter the author, title, year and publisher, pick a style, and the Citation Generator builds the reference with the right punctuation, italics and order, ready to copy. The Citation Generator runs in your browser, so nothing you type leaves your device.</p>
+        <p class="sp-summary-text">Stuck on the reference list? The Citation Generator turns the details of a book by one author into a formatted citation in APA, MLA or Chicago style, with the in-text citation underneath. Enter the author, title, year and publisher, pick a style, and the Citation Generator builds the reference with the right punctuation, italics and order, ready to copy — or paste a DOI to fill the form and collect entries into a bibliography. The Citation Generator runs in your browser, so nothing you type leaves your device.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -976,7 +1306,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Citation Generator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Three Styles, One Form</h3>
-            <p>The Citation Generator formats the same book in APA 7th edition, MLA 9th edition or Chicago 18th edition bibliography style. Pick a style and the Citation Generator rebuilds the reference to match it.</p>
+            <p>The Citation Generator formats the same book in APA 7th edition, MLA 9th edition or Chicago 18th edition bibliography style. Pick a style and the Citation Generator rebuilds the reference to match it — then click Add to Bibliography to collect it with the rest.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> A Real Book, Formatted Correctly</h3>
@@ -1009,6 +1339,8 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Enter the author as Last, First, then title, year and publisher.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Generate Citation and read the formatted reference.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Copy Citation to copy it, or Clear Form to start again.</span></li>
+                <li><span class="sp-step-num">5</span><span>To skip typing, paste a DOI in the box above the form and click Look up DOI.</span></li>
+                <li><span class="sp-step-num">6</span><span>Click Add to Bibliography after each citation, then Copy Bibliography when the list is done.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1215,7 +1547,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does the Citation Generator store my citations?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. The Citation Generator runs in your browser and saves nothing. Once you close the tab, your entries are gone, so copy your citation before you leave.</div>
+            <div class="sp-faq-ans">The citation itself is not saved — but entries you add to the bibliography are kept in your browser’s local storage on this device until you clear the bibliography or your browser data. Copy the citation or the whole bibliography before you leave, to be safe.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1231,7 +1563,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Enter what you have. If the year is missing, the Citation Generator shows (n.d.) in APA and leaves the year out in MLA and Chicago; a missing publisher is left out in all three styles.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can the Citation Generator fill in the details from a DOI?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Paste the DOI — for example 10.1037/ppm0000185 — and click Look up DOI: FreeonTools’ Citation Generator fetches the author, title, year and publisher from Crossref’s public database and fills the form. If the lookup fails, enter the details by hand; the formatter works fully offline. The reference is still formatted as a book.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I build a bibliography with the Citation Generator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Generate a citation, click Add to Bibliography, then repeat for each source. The list stays saved in your browser, and Copy Bibliography copies every entry at once. Entries keep the style they were made in, so pick the style first.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the Citation Generator show the in-text citation?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Under every reference FreeonTools’ Citation Generator shows the matching in-text citation: (Austen, 1813) in APA and (Austen) in MLA. Chicago bibliography style uses footnotes instead, so the page says so rather than inventing one.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can the Citation Generator cite a book with two authors?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — books by one author only. For two authors, format the first author in the tool and add the second by hand following your style guide: in APA the reference lists both, as Smith, J., &amp; Jones, A. (2023).</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the APA 7th, MLA 9th and Chicago 18th edition rules for a book by one author, as published in each style guide; the DOI lookup reads Crossref’s public database, and the worked example uses Pride and Prejudice (Jane Austen, 1813).</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

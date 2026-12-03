@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online reading time estimator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online reading time estimator. Find out how long any text takes to read or speak, with adjustable speed, free and no signup." name="description"/>
 <meta content="reading time estimator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Reading Time Estimator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online reading time estimator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online reading time estimator. Find out how long any text takes to read or speak, with adjustable speed, free and no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/reading-time-estimator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Reading Time Estimator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online reading time estimator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online reading time estimator. Find out how long any text takes to read or speak, with adjustable speed, free and no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,87 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use this for any type of text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' reading time calculator works on blog posts, essays, book excerpts, reports and speeches — anything you can paste as text. Images and tables in the original are not counted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are the reading time estimates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are estimates, not measurements. FreeonTools' reading time calculator divides your word count by a fixed 200 words per minute, while real speed changes with difficulty — check it with FreeonTools' readability score checker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the reading speed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick Slow (150), Average (200), Fast (250) or Skimming (400) above the Calculate button, or type your own speed in words per minute. The estimate, the speaking time and the page count all use the speed you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to read 1,000 words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 5 minutes with FreeonTools' reading time calculator — 1,000 ÷ 200 = 5. At the 238 words-per-minute research average, the same 1,000 words take about 4 minutes 12 seconds, so treat 5 minutes as slightly generous."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' reading time calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free, with no sign-up and no download. Your text stays in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What reading speed should I pick?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Average (200 words per minute) suits most articles and essays. Pick Slow (150) for dense or academic text, Fast (250) for light reading, or Skimming (400) when you are scanning for key points. If you know your own speed, type it in the custom speed box instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the speaking time in the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "How long the same text takes to read aloud, at 130 words per minute — the usual read-aloud rate. Silent reading is faster, so the speaking time is always longer than the reading time. Use it for speeches, scripts and presentations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pages is my text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The result shows the page count at 250 words per page, the usual book-page figure. A 1,000-word text is about 4 pages, and a 5,000-word text is about 20 pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this to plan a speech or presentation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — paste your script and read the speaking time in the result. A 10-minute talk needs about 1,300 words read aloud, so trim or add lines until the speaking time matches your slot."
+      }
+    }
+  ]
 }
 </script>
 
@@ -437,6 +518,31 @@ align-items: center;
     text-align: center;
     box-sizing: border-box;
 }
+        /* Reading-speed control: preset pills + custom WPM input. Pills are
+           option chips (tinted, not action buttons) in one centred row;
+           the Calculate button below is centred and compact, not stretched. */
+        .container > button { width: fit-content; margin-left: auto !important; margin-right: auto !important; }
+        .rte-speed { margin-top: 16px; text-align: center; }
+        .rte-speed-label { font-size: 1rem; font-weight: 600; color: #222; margin-bottom: 10px; }
+        .rte-speed-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .rte-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; background-color: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+        .rte-pill:hover { background-color: #ffedd5; }
+        .rte-pill.active { background-color: #f28c38; color: #fff; border-color: #f28c38; }
+        .rte-custom { display: block; margin-top: 14px; font-size: 0.95rem; color: #555; }
+        .rte-custom input[type="number"] { width: 90px; height: 44px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; text-align: center; }
+        .rte-custom input[type="number"]:focus { border-color: #f28c38; outline: none; }
+        /* Added common-texts table: paragraph alignment, heading gaps and
+           link colour (shared CSS forces info-section h2 margin to 0 and
+           does not colour .sp-info-section links). */
+        .sp-info-section { margin-bottom: 56px !important; }
+        .sp-info-section > p { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+        .sp-info-section h2 + p { margin-top: 14px !important; }
+        .sp-info-section p + p { margin-top: 14px !important; }
+        .sp-info-section p + table, .sp-info-section p + .sp-table-scroll { margin-top: 20px !important; }
+        .sp-info-section a { color: #f28c38; }
+        .sp-info-section a:hover { color: #f28c38; text-decoration: underline; }
+        .sp-table-scroll { overflow-x: auto; }
+        .wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -804,6 +910,16 @@ gtag('config', 'G-0JHCW4E0ET');
       Supported format: .txt files only
      </div>
 </div>
+<div class="rte-speed">
+<div class="rte-speed-label">Reading speed</div>
+<div class="rte-speed-pills" role="group" aria-label="Reading speed presets">
+<span class="rte-pill" data-wpm="150" onclick="setWpm(150, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setWpm(150, this);}" role="button" tabindex="0">Slow · 150</span>
+<span class="rte-pill active" data-wpm="200" onclick="setWpm(200, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setWpm(200, this);}" role="button" tabindex="0">Average · 200</span>
+<span class="rte-pill" data-wpm="250" onclick="setWpm(250, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setWpm(250, this);}" role="button" tabindex="0">Fast · 250</span>
+<span class="rte-pill" data-wpm="400" onclick="setWpm(400, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setWpm(400, this);}" role="button" tabindex="0">Skimming · 400</span>
+</div>
+<label class="rte-custom">Custom speed <input id="wpmInput" max="1000" min="50" type="number" value="200"/> words per minute</label>
+</div>
 </div>
 <button onclick="calculateReadingTime()">
     Calculate Reading Time
@@ -847,6 +963,35 @@ gtag('config', 'G-0JHCW4E0ET');
             }
         });
 
+        // Reading speed: the preset pills set the custom input, which is the
+        // source of truth. Default 200 WPM keeps the original results.
+        // Function: getWpm
+        function getWpm() {
+            const input = document.getElementById('wpmInput');
+            let wpm = parseInt(input.value, 10);
+            if (isNaN(wpm) || wpm < 50) wpm = 50;
+            if (wpm > 1000) wpm = 1000;
+            input.value = wpm;
+            return wpm;
+        }
+
+        // Function: setWpm
+        function setWpm(wpm, btn) {
+            document.getElementById('wpmInput').value = wpm;
+            document.querySelectorAll('.rte-pill').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            clearMessages();
+        }
+
+        // Keep the pill highlight in step when the custom speed is typed.
+        document.getElementById('wpmInput').addEventListener('input', () => {
+            const wpm = parseInt(document.getElementById('wpmInput').value, 10);
+            document.querySelectorAll('.rte-pill').forEach(p => {
+                p.classList.toggle('active', parseInt(p.dataset.wpm, 10) === wpm);
+            });
+            clearMessages();
+        });
+
         // Calculate reading time
         // Function: calculateReadingTime
         function calculateReadingTime() {
@@ -858,18 +1003,32 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             const words = text.split(/\s+/).filter(word => word.length > 0).length;
+            const wpm = getWpm();
             let readingTimeText;
 
-            // Short texts show seconds; from 200 words up, show minutes rounded to the nearest minute (minimum 1)
-            if (words < 200) {
-                const readingTimeSeconds = Math.max(1, Math.round((words / 200) * 60));
+            // Short texts show seconds; from one minute up, show minutes rounded to the nearest minute (minimum 1)
+            if (words < wpm) {
+                const readingTimeSeconds = Math.max(1, Math.round((words / wpm) * 60));
                 readingTimeText = readingTimeSeconds === 1 ? '1 second' : `${readingTimeSeconds} seconds`;
             } else {
-                const readingTimeMinutes = Math.max(1, Math.round(words / 200));
+                const readingTimeMinutes = Math.max(1, Math.round(words / wpm));
                 readingTimeText = readingTimeMinutes === 1 ? '1 minute' : `${readingTimeMinutes} minutes`;
             }
 
-            resultDiv.textContent = `Estimated Reading Time: ${readingTimeText} (${words} words)`;
+            // Speaking time at 130 words per minute, the usual read-aloud rate.
+            let speakingTimeText;
+            if (words < 130) {
+                const speakingSeconds = Math.max(1, Math.round((words / 130) * 60));
+                speakingTimeText = speakingSeconds === 1 ? '1 second' : `${speakingSeconds} seconds`;
+            } else {
+                const speakingMinutes = Math.max(1, Math.round(words / 130));
+                speakingTimeText = speakingMinutes === 1 ? '1 minute' : `${speakingMinutes} minutes`;
+            }
+
+            // Estimated pages at 250 words per page.
+            const pages = Math.round((words / 250) * 10) / 10;
+
+            resultDiv.textContent = `Estimated Reading Time: ${readingTimeText} (${words} words) · Speaking time: ${speakingTimeText} · About ${pages} pages`;
             resultDiv.classList.add('show');
         }
 
@@ -896,7 +1055,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Reading Time Estimator Overview">
-        <p class="sp-summary-text">FreeonTools' reading time calculator counts the words in your text and divides by 200 words per minute, so a 2,000-word article comes out at 10 minutes and a 100-word note at 30 seconds. Paste any text, or upload a .txt file.</p>
+        <p class="sp-summary-text">FreeonTools' reading time calculator counts the words in your text and divides by your reading speed — 200 words per minute to start — so a 2,000-word article comes out at 10 minutes and a 100-word note at 30 seconds. Paste any text, or upload a .txt file.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -908,11 +1067,11 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Reading Time Estimator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> How the Maths Works</h3>
-            <p>FreeonTools' reading time calculator uses one sum: words divided by 200 words per minute. A 2,000-word post takes 10 minutes, a 500-word article takes 3, and under 200 words is shown in seconds — 100 words is 30 seconds.</p>
+            <p>FreeonTools' reading time calculator uses one sum: words divided by your reading speed — 200 words per minute to start. A 2,000-word post takes 10 minutes, a 500-word article takes 3, and under 200 words is shown in seconds — 100 words is 30 seconds.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> 200 Words a Minute — and Why</h3>
-            <p>FreeonTools' reading time estimator works at a fixed 200 words per minute, a little slower than the 238 words per minute a 2019 review of 190 studies found for average adult non-fiction reading. Its estimates run slightly long — a useful cushion for planning a talk.</p>
+            <p>FreeonTools' reading time estimator starts at 200 words per minute — pick a faster or slower speed above the Calculate button if you read differently — a little slower than the 238 words per minute a 2019 review of 190 studies found for average adult non-fiction reading. Its estimates run slightly long — a useful cushion for planning a talk.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Paste Text or Upload a File</h3>
@@ -920,7 +1079,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Plan Articles, Essays and Speeches</h3>
-            <p>Bloggers use FreeonTools' reading time calculator to label posts '5-minute read', and speakers use it to size a script — a 10-minute talk needs about 2,000 words. Pair it with <a href="https://www.freeontools.com/word-counter">FreeonTools' word counter</a> to check the length first.</p>
+            <p>Bloggers use FreeonTools' reading time calculator to label posts '5-minute read', and speakers use it to size a script — a 10-minute talk needs about 1,300 words read aloud, so check the speaking time in the result. Pair it with <a href="https://www.freeontools.com/word-counter">FreeonTools' word counter</a> to check the length first.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Minutes for Short Reads, Too</h3>
@@ -938,9 +1097,10 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Reading Time Estimator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste your text into the box, or upload a .txt file.</span></li>
-                <li><span class="sp-step-num">2</span><span>Click Calculate Reading Time.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the time and word count on the page.</span></li>
-                <li><span class="sp-step-num">4</span><span>Edit the text and click again for a new estimate.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick a reading speed — Average (200 words per minute) is already selected — or type your own speed.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click Calculate Reading Time.</span></li>
+                <li><span class="sp-step-num">4</span><span>Read the time, speaking time and page count on the page.</span></li>
+                <li><span class="sp-step-num">5</span><span>Edit the text and click again for a new estimate.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1125,6 +1285,31 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- How long common texts take: the leading reading-time calculators all
+         show a quick-reference table of word counts against time, which this
+         page only covered in prose. -->
+    <section class="sp-info-section" aria-label="How Long Common Texts Take to Read">
+        <h2>How Long Does It Take to Read Common Texts?</h2>
+        <p>FreeonTools' reading time calculator works out reading time from the word count, so the same table answers the question for any text of the same length. The times below use the default 200 words per minute for reading and 130 words per minute for speaking — pick a different speed above the Calculate button and your own result changes to match.</p>
+        <div class="sp-table-scroll">
+        <table class="sp-ref-table" aria-label="Reading and speaking time for common word counts">
+            <thead>
+                <tr><th>Words</th><th>Reading time at 200 WPM</th><th>Speaking time at 130 WPM</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>500 words</td><td>2 min 30 sec</td><td>3 min 51 sec</td></tr>
+                <tr><td>1,000 words</td><td>5 min</td><td>7 min 42 sec</td></tr>
+                <tr><td>1,500 words</td><td>7 min 30 sec</td><td>11 min 32 sec</td></tr>
+                <tr><td>2,000 words</td><td>10 min</td><td>15 min 23 sec</td></tr>
+                <tr><td>3,000 words</td><td>15 min</td><td>23 min 5 sec</td></tr>
+                <tr><td>5,000 words</td><td>25 min</td><td>38 min 28 sec</td></tr>
+                <tr><td>10,000 words</td><td>50 min</td><td>1 hr 16 min 55 sec</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p>Speaking always takes longer than silent reading: a 1,000-word text reads in about 5 minutes but takes about 7 minutes 42 seconds to read aloud. Use the calculator above for your exact text and speed.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Reading Time Estimator FAQs">
         <h2>Reading Time Estimator FAQs</h2>
@@ -1147,7 +1332,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I change the reading speed?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' reading time calculator has no speed setting and always uses 200 words per minute. If you read much faster or slower, treat the result as a rough guide, or use a reading speed calculator that lets you set your own pace.</div>
+            <div class="sp-faq-ans">Yes. Pick Slow (150), Average (200), Fast (250) or Skimming (400) above the Calculate button, or type your own speed in words per minute. The estimate, the speaking time and the page count all use the speed you choose.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1163,7 +1348,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — free, with no sign-up and no download. Your text stays in your browser.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What reading speed should I pick?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Average (200 words per minute) suits most articles and essays. Pick Slow (150) for dense or academic text, Fast (250) for light reading, or Skimming (400) when you are scanning for key points. If you know your own speed, type it in the custom speed box instead.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the speaking time in the result?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">How long the same text takes to read aloud, at 130 words per minute — the usual read-aloud rate. Silent reading is faster, so the speaking time is always longer than the reading time. Use it for speeches, scripts and presentations.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many pages is my text?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The result shows the page count at 250 words per page, the usual book-page figure. A 1,000-word text is about 4 pages, and a 5,000-word text is about 20 pages.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use this to plan a speech or presentation?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — paste your script and read the speaking time in the result. A 10-minute talk needs about 1,300 words read aloud, so trim or add lines until the speaking time matches your slot.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the speed presets, the speaking-time figure and the common-texts table follow the leading reading-time calculators compared for this page (Heron Tools, RewriteMax, CountFlows). Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

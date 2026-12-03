@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random history fact. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free random history fact generator — today’s fact on load, 479 facts with no repeats, copy any fact to share. No signup, runs in your browser." name="description"/>
 <meta content="random history fact" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Random History Fact — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random history fact. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free random history fact generator — today’s fact on load, 479 facts with no repeats, copy any fact to share. No signup, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/random-history-fact" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Random History Fact — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random history fact. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free random history fact generator — today’s fact on load, 479 facts with no repeats, copy any fact to share. No signup, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,88 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of facts does FreeonTools' generator show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wars, inventions, ancient cultures, famous speeches and odd moments from across history. FreeonTools' generator mixes the well known, such as the Moon landing in 1969, with the surprising, such as the Wright Flyer's first flight lasting only 12 seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the facts in FreeonTools' generator verified?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not against cited sources. FreeonTools' generator draws from a fixed bank of 479 facts, and a sample check found most entries correct, but a few are simplified or wrong, so check before you quote one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' generator for trivia night?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' generator is a handy source of history facts for a quiz: read a fact aloud, ask for the year or the person, and keep score across the room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' generator safe for kids or students?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' generator keeps its facts short and clean, with no signup and nothing uploaded. Teachers can use FreeonTools' generator as a lesson opener, then check the fact in a textbook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many facts are there in FreeonTools' generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ generator holds 479 facts, dealt from a shuffled deck — each fact appears once before any repeats, and when all 479 have been shown the deck is shuffled again. Today’s fact is the same for everyone on the same day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the fact of the day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the page opens, FreeonTools’ generator shows the fact of the day — one fact picked from the bank by the date, so everyone who opens the page on the same day sees the same fact. Press New Fact for a different, random one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy a fact to share it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Copy Fact and the fact showing on the page is copied as plain text, ready to paste into a message, a document or a quiz. The button changes to Copied! when the copy works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose a topic or era?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — there is no topic picker; every press of New Fact deals a random fact from any era, from the ancient world to living memory. The table above shows the range the bank covers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I see the same fact twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not until you have seen all 479. FreeonTools’ generator deals from a shuffled deck, so each fact appears once before any repeats, and when the deck runs out it is shuffled again. Today’s fact can still come up again as a random draw on another day."
+      }
+    }
+  ]
 }
 </script>
 
@@ -362,6 +444,33 @@
     text-align: center;
     box-sizing: border-box;
 }
+
+        /* Gap-fill 3 Dec 2026: fact action buttons in a centred row */
+        .fact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+        .fact-actions button { width: auto; }
+        #factLabel { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f28c38; margin-bottom: 8px; }
+        /* Gap-fill 3 Dec 2026: showcase paragraph spacing 12px -> 14px */
+        /* Checklist: all paragraphs left-aligned (shared css centres h2+p) and p->p gaps 14px.
+           Sections sit under .sp-page-shell, NOT .sp-tool-body. Specificity (0,3,2) beats
+           body.sp-clean-page .sp-showcase-copy p (0,2,2) in clean-template.css. */
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p { text-align: left !important; margin-bottom: 14px !important; }
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p:last-child,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p:last-child { margin-bottom: 0 !important; }
+        @media (max-width: 768px) {
+            .fact-actions { gap: 16px; }
+        }
+
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -713,17 +822,23 @@ gtag('config', 'G-0JHCW4E0ET');
     Random History Fact
    </h1>
 <p class="intro-text">
-    Press New Fact and FreeonTools' history fact generator shows one fact from its bank of 479.
+    FreeonTools' history fact generator shows today’s fact first, then a new one on every press of New Fact — 479 in the bank, with no repeats until you have seen them all.
    </p>
 </header>
 <!-- Main content container -->
 <div class="container">
+<p id="factLabel">Today's fact</p>
 <p id="fact">
     Click the button to uncover a random history fact!
    </p>
+<div class="fact-actions">
 <button onclick="getRandomFact()">
     New Fact
    </button>
+<button onclick="copyFact()">
+    Copy Fact
+   </button>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -1211,18 +1326,68 @@ gtag('config', 'G-0JHCW4E0ET');
 
         ];
 
+        // No-repeat deck: shuffled indices, refilled when all 479 have been shown.
+        let factDeck = [];
+        function nextFactIndex() {
+            if (!factDeck.length) {
+                factDeck = facts.map((fact, i) => i);
+                for (let i = factDeck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [factDeck[i], factDeck[j]] = [factDeck[j], factDeck[i]];
+                }
+            }
+            return factDeck.pop();
+        }
+
+        // Fact of the day: the same fact for everyone on the same date.
+        function factOfTheDay() {
+            const d = new Date();
+            const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+            return facts[seed % facts.length];
+        }
+
         // Function: getRandomFact
         function getRandomFact() {
         // DOM element manipulation
             const factElement = document.getElementById('fact');
             factElement.classList.remove('show');
-            
+            document.getElementById('factLabel').textContent = 'Random fact';
+
             setTimeout(() => {
-                const randomIndex = Math.floor(Math.random() * facts.length);
-                factElement.textContent = facts[randomIndex];
+                factElement.textContent = facts[nextFactIndex()];
                 factElement.classList.add('show');
             }, 500);
         }
+
+        function copyFact() {
+            const text = document.getElementById('fact').textContent.trim();
+            const btn = document.querySelector('.fact-actions button[onclick="copyFact()"]');
+            const done = () => {
+                if (!btn) return;
+                const old = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = old; }, 2000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyFact(text, done));
+            } else {
+                fallbackCopyFact(text, done);
+            }
+        }
+
+        function fallbackCopyFact(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+        }
+
+        // Show today's fact on load.
+        document.getElementById('fact').textContent = factOfTheDay();
+        document.getElementById('fact').classList.add('show');
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -1231,7 +1396,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Random History Fact Overview">
-        <p class="sp-summary-text">FreeonTools' random history fact generator serves one fact at a time from a fixed bank of 479 history facts: press New Fact and a fact appears, from the Berlin Wall falling in 1989 to the first powered flight in 1903. The bank covers ancient Rome, world wars, inventions and famous speeches, so every click lands somewhere new. Try the <a href="https://www.freeontools.com/random-trivia-question">random trivia question</a> generator next, or the <a href="https://www.freeontools.com/random-science-fact">random science fact</a> generator.</p>
+        <p class="sp-summary-text">FreeonTools' random history fact generator serves one fact at a time from a fixed bank of 479 history facts: today's fact is already showing when the page opens, and every press of New Fact deals another one, from the Berlin Wall falling in 1989 to the first powered flight in 1903. The bank covers ancient Rome, world wars, inventions and famous speeches, and no fact repeats until all 479 have been shown. Try the <a href="https://www.freeontools.com/random-trivia-question">random trivia question</a> generator next, or the <a href="https://www.freeontools.com/random-science-fact">random science fact</a> generator.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1243,7 +1408,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Random History Fact Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> 479 facts, one click away</h3>
-            <p>FreeonTools' generator draws from 479 facts stored on the page, from the Titanic sinking in 1912 to Nelson Mandela's 27 years in prison. Press New Fact as often as you like.</p>
+            <p>FreeonTools' generator draws from 479 facts stored on the page, from the Titanic sinking in 1912 to Nelson Mandela's 27 years in prison. Today's fact is showing when you arrive; press New Fact as often as you like, and no fact repeats until all 479 have been shown.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Ancient history to living memory</h3>
@@ -1272,10 +1437,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Random History Fact</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Open the page and find the New Fact button under the fact box.</span></li>
+                <li><span class="sp-step-num">1</span><span>Open the page — today’s fact is already showing. Find the New Fact button under the fact box.</span></li>
                 <li><span class="sp-step-num">2</span><span>Press New Fact and FreeonTools' generator shows a fact from its bank.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read the fact, then press New Fact again for another one.</span></li>
-                <li><span class="sp-step-num">4</span><span>Screenshot a favourite to share it — FreeonTools' generator has no save button.</span></li>
+                <li><span class="sp-step-num">4</span><span>Press Copy Fact to copy a favourite to share it — or screenshot it. FreeonTools' generator has no save button.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1346,6 +1511,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Facts in the bank</td><td>479, shown without repeats</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
             </table>
@@ -1460,6 +1626,29 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- History Facts by Era -->
+    <section class="sp-howto-card" aria-label="History Facts by Era">
+        <div class="sp-howto-left">
+            <h2>A Fact From Every Era</h2>
+            <p>FreeonTools&apos; random history fact generator does not stay in one century: the bank runs from the first Olympic Games in 776 BC to the Moon landing in 1969, with wars, inventions, empires and speeches in between. The spread is what makes each click worth pressing — one fact lands in ancient Greece, the next in the twentieth century.</p>
+            <p>Use it the way teachers do: one fact to open a lesson, one to start a quiz round, one to settle a dinner-table argument. The facts are short on purpose, so each one is a starting point — read it aloud, ask for the year or the person, and check the detail in a textbook before you quote it, because a few entries in the bank are simplified.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>History Facts by Era</h3>
+            <table class="sp-ref-table" aria-label="Random History Fact Facts by Era">
+                <thead>
+                    <tr><th>Era</th><th>Example fact from the bank</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Ancient world</td><td>The first Olympic Games were held in ancient Greece in 776 BC.</td></tr>
+                    <tr><td>Middle Ages</td><td>The Magna Carta was signed in 1215, limiting royal power.</td></tr>
+                    <tr><td>Modern history</td><td>The Moon landing occurred in 1969 with Apollo 11.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Random History Fact FAQs">
         <h2>Random History Fact FAQs</h2>
@@ -1496,11 +1685,43 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How many facts are there in FreeonTools' generator?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools' generator holds 479 facts, with each entry appearing once. Click long enough and the same facts come around again.</div>
+            <div class="sp-faq-ans">FreeonTools’ generator holds 479 facts, dealt from a shuffled deck — each fact appears once before any repeats, and when all 479 have been shown the deck is shuffled again. Today’s fact is the same for everyone on the same day.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the fact of the day?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">When the page opens, FreeonTools’ generator shows the fact of the day — one fact picked from the bank by the date, so everyone who opens the page on the same day sees the same fact. Press New Fact for a different, random one.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy a fact to share it?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Copy Fact and the fact showing on the page is copied as plain text, ready to paste into a message, a document or a quiz. The button changes to Copied! when the copy works.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I choose a topic or era?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No — there is no topic picker; every press of New Fact deals a random fact from any era, from the ancient world to living memory. The table above shows the range the bank covers.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will I see the same fact twice?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Not until you have seen all 479. FreeonTools’ generator deals from a shuffled deck, so each fact appears once before any repeats, and when the deck runs out it is shuffled again. Today’s fact can still come up again as a random draw on another day.</div>
         </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the fact-of-the-day, copy and no-repeat ideas follow the leading random history fact pages compared for this page — HistorySnob, Parade, BuzzFeed and Den of Geek — which all present facts by era and invite readers to share them; the example facts in the table above are entries in FreeonTools’ own bank of 479, quoted word for word.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

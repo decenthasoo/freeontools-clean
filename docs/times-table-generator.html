@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online times table generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online times table generator. Make printable multiplication tables and practice charts for any number, fast and free, no signup." name="description"/>
 <meta content="times table generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Times Table Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online times table generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online times table generator. Make printable multiplication tables and practice charts for any number, fast and free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/times-table-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Times Table Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online times table generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online times table generator. Make printable multiplication tables and practice charts for any number, fast and free, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,87 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ multiplication table generator make more than one table at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ multiplication table generator builds one table per run — enter a number, generate it, then enter the next number. A range like 1 to 12 sets how far one table goes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I print the tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Print Table after generating a table to print it straight from the page. You can also click Download Table to save the table as a text file and print that instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the multiplier go past 20?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The multiplier stops at 20. The number itself can be larger: FreeonTools’ multiplication table generator builds the table for 25 or 125 too, but only up to ×20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ multiplication table generator only for children?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ multiplication table generator helps adults brushing up, parents helping with homework, and teachers building revision sheets. For harder sums, try FreeonTools’ Math Equation Solver."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ multiplication table generator runs in your browser. After that, the downloaded text file works anywhere with no internet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I practise the tables without seeing the answers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick Practice mode under the buttons, then click Generate Table — every answer is hidden behind a question mark. Tap a row to reveal its answer, and tap it again to hide it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 7 times table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 7 times table to 12 is 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, and 84 — each answer 7 more than the last. Type 7 into FreeonTools’ multiplication table generator, choose 1 to 12, and click Generate Table to see every fact in order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a 10 × 10 or 20 × 20 chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ multiplication table generator builds one table at a time, and the range sets how far that table goes — 1 to 10, 1 to 12, or 1 to 20. For the whole grid at once, use the Times Tables 1 to 12 chart on this page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download more than one table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, one at a time. Generate a table, click Download Table to save it as a text file, then enter the next number and download that one the same way. Each file is named for its number, such as TimesTable_7.txt."
+      }
+    }
+  ]
 }
 </script>
 
@@ -215,8 +296,8 @@
             background: #e07b30;
         }
 
-        #    #result {
-            margin-top: 20px;
+        #result {
+            margin-top: 0;
             font-size: 1.1rem;
             color: #333;
             opacity: 0;
@@ -227,6 +308,70 @@
         #result.show {
             opacity: 1;
             transform: translateY(0);
+            margin-top: 20px;
+        }
+
+        /* Batch E gap fill, 3 Dec 2026: centred action row, practice mode, 14px showcase gaps */
+        .tt-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        .tt-actions button {
+            width: auto;
+            min-width: 200px;
+        }
+        .tt-practice {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #555;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+        .tt-practice input {
+            accent-color: #f28c38;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
+        #result.practice .result-item {
+            cursor: pointer;
+        }
+        #result.practice .tt-answer {
+            visibility: hidden;
+        }
+        #result.practice .result-item:not(.revealed) .tt-answer::after {
+            content: "?";
+            visibility: visible;
+            color: #f28c38;
+            font-weight: 700;
+        }
+        #result.practice .result-item.revealed .tt-answer {
+            visibility: visible;
+        }
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p {
+            margin-bottom: 14px !important;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec h2 {
+            margin-bottom: 14px !important;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-intro {
+            text-align: left !important;
+            max-width: none !important;
+            margin: 0 0 20px 0 !important;
+        }
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
 
         .result-item {
@@ -276,6 +421,14 @@
 
             button {
                 width: 100%;
+            }
+
+            .tt-actions {
+                gap: 16px;
+            }
+
+            .tt-actions button {
+                width: auto;
             }
         }
 
@@ -712,12 +865,18 @@ gtag('config', 'G-0JHCW4E0ET');
       Odd Results
      </option>
 </select>
+<div class="tt-actions">
 <button onclick="generateTable()">
      Generate Table
     </button>
 <button onclick="downloadTable()">
      Download Table
     </button>
+<button onclick="printTable()">
+     Print Table
+    </button>
+</div>
+<label class="tt-practice"><input type="checkbox" id="practice-mode" onchange="togglePractice()"> Practice mode — hide answers, tap a row to reveal it</label>
 </div>
 <div id="result">
 </div>
@@ -738,6 +897,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
             if (!number || number < 1) {
                 resultDiv.innerHTML = '<p>Please enter a valid number.</p>';
+                resultDiv.classList.add('show');
                 return;
             }
 
@@ -746,12 +906,42 @@ gtag('config', 'G-0JHCW4E0ET');
                 const product = number * i;
                 const isEven = product % 2 === 0;
                 if (filter === 'all' || (filter === 'even' && isEven) || (filter === 'odd' && !isEven)) {
-                    table += `<div class="result-item">${number} × ${i} = ${product}</div>`;
+                    table += `<div class="result-item">${number} × ${i} = <span class="tt-answer">${product}</span></div>`;
                 }
             }
 
             resultDiv.innerHTML = table || '<p>No results match the filter.</p>';
             resultDiv.classList.add('show');
+        }
+
+        // Practice mode: tap a row to reveal its hidden answer, tap again to hide it.
+        document.getElementById('result').addEventListener('click', (e) => {
+            const item = e.target.closest('.result-item');
+            const resultDiv = document.getElementById('result');
+            if (item && resultDiv.classList.contains('practice')) {
+                item.classList.toggle('revealed');
+            }
+        });
+
+        function togglePractice() {
+            const on = document.getElementById('practice-mode').checked;
+            const resultDiv = document.getElementById('result');
+            resultDiv.classList.toggle('practice', on);
+            if (on) {
+                resultDiv.querySelectorAll('.result-item.revealed').forEach(el => el.classList.remove('revealed'));
+            }
+        }
+
+        // Function: printTable
+        function printTable() {
+            const number = parseInt(document.getElementById('number').value);
+
+            if (!number || number < 1) {
+                alert('Please generate a valid table first.');
+                return;
+            }
+
+            window.print();
         }
 
         // Function: downloadTable
@@ -817,7 +1007,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Download the table as a text file</h3>
-            <p>FreeonTools’ multiplication table generator downloads the table as a plain text file — TimesTable_7.txt for the 7 table — with one fact per line. There is no print button, so print the file from a text editor.</p>
+            <p>FreeonTools’ multiplication table generator downloads the table as a plain text file — TimesTable_7.txt for the 7 table — with one fact per line. Click Print Table to print the table straight from the page, or tick Practice mode to hide the answers and test yourself.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Built for learners, parents, and teachers</h3>
@@ -838,6 +1028,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">2</span><span>Choose a range and pick All, Even, or Odd Results.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Generate Table and read the facts, from 7 × 1 = 7 to 7 × 12 = 84.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Download Table to save the table as a text file, then generate the next number.</span></li>
+                <li><span class="sp-step-num">5</span><span>Tick Practice mode to hide the answers, then tap a row to reveal it — or click Print Table for a paper copy.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1022,6 +1213,33 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Times Tables 1 to 12 Chart -->
+    <section class="sp-faq-section sp-ref-sec" aria-label="Times Tables 1 to 12 Multiplication Chart">
+        <h2>Times Tables 1 to 12 — Multiplication Chart</h2>
+        <p class="sp-ref-intro">The full multiplication chart to 12 — every times table from 1 to 12 in one grid. Find the row for the number and the column for the multiplier: 7 × 8 = 56 sits where the 7 row meets the 8 column. On a phone, scroll sideways to see the whole chart.</p>
+        <div style="overflow-x:auto">
+        <table class="sp-ref-table" aria-label="Multiplication chart, times tables 1 to 12">
+            <thead>
+                <tr><th scope="col">×</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+                <tr><th scope="row">2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td><td>22</td><td>24</td></tr>
+                <tr><th scope="row">3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td><td>33</td><td>36</td></tr>
+                <tr><th scope="row">4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td><td>44</td><td>48</td></tr>
+                <tr><th scope="row">5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td><td>55</td><td>60</td></tr>
+                <tr><th scope="row">6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td><td>66</td><td>72</td></tr>
+                <tr><th scope="row">7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td><td>77</td><td>84</td></tr>
+                <tr><th scope="row">8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td><td>88</td><td>96</td></tr>
+                <tr><th scope="row">9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td><td>99</td><td>108</td></tr>
+                <tr><th scope="row">10</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td><td>110</td><td>120</td></tr>
+                <tr><th scope="row">11</th><td>11</td><td>22</td><td>33</td><td>44</td><td>55</td><td>66</td><td>77</td><td>88</td><td>99</td><td>110</td><td>121</td><td>132</td></tr>
+                <tr><th scope="row">12</th><td>12</td><td>24</td><td>36</td><td>48</td><td>60</td><td>72</td><td>84</td><td>96</td><td>108</td><td>120</td><td>132</td><td>144</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Times Table Generator FAQs">
         <h2>Times Table Generator FAQs</h2>
@@ -1037,7 +1255,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I print the tables?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ multiplication table generator has no print button. Click Download Table to save the table as a text file, then print that file from your browser or a text editor.</div>
+            <div class="sp-faq-ans">Yes. Click Print Table after generating a table to print it straight from the page. You can also click Download Table to save the table as a text file and print that instead.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1060,9 +1278,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">FreeonTools’ multiplication table generator runs in your browser. After that, the downloaded text file works anywhere with no internet.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I practise the tables without seeing the answers?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Tick Practice mode under the buttons, then click Generate Table — every answer is hidden behind a question mark. Tap a row to reveal its answer, and tap it again to hide it.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the 7 times table?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The 7 times table to 12 is 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, and 84 — each answer 7 more than the last. Type 7 into FreeonTools’ multiplication table generator, choose 1 to 12, and click Generate Table to see every fact in order.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I make a 10 × 10 or 20 × 20 chart?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ multiplication table generator builds one table at a time, and the range sets how far that table goes — 1 to 10, 1 to 12, or 1 to 20. For the whole grid at once, use the Times Tables 1 to 12 chart on this page.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I download more than one table?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, one at a time. Generate a table, click Download Table to save it as a text file, then enter the next number and download that one the same way. Each file is named for its number, such as TimesTable_7.txt.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the full 1 to 12 multiplication chart, the practice mode that hides answers, and the print button follow the leading times table generators compared for this page (Aback Tools, Toolipedia, ZeroSignupTools, and A2Z Tools); the 7 times table facts in the FAQ come from the chart on this page.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

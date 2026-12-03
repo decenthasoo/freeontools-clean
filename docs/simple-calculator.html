@@ -7,25 +7,25 @@
 <!-- Character encoding and responsive viewport -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Simple Calculator — Free Online Tool | FreeonTools</title>
+<title>Simple Calculator — Basic Calculator Online | FreeonTools</title>
 <link rel="canonical" href="https://www.freeontools.com/simple-calculator">
 <link as="style" href="/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
 <noscript><link href="/css/all.min.css" rel="stylesheet"/></noscript>
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online simple calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free simple calculator online — add, subtract, multiply and divide with brackets, percent, square root and memory keys. No signup, runs in your browser." name="description"/>
 <meta content="simple calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
-<meta content="Simple Calculator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online simple calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Simple Calculator — Basic Calculator Online | FreeonTools" property="og:title"/>
+<meta content="Free simple calculator online — add, subtract, multiply and divide with brackets, percent, square root and memory keys. No signup, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/simple-calculator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
-<meta content="Simple Calculator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online simple calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Simple Calculator — Basic Calculator Online | FreeonTools" name="twitter:title"/>
+<meta content="Free simple calculator online — add, subtract, multiply and divide with brackets, percent, square root and memory keys. No signup, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,88 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What can FreeonTools’ calculator do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The four operations, brackets, percent, square root and memory keys, plus a history of your last 20 sums, saved in this browser — enough for school, work and everyday sums. No scientific functions, no unit conversion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it follow the order of operations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ calculator works out × and ÷ before + and −: 2 + 3 × 4 is 14, not 20. Brackets come first of all: (2 + 3) × 4 is 20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the % key work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It divides the display by 100, so 50% becomes 0.5. It does not add a percentage the way a phone calculator does — for 15% of 240 (= 36), use the Percentage Calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — any phone browser, same tap keypad. No app, no account, and your sums never leave your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does ‘Error’ mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The sum cannot be worked out — usually dividing by zero, or = before the sum is finished. Press C and type the sum again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator keep a history of my sums?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every sum you work out is added to the History list under the keypad, newest first, and the last 20 sums are saved in this browser, so they are still there when you come back. Tap any entry to load that sum back onto the display, or press Clear History to wipe the list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What keyboard shortcuts work on the calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type digits and + − * / ( ) . on your keyboard, press Enter or = for the answer, Backspace to delete the last character, % for percent and Escape to clear. The keys match the buttons on the keypad, so a sum typed on the keyboard works out the same way as one tapped in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does 2 + 3 × 4 give 14 here but 20 on my pocket calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ calculator follows the order of operations: × and ÷ before + and −, so 2 + 3 × 4 is 14. Many pocket calculators work left to right instead, giving (2 + 3) × 4 = 20. To get the pocket-calculator answer here, type the brackets: (2 + 3) × 4 is 20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out a percentage of a number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The % key divides the display by 100, so it turns 15 into 0.15 rather than working out 15% of a number. For 15% of 240, type 240 × 15 % — the answer is 36. For a percentage with the working shown, use FreeonTools’ Percentage Calculator."
+      }
+    }
+  ]
 }
 </script>
 
@@ -359,6 +441,33 @@ margin-top: 20px;
     text-align: center;
     box-sizing: border-box;
 }
+
+        /* Gap-fill 3 Dec 2026: calculation history panel */
+        #calcHistory { margin-top: 20px; text-align: left; }
+        #calcHistory h3 { font-size: 1.1rem; color: #333; margin-bottom: 10px; text-align: left; }
+        #calcHistoryList { list-style: none; }
+        #calcHistoryList li { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 1rem; color: #333; cursor: pointer; }
+        #calcHistoryList li:hover { background: #fff7ed; }
+        #clearCalcHistoryBtn { display: block; margin: 14px auto 0; width: auto; padding: 12px 30px; font-size: 1rem; }
+        /* Gap-fill 3 Dec 2026: showcase paragraph spacing 12px -> 14px */
+        /* Checklist: all paragraphs left-aligned (shared css centres h2+p) and p->p gaps 14px.
+           Sections sit under .sp-page-shell, NOT .sp-tool-body. Specificity (0,3,2) beats
+           body.sp-clean-page .sp-showcase-copy p (0,2,2) in clean-template.css. */
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p { text-align: left !important; margin-bottom: 14px !important; }
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p:last-child,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p:last-child { margin-bottom: 0 !important; }
+
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -791,6 +900,11 @@ gtag('config', 'G-0JHCW4E0ET');
      √
     </button>
 </div>
+<div id="calcHistory" style="display:none;">
+<h3>History</h3>
+<ul id="calcHistoryList"></ul>
+<button type="button" id="clearCalcHistoryBtn" onclick="clearCalcHistory()">Clear History</button>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -813,11 +927,50 @@ gtag('config', 'G-0JHCW4E0ET');
             display.innerText = '0';
         }
 
+        // Calculation history: last 20 sums, saved in this browser
+        let calcHistory = [];
+        try { calcHistory = JSON.parse(localStorage.getItem('simpleCalcHistory') || '[]'); } catch (e) { calcHistory = []; }
+        if (!Array.isArray(calcHistory)) calcHistory = [];
+
+        function renderCalcHistory() {
+            const panel = document.getElementById('calcHistory');
+            const list = document.getElementById('calcHistoryList');
+            if (!panel || !list) return;
+            list.innerHTML = '';
+            calcHistory.forEach((item) => {
+                const li = document.createElement('li');
+                li.className = 'calc-history-item';
+                li.textContent = item.text + ' = ' + item.result;
+                li.title = 'Tap to load this sum back onto the display';
+                li.addEventListener('click', () => { display.innerText = item.expr; });
+                list.appendChild(li);
+            });
+            panel.style.display = calcHistory.length ? 'block' : 'none';
+        }
+
+        function saveCalcHistory(expr, result) {
+            const text = expr.replace(/\*/g, '×').replace(/\//g, '÷');
+            if (calcHistory.length && calcHistory[0].text === text && String(calcHistory[0].result) === String(result)) return;
+            calcHistory.unshift({ expr: expr, text: text, result: result });
+            if (calcHistory.length > 20) calcHistory.length = 20;
+            try { localStorage.setItem('simpleCalcHistory', JSON.stringify(calcHistory)); } catch (e) {}
+            renderCalcHistory();
+        }
+
+        function clearCalcHistory() {
+            calcHistory = [];
+            try { localStorage.removeItem('simpleCalcHistory'); } catch (e) {}
+            renderCalcHistory();
+        }
+
+        renderCalcHistory();
+
         // Function: calculate
         function calculate() {
             try {
                 let result = eval(display.innerText.replace('×', '*'));
                 if (isFinite(result)) {
+                    saveCalcHistory(display.innerText, result);
                     display.innerText = result;
                 } else {
                     display.innerText = 'Error';
@@ -895,6 +1048,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 appendToDisplay(key);
             } else if (key === '%') {
                 calculatePercentage();
+            } else if (key === 'Backspace') {
+                event.preventDefault();
+                const current = display.innerText;
+                if (current === 'Error' || current.length <= 1) {
+                    display.innerText = '0';
+                } else {
+                    display.innerText = current.slice(0, -1);
+                }
             }
         });
   </script>
@@ -929,7 +1090,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Memory keys like a pocket calculator</h3>
-            <p>M+ adds the display to memory, M− subtracts, MR recalls and MC clears — handy for a running total, like adding up a bill. The tip on that bill is a job for the <a href="https://www.freeontools.com/tip-calculator">Tip Calculator</a>.</p>
+            <p>M+ adds the display to memory, M− subtracts, MR recalls and MC clears — handy for a running total, like adding up a bill. Every sum is also kept in the History list below the keypad, so a total you worked out earlier is one tap away. The tip on that bill is a job for the <a href="https://www.freeontools.com/tip-calculator">Tip Calculator</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Keyboard and phone friendly</h3>
@@ -949,7 +1110,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">1</span><span>Tap the number keys, or type, to enter your first number.</span></li>
                 <li><span class="sp-step-num">2</span><span>Tap +, −, × or ÷, then the second number. Use brackets to group a sum.</span></li>
                 <li><span class="sp-step-num">3</span><span>Press = or Enter and read the answer on the display.</span></li>
-                <li><span class="sp-step-num">4</span><span>Tap C to clear, or M+ and MR for a running total.</span></li>
+                <li><span class="sp-step-num">4</span><span>Tap C to clear, or M+ and MR for a running total. Every sum is kept in the History list below the keypad.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1020,6 +1181,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Calculation history</td><td>Last 20 sums, saved in this browser</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
             </table>
@@ -1134,6 +1296,57 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Everyday Sums Reference -->
+    <section class="sp-howto-card" aria-label="Everyday Sums on Simple Calculator">
+        <div class="sp-howto-left">
+            <h2>Everyday Sums, Worked Out</h2>
+            <p>FreeonTools&apos; simple calculator is a basic calculator online for the sums that come up every day: a weekly bill turned into a monthly one, a restaurant bill split between friends, a tip, a discount, a decimal total. The table on the right shows each one exactly as you type it, with the answer FreeonTools&apos; calculator gives.</p>
+            <p>Two of the rows use the % key, which divides the display by 100. So 85.50 &times; 20 % works out 20% of 85.50, and 160 &times; 15 % gives the 15% to take off 160. Brackets keep the order straight whenever a sum has more than one step.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Everyday Sums Reference</h3>
+            <table class="sp-ref-table" aria-label="Simple Calculator Everyday Sums Reference">
+                <thead>
+                    <tr><th>Everyday sum</th><th>What to type</th><th>Answer</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Weekly bill as a monthly cost</td><td>48 &times; 12 =</td><td>576</td></tr>
+                    <tr><td>Split a $135 bill three ways</td><td>135 &divide; 3 =</td><td>45</td></tr>
+                    <tr><td>20% tip on $85.50</td><td>85.50 &times; 20 %</td><td>17.1</td></tr>
+                    <tr><td>15% off $160</td><td>160 &times; 15 % (= 24), then 160 &minus; 24 =</td><td>136</td></tr>
+                    <tr><td>Add two decimals</td><td>12.5 + 2.75 =</td><td>15.25</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Keyboard Shortcuts Reference -->
+    <section class="sp-howto-card" aria-label="Simple Calculator Keyboard Shortcuts">
+        <div class="sp-howto-left">
+            <h2>Type It Instead of Tapping</h2>
+            <p>Every key on the keypad has a keyboard match, so on a computer you can type a sum without touching the mouse: digits and operators straight from the keyboard, Enter or = for the answer, Backspace to fix a mistyped digit, and Escape to start again. The keys work exactly like the buttons, including brackets and the % key.</p>
+            <p>Shortcuts are the fastest way to use FreeonTools&apos; simple calculator for a run of sums — a column of figures, a set of prices, a homework page. Type the sum, press Enter, read the answer, and the sum is already in the History list if you need it again.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Keyboard Shortcuts</h3>
+            <table class="sp-ref-table" aria-label="Simple Calculator Keyboard Shortcuts">
+                <thead>
+                    <tr><th>Key</th><th>Does</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0&ndash;9 and .</td><td>Type digits and decimals</td></tr>
+                    <tr><td>+ &minus; * /</td><td>Add, subtract, multiply, divide</td></tr>
+                    <tr><td>( )</td><td>Group a sum with brackets</td></tr>
+                    <tr><td>Enter or =</td><td>Work the sum out</td></tr>
+                    <tr><td>Backspace</td><td>Delete the last character</td></tr>
+                    <tr><td>%</td><td>Divide the display by 100</td></tr>
+                    <tr><td>Escape</td><td>Clear the display</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
         <section class="sp-faq-section" aria-label="Simple Calculator FAQs">
         <h2>Simple Calculator FAQs</h2>
@@ -1142,7 +1355,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What can FreeonTools’ calculator do?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The four operations, brackets, percent, square root and memory keys — enough for school, work and everyday sums. No scientific functions, no history, no unit conversion.</div>
+            <div class="sp-faq-ans">The four operations, brackets, percent, square root and memory keys, plus a history of your last 20 sums, saved in this browser — enough for school, work and everyday sums. No scientific functions, no unit conversion.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1172,9 +1385,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">The sum cannot be worked out — usually dividing by zero, or = before the sum is finished. Press C and type the sum again.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the calculator keep a history of my sums?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Every sum you work out is added to the History list under the keypad, newest first, and the last 20 sums are saved in this browser, so they are still there when you come back. Tap any entry to load that sum back onto the display, or press Clear History to wipe the list.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What keyboard shortcuts work on the calculator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Type digits and + − * / ( ) . on your keyboard, press Enter or = for the answer, Backspace to delete the last character, % for percent and Escape to clear. The keys match the buttons on the keypad, so a sum typed on the keyboard works out the same way as one tapped in.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Why does 2 + 3 × 4 give 14 here but 20 on my pocket calculator?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ calculator follows the order of operations: × and ÷ before + and −, so 2 + 3 × 4 is 14. Many pocket calculators work left to right instead, giving (2 + 3) × 4 = 20. To get the pocket-calculator answer here, type the brackets: (2 + 3) × 4 is 20.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I work out a percentage of a number?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The % key divides the display by 100, so it turns 15 into 0.15 rather than working out 15% of a number. For 15% of 240, type 240 × 15 % — the answer is 36. For a percentage with the working shown, use FreeonTools’ Percentage Calculator.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the history list, keyboard shortcuts and worked examples follow the leading simple calculators compared for this page — FlexUtils, Smart Calculator Suite, CalculatorSoup and TinyExe — which all keep a calculation history, list keyboard shortcuts and show worked everyday sums; the sums in the tables above were worked out on FreeonTools’ own calculator.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

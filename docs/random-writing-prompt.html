@@ -11,18 +11,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random writing prompt. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Stuck on a blank page? FreeonTools' Random Writing Prompt draws one of 485 story starters across fantasy, sci-fi, mystery and romance — free, no signup." name="description"/>
 <meta content="random writing prompt" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Random Writing Prompt — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random writing prompt. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Stuck on a blank page? FreeonTools' Random Writing Prompt draws one of 485 story starters across fantasy, sci-fi, mystery and romance — free, no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/random-writing-prompt" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Random Writing Prompt — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random writing prompt. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Stuck on a blank page? FreeonTools' Random Writing Prompt draws one of 485 story starters across fantasy, sci-fi, mystery and romance — free, no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -177,6 +177,7 @@
     .controls {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
@@ -256,6 +257,7 @@
     }
 
     #saved-prompts {
+      display: none;
       margin-top: 2rem;
     }
 
@@ -327,11 +329,16 @@
 
       .controls {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
       }
 
-      select, button {
+      .controls select {
         width: 100%;
+        max-width: 300px;
+      }
+
+      .controls button, .prompt-actions button, #saved-list button {
+        width: auto;
       }
     }
 
@@ -367,6 +374,86 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does a writing prompt help me if I’m stuck?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A prompt gives you something concrete to grip. FreeonTools' Random Writing Prompt hands you a character, a situation and a twist, so instead of a blank page you are answering one question: what happens next?"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the prompt for anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' prompt generator works for short stories, novels, poems, journaling and classroom exercises — any writing that starts from a seed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get more than one prompt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Random Writing Prompt is unlimited — press New Prompt as many times as you like. With 485 prompts, repeats are rare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to follow the prompt exactly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Random Writing Prompt is a spark, not a set of rules. Change the setting, swap the character, keep only the twist — its job is done once you are writing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can this help me get better at writing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — used regularly. A daily prompt from FreeonTools' prompt generator is a small, finishable rep: ten minutes, one scene, no editing until the timer ends. Pair it with FreeonTools' Study Timer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many prompts are there, and how are they split by genre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "485 in total: 98 general prompts under All Genres, plus 97 fantasy, 97 sci-fi, 96 mystery and 97 romance. All Genres draws from the whole set of 485, so a surprise can come from any shelf."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are my saved prompts stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In your own browser, on your device — FreeonTools' Random Writing Prompt saves nothing to a server and asks for no account. Saved prompts are still there when you come back tomorrow, but they disappear if you clear your browser's site data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these prompts for school or class?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' Random Writing Prompt works for classroom exercises, homework and writing clubs as well as for novels and short stories. Teachers can draw one prompt for the whole class, or let each student draw their own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I get the same prompt twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can happen. Each press of New Prompt is a fresh random draw from the prompts in that genre, so a repeat is possible — just uncommon with 485 to choose from. Save a prompt you like so a good one is never lost to a second draw."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <!-- Document body content -->
 <body class="sp-clean-page">
@@ -1274,7 +1361,9 @@ gtag('config', 'G-0JHCW4E0ET');
         // Function: generatePrompt
     function generatePrompt() {
       const genre = genreSelect.value;
-      const availablePrompts = genre === 'all' ? prompts.all : prompts[genre];
+      const availablePrompts = genre === 'all'
+        ? [...prompts.all, ...prompts.fantasy, ...prompts.scifi, ...prompts.mystery, ...prompts.romance]
+        : prompts[genre];
       const randomPrompt = availablePrompts[Math.floor(Math.random() * availablePrompts.length)];
       promptEl.textContent = randomPrompt;
       promptEl.style.animation = 'none';
@@ -1304,6 +1393,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: renderSavedPrompts
     function renderSavedPrompts() {
+      document.getElementById('saved-prompts').style.display = savedPrompts.length ? 'block' : 'none';
       savedList.innerHTML = '';
       savedPrompts.forEach((prompt, index) => {
         const li = document.createElement('li');
@@ -1583,6 +1673,58 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
+
+    <!-- Example Prompts by Genre -->
+    <section class="sp-howto-card" aria-label="Example Prompts by Genre">
+        <div class="sp-howto-left">
+            <h2>Example Prompts by Genre</h2>
+            <p style="text-align:left">One prompt from each shelf, exactly as the generator draws them. The general prompts under All Genres mix every kind of story; the four genre shelves stay inside their own worlds — fantasy, sci-fi, mystery and romance.</p>
+            <p style="text-align:left">With 485 prompts in the banks, the examples below are a small taste. Press New Prompt in a genre to stay inside that world, or pick All Genres and let the draw surprise you from the whole set.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>One prompt from each shelf</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Example writing prompts by genre">
+                <thead>
+                    <tr><th>Genre</th><th>Example prompt</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>General</td><td>A mysterious letter arrives, written in a language no one can decipher.</td></tr>
+                    <tr><td>Fantasy</td><td>A dragon hoards memories instead of gold.</td></tr>
+                    <tr><td>Sci-Fi</td><td>An AI falls in love with its creator's memories.</td></tr>
+                    <tr><td>Mystery</td><td>A detective solves crimes by reliving victims' final moments.</td></tr>
+                    <tr><td>Romance</td><td>Two strangers share a recurring dream where they're in love.</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use a Writing Prompt -->
+    <section class="sp-howto-card" aria-label="How to Use a Writing Prompt">
+        <div class="sp-howto-left">
+            <h2>How to Use a Writing Prompt</h2>
+            <p style="text-align:left">A prompt works best when you treat it as a spark, not a set of rules. Read it twice — the story usually hides in the second reading, in the detail you skipped the first time. Then set a timer for ten minutes and write without stopping, without editing, until the timer ends.</p>
+            <p style="text-align:left">Change anything that does not fit: the setting, the character, even the twist. The prompt's job is done once you are writing. When a line from a poem sparks a scene instead, try <a href="https://www.freeontools.com/random-poem-generator">FreeonTools' Random Poem Generator</a> for a different kind of start.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>A ten-minute prompt session</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="A ten-minute writing prompt session">
+                <thead>
+                    <tr><th>Step</th><th>Do this</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1 Read it twice</td><td>Find the detail hiding in the second reading</td></tr>
+                    <tr><td>2 Set a timer</td><td>Ten minutes, no editing until it ends</td></tr>
+                    <tr><td>3 Write the scene</td><td>One scene, start to finish, no stopping</td></tr>
+                    <tr><td>4 Keep what works</td><td>Save the prompt if the scene has legs</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <section class="sp-faq-section" aria-label="Random Writing Prompt Generator FAQs">
         <h2>Random Writing Prompt Generator FAQs</h2>
         <div class="sp-faq-item open">
@@ -1620,7 +1762,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — used regularly. A daily prompt from FreeonTools' prompt generator is a small, finishable rep: ten minutes, one scene, no editing until the timer ends. Pair it with FreeonTools' <a href="https://www.freeontools.com/study-timer">Study Timer</a>.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many prompts are there, and how are they split by genre?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">485 in total: 98 general prompts under All Genres, plus 97 fantasy, 97 sci-fi, 96 mystery and 97 romance. All Genres draws from the whole set of 485, so a surprise can come from any shelf.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Where are my saved prompts stored?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">In your own browser, on your device — FreeonTools' Random Writing Prompt saves nothing to a server and asks for no account. Saved prompts are still there when you come back tomorrow, but they disappear if you clear your browser's site data.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use these prompts for school or class?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools' Random Writing Prompt works for classroom exercises, homework and writing clubs as well as for novels and short stories. Teachers can draw one prompt for the whole class, or let each student draw their own.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will I get the same prompt twice?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">It can happen. Each press of New Prompt is a fresh random draw from the prompts in that genre, so a repeat is possible — just uncommon with 485 to choose from. Save a prompt you like so a good one is never lost to a second draw.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the way prompts are used here follows the leading writing-prompt guides compared for this page; all five example prompts are drawn from this page's own banks.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

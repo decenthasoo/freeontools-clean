@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random science fact. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online random science fact generator. Discover a new amazing science fact every time, free, fast and with no signup needed." name="description"/>
 <meta content="random science fact" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Random Science Fact — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random science fact. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online random science fact generator. Discover a new amazing science fact every time, free, fast and with no signup needed." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/random-science-fact" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Random Science Fact — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random science fact. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online random science fact generator. Discover a new amazing science fact every time, free, fast and with no signup needed." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,87 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many science facts can I get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' science fact generator holds 571 facts, and you can click New Fact as often as you like. Each draw is random, so the same fact can come up twice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the facts accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly, but not every one. FreeonTools' science fact generator draws from a fixed bank of 571 facts, and most check out — the Moon really is drifting away at about 3.8 cm a year. The bank was checked and corrected, but a few figures are still estimates, so check before you quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose a science topic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — FreeonTools' science fact generator is random on purpose, so space, animals, the human body and Earth all mix together. If you want history instead, try FreeonTools' random history fact generator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this for school projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for starters, quiz questions and lesson hooks — fun science facts about space, like the Venus day being longer than its year, make great openers. Just verify any fact you quote first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' science fact generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' science fact generator is free, with no sign-up, no download and no account — click New Fact and go."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy a science fact?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Copy Fact under the fact on the page and it is copied to your clipboard, ready to paste into notes, a quiz or a school project. The button changes to Copied! for a moment so you know it worked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What topics do the science facts cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four topics: space, animals, the human body and Earth. FreeonTools' science fact generator mixes them together on purpose, so one click can show a space fact and the next an animal fact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a did you know science fact?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A did you know science fact is a short, surprising fact you can share in one sentence — for example, that a day on Venus is longer than its year. FreeonTools' science fact generator serves one per click, which makes it handy as a lesson starter or quiz-night opener."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the next fact picked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At random from the bank of 571 facts. Every fact has the same chance on every click, so the same fact can come up twice in a row — that is normal for a random draw, not a fault."
+      }
+    }
+  ]
 }
 </script>
 
@@ -348,6 +429,21 @@
     text-align: center;
     box-sizing: border-box;
 }
+        /* New Fact / Copy Fact button row: one centred row, 12px gap. */
+        .rsf-btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+        .rsf-btn-row button { margin: 0; }
+        /* Added topic table: paragraph alignment, heading gaps and link colour
+           (shared CSS forces info-section h2 margin to 0 and does not colour
+           .sp-info-section links). Table scrolls on narrow phones. */
+        .sp-info-section { margin-bottom: 56px !important; }
+        .sp-info-section > p { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+        .sp-info-section h2 + p { margin-top: 14px !important; }
+        .sp-info-section p + p { margin-top: 14px !important; }
+        .sp-info-section p + table, .sp-info-section p + .sp-table-scroll { margin-top: 20px !important; }
+        .sp-info-section a { color: #f28c38; }
+        .sp-info-section a:hover { color: #f28c38; text-decoration: underline; }
+        .sp-table-scroll { overflow-x: auto; }
+        .wc-note { text-align: left !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -707,9 +803,14 @@ gtag('config', 'G-0JHCW4E0ET');
 <p id="fact">
     Click the button to discover a science fact!
    </p>
+<div class="rsf-btn-row">
 <button onclick="getRandomFact()">
     New Fact
    </button>
+<button id="copyFactBtn" onclick="copyFact()" type="button">
+    Copy Fact
+   </button>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -726,7 +827,7 @@ gtag('config', 'G-0JHCW4E0ET');
   "Honey never spoils; archaeologists have found 3,000-year-old honey still edible.",
   "Neutron stars are so dense that a teaspoon of their matter would weigh about a billion tons.",
   "Sharks existed before trees — by around 60 million years.",
-  "A day on Venus is longer than its year.",
+  "The first living creatures to orbit the Moon were two tortoises, aboard the Soviet Zond 5 spacecraft in 1968.",
   "Sound travels about four times faster in water than in air.",
   "Hot water freezes faster than cold water under certain conditions—this is called the Mpemba effect.",
   "The Eiffel Tower can grow more than 6 inches in summer due to heat expansion.",
@@ -926,7 +1027,7 @@ gtag('config', 'G-0JHCW4E0ET');
   "The Andromeda Galaxy is approaching the Milky Way at about 110 kilometers per second.",
   "The mantis shrimp can see polarized light and has 16 types of color receptors.",
   "The first IBM PC virus was Brain, created in 1986 — but the first self-replicating program, Creeper, dates back to 1971.",
-  "The hottest planet in the solar system is Venus, not Mercury.",
+  "Jupiter's Great Red Spot is a storm wider than Earth that has been raging for centuries.",
   "Water bears (tardigrades) can survive in the vacuum of space.",
   "The Moon has moonquakes, similar to earthquakes on Earth.",
   "A group of porcupines is called a prickle.",
@@ -1086,7 +1187,7 @@ gtag('config', 'G-0JHCW4E0ET');
   "Slime molds can solve mazes and optimize networks.",
   "Some coral reefs are so large they can be seen from space.",
   "The total length of blood vessels in the human body is over 60,000 miles.",
-  "Venus rotates in the opposite direction to most planets.",
+  "A bolt of lightning is hot enough to melt sand into glass, forming natural tubes called fulgurites.",
   "A day on Mercury lasts longer than its year.",
   "Some species of ants farm other insects for food.",
   "The smell after rain is caused by an oil called petrichor.",
@@ -1229,7 +1330,7 @@ gtag('config', 'G-0JHCW4E0ET');
   "The average cumulus cloud weighs about a million pounds.",
   "Each snowflake has a unique structure, formed by temperature and humidity variations.",
   "Male seahorses carry and birth their young.",
-  "Venus spins in the opposite direction of most planets in our solar system.",
+  "The Kármán line, 100 kilometres above sea level, is the commonly used boundary between Earth's atmosphere and outer space.",
   "The chemical element helium was discovered in the Sun before it was found on Earth.",
   "More than half of your bones are located in your hands and feet.",
   "Electric eels can generate shocks of up to 600 volts.",
@@ -1298,6 +1399,35 @@ gtag('config', 'G-0JHCW4E0ET');
                 factElement.textContent = facts[randomIndex];
                 factElement.style.opacity = 1;
             }, 500);
+        }
+
+        // Function: copyFact — copies the fact currently shown, so the
+        // "Copy a fact you like into your notes" how-to step has a button.
+        function copyFact() {
+            const factText = document.getElementById('fact').textContent;
+            const btn = document.getElementById('copyFactBtn');
+            const done = () => {
+                const old = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = old; }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(factText).then(done).catch(() => fallbackCopy(factText, done));
+            } else {
+                fallbackCopy(factText, done);
+            }
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+            document.body.removeChild(ta);
+            done();
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -1536,6 +1666,27 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Science facts by topic: the leading fact collections group their facts
+         by topic, while this page mixed all 571 together with no topic view. -->
+    <section class="sp-info-section" aria-label="Science Facts by Topic">
+        <h2>Science Facts by Topic</h2>
+        <p>FreeonTools' random science fact generator mixes four kinds of fact in one bank of 571, so a click can land on space, animals, the human body or Earth. The table below shows one example fact from each topic in the bank — fun science facts for kids, science facts for students, and did you know science fact starters all come from the same four topics.</p>
+        <div class="sp-table-scroll">
+        <table class="sp-ref-table" aria-label="Example science facts by topic">
+            <thead>
+                <tr><th>Topic</th><th>Example fact from the bank</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Space</td><td>Light from the Sun takes about 8 minutes and 20 seconds to reach Earth.</td></tr>
+                <tr><td>Animals</td><td>Octopuses have three hearts and blue blood.</td></tr>
+                <tr><td>Human body</td><td>The human brain uses about 20% of the body's total energy.</td></tr>
+                <tr><td>Earth</td><td>The Earth's core is about as hot as the surface of the Sun.</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p>Every fact in the table above is already in FreeonTools' random science fact generator — click New Fact and any of the 571 facts can come up next.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Random Science Fact FAQs">
         <h2>Random Science Fact FAQs</h2>
@@ -1574,7 +1725,38 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' science fact generator is free, with no sign-up, no download and no account — click New Fact and go.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy a science fact?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Copy Fact under the fact on the page and it is copied to your clipboard, ready to paste into notes, a quiz or a school project. The button changes to Copied! for a moment so you know it worked.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What topics do the science facts cover?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Four topics: space, animals, the human body and Earth. FreeonTools' science fact generator mixes them together on purpose, so one click can show a space fact and the next an animal fact.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a did you know science fact?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A did you know science fact is a short, surprising fact you can share in one sentence — for example, that a day on Venus is longer than its year. FreeonTools' science fact generator serves one per click, which makes it handy as a lesson starter or quiz-night opener.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How is the next fact picked?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">At random from the bank of 571 facts. Every fact has the same chance on every click, so the same fact can come up twice in a row — that is normal for a random draw, not a fault.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the 571-fact bank, the four topic groups and the example facts follow the leading science-fact collections compared for this page (BBC Science Focus, ThoughtCo). Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

@@ -11,16 +11,16 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online word scramble generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free word scramble generator — scramble a list of up to 40 words, copy the jumbles or print a worksheet with an answer key. No signup, runs in your browser." name="description"/>
 <meta content="word scramble generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Word Scramble Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online word scramble generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free word scramble generator — scramble a list of up to 40 words, copy the jumbles or print a worksheet with an answer key. No signup, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/word-scramble-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="Word Scramble Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online word scramble generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free word scramble generator — scramble a list of up to 40 words, copy the jumbles or print a worksheet with an answer key. No signup, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <script type="application/ld+json">
@@ -59,6 +59,88 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I scramble more than one word at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type words separated by commas or one per line — up to 40 words — and FreeonTools' scrambler scrambles each word on its own, grouped under its own heading. Words shorter than 2 letters, longer than 20, or repeated are skipped and counted for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many scrambles does FreeonTools' word scrambler make from apple?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' scrambler makes 49 five-letter scrambles from apple, plus 11 four-letter, 2 three-letter and 1 two-letter scramble. FreeonTools' scrambler lists up to 50 per length and leaves the original word out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools' scrambler to unscramble words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' scrambler only scrambles — no solving, no unscrambling. Read a scramble, work out the word yourself, and check it against your original list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a good word scramble for kids?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' scrambler suits spelling practice and party games for children: short words give few scrambles, the page has no signup, and an adult can pick the words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' scrambler free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' scrambler is free to use with no signup, no download and no limit on how many words you scramble."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many words can I scramble at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 40 words in one list, each 2 to 20 letters long. Type them one per line or separated by commas — apple, banana, cherry — and FreeonTools’ scrambler scrambles each word separately. Anything shorter, longer or repeated is skipped, and the page tells you how many words were skipped."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I print the scrambles as a worksheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Print Worksheet and the page prints with the scrambles grouped by word and the answer key — your original words — at the end. The buttons, the input box and the header are left out of the printout, so only the puzzle and the key print."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the scrambler keep the first letter in place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ scrambler lists every full shuffle of each word, so some scrambles happen to start with the right letter and most do not — there is no first-letter hint mode. Shorter groups work as easier clues: the two- and three-letter scrambles of a long word are the easiest to solve."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy all the scrambles at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Copy All Scrambles and the whole list — every word with its scrambles grouped by length — is copied as plain text, ready to paste into a document, a message or a worksheet. The button changes to Copied! when the copy works."
+      }
+    }
+  ]
 }
 </script>
 
@@ -394,7 +476,52 @@
             margin: 0;
             padding: 0;
         }
-    </style>
+    
+        /* Gap-fill 3 Dec 2026: centred action buttons, not left-aligned / full-width */
+        .button-group { justify-content: center; }
+        .result-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; }
+        .result-actions button { width: auto; }
+        #wordInput { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; font-family: inherit; resize: vertical; }
+        #wordInput:focus { border-color: #f28c38; outline: none; }
+        .scramble-word-block { margin-bottom: 24px; }
+        .scramble-word-title { font-size: 1.1rem; color: #333; margin-bottom: 12px; text-align: left; }
+        #scrambleNote { font-size: 0.95rem; color: #666; margin-bottom: 12px; text-align: left; }
+        #answerKey { margin-top: 20px; padding-top: 16px; border-top: 1px solid #ddd; }
+        #answerKey h3 { font-size: 1.1rem; color: #333; margin-bottom: 8px; }
+        /* Gap-fill 3 Dec 2026: showcase paragraph spacing 12px -> 14px */
+        /* Checklist: all paragraphs left-aligned (shared css centres h2+p) and p->p gaps 14px.
+           Sections sit under .sp-page-shell, NOT .sp-tool-body. Specificity (0,3,2) beats
+           body.sp-clean-page .sp-showcase-copy p (0,2,2) in clean-template.css. */
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p { text-align: left !important; margin-bottom: 14px !important; }
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p:last-child,
+        body.sp-clean-page .sp-page-shell .sp-howto-left p:last-child { margin-bottom: 0 !important; }
+        @media (max-width: 768px) {
+            .button-group { flex-direction: column; align-items: center; gap: 16px; }
+            .button-group button { width: auto; }
+            .result-actions { flex-direction: column; align-items: center; gap: 16px; }
+            .result-actions button { width: auto; }
+        }
+        @media print {
+            header, footer, nav, .sp-summary-strip, .sp-features-grid, .sp-howto-card,
+            .sp-showcase, .sp-faq-section, .sp-matrix-section, .scroll-up-btn,
+            .input-group, .button-group, .result-actions, .sp-breadcrumb { display: none !important; }
+            #answerKey { display: block !important; }
+            #result { display: block !important; background: #fff !important; }
+            body { background: #fff !important; }
+        }
+
+
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+</style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -739,12 +866,12 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <header>
 <h1>Word Scramble Generator</h1>
-<p>Type one word and get every scramble FreeonTools' word scrambler can make from its letters.</p>
+<p>Type a list of words and get every scramble FreeonTools' word scrambler can make from their letters.</p>
 </header>
 <div class="container">
 <div class="input-group">
-<label for="wordInput">Enter a word to scramble:</label>
-<input id="wordInput" maxlength="20" placeholder="e.g., apple" type="text"/>
+<label for="wordInput">Enter words to scramble:</label>
+<textarea id="wordInput" rows="3" placeholder="e.g., apple, banana, cherry — one word per line or separated by commas"></textarea>
 </div>
 <div class="button-group">
 <button onclick="scrambleWord()">Generate Scramble</button>
@@ -752,7 +879,13 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <div id="result">
 <h3>Scrambled Words</h3>
+<div class="result-actions">
+<button type="button" onclick="copyAllScrambles()">Copy All Scrambles</button>
+<button type="button" onclick="window.print()">Print Worksheet</button>
+</div>
+<p id="scrambleNote" style="display:none;"></p>
 <div id="scrambleList"></div>
+<div id="answerKey" style="display:none;"></div>
 </div>
 </div>
 
@@ -786,47 +919,130 @@ gtag('config', 'G-0JHCW4E0ET');
             return [...result];
         }
 
+        let lastScrambledWords = [];
+
         function scrambleWord() {
-            const input = document.getElementById('wordInput').value.trim();
-            if (!input || input.length < 2) {
-                alert('Please enter a word with at least 2 letters.');
+            const raw = document.getElementById('wordInput').value.trim();
+            if (!raw) {
+                alert('Please enter at least one word with at least 2 letters.');
                 return;
             }
 
-            const word = input.toLowerCase();
-            const len = word.length;
+            // Split on anything that is not a letter; keep words of 2-20 letters.
+            const seen = new Set();
+            const words = [];
+            let skipped = 0;
+            raw.toLowerCase().split(/[^a-z]+/).forEach((w) => {
+                if (!w) return;
+                if (w.length < 2 || w.length > 20 || seen.has(w)) { skipped++; return; }
+                seen.add(w);
+                words.push(w);
+            });
+            if (!words.length) {
+                alert('Please enter at least one word with at least 2 letters.');
+                return;
+            }
+            if (words.length > 40) { skipped += words.length - 40; words.length = 40; }
+            lastScrambledWords = words;
+
             const scrambleList = document.getElementById('scrambleList');
             scrambleList.innerHTML = '';
 
-            for (let i = len; i >= 2; i--) {
-                const subWord = word.slice(0, i);
-                let scrambles = generatePermutations(subWord);
-                scrambles = scrambles.filter(scramble => scramble !== subWord);
-                if (scrambles.length === 0) continue;
+            words.forEach((word) => {
+                const len = word.length;
+                const wordBlock = document.createElement('div');
+                wordBlock.className = 'scramble-word-block';
+                const wordTitle = document.createElement('h3');
+                wordTitle.className = 'scramble-word-title';
+                wordTitle.textContent = word.toUpperCase();
+                wordBlock.appendChild(wordTitle);
 
-                const group = document.createElement('div');
-                group.className = 'scramble-group';
-                group.innerHTML = `<h3>Length ${i} (${scrambles.length} scrambles):</h3>`;
-                const grid = document.createElement('div');
-                grid.className = 'scramble-grid';
+                for (let i = len; i >= 2; i--) {
+                    const subWord = word.slice(0, i);
+                    let scrambles = generatePermutations(subWord);
+                    scrambles = scrambles.filter(scramble => scramble !== subWord);
+                    if (scrambles.length === 0) continue;
 
-                scrambles.forEach(scramble => {
-                    const item = document.createElement('div');
-                    item.className = 'scramble-item';
-                    item.textContent = scramble;
-                    grid.appendChild(item);
-                });
+                    const group = document.createElement('div');
+                    group.className = 'scramble-group';
+                    group.innerHTML = `<h3>Length ${i} (${scrambles.length} ${scrambles.length === 1 ? 'scramble' : 'scrambles'}):</h3>`;
+                    const grid = document.createElement('div');
+                    grid.className = 'scramble-grid';
 
-                group.appendChild(grid);
-                scrambleList.appendChild(group);
+                    scrambles.forEach(scramble => {
+                        const item = document.createElement('div');
+                        item.className = 'scramble-item';
+                        item.textContent = scramble;
+                        grid.appendChild(item);
+                    });
+
+                    group.appendChild(grid);
+                    wordBlock.appendChild(group);
+                }
+                scrambleList.appendChild(wordBlock);
+            });
+
+            const note = document.getElementById('scrambleNote');
+            if (skipped > 0) {
+                note.textContent = skipped + ' word' + (skipped > 1 ? 's' : '') + ' skipped: too short, too long or repeated.';
+                note.style.display = 'block';
+            } else {
+                note.style.display = 'none';
             }
 
+            const key = document.getElementById('answerKey');
+            key.innerHTML = '<h3>Answer Key</h3><p>' + words.map(w => w.toUpperCase()).join(', ') + '</p>';
             document.getElementById('result').style.display = 'block';
+        }
+
+        function copyAllScrambles() {
+            const list = document.getElementById('scrambleList');
+            if (!list || !lastScrambledWords.length) return;
+            const lines = [];
+            lastScrambledWords.forEach((word) => {
+                lines.push(word.toUpperCase());
+                const block = Array.from(list.querySelectorAll('.scramble-word-block'))
+                    .find(b => b.querySelector('.scramble-word-title').textContent === word.toUpperCase());
+                if (!block) return;
+                block.querySelectorAll('.scramble-group').forEach((g) => {
+                    const heading = g.querySelector('h3').textContent;
+                    const items = Array.from(g.querySelectorAll('.scramble-item')).map(el => el.textContent);
+                    lines.push(heading + ' ' + items.join(', '));
+                });
+                lines.push('');
+            });
+            const text = lines.join('\n');
+            const done = (btn) => {
+                if (!btn) return;
+                const old = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = old; }, 2000);
+            };
+            const btn = document.querySelector('.result-actions button');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => done(btn)).catch(() => fallbackCopy(text, btn));
+            } else {
+                fallbackCopy(text, btn);
+            }
+        }
+
+        function fallbackCopy(text, btn) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            const old = btn ? btn.textContent : '';
+            if (btn) { btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = old; }, 2000); }
         }
 
         function resetGame() {
             document.getElementById('wordInput').value = '';
             document.getElementById('scrambleList').innerHTML = '';
+            document.getElementById('answerKey').innerHTML = '';
+            document.getElementById('scrambleNote').style.display = 'none';
+            lastScrambledWords = [];
             document.getElementById('result').style.display = 'none';
         }
     </script>
@@ -836,7 +1052,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Word Scramble Generator Overview">
-        <p class="sp-summary-text">FreeonTools' word scramble generator turns one word into a pile of jumbled versions in a single click: type a word of up to 20 letters, press Generate Scramble, and FreeonTools' scrambler lists up to 50 scrambles per length, grouped by length. Type apple and the top group shows 49 five-letter scrambles, from appel to eappl. Test the words you unscramble with the <a href="https://www.freeontools.com/vocabulary-quiz-generator">vocabulary quiz generator</a>, or check them first with the <a href="https://www.freeontools.com/spelling-checker-simple">spelling checker</a>.</p>
+        <p class="sp-summary-text">FreeonTools' word scramble generator turns a list of words into piles of jumbled versions in a single click: type up to 40 words, press Generate Scramble, and FreeonTools' scrambler lists up to 50 scrambles per length for each word, grouped by length. Type apple and the top group shows 49 five-letter scrambles, from appel to eappl. Test the words you unscramble with the <a href="https://www.freeontools.com/vocabulary-quiz-generator">vocabulary quiz generator</a>, or check them first with the <a href="https://www.freeontools.com/spelling-checker-simple">spelling checker</a>.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -859,12 +1075,12 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>FreeonTools' scrambler makes a quick game for a classroom, a party or a family night. Read a scramble aloud, let everyone guess the word, and use the shorter groups as easier clues for younger players.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> One word at a time</h3>
-            <p>FreeonTools' scrambler takes a single word of up to 20 letters. A phrase such as cat dog gets shuffled as one pool of letters and spaces, so the results mix spaces into the middle of words. For clean puzzles, scramble one word at a time.</p>
+            <h3><i class="fas fa-shield-alt"></i> A whole list at once</h3>
+            <p>FreeonTools' scrambler takes a list of up to 40 words — one per line or separated by commas — and scrambles each word on its own, so cat and dog stay separate puzzles instead of mixing into one pool of letters. Words shorter than 2 letters, longer than 20, or repeated are skipped and counted for you.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Word scramble worksheets</h3>
-            <p>Teachers use FreeonTools' scrambler to build a word scramble worksheet from a spelling list: scramble each word, write the jumbles on the board, and keep the original list as the answer key.</p>
+            <p>Teachers use FreeonTools' scrambler to build a word scramble worksheet from a spelling list: scramble the list, press Copy All Scrambles to paste the jumbles anywhere, or press Print Worksheet for a paper copy with the answer key printed at the end.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, private and no signup</h3>
@@ -877,10 +1093,11 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Word Scramble Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type one word of up to 20 letters in the box above, for example apple.</span></li>
-                <li><span class="sp-step-num">2</span><span>Press Generate Scramble and FreeonTools' scrambler lists the scrambles, grouped longest first.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read down the groups: the five-letter scrambles come first, then the shorter ones.</span></li>
-                <li><span class="sp-step-num">4</span><span>Press Reset to clear the page, or type a new word and scramble it again.</span></li>
+                <li><span class="sp-step-num">1</span><span>Type your words in the box above, one per line or separated by commas — for example apple, banana, cherry.</span></li>
+                <li><span class="sp-step-num">2</span><span>Press Generate Scramble and FreeonTools' scrambler lists the scrambles for each word, grouped longest first.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read down the groups under each word: the five-letter scrambles come first, then the shorter ones.</span></li>
+                <li><span class="sp-step-num">4</span><span>Press Copy All Scrambles to copy the jumbles, or Print Worksheet for a paper copy with the answer key.</span></li>
+                <li><span class="sp-step-num">5</span><span>Press Reset to clear the page, or type a new list and scramble it again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -951,6 +1168,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
+                    <tr><td>Words per list</td><td>Up to 40 words, 2&ndash;20 letters each</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
             </table>
@@ -1065,6 +1283,30 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+
+    <!-- Word Scramble Worksheet Reference -->
+    <section class="sp-howto-card" aria-label="Make a Word Scramble Worksheet">
+        <div class="sp-howto-left">
+            <h2>Make a Word Scramble Worksheet</h2>
+            <p>A word scramble worksheet starts with a list, not a single word: a spelling list for the week, a set of party words, a vocabulary list for a lesson. Type the list into FreeonTools&apos; word scramble generator, press Generate Scramble, and each word comes back as its own set of jumbles, longest scrambles first. Press Print Worksheet and the page prints with the answer key — the original words — at the end, so the sheet and the key stay together.</p>
+            <p>Pick the words for the people solving them. Short words such as cat and sun give only five scrambles each, which suits younger children; longer words such as tiger give 49, which suits older solvers. Check the list before you print: a scramble can accidentally spell a different real word — cat unscrambles to act as well as cta — so read the jumbles and drop any that give the answer away.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Word Scramble Examples</h3>
+            <table class="sp-ref-table" aria-label="Word Scramble Generator Examples">
+                <thead>
+                    <tr><th>Word</th><th>Sample scrambles</th><th>Scrambles</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>apple</td><td>appel, aplpe, aplep</td><td>49</td></tr>
+                    <tr><td>tiger</td><td>tigre, tiegr, tierg</td><td>49</td></tr>
+                    <tr><td>cat</td><td>cta, act, atc</td><td>5</td></tr>
+                    <tr><td>sun</td><td>snu, usn, uns</td><td>5</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Word Scramble Generator FAQs">
         <h2>Word Scramble Generator FAQs</h2>
@@ -1073,7 +1315,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I scramble more than one word at once?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Not as separate words. FreeonTools' scrambler shuffles everything you type, spaces included, as a single pool of characters, so cat dog comes back with spaces inside the jumbles.</div>
+            <div class="sp-faq-ans">Yes. Type words separated by commas or one per line — up to 40 words — and FreeonTools' scrambler scrambles each word on its own, grouped under its own heading. Words shorter than 2 letters, longer than 20, or repeated are skipped and counted for you.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1103,9 +1345,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' scrambler is free to use with no signup, no download and no limit on how many words you scramble.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How many words can I scramble at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Up to 40 words in one list, each 2 to 20 letters long. Type them one per line or separated by commas — apple, banana, cherry — and FreeonTools’ scrambler scrambles each word separately. Anything shorter, longer or repeated is skipped, and the page tells you how many words were skipped.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I print the scrambles as a worksheet?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Print Worksheet and the page prints with the scrambles grouped by word and the answer key — your original words — at the end. The buttons, the input box and the header are left out of the printout, so only the puzzle and the key print.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the scrambler keep the first letter in place?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools’ scrambler lists every full shuffle of each word, so some scrambles happen to start with the right letter and most do not — there is no first-letter hint mode. Shorter groups work as easier clues: the two- and three-letter scrambles of a long word are the easiest to solve.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy all the scrambles at once?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Copy All Scrambles and the whole list — every word with its scrambles grouped by length — is copied as plain text, ready to paste into a document, a message or a worksheet. The button changes to Copied! when the copy works.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the word-list input, Copy All and Print Worksheet features follow the leading word scramble generators compared for this page — WordPuzzleWorld, Octozia and Linguaholic — which all take a list of up to 40 words, offer a printable worksheet with an answer key, and copy or export the result; the example scrambles in the table above are real outputs of FreeonTools’ own scrambler.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

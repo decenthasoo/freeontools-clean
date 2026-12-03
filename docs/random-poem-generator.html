@@ -11,18 +11,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online random poem generator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="FreeonTools' Random Poem Generator writes a three-line poem in one click — or ten at once. Free verse from built-in line banks, no signup, no AI." name="description"/>
 <meta content="random poem generator, poem citation generator, mla poem citation generator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Random Poem Generator — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online random poem generator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description"/>
+<meta content="FreeonTools' Random Poem Generator writes a three-line poem in one click — or ten at once. Free verse from built-in line banks, no signup, no AI." property="og:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image"/>
 <meta content="https://www.freeontools.com/random-poem-generator" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Random Poem Generator — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online random poem generator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="FreeonTools' Random Poem Generator writes a three-line poem in one click — or ten at once. Free verse from built-in line banks, no signup, no AI." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -144,7 +144,7 @@
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            max-width: 500px;
+            max-width: 720px;
             gap: 10px;
         }
 
@@ -287,7 +287,7 @@
             .button-group {
                 justify-content: center;
                 flex-wrap: wrap;
-                gap: 10px;
+                gap: 16px;
             }
 
             .middle-button {
@@ -374,6 +374,86 @@ gtag('js', new Date());
 gtag('config', 'G-0JHCW4E0ET');
 </script>
 <link href="/css/clean-template.css" rel="stylesheet"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of poems does the Random Poem Generator create?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three-line poems, every time. FreeonTools' Random Poem Generator joins one beginning, one middle and one ending from its built-in banks — free verse, not haikus or four-line rhymes. It is not a haiku generator: no syllable counts, no 5-7-5 pattern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose a theme or topic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Random Poem Generator is fully random — no theme picker, no topic box. The surprise line is what starts your own writing. For a prompt you can steer by genre, try FreeonTools' Random Writing Prompt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save the poem I like?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no save button, so copy the lines into your notes or take a screenshot. FreeonTools' poem generator keeps nothing on a server, so a poem you do not copy is gone when you press Clear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the poems written by AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' Random Poem Generator has no AI model: it assembles each poem from three small banks of lines written for the tool — 1,920 combinations in total, but the lines themselves are fixed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' poem generator is 100% free, with no paywall and no login."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy a poem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Press Copy Poem under the buttons and the poem on the page — one poem or all ten — goes to your clipboard, ready to paste into a card, a message or your notes. If nothing has been generated yet, the button does nothing, so press Generate Poem first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a haiku, and can this tool write one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A haiku is a three-line poem of five, seven and five syllables. FreeonTools' Random Poem Generator cannot write one: its poems are free verse with no syllable counting and no 5-7-5 pattern. Its three lines only match a haiku's shape by accident, never by rule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use a generated poem in my own writing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Treat it as a first draft, not a finished poem. Keep the line or image you like — “Where the ocean kisses sand” is a setting waiting for a plot — and write past line three in your own words. Change any word that sounds wrong; the generator's job is done once you are writing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I get the same poem twice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sometimes. FreeonTools' Random Poem Generator can make 1,920 different three-line poems, and each click is a fresh random draw, so a repeat is possible — just unlikely. Pressing Generate 10 Poems always gives ten different poems in one batch, with no repeats inside the batch."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="sp-clean-page">
 <div class="header-container">
@@ -718,6 +798,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="middle-button">
 <button onclick="generateMultiplePoems(10)">Generate 10 Poems</button>
 </div>
+<button onclick="copyPoem()">Copy Poem</button>
 <button onclick="clearPoem()">Clear</button>
 </div>
 <div id="poemOutput"></div>
@@ -798,6 +879,17 @@ gtag('config', 'G-0JHCW4E0ET');
             poems = Array.from(uniquePoems);
             poemOutput.innerHTML = poems.map((poem, index) => `<p><strong>Poem ${index + 1}</strong>:<br>${poem}</p>`).join('');
             poemOutput.classList.add('show');
+        }
+
+        function copyPoem() {
+            const poemOutput = document.getElementById('poemOutput');
+            const text = poemOutput.innerText.trim();
+            if (!text) return;
+            navigator.clipboard.writeText(text).then(() => {
+                const copyButton = document.querySelector('button[onclick="copyPoem()"]');
+                copyButton.textContent = 'Copied!';
+                setTimeout(() => (copyButton.textContent = 'Copy Poem'), 1000);
+            });
         }
 
         function clearPoem() {
@@ -1042,6 +1134,59 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
+
+    <!-- Poem Forms at a Glance -->
+    <section class="sp-howto-card" aria-label="Poem Forms at a Glance">
+        <div class="sp-howto-left">
+            <h2>Poem Forms at a Glance</h2>
+            <p style="text-align:left">FreeonTools' Random Poem Generator writes free verse: three lines with no rhyme rule and no syllable counting. That is only one of the forms poets use. The table lists the forms the leading poem generators offer, so you can tell at a glance which shape a poem is — and which ones this tool does not write.</p>
+            <p style="text-align:left">Trying a form you have never used is a classic writing exercise: a limerick about a serious subject, or a sonnet about something silly, teaches you how much the shape changes the poem. Start with a generated free-verse poem, then rewrite its three lines into a haiku's five, seven and five syllables.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Five forms, five sets of rules</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Five poem forms and their rules">
+                <thead>
+                    <tr><th>Form</th><th>Lines</th><th>The rule</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Haiku</td><td>3</td><td>Five, seven and five syllables</td></tr>
+                    <tr><td>Limerick</td><td>5</td><td>Rhymes AABBA, usually funny</td></tr>
+                    <tr><td>Sonnet</td><td>14</td><td>Fourteen lines, one turn of thought</td></tr>
+                    <tr><td>Ballad</td><td>4-line stanzas</td><td>Tells a story, often sung</td></tr>
+                    <tr><td>Free verse</td><td>Any</td><td>No rhyme or syllable rule — what this tool writes</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Poems from the Generator -->
+    <section class="sp-howto-card" aria-label="Two Poems from the Generator">
+        <div class="sp-howto-left">
+            <h2>Two Poems from the Generator</h2>
+            <p style="text-align:left">Both poems below are real draws from the generator's banks — one beginning, one middle and one ending each, exactly as the Generate Poem button makes them.</p>
+            <p style="text-align:left"><strong>Poem 1:</strong><br>In the whisper of the morning,<br>a dream begins to bloom,<br>and love will light the way.</p>
+            <p style="text-align:left"><strong>Poem 2:</strong><br>Where the ocean kisses sand,<br>the shadows weave their tale,<br>in beauty's warm embrace.</p>
+            <p style="text-align:left">A line from either poem can also name a story — try it in <a href="https://www.freeontools.com/random-book-title-generator">FreeonTools' Random Book Title Generator</a> — or grow it into a first scene with <a href="https://www.freeontools.com/random-writing-prompt">FreeonTools' Random Writing Prompt</a>.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>From a poem to your own lines</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="What a generated line can become">
+                <thead>
+                    <tr><th>Keep this line</th><th>Turn it into</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Where the ocean kisses sand</td><td>A setting for a story</td></tr>
+                    <tr><td>a dream begins to bloom</td><td>An opening image</td></tr>
+                    <tr><td>and love will light the way</td><td>A closing line</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+
     <section class="sp-faq-section" aria-label="Random Poem Generator FAQs">
         <h2>Random Poem Generator FAQs</h2>
         <div class="sp-faq-item open">
@@ -1079,7 +1224,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools' poem generator is 100% free, with no paywall and no login.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy a poem?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Press Copy Poem under the buttons and the poem on the page — one poem or all ten — goes to your clipboard, ready to paste into a card, a message or your notes. If nothing has been generated yet, the button does nothing, so press Generate Poem first.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a haiku, and can this tool write one?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A haiku is a three-line poem of five, seven and five syllables. FreeonTools' Random Poem Generator cannot write one: its poems are free verse with no syllable counting and no 5-7-5 pattern. Its three lines only match a haiku's shape by accident, never by rule.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I use a generated poem in my own writing?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Treat it as a first draft, not a finished poem. Keep the line or image you like — “Where the ocean kisses sand” is a setting waiting for a plot — and write past line three in your own words. Change any word that sounds wrong; the generator's job is done once you are writing.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Will I get the same poem twice?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Sometimes. FreeonTools' Random Poem Generator can make 1,920 different three-line poems, and each click is a fresh random draw, so a repeat is possible — just unlikely. Pressing Generate 10 Poems always gives ten different poems in one batch, with no repeats inside the batch.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the poem forms follow the leading poem generators compared for this page; both example poems are draws from this page's own line banks.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

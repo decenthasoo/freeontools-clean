@@ -11,16 +11,16 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online study timer website. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online study timer website. Focus in 25-minute sessions with short and long breaks, track your study time and stay on task." name="description"/>
 <meta content="study timer website, study timer online, cute online study timer, study timer aesthetic website, study timer online with background, aesthetic study timer online" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Study Timer Website — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online study timer website. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online study timer website. Focus in 25-minute sessions with short and long breaks, track your study time and stay on task." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/study-timer" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="Study Timer Website — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online study timer website. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online study timer website. Focus in 25-minute sessions with short and long breaks, track your study time and stay on task." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <script type="application/ld+json">
@@ -59,6 +59,87 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I adjust the study and break times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Study Timer lets you type any study and break length in minutes while the timer is stopped. The classic Pomodoro technique is 25 and 5."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best timer setting for studying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the Pomodoro technique — 25 minutes of study, then a 5-minute break — and change it only if your focus fades sooner or holds longer; FreeonTools’ Study Timer keeps your lengths."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a long break after four sessions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After the fourth focus block, FreeonTools’ Study Timer switches to the long break — 15 minutes by default, or change Long Break above to 20 minutes. The first three breaks stay short."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools’ Study Timer for work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ Study Timer is a focus timer for any single task: one timed block, one break, and no account needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How will I know a session is over?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Study Timer plays a short chime when a block ends and switches to the next block. There is no pop-up or browser notification — keep the tab open and the sound on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Pomodoro Technique?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Pomodoro Technique is a time-management method from Francesco Cirillo: work in focused 25-minute blocks, take a 5-minute break after each one, and take a longer 15–30 minute break after four blocks. FreeonTools’ Study Timer follows exactly that cycle — 25 and 5 to start, with a 15-minute long break after the fourth block."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use FreeonTools’ Study Timer offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, once the page is open. FreeonTools’ Study Timer runs entirely in your browser with no account and no connection needed — the countdown, the chime, and the session count all work on your device. Reload the page and your saved lengths come back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the timer keep working if I switch tabs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ Study Timer keeps counting, and the time left shows in the tab title so you can see it from another tab. Browsers slow down background tabs, so for exact timing keep this tab open and the sound on — FreeonTools’ Study Timer chimes when a block ends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the timer while it is running?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can type new lengths while FreeonTools’ Study Timer is running, but they apply from the next block, not the one in progress. To apply them at once, press Pause or Reset first, then change the numbers — or tap a preset such as 50 / 10."
+      }
+    }
+  ]
 }
 </script>
 
@@ -225,8 +306,8 @@
             transform: scale(1.05);
         }
 
-        .controls button:nth-child(1) {
-            margin-right: 10px; /* Moves Start button slightly left */
+        .controls button {
+            width: auto;
         }
 
         .settings {
@@ -355,8 +436,9 @@
             }
 
             .controls {
-                flex-direction: column;
-                gap: 8px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
             }
 
             button {
@@ -379,6 +461,38 @@
             width: 100%;
             margin: 0;
             padding: 0;
+        }
+
+        /* Batch E gap fill, 3 Dec 2026: phase label, presets, 14px showcase gaps */
+        .phase-label {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ea580c;
+            margin-bottom: 8px;
+        }
+        .presets {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .presets button {
+            width: auto;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p {
+            margin-bottom: 14px !important;
+        }
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
     </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
@@ -728,6 +842,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <p>FreeonTools’ study timer website runs a 25-minute focus block and a 5-minute break, so study sessions have a clear start and a clear end.</p>
 </header>
 <div class="container">
+<div class="phase-label" id="phase-label">Focus · Session 1 of 4</div>
 <div class="timer-display">25:00</div>
 <div class="progress-bar">
 <div class="progress"></div>
@@ -737,9 +852,15 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="pauseTimer()">Pause</button>
 <button onclick="resetTimer()">Reset</button>
 </div>
+<div class="presets">
+<button type="button" onclick="setPreset(25, 5)">25 / 5</button>
+<button type="button" onclick="setPreset(50, 10)">50 / 10</button>
+<button type="button" onclick="setPreset(90, 20)">90 / 20</button>
+</div>
 <div class="settings">
 <label>Study Time (minutes): <input id="study-time" min="1" type="number" value="25"/></label>
 <label>Break Time (minutes): <input id="break-time" min="1" type="number" value="5"/></label>
+<label>Long Break (minutes): <input id="long-break-time" min="1" type="number" value="15"/></label>
 </div>
 <div class="session-counter">Sessions Completed: 0</div>
 </div>
@@ -747,9 +868,11 @@ gtag('config', 'G-0JHCW4E0ET');
 <script>
         let studyTime = 25 * 60;
         let breakTime = 5 * 60;
+        let longBreakTime = 15 * 60;
         let time = studyTime;
         let isRunning = false;
         let isStudy = true;
+        let isLongBreak = false;
         let interval;
         let sessions = 0;
         // Self-contained chime: a short Web Audio beep, no external file.
@@ -779,17 +902,23 @@ gtag('config', 'G-0JHCW4E0ET');
         const sessionCounter = document.querySelector('.session-counter');
         const studyInput = document.getElementById('study-time');
         const breakInput = document.getElementById('break-time');
+        const longBreakInput = document.getElementById('long-break-time');
 
         if (localStorage.getItem('studyTime')) {
             studyTime = parseInt(localStorage.getItem('studyTime')) * 60;
             breakTime = parseInt(localStorage.getItem('break-time')) * 60;
+            if (localStorage.getItem('long-break-time')) {
+                longBreakTime = parseInt(localStorage.getItem('long-break-time')) * 60;
+            }
             sessions = parseInt(localStorage.getItem('sessions')) || 0;
             studyInput.value = studyTime / 60;
             breakInput.value = breakTime / 60;
+            longBreakInput.value = longBreakTime / 60;
             sessionCounter.textContent = `Sessions Completed: ${sessions}`;
             time = studyTime;
             updateDisplay();
         }
+        updatePhase();
 
         studyInput.addEventListener('change', () => {
             studyTime = parseInt(studyInput.value) * 60;
@@ -809,6 +938,43 @@ gtag('config', 'G-0JHCW4E0ET');
             localStorage.setItem('break-time', breakInput.value);
         });
 
+        longBreakInput.addEventListener('change', () => {
+            longBreakTime = parseInt(longBreakInput.value) * 60;
+            if (!isRunning && isLongBreak) {
+                time = longBreakTime;
+                updateDisplay();
+            }
+            localStorage.setItem('long-break-time', longBreakInput.value);
+        });
+
+        // One-tap presets: 25/5 classic Pomodoro, 50/10, 90/20 deep work.
+        // While stopped, a preset starts a fresh focus block; while running,
+        // the new lengths apply from the next block, like a manual change.
+        function setPreset(study, brk) {
+            studyInput.value = study;
+            breakInput.value = brk;
+            studyTime = study * 60;
+            breakTime = brk * 60;
+            localStorage.setItem('studyTime', study);
+            localStorage.setItem('break-time', brk);
+            if (!isRunning) {
+                isStudy = true;
+                isLongBreak = false;
+                time = studyTime;
+                progress.style.width = '0%';
+                updateDisplay();
+                updatePhase();
+            }
+        }
+
+        // Space starts/pauses when the focus is not in a field or a button.
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) {
+                e.preventDefault();
+                if (isRunning) { pauseTimer(); } else { startTimer(); }
+            }
+        });
+
         function startTimer() {
             if (!isRunning) {
                 isRunning = true;
@@ -818,12 +984,22 @@ gtag('config', 'G-0JHCW4E0ET');
                     updateProgress();
                     if (time <= 0) {
                         playChime();
-                        isStudy = !isStudy;
-                        time = isStudy ? studyTime : breakTime;
-                        if (!isStudy) sessions++;
-                        sessionCounter.textContent = `Sessions Completed: ${sessions}`;
-                        localStorage.setItem('sessions', sessions);
+                        if (isStudy) {
+                            // A focus block just ended: count it, then take the
+                            // long break after every fourth block, short otherwise.
+                            sessions++;
+                            isLongBreak = (sessions % 4 === 0);
+                            isStudy = false;
+                            time = isLongBreak ? longBreakTime : breakTime;
+                            sessionCounter.textContent = `Sessions Completed: ${sessions}`;
+                            localStorage.setItem('sessions', sessions);
+                        } else {
+                            isStudy = true;
+                            isLongBreak = false;
+                            time = studyTime;
+                        }
                         updateDisplay();
+                        updatePhase();
                     }
                 }, 1000);
             }
@@ -838,15 +1014,35 @@ gtag('config', 'G-0JHCW4E0ET');
             clearInterval(interval);
             isRunning = false;
             isStudy = true;
+            isLongBreak = false;
             time = studyTime;
             updateDisplay();
+            updatePhase();
             progress.style.width = '0%';
+            document.title = 'Study Timer Website — Free Online Tool | FreeonTools';
         }
 
         function updateDisplay() {
             const minutes = Math.floor(time / 60);
             const seconds = time % 60;
-            timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            const text = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            timerDisplay.textContent = text;
+            // Show the time left in the tab title while the timer runs.
+            if (isRunning) {
+                document.title = text + ' — Study Timer';
+            }
+        }
+
+        function updatePhase() {
+            const label = document.getElementById('phase-label');
+            if (isStudy) {
+                const n = (sessions % 4) + 1;
+                label.textContent = 'Focus · Session ' + n + ' of 4';
+            } else if (isLongBreak) {
+                label.textContent = 'Long Break — take a real break';
+            } else {
+                label.textContent = 'Short Break — stretch, then back to it';
+            }
         }
 
         function updateProgress() {
@@ -881,7 +1077,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Counts your finished sessions</h3>
-            <p>FreeonTools’ Study Timer keeps a Sessions Completed count that rises by one per finished focus block — four 25-minute blocks mean 100 minutes of study. Test yourself with FreeonTools’ <a href="https://www.freeontools.com/flashcard-maker">Flashcard Maker</a>.</p>
+            <p>FreeonTools’ Study Timer keeps a Sessions Completed count that rises by one per finished focus block — four 25-minute blocks mean 100 minutes of study. After the fourth block, FreeonTools’ Study Timer takes the 15-minute long break before the next round. Test yourself with FreeonTools’ <a href="https://www.freeontools.com/flashcard-maker">Flashcard Maker</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> A focus timer for work too</h3>
@@ -903,7 +1099,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Study Timer</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Set the study and break lengths in FreeonTools’ Study Timer above — 25 and 5 minutes to start.</span></li>
-                <li><span class="sp-step-num">2</span><span>Press Start and work on one task until FreeonTools’ Study Timer rings and switches to a break.</span></li>
+                <li><span class="sp-step-num">2</span><span>Press Start and work on one task until FreeonTools’ Study Timer rings and switches to a break — after the fourth focus block the break is the 15-minute long break.</span></li>
                 <li><span class="sp-step-num">3</span><span>Press Pause to stop the countdown, or Reset to return FreeonTools’ Study Timer to a fresh study block.</span></li>
                 <li><span class="sp-step-num">4</span><span>Watch Sessions Completed rise by one after each finished focus block.</span></li>
             </ol>
@@ -975,6 +1171,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Tool</td><td>Study Timer</td></tr>
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
+                    <tr><td>Study cycle</td><td>25 focus · 5 break · 15 long break after every 4 focus blocks</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
@@ -1044,7 +1241,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Study Timer</h2>
-            <p>Fill in straightforward fields including Study Time (minutes), Break Time (minutes) and trigger Start to get immediate, structured output.</p>
+            <p>Fill in straightforward fields including Study Time (minutes), Break Time (minutes), and Long Break (minutes), or tap a preset such as 50 / 10, and trigger Start to get immediate, structured output.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1112,7 +1309,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is there a long break after four sessions?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — FreeonTools’ Study Timer alternates study and short breaks and never switches to a long break on its own. After four sessions, set the break to 15 or 20 minutes yourself.</div>
+            <div class="sp-faq-ans">Yes. After the fourth focus block, FreeonTools’ Study Timer switches to the long break — 15 minutes by default, or change Long Break above to 20 minutes. The first three breaks stay short.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1128,9 +1325,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">FreeonTools’ Study Timer plays a short chime when a block ends and switches to the next block. There is no pop-up or browser notification — keep the tab open and the sound on.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the Pomodoro Technique?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The Pomodoro Technique is a time-management method from Francesco Cirillo: work in focused 25-minute blocks, take a 5-minute break after each one, and take a longer 15–30 minute break after four blocks. FreeonTools’ Study Timer follows exactly that cycle — 25 and 5 to start, with a 15-minute long break after the fourth block.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use FreeonTools’ Study Timer offline?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes, once the page is open. FreeonTools’ Study Timer runs entirely in your browser with no account and no connection needed — the countdown, the chime, and the session count all work on your device. Reload the page and your saved lengths come back.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does the timer keep working if I switch tabs?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ Study Timer keeps counting, and the time left shows in the tab title so you can see it from another tab. Browsers slow down background tabs, so for exact timing keep this tab open and the sound on — FreeonTools’ Study Timer chimes when a block ends.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I change the timer while it is running?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">You can type new lengths while FreeonTools’ Study Timer is running, but they apply from the next block, not the one in progress. To apply them at once, press Pause or Reset first, then change the numbers — or tap a preset such as 50 / 10.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the 25 / 5 / 15 long-break cycle, the 25 / 5, 50 / 10 and 90 / 20 presets, the tab-title countdown, and the Space shortcut follow the leading free online study timers compared for this page (StudyClock, Tapsle, fibub, and SpinnPick); the Pomodoro Technique dates to Francesco Cirillo in the late 1980s, as already described on this page.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

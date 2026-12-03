@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online math fraction simplifier. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free online math fraction simplifier. Reduce any fraction to its simplest form with decimal and percent, fast, free and no signup." name="description"/>
 <meta content="math fraction simplifier, fraction a simplifier, fraction equation simplifier, improper fraction simplifier, mixed fraction simplifier, fraction addition simplifier" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Math Fraction Simplifier — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free online math fraction simplifier. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free online math fraction simplifier. Reduce any fraction to its simplest form with decimal and percent, fast, free and no signup." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/math-fraction-simplifier" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Math Fraction Simplifier — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free online math fraction simplifier. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free online math fraction simplifier. Reduce any fraction to its simplest form with decimal and percent, fast, free and no signup." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -66,6 +66,87 @@
       "name": "Worldwide"
     }
   }
+}
+</script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ fraction simplifier handle improper fractions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ fraction simplifier reduces improper fractions the same way: 45/8 stays 45/8, and 96/96 simplifies to 1/1. An answer like 9/1 is just 9."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools’ fraction simplifier convert to mixed numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools’ fraction simplifier gives the simplified fraction only — it never converts an improper fraction into a mixed number. For 7/4, FreeonTools’ fraction simplifier returns 7/4, not 1 3/4."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I type a decimal or a whole number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ fraction simplifier takes whole numbers only: a decimal is cut to its whole part, so 1.5 becomes 1. Convert decimals to fractions first — and enter a whole number with a denominator, such as 9/1 for 9."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens with a denominator of zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ fraction simplifier shows “Denominator cannot be zero” and gives no answer. Change the denominator and press Simplify again — for a harder sum, FreeonTools’ Math Equation Solver can help."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ fraction simplifier runs in any browser, so FreeonTools’ fraction simplifier works on a phone, a tablet, or a computer with nothing to install — free, with no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the greatest common factor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The greatest common factor is the biggest whole number that divides both the top and the bottom of a fraction exactly. For 72/108 the numbers shared by both are 1, 2, 3, 4, 6, 9, 12, 18, and 36 — the greatest is 36, so FreeonTools’ fraction simplifier divides both by 36 and gives 2/3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I simplify a fraction with a negative number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools’ fraction simplifier keeps the minus sign on the top number: −12/18 simplifies to −2/3, and 12/−18 gives the same −2/3, because 12 and 18 share the greatest common factor 6."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the decimal and percent lines mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are the same fraction written two other ways. For 72/108, FreeonTools’ fraction simplifier shows 2/3, and underneath it the decimal 0.6667 and 66.67% — the value of the fraction, so you can compare it with other numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the fraction is already in lowest terms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools’ fraction simplifier returns it unchanged. For 7/11 the greatest common factor is 1, so 7/11 is already in lowest terms — the steps line says GCD(7, 11) = 1."
+      }
+    }
+  ]
 }
 </script>
 
@@ -149,6 +230,11 @@ margin-top: 20px;
             display: flex;
             gap: 15px;
             justify-content: center;
+        }
+
+        /* Batch E gap fill, 3 Dec 2026: keep the action row on phone, 14px showcase gaps */
+        .button-group button {
+            width: auto;
         }
 
         button {
@@ -335,8 +421,8 @@ margin-top: 20px;
             }
 
             .button-group {
-                flex-direction: column;
-                gap: 10px;
+                flex-direction: row;
+                gap: 15px;
             }
 
             button {
@@ -364,6 +450,25 @@ margin-top: 20px;
             .content-container ol {
                 font-size: 0.9rem;
             }
+        }
+        body.sp-clean-page .sp-page-shell .sp-showcase-copy p {
+            margin-bottom: 14px !important;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec h2 {
+            margin-bottom: 14px !important;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-intro {
+            text-align: left !important;
+            max-width: none !important;
+            margin: 0 0 20px 0 !important;
+        }
+        .wc-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
         }
   
 .hero {
@@ -750,6 +855,10 @@ gtag('config', 'G-0JHCW4E0ET');
 </p>
 <p id="steps">
 </p>
+<p id="decimal">
+</p>
+<p id="percent">
+</p>
 </div>
 <p class="error" id="error">
 </p>
@@ -800,8 +909,13 @@ gtag('config', 'G-0JHCW4E0ET');
             }
 
             const divisor = gcd(numerator, denominator);
-            const simplifiedNum = numerator / divisor;
-            const simplifiedDen = denominator / divisor;
+            let simplifiedNum = numerator / divisor;
+            let simplifiedDen = denominator / divisor;
+            // Keep the sign on the numerator: 12/-18 becomes -2/3, not 2/-3.
+            if (simplifiedDen < 0) {
+                simplifiedNum = -simplifiedNum;
+                simplifiedDen = -simplifiedDen;
+            }
 
             simplifiedP.textContent = `${simplifiedNum}/${simplifiedDen}`;
             let stepsText = `Steps: GCD(${Math.abs(numerator)}, ${Math.abs(denominator)}) = ${divisor}. Divide both by ${divisor}.`;
@@ -814,6 +928,11 @@ gtag('config', 'G-0JHCW4E0ET');
             if (parseFloat(denRaw) !== denominator) cut.push(`${denRaw} was cut to ${denominator}`);
             if (cut.length) stepsText += ` Note: ${cut.join(' and ')} — decimals are cut to whole numbers.`;
             stepsP.textContent = stepsText;
+
+            // The same fraction as a decimal and a percent, for comparing values.
+            const decimalValue = simplifiedNum / simplifiedDen;
+            document.getElementById('decimal').textContent = 'Decimal: ' + parseFloat(decimalValue.toFixed(4)).toString();
+            document.getElementById('percent').textContent = 'As a percent: ' + parseFloat((decimalValue * 100).toFixed(2)).toString() + '%';
 
             resultDiv.style.display = 'block';
         }
@@ -849,7 +968,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Math Fraction Simplifier Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Reduces fractions to lowest terms</h3>
-            <p>FreeonTools’ fraction simplifier divides the numerator and denominator by their greatest common factor, so 72/108 becomes 2/3 and 150/225 becomes 2/3 too. FreeonTools’ fraction simplifier shows the step — GCD(72, 108) = 36.</p>
+            <p>FreeonTools’ fraction simplifier divides the numerator and denominator by their greatest common factor, so 72/108 becomes 2/3 and 150/225 becomes 2/3 too. FreeonTools’ fraction simplifier shows the step — GCD(72, 108) = 36 — and the answer also shows the decimal (0.6667) and the percent (66.67%) for the same fraction.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Shows the greatest common factor</h3>
@@ -880,7 +999,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type the numerator (top number) and the denominator (bottom number) into FreeonTools’ fraction simplifier above.</span></li>
                 <li><span class="sp-step-num">2</span><span>Click Simplify and read the simplified fraction — for 72/108, FreeonTools’ fraction simplifier shows 2/3.</span></li>
-                <li><span class="sp-step-num">3</span><span>Read the steps line to see the greatest common factor FreeonTools’ fraction simplifier divided by.</span></li>
+                <li><span class="sp-step-num">3</span><span>Read the steps line to see the greatest common factor FreeonTools’ fraction simplifier divided by, and the decimal and percent lines under the answer.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Clear to empty both boxes, then simplify the next fraction the same way.</span></li>
             </ol>
         </div>
@@ -1066,6 +1185,29 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Fractions in Simplest Form Reference -->
+    <section class="sp-faq-section sp-ref-sec" aria-label="Fractions in Simplest Form">
+        <h2>Fractions in Simplest Form</h2>
+        <p class="sp-ref-intro">These fractions come up again and again in homework. Each one is divided top and bottom by its greatest common factor — the biggest number that goes into both — so the value stays the same while the numbers get smaller.</p>
+        <div style="overflow-x:auto">
+        <table class="sp-ref-table" aria-label="Common fractions in simplest form">
+            <thead>
+                <tr><th>Fraction</th><th>Simplest form</th><th>Divide top and bottom by</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>18/24</td><td>3/4</td><td>6</td></tr>
+                <tr><td>12/16</td><td>3/4</td><td>4</td></tr>
+                <tr><td>10/15</td><td>2/3</td><td>5</td></tr>
+                <tr><td>8/12</td><td>2/3</td><td>4</td></tr>
+                <tr><td>6/8</td><td>3/4</td><td>2</td></tr>
+                <tr><td>15/25</td><td>3/5</td><td>5</td></tr>
+                <tr><td>21/28</td><td>3/4</td><td>7</td></tr>
+                <tr><td>9/12</td><td>3/4</td><td>3</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Math Fraction Simplifier FAQs">
         <h2>Math Fraction Simplifier FAQs</h2>
@@ -1104,9 +1246,41 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes. FreeonTools’ fraction simplifier runs in any browser, so FreeonTools’ fraction simplifier works on a phone, a tablet, or a computer with nothing to install — free, with no account.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the greatest common factor?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The greatest common factor is the biggest whole number that divides both the top and the bottom of a fraction exactly. For 72/108 the numbers shared by both are 1, 2, 3, 4, 6, 9, 12, 18, and 36 — the greatest is 36, so FreeonTools’ fraction simplifier divides both by 36 and gives 2/3.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I simplify a fraction with a negative number?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools’ fraction simplifier keeps the minus sign on the top number: −12/18 simplifies to −2/3, and 12/−18 gives the same −2/3, because 12 and 18 share the greatest common factor 6.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What do the decimal and percent lines mean?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">They are the same fraction written two other ways. For 72/108, FreeonTools’ fraction simplifier shows 2/3, and underneath it the decimal 0.6667 and 66.67% — the value of the fraction, so you can compare it with other numbers.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What if the fraction is already in lowest terms?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools’ fraction simplifier returns it unchanged. For 7/11 the greatest common factor is 1, so 7/11 is already in lowest terms — the steps line says GCD(7, 11) = 1.</div>
+        </div>
     </section>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the decimal and percent lines under the answer, and the fractions in simplest form table, follow the leading fraction simplifiers compared for this page (iuCalc, Toggle9, and Bright Side Kit); the worked values in the table come from the simplifier on this page.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
+
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
         <div class="sp-matrix-head">
             <h2>Explore More Free Online Tools</h2>

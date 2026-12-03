@@ -14,18 +14,18 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free online percentage increase calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="description"/>
+<meta content="Free percentage increase calculator: find the % change between two numbers, the new value after a rise, or the original before it. No sign-up." name="description"/>
 <meta content="percentage increase calculator" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <!-- Open Graph Tags -->
 <meta content="Percentage Increase Calculator — Free Online | FreeonTools" property="og:title"/>
-<meta content="Free online percentage increase calculator. Fast, accurate, browser-based tool with no signup or downloads required." property="og:description">
+<meta content="Free percentage increase calculator: find the % change between two numbers, the new value after a rise, or the original before it. No sign-up." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/math-percentage-increase-decrease" property="og:url"/>
 <meta content="website" property="og:type"/>
 <!-- Twitter Card Tags -->
 <meta content="Percentage Increase Calculator — Free Online | FreeonTools" name="twitter:title"/>
-<meta content="Free online percentage increase calculator. Fast, accurate, browser-based tool with no signup or downloads required." name="twitter:description"/>
+<meta content="Free percentage increase calculator: find the % change between two numbers, the new value after a rise, or the original before it. No sign-up." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <!-- Organization Schema -->
@@ -68,6 +68,88 @@
   }
 }
 </script>
+<!-- FAQPage Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to calculate percentage increase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Subtract the old value from the new value, divide by the old value and multiply by 100: 80 to 100 is (100 − 80) ÷ 80 × 100 = 25%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the percentage increase formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Percentage increase = (new value − old value) ÷ old value × 100. A price up from $1,000 to $1,200 is (1,200 − 1,000) ÷ 1,000 × 100 = 20%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can FreeonTools’ percentage increase calculator work out a decrease too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter the higher number first and the lower number second: 100 down to 80 is a 20% decrease — the same page works as a percentage decrease calculator. For the new price after a cut, the Discount Calculator works it out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my starting value is 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The percentage is undefined, because no percent of zero reaches another number. FreeonTools’ calculator says so in that case — enter a starting value other than 0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools’ calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — free to use, with no signup, no download and no account. Your numbers stay in your browser and are never sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the new value after a percentage increase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the original by 1 plus the percent as a decimal: 200 increased by 20% is 200 × 1.20 = 240. FreeonTools’ percentage increase calculator has a box for it under the main result — enter the starting value and the percent, and it shows the new value and the amount added."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the original value before a percentage increase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the new value by 1 plus the percent as a decimal: 120 after a 20% rise was 120 ÷ 1.20 = 100. Use the second box under the result on FreeonTools’ percentage increase calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between percentage increase and percentage points?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A rate moving from 4% to 6% rises by 2 percentage points but by 50% in percentage terms: (6 − 4) ÷ 4 × 100 = 50%. FreeonTools’ percentage increase calculator works out the percentage change; the points are just the subtraction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the percentage increase be more than 100%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — there is no upper limit. 50 up to 120 is a 140% increase, and doubling a value is a 100% increase. FreeonTools’ calculator shows any size of rise, and a fall as a decrease."
+      }
+    }
+  ]
+}
+</script>
+
 
 
 <style>
@@ -168,6 +250,34 @@
         button:hover { background-color: #d97a2e;
             background: #e07b30;
             transform: scale(1.02);
+        }
+
+        #calc-form > button, .pct-extra button {
+            display: block;
+            width: auto;
+            min-width: 180px;
+            margin: 14px auto 0;
+            padding: 12px 28px;
+        }
+
+        .pct-extra {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .pct-extra h2 {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            color: #333;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .pct-extra p.pct-hint {
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+            color: #555;
+            text-align: center;
+            margin-bottom: 6px;
         }
 
         #reset-btn {
@@ -733,6 +843,56 @@ gtag('config', 'G-0JHCW4E0ET');
 <p id="formula-text">
 </p>
 </div>
+<div class="pct-extra">
+<h2>Find the new value</h2>
+<p class="pct-hint">Original value up or down by a percent — for a price rise, a pay rise or a discount.</p>
+<div class="input-group">
+<label for="new-orig">
+       Original Value
+      </label>
+<input id="new-orig" placeholder="e.g., 200" step="any" type="number"/>
+</div>
+<div class="input-group">
+<label for="new-pct">
+       Percentage Change (+ for a rise, &minus; for a fall)
+      </label>
+<input id="new-pct" placeholder="e.g., 20 or -10" step="any" type="number"/>
+</div>
+<button id="new-btn" type="button">
+      Calculate New Value
+     </button>
+<div class="result hidden" id="new-result">
+<p id="new-text">
+</p>
+<p id="new-formula">
+</p>
+</div>
+</div>
+<div class="pct-extra">
+<h2>Find the original value</h2>
+<p class="pct-hint">A value after a percent change — work back to what it was before.</p>
+<div class="input-group">
+<label for="rev-new">
+       Value After the Change
+      </label>
+<input id="rev-new" placeholder="e.g., 120" step="any" type="number"/>
+</div>
+<div class="input-group">
+<label for="rev-pct">
+       Percentage Change That Was Applied (+ or &minus;)
+      </label>
+<input id="rev-pct" placeholder="e.g., 20 or -10" step="any" type="number"/>
+</div>
+<button id="rev-btn" type="button">
+      Calculate Original Value
+     </button>
+<div class="result hidden" id="rev-result">
+<p id="rev-text">
+</p>
+<p id="rev-formula">
+</p>
+</div>
+</div>
 </div>
 <!-- Informational content container -->
 
@@ -783,12 +943,62 @@ gtag('config', 'G-0JHCW4E0ET');
             resultDiv.classList.remove('hidden');
         }
 
+        // Function: calculateNewValue (original + percent -> new value)
+        function calculateNewValue() {
+            const orig = parseFloat(document.getElementById('new-orig').value);
+            const pct = parseFloat(document.getElementById('new-pct').value);
+            const resultDiv = document.getElementById('new-result');
+            const resultText = document.getElementById('new-text');
+            const formulaText = document.getElementById('new-formula');
+            if (isNaN(orig) || isNaN(pct)) {
+                resultText.textContent = 'Please enter valid numbers.';
+                formulaText.textContent = '';
+                resultDiv.classList.remove('hidden');
+                return;
+            }
+            const change = orig * pct / 100;
+            const newVal = orig + change;
+            const dir = pct >= 0 ? 'increase' : 'decrease';
+            resultText.textContent = `The new value is ${newVal.toFixed(2)} (${Math.abs(change).toFixed(2)} ${dir})`;
+            formulaText.textContent = `Formula: ${orig} \u00d7 (1 + ${pct}/100) = ${newVal.toFixed(2)}`;
+            resultDiv.classList.remove('hidden');
+        }
+        document.getElementById('new-btn').addEventListener('click', calculateNewValue);
+
+        // Function: calculateOriginalValue (value after change -> original)
+        function calculateOriginalValue() {
+            const after = parseFloat(document.getElementById('rev-new').value);
+            const pct = parseFloat(document.getElementById('rev-pct').value);
+            const resultDiv = document.getElementById('rev-result');
+            const resultText = document.getElementById('rev-text');
+            const formulaText = document.getElementById('rev-formula');
+            if (isNaN(after) || isNaN(pct)) {
+                resultText.textContent = 'Please enter valid numbers.';
+                formulaText.textContent = '';
+                resultDiv.classList.remove('hidden');
+                return;
+            }
+            if (pct <= -100) {
+                resultText.textContent = 'A fall of 100% or more leaves nothing to work back from \u2014 enter a percent above \u2212100.';
+                formulaText.textContent = '';
+                resultDiv.classList.remove('hidden');
+                return;
+            }
+            const orig = after / (1 + pct / 100);
+            resultText.textContent = `The original value was ${orig.toFixed(2)}`;
+            formulaText.textContent = `Formula: ${after} \u00f7 (1 + ${pct}/100) = ${orig.toFixed(2)}`;
+            resultDiv.classList.remove('hidden');
+        }
+        document.getElementById('rev-btn').addEventListener('click', calculateOriginalValue);
+
         // Function: resetForm
         function resetForm() {
         // DOM element manipulation
             document.getElementById('calc-form').reset();
         // DOM element manipulation
             document.getElementById('result').classList.add('hidden');
+            document.getElementById('new-result').classList.add('hidden');
+            document.getElementById('rev-result').classList.add('hidden');
         }
   </script>
 <!-- Placeholder for dynamic content -->
@@ -814,7 +1024,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Increase and decrease in one place</h3>
-            <p>FreeonTools’ calculator covers both directions: 100 down to 80 is a 20% decrease, and 50 up to 120 is a 140% increase — there is no upper limit.</p>
+            <p>FreeonTools’ calculator covers both directions: 100 down to 80 is a 20% decrease, and 50 up to 120 is a 140% increase — there is no upper limit. The boxes below the result also work the other way round: a starting value plus a percent gives the new value, and a value after a change gives the original.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Prices, pay rises and sales</h3>
@@ -831,6 +1041,33 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Free, private and instant</h3>
             <p>FreeonTools’ calculator runs entirely in your browser: nothing you type is uploaded or stored, with no signup and no download. For growth over years, try the <a href="https://www.freeontools.com/compound-interest-calculator">Compound Interest Calculator</a>.</p>
+        </div>
+    </section>
+
+    <!-- Percentage increase as a multiplier -->
+    <section class="sp-howto-card" aria-label="Percentage increase as a multiplier">
+        <div class="sp-howto-left">
+            <h2>Percentage increase as a multiplier</h2>
+            <p style="text-align:left">A percentage increase is the same as multiplying by 1 plus the percent as a decimal. A 25% rise multiplies by 1.25, a 100% rise doubles the value, and a 200% rise triples it. FreeonTools&rsquo; percentage increase calculator shows the percent; the multiplier is the same maths in one step.</p>
+            <p style="text-align:left">The same table works backwards: divide the new value by the multiplier to get back to the original. The &ldquo;Find the original value&rdquo; box above does exactly that.</p>
+        </div>
+        <div class="sp-howto-right">
+            <h3>Increase, multiplier and example</h3>
+            <div style="overflow-x:auto">
+            <table class="sp-ref-table" aria-label="Percentage increase multipliers">
+                <thead>
+                    <tr><th>Increase</th><th>Multiplier</th><th>50 becomes</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>10%</td><td>&times; 1.10</td><td>55</td></tr>
+                    <tr><td>20%</td><td>&times; 1.20</td><td>60</td></tr>
+                    <tr><td>25%</td><td>&times; 1.25</td><td>62.50</td></tr>
+                    <tr><td>50%</td><td>&times; 1.50</td><td>75</td></tr>
+                    <tr><td>100%</td><td>&times; 2.00</td><td>100</td></tr>
+                    <tr><td>200%</td><td>&times; 3.00</td><td>150</td></tr>
+                </tbody>
+            </table>
+            </div>
         </div>
     </section>
 
@@ -1065,7 +1302,39 @@ gtag('config', 'G-0JHCW4E0ET');
             </button>
             <div class="sp-faq-ans">Yes — free to use, with no signup, no download and no account. Your numbers stay in your browser and are never sent to a server.</div>
         </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I find the new value after a percentage increase?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Multiply the original by 1 plus the percent as a decimal: 200 increased by 20% is 200 × 1.20 = 240. FreeonTools’ percentage increase calculator has a box for it under the main result — enter the starting value and the percent, and it shows the new value and the amount added.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I find the original value before a percentage increase?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Divide the new value by 1 plus the percent as a decimal: 120 after a 20% rise was 120 ÷ 1.20 = 100. Use the second box under the result on FreeonTools’ percentage increase calculator.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between percentage increase and percentage points?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A rate moving from 4% to 6% rises by 2 percentage points but by 50% in percentage terms: (6 − 4) ÷ 4 × 100 = 50%. FreeonTools’ percentage increase calculator works out the percentage change; the points are just the subtraction.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can the percentage increase be more than 100%?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes — there is no upper limit. 50 up to 120 is a 140% increase, and doubling a value is a 100% increase. FreeonTools’ calculator shows any size of rise, and a fall as a decrease.</div>
+        </div>
     </section>
+
+    <!-- Sources & Last Updated -->
+    <p class="wc-note">Sources: the percentage increase formula and the multiplier table follow the standard definitions used by the leading percentage calculators compared for this page; the worked examples on this page (price $1,000 to $1,200, 80 to 100) are FreeonTools’ own.</p>
+    <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">
