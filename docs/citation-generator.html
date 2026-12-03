@@ -305,6 +305,22 @@
             flex-wrap: wrap;
         }
 
+        /* 3 Dec 2026: two-column field pairs on desktop (like times-table's
+           compact tool card) — one column on phones. */
+        .cg-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .cg-grid .form-group {
+            min-width: 0;
+        }
+        @media (max-width: 768px) {
+            .cg-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .doi-row {
             display: flex;
             gap: 10px;
@@ -565,6 +581,10 @@ body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-intro {
     text-align: left !important;
     max-width: none !important;
     margin: 0 0 20px 0 !important;
+}
+/* 3 Dec 2026: gap above the Chicago note under the example table */
+body.sp-clean-page .sp-page-shell .sp-ref-sec div[style*="overflow-x"] + .sp-ref-intro {
+    margin-top: 20px !important;
 }
 body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-table {
     margin-bottom: 0;
@@ -970,6 +990,7 @@ gtag('config', 'G-0JHCW4E0ET');
        </option>
 </select>
 </div>
+<div class="cg-grid">
 <div class="form-group">
 <label for="author">
        Author (Last, First)
@@ -982,6 +1003,8 @@ gtag('config', 'G-0JHCW4E0ET');
       </label>
 <input id="title" placeholder="e.g., The Great Book" required="" type="text"/>
 </div>
+</div>
+<div class="cg-grid">
 <div class="form-group">
 <label for="year">
        Publication Year
@@ -994,6 +1017,8 @@ gtag('config', 'G-0JHCW4E0ET');
       </label>
 <input id="publisher" placeholder="e.g., Penguin Books" type="text"/>
 </div>
+</div>
+<div class="cg-grid">
 <div class="form-group">
 <label for="place">
        Place of publication
@@ -1005,6 +1030,7 @@ gtag('config', 'G-0JHCW4E0ET');
        URL (optional)
       </label>
 <input id="url" placeholder="e.g., https://example.com" type="url"/>
+</div>
 </div>
 <div class="button-group">
 <button type="submit">
