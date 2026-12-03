@@ -321,6 +321,23 @@
             }
         }
 
+        /* 3 Dec 2026: stretch the tool card like times-table — this page's
+           container sits inside <main>, so it misses the shared
+           .sp-tool-body>.container rule and falls back to the 900px cap.
+           Give it the same wide card. */
+        body.sp-clean-page .sp-tool-body main > .container {
+            background: #fff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-top: 3px solid #f28c38 !important;
+            border-radius: 16px !important;
+            padding: 28px !important;
+            box-shadow: 0 12px 32px rgba(15,23,42,0.05) !important;
+            margin: 0 auto 44px !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
         .doi-row {
             display: flex;
             gap: 10px;
