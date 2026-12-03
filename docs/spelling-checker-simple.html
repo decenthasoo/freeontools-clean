@@ -50,12 +50,12 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Spelling Checker (Simple)",
+  "name": "Spelling Checker",
   "operatingSystem": "Web Browser",
   "applicationCategory": "WebApplication",
   "url": "https://www.freeontools.com/spelling-checker-simple",
   "image": "https://www.freeontools.com/images/spelling-checker-simple.png",
-  "description": "Spelling Checker (Simple) - A fast, one-click online spelling checker tool that’s 100% free with no login, no ads, and no strings attached.",
+  "description": "Spelling Checker - A fast, one-click online spelling checker tool that’s 100% free with no login, no ads, and no strings attached.",
   "offers": {
     "@type": "Offer",
     "url": "https://www.freeontools.com/spelling-checker-simple",
@@ -95,7 +95,7 @@
       "name": "Is FreeonTools’ Spelling Checker better than a built-in spellchecker?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FreeonTools’ Spelling Checker gives a suggested correction to click for each flagged word, where a built-in spellchecker often only underlines it. A spelling checker online free like this one suits text boxes with no spellcheck of their own."
+        "text": "FreeonTools’ Spelling Checker shows up to three suggested spellings under each flagged word — click one to apply it, or Apply All Corrections to fix every error at once — where a built-in spellchecker often only underlines it. A spelling checker online free like this one suits text boxes with no spellcheck of their own."
       }
     },
     {
@@ -441,6 +441,122 @@ body.sp-clean-page .sp-tool-body .spell-checker button {
 }
 #copyBtn {
     margin: 16px auto 0;
+    width: auto;
+}
+/* Batch B, 3 Dec 2026: suggestions list + error count + apply-all.
+   Buttons stay centred and compact; suggestion pills are small choices,
+   not actions, so they use a green outline instead of the orange action style. */
+.sp-spell-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+body.sp-clean-page .sp-tool-body .spell-checker .sp-spell-actions button {
+    display: inline-block;
+    margin: 0;
+    width: auto;
+}
+#result .sp-result-count {
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    color: #333;
+}
+#result .sp-checked-text {
+    margin: 0 0 16px 0;
+    line-height: 1.8;
+    color: #333;
+}
+#result .sp-sugg-intro {
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+.sp-sugg-list {
+    list-style: none;
+    margin: 0 0 16px 0;
+    padding: 0;
+}
+.sp-sugg-list li {
+    margin: 0 0 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.sp-err-word {
+    color: #d32f2f;
+    font-weight: 700;
+    text-decoration: line-through;
+}
+.sp-err-arrow {
+    color: #666;
+}
+#result .sp-sugg-btn {
+    min-height: 0 !important;
+    line-height: 1.4;
+    /* #result prefix + !important: the shared clean-template.css button
+       rules set background/color/padding/radius with !important through a
+       long :not() chain (specificity 0,12,2), so a plain class selector
+       loses even with !important. The page rule that gives every tool
+       button margin: 0 auto would also spread these flex items across
+       the row, so margin: 0 is set here too. */
+    background: #f0fdf4 !important;
+    color: #15803d !important;
+    border: 1px solid #86efac !important;
+    padding: 6px 12px !important;
+    font-size: 0.9rem !important;
+    border-radius: 20px !important;
+    margin: 0 !important;
+    display: inline-block;
+    width: auto !important;
+}
+#result .sp-sugg-btn:hover {
+    background: #15803d !important;
+    color: #fff !important;
+    transform: none;
+}
+.sp-no-sugg {
+    color: #666;
+    font-size: 0.9rem;
+}
+#result .sp-ignore-btn {
+    min-height: 0 !important;
+    line-height: 1.4;
+    background: transparent !important;
+    color: #666 !important;
+    border: 1px solid #ddd !important;
+    padding: 6px 12px !important;
+    font-size: 0.9rem !important;
+    border-radius: 20px !important;
+    margin: 0 !important;
+    display: inline-block;
+    width: auto !important;
+}
+#result .sp-ignore-btn:hover {
+    background: #f4f4f4 !important;
+    color: #333 !important;
+    transform: none;
+}
+.sp-err-hint {
+    display: block;
+    width: 100%;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+.sp-result-actions {
+    text-align: center;
+    margin: 4px 0 0 0;
+}
+body.sp-clean-page .sp-tool-body .spell-checker .sp-result-actions button {
+    display: inline-block;
+    margin: 0;
+    width: auto;
+}
+@media (max-width: 768px) {
+    .sp-spell-actions {
+        gap: 16px;
+    }
 }
 body.sp-clean-page .sp-page-shell .sp-showcase-copy p {
     margin-bottom: 14px !important;
@@ -696,7 +812,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -800,7 +915,7 @@ gtag('config', 'G-0JHCW4E0ET');
         <span>&rsaquo;</span>
         <a href="https://www.freeontools.com/education-tools">Education Tools</a>
         <span>&rsaquo;</span>
-        <span>Spelling Checker (Simple)</span>
+        <span>Spelling Checker</span>
     </nav>
 <div class="sp-page-shell">
     
@@ -809,7 +924,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Page header section -->
 <header>
 <h1>
-    Spelling Checker (Simple)
+    Spelling Checker
    </h1>
 <p>
     Paste your text and check spelling online with FreeonTools’ spelling checker — misspelled words are highlighted with a suggested correction to click.
@@ -820,9 +935,14 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="spell-checker">
 <textarea aria-label="Text input for spelling check" id="inputText" placeholder="Enter your text here..."></textarea>
 <p id="spell-count" aria-live="polite">0 words · 0 characters</p>
+<div class="sp-spell-actions">
 <button onclick="checkSpelling()">
      Check Spelling
     </button>
+<button type="button" onclick="loadSpellSample()">
+     Try Sample Text
+    </button>
+</div>
 <div id="result">
 </div>
 <button id="copyBtn" type="button" onclick="copyCorrectedText()" style="display:none">
@@ -833,7 +953,32 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
-   async function checkSpelling() {
+   // Common-mistake hints, matching the "Commonly Misspelled Words" table
+        // further down this page. Shown under an error when the flagged word
+        // is one of the words people mistype most.
+        var SPELL_HINTS = {
+            'definately': 'The middle vowel is i, not a.',
+            'recieve': 'i before e, except after c.',
+            'wierd': 'ei, not ie \u2014 weird breaks the rule.',
+            'seperate': 'par, not per, in the middle.',
+            'occured': 'Double r and double c.',
+            'neccessary': 'One c, two s\u2019s.',
+            'accomodate': 'Double c and double m.',
+            'untill': 'One l at the end.'
+        };
+
+        // Live state for the current check. Each match keeps its offset in the
+        // textarea, so corrections stay correct even when an earlier fix
+        // changes the length of the text.
+        var spellMatches = [];
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+                return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+            });
+        }
+
+        async function checkSpelling() {
         // DOM element manipulation
             const inputTextArea = document.getElementById('inputText');
         // DOM element manipulation
@@ -848,6 +993,9 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
+            resultDiv.innerHTML = '<p>Checking spelling\u2026</p>';
+            resultDiv.style.display = 'block';
+
             try {
         // API or data fetching
                 const response = await fetch('https://api.languagetool.org/v2/check', {
@@ -861,61 +1009,177 @@ gtag('config', 'G-0JHCW4E0ET');
                 }
 
                 const data = await response.json();
-                let output = inputText;
-                let errorsFound = false;
-
-                if (data.matches.length > 0) {
-                    // Sort matches by offset in descending order to avoid index issues
-                    data.matches.sort((a, b) => b.context.offset - a.context.offset);
-
-                    data.matches.forEach(match => {
-                        if (match.rule.issueType === 'misspelling') { // Filter for spelling errors
-                            const errorText = match.context.text.slice(
-                                match.context.offset,
-                                match.context.offset + match.context.length
-                            );
-                            const suggestion = match.replacements[0]?.value || errorText;
-                            const errorStart = match.offset;
-                            const errorEnd = match.offset + match.length;
-
-                            // Replace error with styled span in result
-                            output = output.slice(0, errorStart) +
-                                     `<span class="error" onclick="correctWord(this, '${suggestion}', ${errorStart}, ${match.length})" data-suggestion="Suggestion: ${suggestion}">${errorText}</span>` +
-                                     output.slice(errorEnd);
-                            errorsFound = true;
-                        }
+                spellMatches = [];
+                var seenOffsets = {};
+                (data.matches || []).forEach(function (match) {
+                    // Spelling errors only: the service returns grammar matches
+                    // too, but this tool shows spelling matches only.
+                    if (!match.rule || match.rule.issueType !== 'misspelling') return;
+                    var off = (typeof match.offset === 'number') ? match.offset
+                        : (match.context && match.context.offset);
+                    var len = (typeof match.length === 'number') ? match.length
+                        : (match.context && match.context.length);
+                    if (typeof off !== 'number' || typeof len !== 'number') return;
+                    if (off < 0 || off + len > inputText.length) return;
+                    if (seenOffsets[off]) return;
+                    seenOffsets[off] = true;
+                    var word = inputText.slice(off, off + len);
+                    // Suggestions come from the LanguageTool response itself
+                    // (match.replacements), up to three per error, de-duplicated.
+                    var sugg = (match.replacements || []).map(function (r) { return r.value; })
+                        .filter(Boolean)
+                        .filter(function (v, i, a) { return a.indexOf(v) === i; })
+                        .slice(0, 3);
+                    spellMatches.push({
+                        offset: off, length: len, word: word, suggestions: sugg,
+                        hint: SPELL_HINTS[word.toLowerCase()] || '',
+                        fixed: false, ignored: false, applied: ''
                     });
-
-                    if (errorsFound) {
-                        resultDiv.innerHTML = `<p>Found spelling errors: ${output}</p><p>Click the underlined words to correct them or hover for suggestions.</p>`;
-                    } else {
-                        resultDiv.innerHTML = '<p>No spelling errors found!</p>';
-                    }
-                } else {
-                    resultDiv.innerHTML = '<p>No spelling errors found!</p>';
-                }
+                });
+                spellMatches.sort(function (a, b) { return a.offset - b.offset; });
+                renderSpellResult();
 
                 resultDiv.style.display = 'block';
                 document.getElementById('copyBtn').style.display = 'block';
             } catch (error) {
-                resultDiv.innerHTML = `<p>Error checking spelling: ${error.message}. Please try again.</p>`;
+                resultDiv.innerHTML = `<p>Error checking spelling: ${escapeHtml(error.message)}. Please try again.</p>`;
                 resultDiv.style.display = 'block';
                 document.getElementById('copyBtn').style.display = 'none';
             }
         }
 
-        // Function: correctWord
-        function correctWord(element, correctWord, errorStart, errorLength) {
-        // DOM element manipulation
-            const inputTextArea = document.getElementById('inputText');
-            let inputText = inputTextArea.value;
+        // Build the highlighted text: red underlined spans for open errors,
+        // green spans for words already fixed, plain text for ignored words.
+        function spellHighlightedHtml(text) {
+            var html = '', pos = 0;
+            spellMatches.forEach(function (m, idx) {
+                if (m.offset < pos) return; // overlapping match, already covered
+                html += escapeHtml(text.slice(pos, m.offset));
+                var word = text.slice(m.offset, m.offset + m.length);
+                if (m.fixed) {
+                    html += '<span class="suggestion">' + escapeHtml(m.applied || word) + '</span>';
+                } else if (m.ignored) {
+                    html += escapeHtml(word);
+                } else {
+                    var first = m.suggestions[0] || word;
+                    html += '<span class="error" data-match="' + idx + '" data-suggestion="Suggestion: ' + escapeHtml(first) + '">' + escapeHtml(word) + '</span>';
+                }
+                pos = m.offset + m.length;
+            });
+            html += escapeHtml(text.slice(pos));
+            return html;
+        }
 
-            // Replace the error in the result div
-            element.outerHTML = `<span class="suggestion">${correctWord}</span>`;
+        // Render the whole result: error count, highlighted text, one row per
+        // open error with its correct spelling(s) to click, and Apply All.
+        function renderSpellResult() {
+            var resultDiv = document.getElementById('result');
+            var text = document.getElementById('inputText').value;
+            var open = spellMatches.filter(function (m) { return !m.fixed && !m.ignored; });
+            var fixedCount = spellMatches.filter(function (m) { return m.fixed; }).length;
+            if (!spellMatches.length) {
+                resultDiv.innerHTML = '<p>No spelling errors found!</p>';
+                return;
+            }
+            var html = '';
+            if (open.length) {
+                html += '<p class="sp-result-count"><strong>' + open.length + (open.length === 1 ? ' spelling error' : ' spelling errors') + ' found</strong>' + (fixedCount ? ' &middot; ' + fixedCount + ' fixed' : '') + '</p>';
+            } else {
+                html += '<p class="sp-result-count"><strong>All spelling errors fixed!</strong></p>';
+            }
+            html += '<p class="sp-checked-text">' + spellHighlightedHtml(text) + '</p>';
+            if (open.length) {
+                html += '<p class="sp-sugg-intro">Click a suggestion to fix that word, or fix them all at once:</p>';
+                html += '<ul class="sp-sugg-list">';
+                open.forEach(function (m) {
+                    var idx = spellMatches.indexOf(m);
+                    html += '<li><span class="sp-err-word">' + escapeHtml(m.word) + '</span><span class="sp-err-arrow">&rarr;</span>';
+                    if (m.suggestions.length) {
+                        m.suggestions.forEach(function (sg) {
+                            html += '<button type="button" class="sp-sugg-btn" data-match="' + idx + '" data-value="' + escapeHtml(sg) + '">' + escapeHtml(sg) + '</button>';
+                        });
+                    } else {
+                        html += '<span class="sp-no-sugg">No suggestion</span>';
+                    }
+                    html += '<button type="button" class="sp-ignore-btn" data-match="' + idx + '">Ignore</button>';
+                    if (m.hint) html += '<span class="sp-err-hint">Common mistake: ' + escapeHtml(m.hint) + '</span>';
+                    html += '</li>';
+                });
+                html += '</ul>';
+                html += '<div class="sp-result-actions"><button type="button" id="applyAllBtn">Apply All Corrections</button></div>';
+            }
+            resultDiv.innerHTML = html;
+        }
 
-            // Update the textarea by replacing the erroneous text
-            inputText = inputText.slice(0, errorStart) + correctWord + inputText.slice(errorStart + errorLength);
-            inputTextArea.value = inputText;
+        // Replace one error in the textarea with the chosen correct spelling,
+        // then shift the offsets of every later match by the length change.
+        function applySpellCorrection(idx, value) {
+            var m = spellMatches[idx];
+            if (!m || m.fixed || m.ignored) return;
+            var ta = document.getElementById('inputText');
+            var text = ta.value;
+            var delta = value.length - m.length;
+            ta.value = text.slice(0, m.offset) + value + text.slice(m.offset + m.length);
+            m.fixed = true;
+            m.applied = value;
+            m.length = value.length;
+            spellMatches.forEach(function (other) {
+                if (other !== m && other.offset > m.offset) other.offset += delta;
+            });
+            updateSpellCount();
+        }
+
+        function applyAllSpellCorrections() {
+            // Ascending order: applySpellCorrection shifts later offsets, and
+            // every match not yet fixed sits after the one being fixed.
+            spellMatches.filter(function (m) { return !m.fixed && !m.ignored && m.suggestions.length; })
+                .forEach(function (m) { applySpellCorrection(spellMatches.indexOf(m), m.suggestions[0]); });
+            renderSpellResult();
+        }
+
+        function ignoreSpellError(idx) {
+            var m = spellMatches[idx];
+            if (!m) return;
+            m.ignored = true;
+            renderSpellResult();
+        }
+
+        // One delegated listener for the whole result: suggestion buttons,
+        // Ignore buttons, Apply All, and clicks on a highlighted word (which
+        // apply its first suggestion). No inline onclick with interpolated
+        // strings, so a suggestion containing a quote cannot break the page.
+        document.getElementById('result').addEventListener('click', function (e) {
+            var suggBtn = e.target.closest('.sp-sugg-btn');
+            if (suggBtn) {
+                applySpellCorrection(+suggBtn.dataset.match, suggBtn.dataset.value);
+                renderSpellResult();
+                return;
+            }
+            var ignBtn = e.target.closest('.sp-ignore-btn');
+            if (ignBtn) {
+                ignoreSpellError(+ignBtn.dataset.match);
+                return;
+            }
+            if (e.target.id === 'applyAllBtn') {
+                applyAllSpellCorrections();
+                return;
+            }
+            var errSpan = e.target.closest('.error');
+            if (errSpan && errSpan.dataset.match !== undefined) {
+                var m = spellMatches[+errSpan.dataset.match];
+                if (m && m.suggestions.length) {
+                    applySpellCorrection(+errSpan.dataset.match, m.suggestions[0]);
+                    renderSpellResult();
+                }
+            }
+        });
+
+        // Sample text with one of each word from the Commonly Misspelled
+        // Words table, so every suggestion row and hint can be tried at once.
+        function loadSpellSample() {
+            document.getElementById('inputText').value = 'I definately recieve wierd emails. The meeting was seperate and it occured on Monday. It is neccessary to accomodate everyone untill Friday.';
+            updateSpellCount();
+            document.getElementById('inputText').focus();
         }
 
         // Copy the corrected text (the textarea is updated on every click-correction)
@@ -949,8 +1213,8 @@ gtag('config', 'G-0JHCW4E0ET');
     </div>
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
-    <section class="sp-summary-strip" aria-label="Spelling Checker (Simple) Overview">
-        <p class="sp-summary-text">FreeonTools’ spelling checker online free catches the typos that slip past you — definately for definitely, recieve for receive, wierd for weird — before you hit send. Paste your text, press Check Spelling, and FreeonTools’ spelling checker highlights each misspelled word and offers the correction to click.</p>
+    <section class="sp-summary-strip" aria-label="Spelling Checker Overview">
+        <p class="sp-summary-text">FreeonTools’ spelling checker online free catches the typos that slip past you — definately for definitely, recieve for receive, wierd for weird — before you hit send. Paste your text, press Check Spelling, and FreeonTools’ spelling checker shows the correct spelling for each misspelled word, ready to click.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> Your text is checked online through a spell-check service</li>
@@ -959,14 +1223,14 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- 6-Block Feature Grid -->
-    <section class="sp-features-grid" aria-label="Spelling Checker (Simple) Features">
+    <section class="sp-features-grid" aria-label="Spelling Checker Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Finds real spelling mistakes</h3>
-            <p>FreeonTools’ Spelling Checker sends your words to a spell-check service and flags real mistakes — the swapped letters in recieve, the missing letters in definately. Every flagged word comes with a suggested correction to click.</p>
+            <p>FreeonTools’ Spelling Checker sends your words to a spell-check service and flags real mistakes — the swapped letters in recieve, the missing letters in definately. Every flagged word comes with up to three suggested spellings to click, plus a hint when it is one of the words people mistype most.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Click a word to correct it</h3>
-            <p>FreeonTools’ Spelling Checker does not rewrite your sentences. Click a highlighted word and FreeonTools’ Spelling Checker swaps in the suggested spelling, leaving every other word exactly as you wrote it.</p>
+            <p>FreeonTools’ Spelling Checker does not rewrite your sentences. Click a highlighted word, or a suggestion listed under it, and FreeonTools’ Spelling Checker swaps in the correct spelling, leaving every other word exactly as you wrote it. Click Apply All Corrections to fix every error at once, or Ignore to leave a word alone.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Built for essays and emails</h3>
@@ -987,19 +1251,19 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
-    <section class="sp-howto-card" aria-label="How to Use Spelling Checker (Simple)">
+    <section class="sp-howto-card" aria-label="How to Use Spelling Checker">
         <div class="sp-howto-left">
-            <h2>How to Use Spelling Checker (Simple)</h2>
+            <h2>How to Use Spelling Checker</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Paste or type your text into the box in FreeonTools’ Spelling Checker above.</span></li>
                 <li><span class="sp-step-num">2</span><span>Click Check Spelling and wait while FreeonTools’ Spelling Checker sends your text to the spell-check service.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click a highlighted word to replace it with the suggested spelling, or leave it if it is correct.</span></li>
+                <li><span class="sp-step-num">3</span><span>Click a highlighted word, or a suggestion listed under it, to replace it with the correct spelling — or click Apply All Corrections to fix every error at once, or Ignore to leave a word alone.</span></li>
                 <li><span class="sp-step-num">4</span><span>Click Copy Corrected Text under the result and paste the corrected text into your email, essay, or post.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
             <div class="sp-showcase-frame" style="margin-bottom: 16px;">
-                <svg class="sp-showcase-svg" viewBox="0 0 460 272" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spelling Checker (Simple) Live Workspace Preview">
+                <svg class="sp-showcase-svg" viewBox="0 0 460 272" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spelling Checker Live Workspace Preview">
                     <defs>
                         <filter id="sh_spellingcheckers" x="-8%" y="-8%" width="116%" height="120%">
                             <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
@@ -1018,7 +1282,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <!-- Top App Bar -->
                     <rect x="52" y="12" width="394" height="36" fill="#ffffff"/>
                     <line x1="52" y1="48" x2="446" y2="48" stroke="#f1f5f9"/>
-                    <text x="66" y="34" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Spelling Checker (Simple)</text>
+                    <text x="66" y="34" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Spelling Checker</text>
                     <rect x="338" y="21" width="96" height="19" rx="4" fill="#f28c38"/>
                     <text x="386" y="33.5" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Check Spelling</text>
                     <!-- Main Tool Controls Area -->
@@ -1056,12 +1320,12 @@ gtag('config', 'G-0JHCW4E0ET');
                 </svg>
             </div>
             <h3>Quick Tool Reference</h3>
-            <table class="sp-ref-table" aria-label="Spelling Checker (Simple) Quick Reference">
+            <table class="sp-ref-table" aria-label="Spelling Checker Quick Reference">
                 <thead>
                     <tr><th>Detail</th><th>Specification</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Tool</td><td>Spelling Checker (Simple)</td></tr>
+                    <tr><td>Tool</td><td>Spelling Checker</td></tr>
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>Online spell-check service (LanguageTool)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
@@ -1073,9 +1337,9 @@ gtag('config', 'G-0JHCW4E0ET');
 
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
-    <section class="sp-showcase" aria-label="Spelling Checker (Simple) Workflow">
+    <section class="sp-showcase" aria-label="Spelling Checker Workflow">
         <div class="sp-showcase-plain sp-showcase-visual">
-            <svg class="sp-showcase-svg" viewBox="0 0 440 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spelling Checker (Simple) Options and Workflow Illustration">
+            <svg class="sp-showcase-svg" viewBox="0 0 440 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spelling Checker Options and Workflow Illustration">
                 <path d="M88 48 C158 18, 308 26, 354 92 C394 148, 338 240, 228 250 C128 260, 64 210, 60 142 C58 92, 58 62, 88 48 Z" fill="#fff7ed"/>
                 <!-- Card 1: Real Tool Inputs / Options -->
                 <rect x="42" y="32" width="118" height="122" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -1132,25 +1396,25 @@ gtag('config', 'G-0JHCW4E0ET');
             </svg>
         </div>
         <div class="sp-showcase-copy">
-            <h2>Built for Fast Results with Spelling Checker (Simple)</h2>
-            <p>Use Spelling Checker (Simple) with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
+            <h2>Built for Fast Results with Spelling Checker</h2>
+            <p>Use Spelling Checker with a clean, focused workspace built to turn your inputs into clear results in seconds.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
 
     <!-- Illustrated Section 2: Privacy & Browser-Based Execution -->
-    <section class="sp-showcase sp-mobile-flip" aria-label="Spelling Checker (Simple) Browser Privacy">
+    <section class="sp-showcase sp-mobile-flip" aria-label="Spelling Checker Browser Privacy">
         <div class="sp-showcase-copy">
             <h2>Fast, Free &amp; Checked Online</h2>
-            <p>Spelling Checker (Simple) sends the text you enter to an online spell-check service (LanguageTool) so the service can find misspelled words. Your text is not stored on this site, and no account is needed.</p>
-            <p>Use it for essays, emails, or work drafts — but do not paste passwords or private details into Spelling Checker (Simple), because the text leaves your browser for the check.</p>
+            <p>Spelling Checker sends the text you enter to an online spell-check service (LanguageTool) so the service can find misspelled words. Your text is not stored on this site, and no account is needed.</p>
+            <p>Use it for essays, emails, or work drafts — but do not paste passwords or private details into Spelling Checker, because the text leaves your browser for the check.</p>
         </div>
         <div class="sp-showcase-plain sp-showcase-visual">
-            <svg class="sp-showcase-svg" viewBox="0 0 430 266" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spelling Checker (Simple) Browser Privacy Illustration">
+            <svg class="sp-showcase-svg" viewBox="0 0 430 266" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spelling Checker Browser Privacy Illustration">
                 <rect x="108" y="32" width="184" height="206" rx="10" transform="rotate(-11 108 32)" fill="#ffedd5"/>
                 <rect x="176" y="52" width="184" height="192" rx="10" transform="rotate(9 176 52)" fill="#e0e7ff"/>
                 <rect x="132" y="22" width="212" height="222" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="152" y="50" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">Spelling Checker (Sim…</text>
+                <text x="152" y="50" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">Spelling Checker</text>
                 <rect x="152" y="62" width="108" height="6" rx="3" fill="#fed7aa"/>
                 <rect x="152" y="88" width="168" height="6" rx="3" fill="#cbd5e1"/>
                 <rect x="152" y="102" width="154" height="6" rx="3" fill="#e2e8f0"/>
@@ -1203,8 +1467,8 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Spelling Checker (Simple) FAQs">
-        <h2>Spelling Checker (Simple) FAQs</h2>
+    <section class="sp-faq-section" aria-label="Spelling Checker FAQs">
+        <h2>Spelling Checker FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Does FreeonTools’ Spelling Checker work with long text?</span>
@@ -1224,7 +1488,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Is FreeonTools’ Spelling Checker better than a built-in spellchecker?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ Spelling Checker gives a suggested correction to click for each flagged word, where a built-in spellchecker often only underlines it. A spelling checker online free like this one suits text boxes with no spellcheck of their own.</div>
+            <div class="sp-faq-ans">FreeonTools’ Spelling Checker shows up to three suggested spellings under each flagged word — click one to apply it, or Apply All Corrections to fix every error at once — where a built-in spellchecker often only underlines it. A spelling checker online free like this one suits text boxes with no spellcheck of their own.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1272,7 +1536,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the click-to-correct suggestions, the copy button, and the commonly misspelled words table follow the leading free online spell checkers compared for this page (7ESL, MotionShine, and Online-Spellcheck); the check itself runs through the LanguageTool spell-check service, as already described on this page.</p>
+    <p class="wc-note">Sources: the suggestions list, click-to-apply corrections, Apply All Corrections, the copy button, and the commonly misspelled words table follow the leading free online spell checkers compared for this page (7ESL, MotionShine, and Online-Spellcheck); the check itself runs through the LanguageTool spell-check service, as already described on this page.</p>
     <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

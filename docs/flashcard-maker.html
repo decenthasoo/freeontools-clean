@@ -88,7 +88,7 @@
       "name": "How do I track my progress?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — press Study Cards to flip through the deck: tap a card to see its back, then mark Got it or Again. At the end of the round FreeonTools’ maker tells you how many you knew and offers the missed ones again. There is no score kept between visits."
+        "text": "Yes — press Study Cards to flip through the deck: a progress bar and a Card 3 of 20 count show where you are, and the known and missed counts update as you mark Got it or Again. Mark cards Easy or Hard while you study, and press Shuffle to mix the order. At the end of the round FreeonTools’ maker tells you how many you knew and offers the missed ones again. There is no score kept between visits."
       }
     },
     {
@@ -96,7 +96,7 @@
       "name": "Can I share my flashcards with others?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can export them: press Export CSV and FreeonTools’ maker downloads your cards as a .csv file (front,back), which opens in a spreadsheet or imports into Anki. There is no share link — send the file yourself."
+        "text": "You can export them: press Export CSV and FreeonTools’ maker downloads the deck you are looking at as a .csv file (front,back), named after the deck, which opens in a spreadsheet or imports into Anki. There is no share link — send the file yourself."
       }
     },
     {
@@ -104,7 +104,7 @@
       "name": "Is there a limit to how many flashcards I can create?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FreeonTools' maker sets no limit on the number of cards. The list grows as you add cards, and every card stays until you delete it or close the tab."
+        "text": "FreeonTools' maker sets no limit on the number of cards, and you can make as many decks as you like — one per subject. The list grows as you add cards, and every card stays in your browser until you delete it."
       }
     },
     {
@@ -120,7 +120,7 @@
       "name": "How do I study with flip mode?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Press Study Cards. FreeonTools’ maker shows one card at a time: read the front, try to recall the answer, then tap the card — or press Flip — to see the back. Mark Got it if you knew it or Again if you did not, and use Previous or Next to move around the deck."
+        "text": "Press Study Cards. FreeonTools’ maker shows one card at a time: read the front, try to recall the answer, then tap the card — or press Flip, or the Space bar — to see the back. Mark Got it if you knew it or Again if you did not (keys 1 and 2), use Previous or Next — or the arrow keys — to move around the deck, and press Shuffle to mix the order."
       }
     },
     {
@@ -128,7 +128,7 @@
       "name": "Are my flashcards saved if I close the tab?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. FreeonTools’ maker saves your cards in your browser’s local storage on this device, so they are still there when you come back — including on your phone. Clearing your browser data wipes them, so press Export CSV first if the list matters."
+        "text": "Yes. FreeonTools’ maker saves your cards and your decks in your browser’s local storage on this device, so they are still there when you come back — including on your phone. Clearing your browser data wipes them, so press Export CSV first if the list matters."
       }
     },
     {
@@ -136,7 +136,7 @@
       "name": "Can I export my flashcards to another app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Press Export CSV and FreeonTools’ maker downloads a flashcards.csv file with one card per line — the front, a comma, then the back, with quotes where a card contains a comma. The file opens in a spreadsheet and imports into Anki and most other flashcard apps."
+        "text": "Yes. Press Export CSV and FreeonTools’ maker downloads a .csv file named after the deck, with one card per line — the front, a comma, then the back, with quotes where a card contains a comma. The file opens in a spreadsheet and imports into Anki and most other flashcard apps."
       }
     },
     {
@@ -478,6 +478,32 @@
         }
 
 
+        /* Batch-2 3 Dec 2026: decks, import, progress bar, difficulty, shortcuts */
+        .fc-deckbar { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; width: 100%; }
+        .fc-deckbar label { font-weight: 600; color: #333; font-size: 1rem; }
+        .fc-deckbar select, .fc-deckbar input[type="text"] { padding: 10px 12px; font-size: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+        .fc-deckbar select { max-width: 220px; }
+        .fc-deckbar input[type="text"] { width: 180px; }
+        .fc-import { width: 100%; max-width: 700px; margin: 16px auto 0; }
+        .fc-import textarea { width: 100%; min-height: 84px; padding: 12px; font-size: 1rem; font-family: inherit; border: 1px solid #ddd; border-radius: 8px; resize: vertical; }
+        .fc-import textarea:focus { outline: none; border-color: #f28c38; }
+        .fc-import p { font-size: 0.9rem; color: #555; margin: 8px 0 0; text-align: center; }
+        .fc-progress-wrap { width: 100%; max-width: 700px; margin: 0 auto 12px; }
+        .fc-progress-bar { height: 10px; background: #eee; border-radius: 6px; overflow: hidden; }
+        .fc-progress-fill { height: 100%; background: #f28c38; width: 0%; transition: width 0.3s ease; }
+        .fc-diff-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+        .fc-diff-easy { background: #dcfce7; color: #166534; }
+        .fc-diff-hard { background: #fee2e2; color: #991b1b; }
+        .fc-scroll { overflow-x: auto; }
+        .fc-deck-count { font-size: 0.95rem; color: #555; text-align: center; margin: 12px 0 0; }
+        #studyDifficulty { font-size: 0.95rem; color: #555; margin-top: 10px; }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec h2 { margin-bottom: 14px !important; }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-intro { text-align: left !important; max-width: none !important; margin: 0 0 20px 0 !important; }
+        @media (max-width: 480px) {
+            .fc-deckbar { flex-direction: column; gap: 16px; }
+            .fc-deckbar select, .fc-deckbar input[type="text"] { width: 100%; max-width: 320px; }
+        }
+
         .wc-note {
             text-align: left !important;
             max-width: none !important;
@@ -722,7 +748,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -838,11 +863,21 @@ gtag('config', 'G-0JHCW4E0ET');
     Flashcard Maker
    </h1>
 <p>
-    Type a question and an answer, and FreeonTools' online flashcard maker turns them into a card you can flip through in study mode, save in your browser and export as a CSV file.
+    Type a question and an answer, and FreeonTools' online flashcard maker turns them into a card you can flip through in study mode, save in your browser and export as a CSV file. Make a deck for each subject, shuffle a deck, mark cards Easy or Hard, and follow the progress bar from Card 1 to the end of the round.
    </p>
 </header>
 <!-- Main content container -->
 <div class="container">
+<div class="fc-deckbar">
+<label for="deckSelect">Deck</label>
+<select id="deckSelect" onchange="switchDeck(this.value)"></select>
+<input aria-label="New deck name" id="newDeckName" placeholder="New deck name" type="text"/>
+</div>
+<div class="flashcard-actions">
+<button onclick="createDeck()">New Deck</button>
+<button onclick="renameDeck()">Rename Deck</button>
+<button onclick="deleteDeck()">Delete Deck</button>
+</div>
 <div class="flashcard-form">
 <input aria-label="Front of flashcard" id="front" placeholder="Front of Card" type="text"/>
 <input aria-label="Back of flashcard" id="back" placeholder="Back of Card" type="text"/>
@@ -858,12 +893,23 @@ gtag('config', 'G-0JHCW4E0ET');
     </button>
 </div>
 </div>
+<div class="fc-import">
+<p><strong>Import cards</strong> &mdash; paste one card per line as Front | Back, then press Import Cards.</p>
+<textarea aria-label="Paste cards to import, one per line as Front vertical bar Back" id="importText" placeholder="Capital of France | Paris&#10;2 + 2 | 4"></textarea>
+<div class="flashcard-actions">
+<button onclick="importCards()">Import Cards</button>
+<button onclick="loadExampleDeck()">Load Example Deck</button>
+</div>
+<p id="importMsg" role="status"></p>
+</div>
 <div id="studyPanel" style="display:none;">
+<div class="fc-progress-wrap"><div class="fc-progress-bar"><div class="fc-progress-fill" id="studyBarFill"></div></div></div>
 <p id="studyProgress"></p>
 <div id="studyCard" onclick="flipStudyCard()" role="button" tabindex="0">
 <p id="studySide"></p>
 <p id="studyText"></p>
 <p id="studyHint">Tap the card to flip it</p>
+<p id="studyDifficulty"></p>
 </div>
 <div class="flashcard-actions" id="studyNavRow1">
 <button onclick="prevStudyCard()">Previous</button>
@@ -873,6 +919,11 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="flashcard-actions" id="studyNavRow2">
 <button onclick="markStudyCard(true)">Got it</button>
 <button onclick="markStudyCard(false)">Again</button>
+</div>
+<div class="flashcard-actions" id="studyDiffRow">
+<button onclick="markDifficulty('Easy')">Mark Easy</button>
+<button onclick="markDifficulty('Hard')">Mark Hard</button>
+<button onclick="shuffleStudy()">Shuffle</button>
 </div>
 <div id="studySummary" style="display:none;">
 <p id="studySummaryText"></p>
@@ -886,22 +937,133 @@ gtag('config', 'G-0JHCW4E0ET');
 <button onclick="exitStudy()">Exit Study</button>
 </div>
 </div>
+<p class="fc-deck-count" id="deckCount"></p>
 <div class="flashcard-list" id="flashcardList">
 </div>
 </div>
 <!-- Informational content container -->
 
 <script>
-   let flashcards = [];
+   // Batch-2 3 Dec 2026: decks, difficulty, shuffle, import, keyboard shortcuts.
+        // Storage: localStorage 'flashcardMakerDecks' = { decks: [{name, cards:[{front,back,diff}]}], active: 0 }.
+        // Migrates the old 'flashcardMakerCards' array into a deck called "My Deck".
+        let deckStore = { decks: [{ name: 'My Deck', cards: [] }], active: 0 };
         try {
-            const saved = JSON.parse(localStorage.getItem('flashcardMakerCards') || '[]');
-            if (Array.isArray(saved)) {
-                flashcards = saved.filter(c => c && typeof c.front === 'string' && typeof c.back === 'string');
+            const raw = localStorage.getItem('flashcardMakerDecks');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.decks) && parsed.decks.length) deckStore = parsed;
+            } else {
+                const old = JSON.parse(localStorage.getItem('flashcardMakerCards') || '[]');
+                if (Array.isArray(old) && old.length) {
+                    deckStore.decks[0].cards = old.filter(c => c && typeof c.front === 'string' && typeof c.back === 'string')
+                        .map(c => ({ front: c.front, back: c.back, diff: '' }));
+                }
             }
-        } catch (e) { flashcards = []; }
+        } catch (e) { deckStore = { decks: [{ name: 'My Deck', cards: [] }], active: 0 }; }
+        deckStore.decks.forEach(d => { if (!Array.isArray(d.cards)) d.cards = []; d.cards.forEach(c => { if (typeof c.diff !== 'string') c.diff = ''; }); });
+        if (typeof deckStore.active !== 'number' || deckStore.active < 0 || deckStore.active >= deckStore.decks.length) deckStore.active = 0;
+        let flashcards = deckStore.decks[deckStore.active].cards;
 
         function saveFlashcards() {
-            try { localStorage.setItem('flashcardMakerCards', JSON.stringify(flashcards)); } catch (e) {}
+            try { localStorage.setItem('flashcardMakerDecks', JSON.stringify(deckStore)); } catch (e) {}
+        }
+        function activeDeck() { return deckStore.decks[deckStore.active]; }
+        function syncCards() { flashcards = activeDeck().cards; }
+
+        function renderDeckSelect() {
+            const sel = document.getElementById('deckSelect');
+            sel.innerHTML = deckStore.decks.map((d, i) => '<option value="' + i + '">' + d.name.replace(/</g, '&lt;') + ' (' + d.cards.length + ')</option>').join('');
+            sel.value = String(deckStore.active);
+        }
+        function switchDeck(val) {
+            deckStore.active = parseInt(val, 10) || 0;
+            syncCards();
+            saveFlashcards();
+            exitStudy();
+            renderDeckSelect();
+            renderFlashcards();
+        }
+        function createDeck() {
+            const input = document.getElementById('newDeckName');
+            const name = input.value.trim() || ('Deck ' + (deckStore.decks.length + 1));
+            deckStore.decks.push({ name: name, cards: [] });
+            deckStore.active = deckStore.decks.length - 1;
+            input.value = '';
+            syncCards();
+            saveFlashcards();
+            exitStudy();
+            renderDeckSelect();
+            renderFlashcards();
+        }
+        function renameDeck() {
+            const input = document.getElementById('newDeckName');
+            const name = input.value.trim();
+            if (!name) return;
+            activeDeck().name = name;
+            input.value = '';
+            saveFlashcards();
+            renderDeckSelect();
+            renderFlashcards();
+        }
+        function deleteDeck() {
+            if (deckStore.decks.length <= 1) {
+                document.getElementById('deckCount').textContent = 'Keep at least one deck — make a new deck first, then delete this one.';
+                return;
+            }
+            deckStore.decks.splice(deckStore.active, 1);
+            deckStore.active = 0;
+            syncCards();
+            saveFlashcards();
+            exitStudy();
+            renderDeckSelect();
+            renderFlashcards();
+        }
+
+        var EXAMPLE_DECK = [
+            { front: 'What is the chemical symbol for gold?', back: 'Au' },
+            { front: 'What is the capital of Japan?', back: 'Tokyo' },
+            { front: 'What is 7 × 8?', back: '56' },
+            { front: 'Who wrote Romeo and Juliet?', back: 'William Shakespeare' },
+            { front: 'What planet is known as the Red Planet?', back: 'Mars' },
+            { front: 'What is the largest ocean on Earth?', back: 'Pacific Ocean' },
+            { front: 'What is the past tense of "go"?', back: 'Went' },
+            { front: 'How many sides does a hexagon have?', back: '6' },
+            { front: 'What gas do plants take in for photosynthesis?', back: 'Carbon dioxide' },
+            { front: 'In which year did humans first land on the Moon?', back: '1969' }
+        ];
+        function loadExampleDeck() {
+            let idx = deckStore.decks.findIndex(d => d.name === 'Example Deck');
+            if (idx === -1) {
+                deckStore.decks.push({ name: 'Example Deck', cards: EXAMPLE_DECK.map(c => ({ front: c.front, back: c.back, diff: '' })) });
+                idx = deckStore.decks.length - 1;
+            }
+            deckStore.active = idx;
+            syncCards();
+            saveFlashcards();
+            exitStudy();
+            renderDeckSelect();
+            renderFlashcards();
+            document.getElementById('importMsg').textContent = 'Example Deck loaded — 10 cards. Press Study Cards to try it.';
+        }
+        function importCards() {
+            const text = document.getElementById('importText').value;
+            const lines = text.split(/\r?\n/);
+            let added = 0, skipped = 0;
+            lines.forEach(line => {
+                const parts = line.split(/\||\t/);
+                if (parts.length < 2) { if (line.trim()) skipped++; return; }
+                const front = parts[0].trim(), back = parts.slice(1).join('|').trim();
+                if (!front || !back) { skipped++; return; }
+                flashcards.push({ front: front, back: back, diff: '' });
+                added++;
+            });
+            saveFlashcards();
+            renderFlashcards();
+            document.getElementById('importText').value = '';
+            document.getElementById('importMsg').textContent = added
+                ? 'Imported ' + added + ' card' + (added === 1 ? '' : 's') + ' into "' + activeDeck().name + '"' + (skipped ? ' (' + skipped + ' line' + (skipped === 1 ? '' : 's') + ' skipped — use Front | Back).' : '.')
+                : 'Nothing imported — write one card per line as Front | Back.';
         }
 
         // Study mode state
@@ -933,17 +1095,24 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('studyPanel').style.display = 'none';
         }
 
+        function studyCounts() {
+            return { easy: flashcards.filter(c => c.diff === 'Easy').length, hard: flashcards.filter(c => c.diff === 'Hard').length };
+        }
+
         function showStudyCard() {
             const card = flashcards[studyDeck[studyIndex]];
             document.getElementById('studyCard').style.display = 'block';
             document.getElementById('studyNavRow1').style.display = 'flex';
             document.getElementById('studyNavRow2').style.display = 'flex';
+            document.getElementById('studyDiffRow').style.display = 'flex';
             document.getElementById('studyExitRow').style.display = 'flex';
             studyFlipped = false;
             document.getElementById('studySide').textContent = 'FRONT';
             document.getElementById('studyText').textContent = card.front;
             document.getElementById('studyProgress').textContent =
-                'Card ' + (studyIndex + 1) + ' of ' + studyDeck.length + ' · ' + studyKnown.size + ' known';
+                'Card ' + (studyIndex + 1) + ' of ' + studyDeck.length + ' \u00b7 ' + studyKnown.size + ' known \u00b7 ' + studyMissed.size + ' missed';
+            document.getElementById('studyBarFill').style.width = ((studyKnown.size + studyMissed.size) / studyDeck.length * 100) + '%';
+            document.getElementById('studyDifficulty').textContent = 'Difficulty: ' + (card.diff || 'not marked yet') + ' — press Mark Easy or Mark Hard (keys E / H).';
         }
 
         function flipStudyCard() {
@@ -969,6 +1138,26 @@ gtag('config', 'G-0JHCW4E0ET');
             advanceStudy();
         }
 
+        function markDifficulty(level) {
+            const card = flashcards[studyDeck[studyIndex]];
+            if (!card) return;
+            card.diff = (card.diff === level) ? '' : level;
+            saveFlashcards();
+            renderFlashcards();
+            document.getElementById('studyDifficulty').textContent = 'Difficulty: ' + (card.diff || 'not marked yet') + ' — press Mark Easy or Mark Hard (keys E / H).';
+        }
+
+        function shuffleStudy() {
+            for (let i = studyDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const t = studyDeck[i]; studyDeck[i] = studyDeck[j]; studyDeck[j] = t;
+            }
+            studyIndex = 0;
+            studyKnown = new Set();
+            studyMissed = new Set();
+            showStudyCard();
+        }
+
         function nextStudyCard() { advanceStudy(); }
 
         function prevStudyCard() {
@@ -979,12 +1168,15 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('studyCard').style.display = 'none';
             document.getElementById('studyNavRow1').style.display = 'none';
             document.getElementById('studyNavRow2').style.display = 'none';
+            document.getElementById('studyDiffRow').style.display = 'none';
             document.getElementById('studyExitRow').style.display = 'none';
             document.getElementById('studySummary').style.display = 'block';
+            const c = studyCounts();
             document.getElementById('studySummaryText').textContent =
-                'Round complete: you knew ' + studyKnown.size + ' of ' + studyDeck.length + ' cards.';
+                'Round complete: you knew ' + studyKnown.size + ' of ' + studyDeck.length + ' cards. ' + c.easy + ' marked Easy, ' + c.hard + ' marked Hard.';
             document.getElementById('reviewMissedBtn').style.display = studyMissed.size ? '' : 'none';
             document.getElementById('studyProgress').textContent = 'Round complete';
+            document.getElementById('studyBarFill').style.width = '100%';
         }
 
         function reviewMissed() {
@@ -1003,7 +1195,7 @@ gtag('config', 'G-0JHCW4E0ET');
             const blob = new Blob([csv], { type: 'text/csv' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'flashcards.csv';
+            a.download = activeDeck().name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -1012,17 +1204,12 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: addFlashcard
         function addFlashcard() {
-        // DOM element manipulation
             const front = document.getElementById('front').value.trim();
-        // DOM element manipulation
             const back = document.getElementById('back').value.trim();
-
             if (front && back) {
-                flashcards.push({ front, back });
+                flashcards.push({ front: front, back: back, diff: '' });
                 saveFlashcards();
-        // DOM element manipulation
                 document.getElementById('front').value = '';
-        // DOM element manipulation
                 document.getElementById('back').value = '';
                 renderFlashcards();
             }
@@ -1038,21 +1225,40 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: renderFlashcards
         function renderFlashcards() {
-        // DOM element manipulation
             const flashcardList = document.getElementById('flashcardList');
             flashcardList.innerHTML = '';
             flashcards.forEach((card, index) => {
                 const flashcard = document.createElement('div');
                 flashcard.className = 'flashcard';
+                const badge = card.diff ? '<span class="fc-diff-badge fc-diff-' + card.diff.toLowerCase() + '">' + card.diff + '</span>' : '';
                 flashcard.innerHTML = `
-                    <h3>${card.front}</h3>
+                    <h3>${card.front}${badge}</h3>
                     <p>${card.back}</p>
                     <button class="delete-btn" onclick="deleteFlashcard(${index})">Delete</button>
                 `;
                 flashcardList.appendChild(flashcard);
             });
+            const c = studyCounts();
+            document.getElementById('deckCount').textContent = 'Deck \u201c' + activeDeck().name + '\u201d — ' + flashcards.length + ' card' + (flashcards.length === 1 ? '' : 's') + ' \u00b7 ' + c.easy + ' Easy \u00b7 ' + c.hard + ' Hard';
             updateActionButtons();
         }
+
+        // Keyboard shortcuts — only while studying, and never while typing in a field.
+        document.addEventListener('keydown', function (e) {
+            const panel = document.getElementById('studyPanel');
+            if (!panel || panel.style.display === 'none') return;
+            const tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (e.code === 'Space') { e.preventDefault(); flipStudyCard(); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); nextStudyCard(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); prevStudyCard(); }
+            else if (e.key === '1') { markStudyCard(true); }
+            else if (e.key === '2') { markStudyCard(false); }
+            else if (e.key === 'e' || e.key === 'E') { markDifficulty('Easy'); }
+            else if (e.key === 'h' || e.key === 'H') { markDifficulty('Hard'); }
+        });
+
+        renderDeckSelect();
         renderFlashcards();
   </script>
 <!-- Placeholder for dynamic content -->
@@ -1062,7 +1268,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Flashcard Maker Overview">
-        <p class="sp-summary-text">FreeonTools' online flashcard maker is a plain way to make flashcards online: type a question on the front, an answer on the back, click Add Flashcard, and the card appears on the page. Press Study Cards to flip through the deck and mark Got it or Again, and Export CSV to download the list. Cards are saved in your browser — no decks, no accounts, no files to manage. Pair FreeonTools' cards with the <a href="https://www.freeontools.com/study-timer">study timer</a> for timed revision, or test yourself with the <a href="https://www.freeontools.com/vocabulary-quiz-generator">vocabulary quiz generator</a>.</p>
+        <p class="sp-summary-text">FreeonTools' online flashcard maker is a plain way to make flashcards online: type a question on the front, an answer on the back, click Add Flashcard, and the card appears on the page. Press Study Cards to flip through the deck and mark Got it or Again, and Export CSV to download the deck. Cards are saved in your browser, organised into decks — no accounts, no files to manage. Pair FreeonTools' cards with the <a href="https://www.freeontools.com/study-timer">study timer</a> for timed revision, or test yourself with the <a href="https://www.freeontools.com/vocabulary-quiz-generator">vocabulary quiz generator</a>.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1082,15 +1288,15 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Active recall, the simple way</h3>
-            <p>FreeonTools' maker is built around active recall: press Study Cards, read the front, say the answer in your head, then tap the card to flip it and check. Mark Got it or Again, and at the end of the round the cards you missed come back for another try. Trying to recall before you look is what makes flashcards for studying work.</p>
+            <p>FreeonTools' maker is built around active recall: press Study Cards, read the front, say the answer in your head, then tap the card — or press Space — to flip it and check. Mark Got it or Again (keys 1 and 2), mark a card Easy or Hard, and watch the progress bar count Card 3 of 20. At the end of the round the cards you missed come back for another try. Trying to recall before you look is what makes flashcards for studying work.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> No signup — cards saved in your browser</h3>
             <p>FreeonTools' maker asks for no account and stores nothing on a server. Cards are saved in your browser on this device, so they are still there when you come back — and Export CSV downloads them as a file if you want a copy outside the browser.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-mobile-alt"></i> One list for each subject</h3>
-            <p>FreeonTools' maker holds one list of cards at a time, so make a list for one subject, finish with it, and start the next. Spanish vocabulary, physics formulas and history dates each get a clean run.</p>
+            <h3><i class="fas fa-mobile-alt"></i> A deck for each subject</h3>
+            <p>FreeonTools' maker keeps a deck for each subject: make a deck for Spanish vocabulary, another for physics formulas and another for history dates, then switch between them from the Deck menu. Each deck saves its own cards in your browser, and you can rename or delete a deck whenever you like.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Works on any device</h3>
@@ -1103,12 +1309,14 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Flashcard Maker</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type a question or term in the Front of Card box.</span></li>
-                <li><span class="sp-step-num">2</span><span>Type the answer or definition in the Back of Card box.</span></li>
-                <li><span class="sp-step-num">3</span><span>Press Add Flashcard and FreeonTools' maker shows the card below.</span></li>
-                <li><span class="sp-step-num">4</span><span>Read the front, recall the answer, then read the back to check.</span></li>
-                <li><span class="sp-step-num">5</span><span>Press Study Cards to flip through the deck: tap the card to see the back, then mark Got it or Again.</span></li>
-                <li><span class="sp-step-num">6</span><span>Press Export CSV to download your cards as a file, or Delete on any card you no longer need.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a deck from the Deck menu, or type a name and press New Deck.</span></li>
+                <li><span class="sp-step-num">2</span><span>Type a question or term in the Front of Card box.</span></li>
+                <li><span class="sp-step-num">3</span><span>Type the answer or definition in the Back of Card box.</span></li>
+                <li><span class="sp-step-num">4</span><span>Press Add Flashcard and FreeonTools' maker shows the card below — or paste a whole list as Front | Back lines and press Import Cards.</span></li>
+                <li><span class="sp-step-num">5</span><span>Press Study Cards to flip through the deck: tap the card — or press Space — to see the back, then mark Got it (key 1) or Again (key 2).</span></li>
+                <li><span class="sp-step-num">6</span><span>Mark a card Easy or Hard while you study, and press Shuffle to mix the order.</span></li>
+                <li><span class="sp-step-num">7</span><span>Follow the progress bar — Card 3 of 20 — and at the end of the round press Review Missed to study only the cards you missed.</span></li>
+                <li><span class="sp-step-num">8</span><span>Press Export CSV to download the deck as a file, or Delete on any card you no longer need.</span></li>
                 
             </ol>
         </div>
@@ -1180,7 +1388,11 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Study mode</td><td>Flip cards, Got it / Again, review missed</td></tr>
+                    <tr><td>Study mode</td><td>Flip cards, Got it / Again, review missed, shuffle, progress bar</td></tr>
+                    <tr><td>Decks</td><td>Create, rename, switch and delete decks — one per subject</td></tr>
+                    <tr><td>Import</td><td>Paste Front | Back lines, or load the example deck</td></tr>
+                    <tr><td>Keyboard</td><td>Space flip, arrow keys move, 1 Got it, 2 Again</td></tr>
+                    <tr><td>Difficulty</td><td>Mark cards Easy or Hard while studying</td></tr>
                     <tr><td>Cards saved</td><td>In this browser (local storage)</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
@@ -1315,9 +1527,39 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Got it</td><td>Counts the card as known, moves on</td></tr>
                     <tr><td>Again</td><td>Marks the card as missed, moves on</td></tr>
                     <tr><td>Review Missed</td><td>Studies only the cards you missed</td></tr>
-                    <tr><td>Export CSV</td><td>Downloads all cards as a .csv file</td></tr>
+                    <tr><td>Shuffle</td><td>Mixes the order of the deck for this round</td></tr>
+                    <tr><td>Mark Easy / Mark Hard</td><td>Marks how well you knew the card (keys E / H)</td></tr>
+                    <tr><td>Space</td><td>Flips the card</td></tr>
+                    <tr><td>Left / Right arrows</td><td>Previous / next card</td></tr>
+                    <tr><td>1 / 2</td><td>Got it / Again</td></tr>
+                    <tr><td>Export CSV</td><td>Downloads the deck as a .csv file</td></tr>
                 </tbody>
             </table>
+        </div>
+    </section>
+
+    <!-- Example Deck Reference -->
+    <section class="sp-faq-section sp-ref-sec" aria-label="Example Flashcard Deck">
+        <h2>Example Deck — 10 Cards to Try</h2>
+        <p class="sp-ref-intro">Ten ready-made cards across science, geography, maths, English and history — the same deck the Load Example Deck button adds to your decks. Press Load Example Deck above, then Study Cards to try the deck, or copy a row into the import box as Front | Back. On a phone, scroll sideways to see the whole table.</p>
+        <div class="fc-scroll">
+        <table class="sp-ref-table" aria-label="Example flashcard deck, 10 cards">
+            <thead>
+                <tr><th>Front</th><th>Back</th><th>Topic</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>What is the chemical symbol for gold?</td><td>Au</td><td>Science</td></tr>
+                <tr><td>What is the capital of Japan?</td><td>Tokyo</td><td>Geography</td></tr>
+                <tr><td>What is 7 × 8?</td><td>56</td><td>Maths</td></tr>
+                <tr><td>Who wrote Romeo and Juliet?</td><td>William Shakespeare</td><td>English</td></tr>
+                <tr><td>What planet is known as the Red Planet?</td><td>Mars</td><td>Science</td></tr>
+                <tr><td>What is the largest ocean on Earth?</td><td>Pacific Ocean</td><td>Geography</td></tr>
+                <tr><td>What is the past tense of &quot;go&quot;?</td><td>Went</td><td>English</td></tr>
+                <tr><td>How many sides does a hexagon have?</td><td>6</td><td>Maths</td></tr>
+                <tr><td>What gas do plants take in for photosynthesis?</td><td>Carbon dioxide</td><td>Science</td></tr>
+                <tr><td>In which year did humans first land on the Moon?</td><td>1969</td><td>History</td></tr>
+            </tbody>
+        </table>
         </div>
     </section>
 
@@ -1336,21 +1578,21 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How do I track my progress?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — press Study Cards to flip through the deck: tap a card to see its back, then mark Got it or Again. At the end of the round FreeonTools’ maker tells you how many you knew and offers the missed ones again. There is no score kept between visits.</div>
+            <div class="sp-faq-ans">Yes — press Study Cards to flip through the deck: a progress bar and a Card 3 of 20 count show where you are, and the known and missed counts update as you mark Got it or Again. Mark cards Easy or Hard while you study, and press Shuffle to mix the order. At the end of the round FreeonTools’ maker tells you how many you knew and offers the missed ones again. There is no score kept between visits.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I share my flashcards with others?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">You can export them: press Export CSV and FreeonTools’ maker downloads your cards as a .csv file (front,back), which opens in a spreadsheet or imports into Anki. There is no share link — send the file yourself.</div>
+            <div class="sp-faq-ans">You can export them: press Export CSV and FreeonTools’ maker downloads the deck you are looking at as a .csv file (front,back), named after the deck, which opens in a spreadsheet or imports into Anki. There is no share link — send the file yourself.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Is there a limit to how many flashcards I can create?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools' maker sets no limit on the number of cards. The list grows as you add cards, and every card stays until you delete it or close the tab.</div>
+            <div class="sp-faq-ans">FreeonTools' maker sets no limit on the number of cards, and you can make as many decks as you like — one per subject. The list grows as you add cards, and every card stays in your browser until you delete it.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1364,21 +1606,21 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How do I study with flip mode?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Press Study Cards. FreeonTools’ maker shows one card at a time: read the front, try to recall the answer, then tap the card — or press Flip — to see the back. Mark Got it if you knew it or Again if you did not, and use Previous or Next to move around the deck.</div>
+            <div class="sp-faq-ans">Press Study Cards. FreeonTools’ maker shows one card at a time: read the front, try to recall the answer, then tap the card — or press Flip, or the Space bar — to see the back. Mark Got it if you knew it or Again if you did not (keys 1 and 2), use Previous or Next — or the arrow keys — to move around the deck, and press Shuffle to mix the order.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Are my flashcards saved if I close the tab?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. FreeonTools’ maker saves your cards in your browser’s local storage on this device, so they are still there when you come back — including on your phone. Clearing your browser data wipes them, so press Export CSV first if the list matters.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools’ maker saves your cards and your decks in your browser’s local storage on this device, so they are still there when you come back — including on your phone. Clearing your browser data wipes them, so press Export CSV first if the list matters.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I export my flashcards to another app?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Press Export CSV and FreeonTools’ maker downloads a flashcards.csv file with one card per line — the front, a comma, then the back, with quotes where a card contains a comma. The file opens in a spreadsheet and imports into Anki and most other flashcard apps.</div>
+            <div class="sp-faq-ans">Yes. Press Export CSV and FreeonTools’ maker downloads a .csv file named after the deck, with one card per line — the front, a comma, then the back, with quotes where a card contains a comma. The file opens in a spreadsheet and imports into Anki and most other flashcard apps.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1391,7 +1633,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the study mode, Got it / Again marking, review-missed round and CSV export follow the leading online flashcard makers compared for this page — MotionShine, A2Z.Tools and EMStudio — which all flip cards, bring missed cards back, print or export the deck, and save cards in the browser; the study-mode table above describes exactly what FreeonTools’ own maker does.</p>
+    <p class="wc-note">Sources: the study mode, Got it / Again marking, review-missed round and CSV export follow the leading online flashcard makers compared for this page — MotionShine, A2Z.Tools and EMStudio — which all flip cards, bring missed cards back, print or export the deck, and save cards in the browser; the decks, shuffle, import box, keyboard shortcuts and the 10-card example deck are FreeonTools’ own additions, and the example-deck table above lists the cards the Load Example Deck button adds.</p>
     <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

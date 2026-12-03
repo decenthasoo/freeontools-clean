@@ -141,12 +141,62 @@
 
         .button-group {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
+            flex-wrap: wrap;
             width: 100%;
             max-width: 720px;
             gap: 10px;
         }
+
+        /* Batch E2, 3 Dec 2026: form/length/tone pickers + saved poems */
+        .poem-pickers {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            width: 100%;
+            max-width: 720px;
+        }
+        .poem-pickers label {
+            font-size: 0.9rem;
+            color: #555;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+        .poem-pickers select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #f9f9f9;
+            color: #333;
+        }
+        #saved-poems { margin-top: 20px; width: 100%; text-align: left; }
+        #saved-poems h2 { font-size: 1.3rem; margin-bottom: 10px; text-align: left; }
+        #saved-poem-list { list-style: none; }
+        #saved-poem-list li {
+            background: #f9f9f9;
+            border-left: 4px solid #f28c38;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        #saved-poem-list .saved-poem-meta {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        #saved-poem-list .saved-poem-meta button { padding: 6px 12px; font-size: 0.85rem; flex-shrink: 0; }
+        #clear-saved-poems { display: block; margin: 14px auto 0; width: auto; padding: 10px 24px; }
 
         .middle-button {
             flex: 1;
@@ -384,7 +434,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "What kind of poems does the Random Poem Generator create?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Three-line poems, every time. FreeonTools' Random Poem Generator joins one beginning, one middle and one ending from its built-in banks — free verse, not haikus or four-line rhymes. It is not a haiku generator: no syllable counts, no 5-7-5 pattern."
+        "text": "Poems in four forms: free verse in three lines, haiku in five, seven and five syllables, two-line couplets and four-line quatrains. Pick a form, a length and a mood above, and FreeonTools' Random Poem Generator draws the lines from its built-in banks."
       }
     },
     {
@@ -392,7 +442,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "Can I choose a theme or topic?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. FreeonTools' Random Poem Generator is fully random — no theme picker, no topic box. The surprise line is what starts your own writing. For a prompt you can steer by genre, try FreeonTools' Random Writing Prompt."
+        "text": "Yes. Pick a mood — Romantic, Nature, Hopeful, Melancholy or Mystical — and the generator draws only from that mood's lines. Leave it on Any tone for a surprise from the general banks. For a prompt you can steer by genre, try FreeonTools' Random Writing Prompt."
       }
     },
     {
@@ -400,7 +450,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "Can I save the poem I like?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no save button, so copy the lines into your notes or take a screenshot. FreeonTools' poem generator keeps nothing on a server, so a poem you do not copy is gone when you press Clear."
+        "text": "Yes. Press Save Poem and the poem on the page is kept in your browser, in Saved Poems below the poem — no account, nothing on a server. It is still there when you come back, until you delete it or clear the browser's site data."
       }
     },
     {
@@ -408,7 +458,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "Are the poems written by AI?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. FreeonTools' Random Poem Generator has no AI model: it assembles each poem from three small banks of lines written for the tool — 1,920 combinations in total, but the lines themselves are fixed."
+        "text": "No. FreeonTools' Random Poem Generator has no AI model: it assembles each poem from banks of lines written for the tool — free verse alone has 1,920 combinations from the general banks, and the moods, haiku, couplets and quatrains add thousands more — but the lines themselves are fixed."
       }
     },
     {
@@ -424,7 +474,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "Can I copy a poem?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Press Copy Poem under the buttons and the poem on the page — one poem or all ten — goes to your clipboard, ready to paste into a card, a message or your notes. If nothing has been generated yet, the button does nothing, so press Generate Poem first."
+        "text": "Yes. Press Copy Poem and the poem on the page — one poem or all ten — goes to your clipboard, ready to paste into a card, a message or your notes. If nothing has been generated yet, the button does nothing, so press Generate Poem first."
       }
     },
     {
@@ -432,7 +482,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "What is a haiku, and can this tool write one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A haiku is a three-line poem of five, seven and five syllables. FreeonTools' Random Poem Generator cannot write one: its poems are free verse with no syllable counting and no 5-7-5 pattern. Its three lines only match a haiku's shape by accident, never by rule."
+        "text": "A haiku is a three-line poem of five, seven and five syllables. FreeonTools' Random Poem Generator can write one: pick Haiku above and each poem follows the 5-7-5 pattern, drawn from a bank of lines counted by hand. Free verse, couplets and quatrains are there too."
       }
     },
     {
@@ -440,7 +490,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "How do I use a generated poem in my own writing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Treat it as a first draft, not a finished poem. Keep the line or image you like — “Where the ocean kisses sand” is a setting waiting for a plot — and write past line three in your own words. Change any word that sounds wrong; the generator's job is done once you are writing."
+        "text": "Treat it as a first draft, not a finished poem. Keep the line or image you like — “Where the ocean kisses sand” is a setting waiting for a plot — and write past the last line in your own words. Change any word that sounds wrong; the generator's job is done once you are writing."
       }
     },
     {
@@ -448,7 +498,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "Will I get the same poem twice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sometimes. FreeonTools' Random Poem Generator can make 1,920 different three-line poems, and each click is a fresh random draw, so a repeat is possible — just unlikely. Pressing Generate 10 Poems always gives ten different poems in one batch, with no repeats inside the batch."
+        "text": "Sometimes. Free verse alone can make 1,920 different three-line poems from the general banks, and the mood, haiku, couplet and quatrain banks add thousands more — each click is a fresh random draw, so a repeat is possible, just unlikely. Pressing Generate 10 Poems always gives ten different poems in one batch, with no repeats inside the batch."
       }
     }
   ]
@@ -678,7 +728,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -790,18 +839,49 @@ gtag('config', 'G-0JHCW4E0ET');
 
 <header>
 <h1>Random Poem Generator</h1>
-<p class="intro">FreeonTools' Random Poem Generator builds a three-line poem from its built-in line banks — one click, free, no signup.</p>
+<p class="intro">FreeonTools' Random Poem Generator builds a poem in the form, length and mood you pick — free verse, haiku, couplet or quatrain — from its built-in line banks. One click, free, no signup.</p>
 </header>
 <div class="container">
+<div class="poem-pickers">
+<label>Form
+<select id="poem-form" aria-label="Poem form">
+<option value="free">Free Verse (3 lines)</option>
+<option value="haiku">Haiku (5-7-5)</option>
+<option value="couplet">Couplet (2 lines)</option>
+<option value="quatrain">Quatrain (4 lines)</option>
+</select>
+</label>
+<label>Length
+<select id="poem-length" aria-label="Poem length">
+<option value="short">Short (1 stanza)</option>
+<option value="medium">Medium (2 stanzas)</option>
+<option value="long">Long (3 stanzas)</option>
+</select>
+</label>
+<label>Mood
+<select id="poem-tone" aria-label="Poem mood">
+<option value="any">Any tone</option>
+<option value="romantic">Romantic</option>
+<option value="nature">Nature</option>
+<option value="hopeful">Hopeful</option>
+<option value="melancholy">Melancholy</option>
+<option value="mystical">Mystical</option>
+</select>
+</label>
+</div>
 <div class="button-group">
 <button onclick="generatePoem()">Generate Poem</button>
-<div class="middle-button">
 <button onclick="generateMultiplePoems(10)">Generate 10 Poems</button>
-</div>
 <button onclick="copyPoem()">Copy Poem</button>
+<button onclick="savePoem()">Save Poem</button>
 <button onclick="clearPoem()">Clear</button>
 </div>
 <div id="poemOutput"></div>
+<div id="saved-poems" style="display:none;">
+<h2>Saved Poems</h2>
+<ul id="saved-poem-list"></ul>
+<button type="button" id="clear-saved-poems" onclick="clearSavedPoems()">Clear Saved Poems</button>
+</div>
 </div>
 
 <script>
@@ -852,33 +932,96 @@ gtag('config', 'G-0JHCW4E0ET');
             "where time will softly pause."
         ];
 
-        function generatePoem() {
-            const randomBeginning = poemBeginnings[Math.floor(Math.random() * poemBeginnings.length)];
-            const randomMiddle = poemMiddles[Math.floor(Math.random() * poemMiddles.length)];
-            const randomEnding = poemEndings[Math.floor(Math.random() * poemEndings.length)];
+        // Batch E2, 3 Dec 2026: mood banks (6 beginnings, 5 middles, 5 endings
+        // per mood) and haiku banks. Haiku lines were counted by hand:
+        // first and third lines are 5 syllables, middle lines are 7.
+        const toneBanks = {
+            romantic: {
+                beginnings: ["Where two hearts first met,", "Beneath the blush of evening,", "In the warmth of your smile,", "Where love first found its voice,", "Under stars that watched us meet,", "In the hush before a kiss,"],
+                middles: ["a promise softly blooms,", "two souls begin to rhyme,", "the world turns gold and still,", "a heartbeat finds its home,", "the night leans in to listen,"],
+                endings: ["and love will keep us near.", "where every vow is true.", "in arms that feel like home.", "and time will wait for us.", "where hearts are never far."]
+            },
+            nature: {
+                beginnings: ["Where the river meets the sea,", "Beneath the old oak's shade,", "Among the wildflowers' sway,", "Where the mountains kiss the clouds,", "In the hush of falling snow,", "Under rain-washed summer leaves,"],
+                middles: ["the earth hums low and deep,", "a breeze combs through the grass,", "the wild keeps its own time,", "a stream finds stones to sing,", "the forest breathes in green,"],
+                endings: ["and roots hold fast below.", "where seasons turn to gold.", "in sunlight, soft and slow.", "and rivers find the sea.", "where wild things freely grow."]
+            },
+            hopeful: {
+                beginnings: ["Where morning breaks the dark,", "Beyond the longest night,", "In the first light of spring,", "Where a small seed takes root,", "Under skies that clear at last,", "In the hour before the dawn,"],
+                middles: ["a new day starts to rise,", "the dark begins to thin,", "a hope takes wing and flies,", "the light returns again,", "a door swings open wide,"],
+                endings: ["and better days will come.", "where dreams are waking still.", "in light that will not fade.", "and hope will lead us home.", "where dawn will always rise."]
+            },
+            melancholy: {
+                beginnings: ["Where the last leaf lets go,", "In the quiet after rain,", "Beneath a grey November sky,", "Where old letters fade to dust,", "In the house where no one sings,", "Under stars that will not stay,"],
+                middles: ["a memory drifts away,", "the silence settles deep,", "a shadow lingers long,", "the echoes fade to grey,", "a heart learns how to ache,"],
+                endings: ["and nothing stays the same.", "where goodbyes softly fall.", "in tears that no one sees.", "and time moves on alone.", "where old songs lose their sound."]
+            },
+            mystical: {
+                beginnings: ["Where the veil grows thin,", "Beneath a moon that speaks,", "In the space between two worlds,", "Where forgotten spirits roam,", "Under stars that hide their names,", "In the mirror's secret depths,"],
+                middles: ["a spell begins to stir,", "the unseen starts to wake,", "a whisper bends the air,", "the stars trade ancient signs,", "a doorway opens wide,"],
+                endings: ["and magic fills the night.", "where shadows learn to sing.", "in dreams that never end.", "and worlds begin to bend.", "where mysteries take flight."]
+            }
+        };
+        // Haiku lines, counted by hand: 5 syllables, 7 syllables, 5 syllables.
+        const haikuFirst = ["Soft rain on still leaves", "Moonlight on cold stone", "A lone crane takes flight", "Snow hushes the fields", "Cherry petals fall", "Old pond, a frog leaps", "Wind combs the tall grass", "Dusk paints the rooftops"];
+        const haikuSecond = ["The river sings to the sea", "A lantern sways in the dark", "Morning mist hides the valley", "Wild geese cross the autumn sky", "The old pine bends to the wind", "Fireflies stitch the night with gold", "Silent snow on cedar boughs", "A temple bell fades at dusk"];
+        const haikuThird = ["and the world holds still", "where the night begins", "in the morning light", "and the stars keep watch", "till the first snow falls", "in the quiet rain", "and the moon looks on", "where the river ends"];
 
-            const poem = `${randomBeginning}<br>${randomMiddle}<br>${randomEnding}`;
+        const TONE_LABELS = { any: 'Any tone', romantic: 'Romantic', nature: 'Nature', hopeful: 'Hopeful', melancholy: 'Melancholy', mystical: 'Mystical' };
+        const FORM_LABELS = { free: 'Free verse', haiku: 'Haiku', couplet: 'Couplet', quatrain: 'Quatrain' };
+
+        function pickLine(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function banksFor(tone) {
+            if (tone === 'any' || !toneBanks[tone]) return { b: poemBeginnings, m: poemMiddles, e: poemEndings };
+            const t = toneBanks[tone];
+            return { b: t.beginnings, m: t.middles, e: t.endings };
+        }
+
+        function buildPoem(form, tone) {
+            if (form === 'haiku') return pickLine(haikuFirst) + '<br>' + pickLine(haikuSecond) + '<br>' + pickLine(haikuThird);
+            const banks = banksFor(tone);
+            if (form === 'couplet') return pickLine(banks.b) + '<br>' + pickLine(banks.e);
+            if (form === 'quatrain') return pickLine(banks.b) + '<br>' + pickLine(banks.m) + '<br>' + pickLine(banks.m) + '<br>' + pickLine(banks.e);
+            return pickLine(banks.b) + '<br>' + pickLine(banks.m) + '<br>' + pickLine(banks.e);
+        }
+
+        function stanzaCount() {
+            const len = document.getElementById('poem-length').value;
+            return len === 'medium' ? 2 : len === 'long' ? 3 : 1;
+        }
+
+        function showPoem(html) {
             const poemOutput = document.getElementById('poemOutput');
-            poemOutput.innerHTML = poem;
+            poemOutput.innerHTML = html;
             poemOutput.classList.add('show');
         }
 
-        function generateMultiplePoems(count) {
-            const poemOutput = document.getElementById('poemOutput');
-            let poems = [];
-            let uniquePoems = new Set();
-
-            while (uniquePoems.size < count && uniquePoems.size < poemBeginnings.length * poemMiddles.length * poemEndings.length) {
-                const randomBeginning = poemBeginnings[Math.floor(Math.random() * poemBeginnings.length)];
-                const randomMiddle = poemMiddles[Math.floor(Math.random() * poemMiddles.length)];
-                const randomEnding = poemEndings[Math.floor(Math.random() * poemEndings.length)];
-                const poem = `${randomBeginning}<br>${randomMiddle}<br>${randomEnding}`;
-                uniquePoems.add(poem);
+        function generatePoem() {
+            const form = document.getElementById('poem-form').value;
+            const tone = document.getElementById('poem-tone').value;
+            const stanzas = [];
+            const seen = new Set();
+            const n = stanzaCount();
+            while (stanzas.length < n) {
+                const p = buildPoem(form, tone);
+                if (!seen.has(p)) { seen.add(p); stanzas.push(p); }
             }
+            showPoem(stanzas.join('<br><br>'));
+        }
 
-            poems = Array.from(uniquePoems);
-            poemOutput.innerHTML = poems.map((poem, index) => `<p><strong>Poem ${index + 1}</strong>:<br>${poem}</p>`).join('');
-            poemOutput.classList.add('show');
+        function generateMultiplePoems(count) {
+            const form = document.getElementById('poem-form').value;
+            const tone = document.getElementById('poem-tone').value;
+            const poemOutput = document.getElementById('poemOutput');
+            let uniquePoems = new Set();
+            let guard = 0;
+            while (uniquePoems.size < count && guard < count * 50) {
+                uniquePoems.add(buildPoem(form, tone));
+                guard++;
+            }
+            const poems = Array.from(uniquePoems);
+            showPoem(poems.map((poem, index) => `<p><strong>Poem ${index + 1}</strong>:<br>${poem}</p>`).join(''));
         }
 
         function copyPoem() {
@@ -892,11 +1035,72 @@ gtag('config', 'G-0JHCW4E0ET');
             });
         }
 
+        // Saved favourite poems, kept in this browser (max 20, no duplicates).
+        let savedPoems = [];
+        try { savedPoems = JSON.parse(localStorage.getItem('savedPoems')) || []; } catch (e) { savedPoems = []; }
+        if (!Array.isArray(savedPoems)) savedPoems = [];
+
+        function renderSavedPoems() {
+            const panel = document.getElementById('saved-poems');
+            const list = document.getElementById('saved-poem-list');
+            if (!panel || !list) return;
+            panel.style.display = savedPoems.length ? 'block' : 'none';
+            list.innerHTML = '';
+            savedPoems.forEach((item, index) => {
+                const li = document.createElement('li');
+                const text = document.createElement('div');
+                text.innerHTML = item.text.replace(/\n/g, '<br>');
+                const meta = document.createElement('div');
+                meta.className = 'saved-poem-meta';
+                const label = document.createElement('span');
+                label.textContent = (FORM_LABELS[item.form] || 'Poem') + ' · ' + (TONE_LABELS[item.tone] || 'Any tone');
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.textContent = 'Delete';
+                del.addEventListener('click', () => {
+                    savedPoems.splice(index, 1);
+                    try { localStorage.setItem('savedPoems', JSON.stringify(savedPoems)); } catch (e) {}
+                    renderSavedPoems();
+                });
+                meta.appendChild(label);
+                meta.appendChild(del);
+                li.appendChild(text);
+                li.appendChild(meta);
+                list.appendChild(li);
+            });
+        }
+
+        function savePoem() {
+            const poemOutput = document.getElementById('poemOutput');
+            const text = poemOutput.innerText.trim();
+            if (!text) return;
+            if (savedPoems.some((p) => p.text === text)) return;
+            savedPoems.unshift({
+                text: text,
+                form: document.getElementById('poem-form').value,
+                tone: document.getElementById('poem-tone').value
+            });
+            if (savedPoems.length > 20) savedPoems.length = 20;
+            try { localStorage.setItem('savedPoems', JSON.stringify(savedPoems)); } catch (e) {}
+            renderSavedPoems();
+            const saveButton = document.querySelector('button[onclick="savePoem()"]');
+            saveButton.textContent = 'Saved!';
+            setTimeout(() => (saveButton.textContent = 'Save Poem'), 1200);
+        }
+
+        function clearSavedPoems() {
+            savedPoems = [];
+            try { localStorage.removeItem('savedPoems'); } catch (e) {}
+            renderSavedPoems();
+        }
+
         function clearPoem() {
             const poemOutput = document.getElementById('poemOutput');
             poemOutput.innerHTML = '';
             poemOutput.classList.remove('show');
         }
+
+        renderSavedPoems();
     </script>
  <!-- Footer -->
     
@@ -904,7 +1108,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Random Poem Generator Overview">
-        <p class="sp-summary-text">FreeonTools' Random Poem Generator is the quickest cure for a blank page: one click joins a beginning, a middle and an ending into a three-line poem. A typical draw reads “In the whisper of the morning, / a dream begins to bloom, / and love will light the way.” — three lines from the generator's own banks.</p>
+        <p class="sp-summary-text">FreeonTools' Random Poem Generator is the quickest cure for a blank page: one click joins lines from its banks into a poem in the form you picked — free verse, haiku, couplet or quatrain. A typical free-verse draw reads “In the whisper of the morning, / a dream begins to bloom, / and love will light the way.” — three lines from the generator's own banks.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -915,12 +1119,12 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Random Poem Generator Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> Three lines, every time</h3>
-            <p>FreeonTools' Random Poem Generator does not write haikus or four-line rhymes: every poem has exactly three lines — one beginning, one middle, one ending — drawn at random from its built-in banks.</p>
+            <h3><i class="fas fa-bolt"></i> Four forms, your choice</h3>
+            <p>Pick a form and FreeonTools' Random Poem Generator writes it: free verse in three lines, a haiku in five, seven and five syllables, a two-line couplet, or a four-line quatrain. Every poem is drawn at random from its built-in banks.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i> 1,920 possible poems</h3>
-            <p>The banks hold 16 beginnings, 12 middles and 10 endings, so FreeonTools' poem generator can make 1,920 different three-line poems. Press Generate 10 Poems for ten at once, no two alike.</p>
+            <h3><i class="fas fa-check-double"></i> Thousands of possible poems</h3>
+            <p>The general banks hold 16 beginnings, 12 middles and 10 endings, so free verse alone can make 1,920 different three-line poems. Five moods, haiku, couplets and quatrains add thousands more. Press Generate 10 Poems for ten at once, no two alike.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> No AI, no sign-up, no fuss</h3>
@@ -928,11 +1132,11 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> A prompt for your own poem</h3>
-            <p>Use a generated poem as a first draft. FreeonTools' poem generator hands you an image — moonlight, a river, autumn chill — and you keep writing past line three.</p>
+            <p>Use a generated poem as a first draft. FreeonTools' poem generator hands you an image — moonlight, a river, autumn chill — and you keep writing past the last line.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Send a verse, keep a verse</h3>
-            <p>A three-line poem fits a birthday card or a text message. FreeonTools' poem generator makes it in one click — copy the lines, or take a screenshot.</p>
+            <p>A short poem fits a birthday card or a text message. FreeonTools' poem generator makes it in one click — copy the lines, or press Save Poem to keep it in your browser for later.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> From poem to story</h3>
@@ -945,10 +1149,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Random Poem Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Press Generate Poem – FreeonTools' Random Poem Generator picks one beginning, one middle and one ending and shows the poem at once.</span></li>
-                <li><span class="sp-step-num">2</span><span>Press Generate 10 Poems – ten different poems appear together, with no repeats in the batch.</span></li>
-                <li><span class="sp-step-num">3</span><span>Keep the best – copy the lines you like into your notes, or take a screenshot.</span></li>
-                <li><span class="sp-step-num">4</span><span>Press Clear – the page empties, ready for a fresh draw.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a form, a length and a mood — free verse, haiku, couplet or quatrain; one, two or three stanzas; any tone or one of five moods.</span></li>
+                <li><span class="sp-step-num">2</span><span>Press Generate Poem – FreeonTools' Random Poem Generator draws the lines and shows the poem at once.</span></li>
+                <li><span class="sp-step-num">3</span><span>Keep the best – Save Poem stores it in your browser, Copy Poem takes it to your clipboard.</span></li>
+                <li><span class="sp-step-num">4</span><span>Press Generate 10 Poems for ten different poems at once, or Clear to empty the page.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1020,6 +1224,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
+                    <tr><td>Forms</td><td>Free verse, haiku, couplet, quatrain</td></tr>
+                    <tr><td>Moods</td><td>Any tone, Romantic, Nature, Hopeful, Melancholy, Mystical</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1139,22 +1345,24 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-howto-card" aria-label="Poem Forms at a Glance">
         <div class="sp-howto-left">
             <h2>Poem Forms at a Glance</h2>
-            <p style="text-align:left">FreeonTools' Random Poem Generator writes free verse: three lines with no rhyme rule and no syllable counting. That is only one of the forms poets use. The table lists the forms the leading poem generators offer, so you can tell at a glance which shape a poem is — and which ones this tool does not write.</p>
-            <p style="text-align:left">Trying a form you have never used is a classic writing exercise: a limerick about a serious subject, or a sonnet about something silly, teaches you how much the shape changes the poem. Start with a generated free-verse poem, then rewrite its three lines into a haiku's five, seven and five syllables.</p>
+            <p style="text-align:left">FreeonTools' Random Poem Generator now writes four of the forms poets use: free verse, haiku, couplet and quatrain — pick one above and the generator follows its rules. The table lists seven forms, so you can tell at a glance which shape a poem is — and which ones this tool does not write.</p>
+            <p style="text-align:left">Trying a form you have never used is a classic writing exercise: a couplet about a serious subject, or a haiku about something silly, teaches you how much the shape changes the poem. Start with a generated poem, then rewrite its lines into another form.</p>
         </div>
         <div class="sp-howto-right">
-            <h3>Five forms, five sets of rules</h3>
+            <h3>Seven forms, seven sets of rules</h3>
             <div style="overflow-x:auto">
-            <table class="sp-ref-table" aria-label="Five poem forms and their rules">
+            <table class="sp-ref-table" aria-label="Seven poem forms and their rules">
                 <thead>
-                    <tr><th>Form</th><th>Lines</th><th>The rule</th></tr>
+                    <tr><th>Form</th><th>Lines</th><th>The rule</th><th>In this tool</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Haiku</td><td>3</td><td>Five, seven and five syllables</td></tr>
-                    <tr><td>Limerick</td><td>5</td><td>Rhymes AABBA, usually funny</td></tr>
-                    <tr><td>Sonnet</td><td>14</td><td>Fourteen lines, one turn of thought</td></tr>
-                    <tr><td>Ballad</td><td>4-line stanzas</td><td>Tells a story, often sung</td></tr>
-                    <tr><td>Free verse</td><td>Any</td><td>No rhyme or syllable rule — what this tool writes</td></tr>
+                    <tr><td>Haiku</td><td>3</td><td>Five, seven and five syllables</td><td>Yes</td></tr>
+                    <tr><td>Couplet</td><td>2</td><td>Two lines, one thought</td><td>Yes</td></tr>
+                    <tr><td>Quatrain</td><td>4</td><td>Four lines, one stanza</td><td>Yes</td></tr>
+                    <tr><td>Free verse</td><td>Any</td><td>No rhyme or syllable rule</td><td>Yes</td></tr>
+                    <tr><td>Limerick</td><td>5</td><td>Rhymes AABBA, usually funny</td><td>No</td></tr>
+                    <tr><td>Sonnet</td><td>14</td><td>Fourteen lines, one turn of thought</td><td>No</td></tr>
+                    <tr><td>Ballad</td><td>4-line stanzas</td><td>Tells a story, often sung</td><td>No</td></tr>
                 </tbody>
             </table>
             </div>
@@ -1194,28 +1402,28 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What kind of poems does the Random Poem Generator create?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Three-line poems, every time. FreeonTools' Random Poem Generator joins one beginning, one middle and one ending from its built-in banks — free verse, not haikus or four-line rhymes. It is not a haiku generator: no syllable counts, no 5-7-5 pattern.</div>
+            <div class="sp-faq-ans">Poems in four forms: free verse in three lines, haiku in five, seven and five syllables, two-line couplets and four-line quatrains. Pick a form, a length and a mood above, and FreeonTools' Random Poem Generator draws the lines from its built-in banks.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I choose a theme or topic?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' Random Poem Generator is fully random — no theme picker, no topic box. The surprise line is what starts your own writing. For a prompt you can steer by genre, try FreeonTools' <a href="https://www.freeontools.com/random-writing-prompt">Random Writing Prompt</a>.</div>
+            <div class="sp-faq-ans">Yes. Pick a mood — Romantic, Nature, Hopeful, Melancholy or Mystical — and the generator draws only from that mood's lines. Leave it on Any tone for a surprise from the general banks. For a prompt you can steer by genre, try FreeonTools' <a href="https://www.freeontools.com/random-writing-prompt">Random Writing Prompt</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I save the poem I like?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">There is no save button, so copy the lines into your notes or take a screenshot. FreeonTools' poem generator keeps nothing on a server, so a poem you do not copy is gone when you press Clear.</div>
+            <div class="sp-faq-ans">Yes. Press Save Poem and the poem on the page is kept in your browser, in Saved Poems below the poem — no account, nothing on a server. It is still there when you come back, until you delete it or clear the browser's site data.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Are the poems written by AI?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' Random Poem Generator has no AI model: it assembles each poem from three small banks of lines written for the tool — 1,920 combinations in total, but the lines themselves are fixed.</div>
+            <div class="sp-faq-ans">No. FreeonTools' Random Poem Generator has no AI model: it assembles each poem from banks of lines written for the tool — free verse alone has 1,920 combinations from the general banks, and the moods, haiku, couplets and quatrains add thousands more — but the lines themselves are fixed.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1229,28 +1437,28 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I copy a poem?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Press Copy Poem under the buttons and the poem on the page — one poem or all ten — goes to your clipboard, ready to paste into a card, a message or your notes. If nothing has been generated yet, the button does nothing, so press Generate Poem first.</div>
+            <div class="sp-faq-ans">Yes. Press Copy Poem and the poem on the page — one poem or all ten — goes to your clipboard, ready to paste into a card, a message or your notes. If nothing has been generated yet, the button does nothing, so press Generate Poem first.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>What is a haiku, and can this tool write one?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">A haiku is a three-line poem of five, seven and five syllables. FreeonTools' Random Poem Generator cannot write one: its poems are free verse with no syllable counting and no 5-7-5 pattern. Its three lines only match a haiku's shape by accident, never by rule.</div>
+            <div class="sp-faq-ans">A haiku is a three-line poem of five, seven and five syllables. FreeonTools' Random Poem Generator can write one: pick Haiku above and each poem follows the 5-7-5 pattern, drawn from a bank of lines counted by hand. Free verse, couplets and quatrains are there too.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>How do I use a generated poem in my own writing?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Treat it as a first draft, not a finished poem. Keep the line or image you like — “Where the ocean kisses sand” is a setting waiting for a plot — and write past line three in your own words. Change any word that sounds wrong; the generator's job is done once you are writing.</div>
+            <div class="sp-faq-ans">Treat it as a first draft, not a finished poem. Keep the line or image you like — “Where the ocean kisses sand” is a setting waiting for a plot — and write past the last line in your own words. Change any word that sounds wrong; the generator's job is done once you are writing.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Will I get the same poem twice?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Sometimes. FreeonTools' Random Poem Generator can make 1,920 different three-line poems, and each click is a fresh random draw, so a repeat is possible — just unlikely. Pressing Generate 10 Poems always gives ten different poems in one batch, with no repeats inside the batch.</div>
+            <div class="sp-faq-ans">Sometimes. Free verse alone can make 1,920 different three-line poems from the general banks, and the mood, haiku, couplet and quatrain banks add thousands more — each click is a fresh random draw, so a repeat is possible, just unlikely. Pressing Generate 10 Poems always gives ten different poems in one batch, with no repeats inside the batch.</div>
         </div>
     </section>
 

@@ -79,7 +79,7 @@
       "name": "How do I write numbers in words?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Split the number into groups of three digits — thousand, million, billion, trillion, quadrillion — and write each group in words, biggest first: 3251 becomes ‘Three Thousand Two Hundred Fifty One’."
+        "text": "Split the number into groups of three digits — thousand, million, billion, trillion, quadrillion, quintillion, sextillion, septillion, octillion — and write each group in words, biggest first: 3251 becomes ‘Three Thousand Two Hundred Fifty One’."
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "What is the biggest number it can spell?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Scales run to quadrillions: 1,000,000,000,000 is ‘One Trillion’. The largest exact whole number is 9,007,199,254,740,991 — above that, JavaScript cannot hold the number exactly."
+        "text": "Scales run to octillions: 1,000,000,000,000,000,000,000,000,000 is ‘One Octillion’. The largest exact whole number is 999,999,999,999,999,999,999,999,999,999 — just under one nonillion — and FreeonTools’ converter spells it exactly."
       }
     },
     {
@@ -127,7 +127,7 @@
       "name": "What is 1,000,000 in words?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One Million. FreeonTools’ converter names scales up to quadrillions: 1,000,000,000 is ‘One Billion’ and 1,000,000,000,000 is ‘One Trillion’."
+        "text": "One Million. FreeonTools’ converter names scales up to octillions: 1,000,000,000 is ‘One Billion’ and 1,000,000,000,000,000,000,000,000,000 is ‘One Octillion’."
       }
     },
     {
@@ -418,7 +418,15 @@
             }
         }
   
-.hero {
+        body.sp-clean-page .sp-page-shell .sp-ref-sec h2 {
+            margin-bottom: 14px !important;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-intro {
+            text-align: left !important;
+            max-width: none !important;
+            margin: 0 0 20px 0 !important;
+        }
+        .hero {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
     background-color: #f4f4f4;
@@ -661,7 +669,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -811,6 +818,57 @@ gtag('config', 'G-0JHCW4E0ET');
 <!-- Informational content container -->
 
 <script>
+        // Scales run to octillions (10^27). The largest whole number this
+        // tool spells is 999,999,999,999,999,999,999,999,999,999 (10^30 - 1),
+        // just under one nonillion. BigInt keeps every digit exact --
+        // parseFloat would round anything past 2^53.
+        var NTW_SCALES = ['', 'Thousand', 'Million', 'Billion', 'Trillion', 'Quadrillion',
+                          'Quintillion', 'Sextillion', 'Septillion', 'Octillion'];
+        var NTW_MAX_DIGITS = 30;
+        var NTW_TOO_LARGE = 'Number too large \u2014 please enter a number up to 999,999,999,999,999,999,999,999,999,999 (just under one nonillion).';
+
+        // Parse the raw input as a string and return
+        // {ok, intValue (BigInt), cents (0-99), negative} or {ok:false, error}.
+        function parseNumberInput(raw) {
+            var input = String(raw == null ? '' : raw).trim();
+            if (!input) return { ok: false, error: 'Please enter a valid number.' };
+            // Scientific notation (1e18, 2.5E6): expand it to plain digits
+            // so it goes through the same exact path as typed-out numbers.
+            var expMatch = input.match(/^([+-]?)(\d+(?:\.\d+)?)[eE]([+-]?\d+)$/);
+            if (expMatch) {
+                var exp = parseInt(expMatch[3], 10);
+                if (exp > 1000) return { ok: false, error: NTW_TOO_LARGE };
+                if (exp < -1000) return { ok: true, intValue: 0n, cents: 0, negative: false };
+                var mant = expMatch[2].split('.');
+                var digits = mant[0] + (mant[1] || '');
+                var point = mant[0].length + exp;
+                var intStr, fracStr;
+                if (point <= 0) { intStr = '0'; fracStr = '0'.repeat(-point) + digits; }
+                else if (point >= digits.length) { intStr = digits + '0'.repeat(point - digits.length); fracStr = ''; }
+                else { intStr = digits.slice(0, point); fracStr = digits.slice(point); }
+                input = (expMatch[1] === '-' ? '-' : '') + intStr + (fracStr ? '.' + fracStr : '');
+            }
+            var m = input.match(/^([+-]?)(\d+)(?:\.(\d+))?$/);
+            if (!m) return { ok: false, error: 'Please enter a valid number.' };
+            var negative = m[1] === '-';
+            var intDigits = m[2].replace(/^0+/, '') || '0';
+            var fracDigits = m[3] || '';
+            // Decimals read as cents: round to two digits, half-up.
+            var cents = 0;
+            if (fracDigits.length > 0) {
+                cents = parseInt((fracDigits + '00').slice(0, 2), 10);
+                if (fracDigits.length > 2 && fracDigits[2] >= '5') cents += 1;
+                if (cents === 100) {
+                    cents = 0;
+                    intDigits = (BigInt(intDigits) + 1n).toString();
+                }
+            }
+            if (intDigits.length > NTW_MAX_DIGITS) return { ok: false, error: NTW_TOO_LARGE };
+            var intValue = BigInt(intDigits);
+            if (intValue === 0n && cents === 0) negative = false;
+            return { ok: true, intValue: intValue, cents: cents, negative: negative };
+        }
+
         // Function: convertNumber
    function convertNumber() {
         // DOM element manipulation
@@ -818,36 +876,31 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
         const resultDiv = document.getElementById('result');
 
-        // Validate input
-        if (!input || isNaN(input) || input === '') {
-            resultDiv.textContent = 'Please enter a valid number.';
+        const parsed = parseNumberInput(input);
+        if (!parsed.ok) {
+            resultDiv.textContent = parsed.error;
             resultDiv.classList.add('show');
             return;
         }
 
-        const number = parseFloat(input);
         const mode = document.getElementById('outputMode').value;
         if (mode === 'ordinal') {
-            if (!Number.isInteger(number)) {
+            if (parsed.cents > 0) {
                 resultDiv.textContent = 'Ordinals are for whole numbers \u2014 enter a whole number like 21.';
                 resultDiv.classList.add('show');
                 return;
             }
-            resultDiv.textContent = numberToOrdinal(number);
+            resultDiv.textContent = numberToOrdinal(parsed.intValue, parsed.negative);
         } else {
-            resultDiv.textContent = numberToWords(number);
+            resultDiv.textContent = numberToWords(parsed.intValue, parsed.cents, parsed.negative);
         }
         resultDiv.classList.add('show');
     }
 
         // Function: numberToOrdinal
-    function numberToOrdinal(num) {
-        if (num === 0) return 'Zeroth';
-        if (Math.abs(num) > Number.MAX_SAFE_INTEGER) {
-            return 'Number too large \u2014 please enter a number up to 9,007,199,254,740,991.';
-        }
-        const isNegative = num < 0;
-        const words = numberToWords(Math.abs(num)).trim().split(/\s+/);
+    function numberToOrdinal(intValue, negative) {
+        if (intValue === 0n) return 'Zeroth';
+        const words = numberToWords(intValue, 0, false).trim().split(/\s+/);
         const last = words[words.length - 1];
         const map = {One: 'First', Two: 'Second', Three: 'Third', Five: 'Fifth',
                      Eight: 'Eighth', Nine: 'Ninth', Twelve: 'Twelfth',
@@ -855,10 +908,12 @@ gtag('config', 'G-0JHCW4E0ET');
                      Fifty: 'Fiftieth', Sixty: 'Sixtieth', Seventy: 'Seventieth',
                      Eighty: 'Eightieth', Ninety: 'Ninetieth', Hundred: 'Hundredth',
                      Thousand: 'Thousandth', Million: 'Millionth', Billion: 'Billionth',
-                     Trillion: 'Trillionth', Quadrillion: 'Quadrillionth'};
+                     Trillion: 'Trillionth', Quadrillion: 'Quadrillionth',
+                     Quintillion: 'Quintillionth', Sextillion: 'Sextillionth',
+                     Septillion: 'Septillionth', Octillion: 'Octillionth'};
         words[words.length - 1] = map[last] || (last + 'th');
         const out = words.join(' ');
-        return isNegative ? 'Negative ' + out : out;
+        return negative ? 'Negative ' + out : out;
     }
 
         // Function: copyResult
@@ -887,31 +942,14 @@ gtag('config', 'G-0JHCW4E0ET');
     }
 
         // Function: numberToWords
-    function numberToWords(num) {
-        if (num === 0) return 'Zero';
+    function numberToWords(intValue, cents, negative) {
+        if (intValue === 0n && cents === 0) return 'Zero';
 
         const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
                       'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
         const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
-        const thousands = ['', 'Thousand', 'Million', 'Billion', 'Trillion', 'Quadrillion'];
 
-        // Handle negative numbers
-        const isNegative = num < 0;
-        num = Math.abs(num);
-
-        // Split integer and decimal parts
-        const integerPart = Math.floor(num);
-        const decimalPart = Math.round((num - integerPart) * 100);
-
-        // Above the safe integer limit JavaScript cannot hold the number exactly,
-        // so refuse it instead of spelling a rounded value.
-        if (integerPart > Number.MAX_SAFE_INTEGER) {
-            return 'Number too large — please enter a number up to 9,007,199,254,740,991.';
-        }
-
-        let result = '';
-
-        // Convert integer part
+        // Convert integer part, in groups of three digits, biggest first.
         // Function: convertChunk
         function convertChunk(n, scale) {
             let str = '';
@@ -930,35 +968,26 @@ gtag('config', 'G-0JHCW4E0ET');
         }
 
         let chunks = [];
-        let temp = integerPart;
+        let temp = intValue;
         let i = 0;
 
-        while (temp > 0) {
-            let chunk = temp % 1000;
+        while (temp > 0n) {
+            let chunk = Number(temp % 1000n);
             if (chunk > 0) {
-                chunks.push(convertChunk(chunk, thousands[i]));
+                chunks.push(convertChunk(chunk, NTW_SCALES[i]));
             }
-            temp = Math.floor(temp / 1000);
+            temp = temp / 1000n;
             i++;
         }
 
-        result = chunks.reverse().join(' ').trim();
+        let result = chunks.reverse().join(' ').trim();
 
-        // Handle decimal part
-        if (decimalPart > 0) {
-            result += ' and ';
-            if (decimalPart < 20 && decimalPart > 0) {
-                result += ones[decimalPart];
-            } else {
-                result += tens[Math.floor(decimalPart / 10)];
-                if (decimalPart % 10 > 0) {
-                    result += ' ' + ones[decimalPart % 10];
-                }
-            }
-            result += ' Cents';
+        // Handle decimal part, read as cents.
+        if (cents > 0) {
+            result = (result === '' ? 'Zero' : result) + ' and ' + convertChunk(cents, '') + ' Cents';
         }
 
-        return isNegative ? 'Negative ' + result : result;
+        return negative ? 'Negative ' + result : result;
     }
 
     // Handle Enter key
@@ -976,7 +1005,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Number to Words Converter Overview">
-        <p class="sp-summary-text">Cheques, invoices and homework all need numbers in words sometimes. FreeonTools’ converter handles whole numbers, decimals and negatives up to quadrillions, in words or as ordinals. One honest limit: decimals come out as cents, so 15.75 reads ‘Fifteen and Seventy Five Cents’.</p>
+        <p class="sp-summary-text">Cheques, invoices and homework all need numbers in words sometimes. FreeonTools’ converter handles whole numbers, decimals and negatives up to octillions, in words or as ordinals. One honest limit: decimals come out as cents, so 15.75 reads ‘Fifteen and Seventy Five Cents’.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -996,7 +1025,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Negatives and big numbers</h3>
-            <p>A minus sign works: −678 is ‘Negative Six Hundred Seventy Eight’. FreeonTools’ converter names scales up to quadrillions — 1,000,000,000,000 is ‘One Trillion’.</p>
+            <p>A minus sign works: −678 is ‘Negative Six Hundred Seventy Eight’. FreeonTools’ converter names scales up to octillions — 1,000,000,000,000,000,000,000,000,000 is ‘One Octillion’.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> How to write numbers in words</h3>
@@ -1013,9 +1042,9 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Numbers in words reference -->
-    <section aria-label="Numbers in words reference">
+    <section class="sp-faq-section sp-ref-sec" aria-label="Numbers in words reference">
         <h2 class="sp-info-sec-head">Numbers in words: 0 to 20 and beyond</h2>
-        <p style="text-align:left">The words follow the same rules FreeonTools’ converter uses: groups of three digits, biggest first, and hundred, thousand and million stay singular after a number. Ordinals change only the last word — twenty becomes twentieth, one hundred becomes one hundredth.</p>
+        <p class="sp-ref-intro">The words follow the same rules FreeonTools’ converter uses: groups of three digits, biggest first, and hundred, thousand and million stay singular after a number. Ordinals change only the last word — twenty becomes twentieth, one hundred becomes one hundredth. On a phone, scroll sideways to see the whole table.</p>
         <div style="overflow-x:auto">
             <table class="sp-ref-table" aria-label="Numbers in words and ordinals">
                 <thead>
@@ -1053,6 +1082,13 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>100</td><td>one hundred</td><td>one hundredth</td></tr>
                     <tr><td>1,000</td><td>one thousand</td><td>one thousandth</td></tr>
                     <tr><td>1,000,000</td><td>one million</td><td>one millionth</td></tr>
+                    <tr><td>1,000,000,000</td><td>one billion</td><td>one billionth</td></tr>
+                    <tr><td>1,000,000,000,000</td><td>one trillion</td><td>one trillionth</td></tr>
+                    <tr><td>1,000,000,000,000,000</td><td>one quadrillion</td><td>one quadrillionth</td></tr>
+                    <tr><td>1,000,000,000,000,000,000</td><td>one quintillion</td><td>one quintillionth</td></tr>
+                    <tr><td>1,000,000,000,000,000,000,000</td><td>one sextillion</td><td>one sextillionth</td></tr>
+                    <tr><td>1,000,000,000,000,000,000,000,000</td><td>one septillion</td><td>one septillionth</td></tr>
+                    <tr><td>1,000,000,000,000,000,000,000,000,000</td><td>one octillion</td><td>one octillionth</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1259,7 +1295,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How do I write numbers in words?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Split the number into groups of three digits — thousand, million, billion, trillion, quadrillion — and write each group in words, biggest first: 3251 becomes ‘Three Thousand Two Hundred Fifty One’.</div>
+            <div class="sp-faq-ans">Split the number into groups of three digits — thousand, million, billion, trillion, quadrillion, quintillion, sextillion, septillion, octillion — and write each group in words, biggest first: 3251 becomes ‘Three Thousand Two Hundred Fifty One’.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1280,7 +1316,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What is the biggest number it can spell?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Scales run to quadrillions: 1,000,000,000,000 is ‘One Trillion’. The largest exact whole number is 9,007,199,254,740,991 — above that, JavaScript cannot hold the number exactly.</div>
+            <div class="sp-faq-ans">Scales run to octillions: 1,000,000,000,000,000,000,000,000,000 is ‘One Octillion’. The largest exact whole number is 999,999,999,999,999,999,999,999,999,999 — just under one nonillion — and FreeonTools’ converter spells it exactly.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1301,7 +1337,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What is 1,000,000 in words?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">One Million. FreeonTools’ converter names scales up to quadrillions: 1,000,000,000 is ‘One Billion’ and 1,000,000,000,000 is ‘One Trillion’.</div>
+            <div class="sp-faq-ans">One Million. FreeonTools’ converter names scales up to octillions: 1,000,000,000 is ‘One Billion’ and 1,000,000,000,000,000,000,000,000,000 is ‘One Octillion’.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">

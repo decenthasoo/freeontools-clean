@@ -79,7 +79,7 @@
       "name": "Can I choose what kind of essay I’m writing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. FreeonTools' essay outline maker offers four types — Argumentative, Narrative, Expository and Persuasive. The type only labels your outline."
+        "text": "Yes. FreeonTools' essay outline maker offers five types — Argumentative, Narrative, Expository, Persuasive and Compare and Contrast. The type shapes the prompts inside each body section — a narrative outline asks for scenes, a compare-and-contrast outline asks for a point of comparison — while the overall shape stays the same."
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "Can I edit the outline after it’s generated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. FreeonTools' essay outline maker lets you copy the outline or download it as a text file, then edit it anywhere — add evidence, reorder points and rewrite the thesis — and tighten the wording with FreeonTools' paraphrase tool."
+        "text": "Yes. FreeonTools' essay outline maker lets you copy the outline, copy it as Markdown, or download it as a text file, then edit it anywhere — add evidence, reorder points and rewrite the thesis — and tighten the wording with FreeonTools' paraphrase tool."
       }
     },
     {
@@ -135,7 +135,7 @@
       "name": "How does the word budget work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Type a word count between 250 and 5,000 and FreeonTools' essay outline maker splits it across the sections: about 10% to the introduction, 80% shared across the body sections, and 10% to the conclusion. A 1,000-word essay with 3 body sections gives about 100 words for the introduction, 267 per body section and 100 for the conclusion. Leave the word count blank for an outline with no budgets."
+        "text": "Type a word count between 250 and 5,000 and FreeonTools' essay outline maker splits it across the sections: about 10% to the introduction, 80% shared across the body sections, and 10% to the conclusion. A 1,000-word essay with 3 body sections gives about 100 words for the introduction, 267 per body section and 100 for the conclusion. Tick the counterargument box and the split becomes about 10% introduction, 70% shared across the body sections, 10% counterargument and 10% conclusion. Leave the word count blank for an outline with no budgets."
       }
     },
     {
@@ -462,7 +462,7 @@ margin-top: 25px;
            every button to width:100%); Copy / Download were left-aligned
            on desktop and stacked full-width on phones. */
         #outlineForm > button[type="submit"] { display: flex; margin-left: auto !important; margin-right: auto !important; width: fit-content !important; }
-        .eog-result-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+        .eog-result-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
         .eog-result-btns button { width: auto !important; margin-bottom: 0 !important; }
         /* Counterargument checkbox row: orange accent, 20px box. */
         .eog-check { display: flex; align-items: center; gap: 10px; }
@@ -704,7 +704,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -853,6 +852,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <option value="Persuasive">
        Persuasive
       </option>
+<option value="Compare and Contrast">
+       Compare and Contrast
+      </option>
 </select>
 <div class="error" id="essayTypeError">
       Please select an essay type.
@@ -872,6 +874,31 @@ gtag('config', 'G-0JHCW4E0ET');
       Thesis Statement (optional)
      </label>
 <input id="thesis" placeholder="Write your one-sentence claim" type="text"/>
+</div>
+<div class="form-group">
+<label for="hookStyle">
+      Opening Hook (optional)
+     </label>
+<select id="hookStyle">
+<option value="">
+       No hook suggestion — plain hook line
+      </option>
+<option value="Question">
+       Ask a question
+      </option>
+<option value="Surprising Fact">
+       Surprising fact or statistic
+      </option>
+<option value="Quotation">
+       Quotation
+      </option>
+<option value="Anecdote">
+       Short anecdote
+      </option>
+<option value="Bold Statement">
+       Bold statement
+      </option>
+</select>
 </div>
 <div class="form-group">
 <label for="wordCount">
@@ -898,6 +925,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="eog-result-btns">
 <button onclick="copyOutline()">
      Copy to Clipboard
+    </button>
+<button onclick="copyMarkdownOutline()">
+     Copy as Markdown
     </button>
 <button onclick="downloadOutline()">
      Download Outline
@@ -928,6 +958,7 @@ gtag('config', 'G-0JHCW4E0ET');
         const sectionsError = document.getElementById('sectionsError');
         // DOM element manipulation
         const thesisInput = document.getElementById('thesis');
+        const hookSelect = document.getElementById('hookStyle');
         // DOM element manipulation
         const wordCountInput = document.getElementById('wordCount');
         // DOM element manipulation
@@ -987,29 +1018,57 @@ gtag('config', 'G-0JHCW4E0ET');
 
             // Word budget: 10% introduction, 80% split across the body
             // sections, 10% conclusion. Shown only when a word count is given.
+            // Word budget: 10% introduction, 80% split across the body
+            // sections, 10% conclusion. With a counterargument section the
+            // body share drops to 70% and the counterargument gets its own 10%.
             const budget = n => wordCount ? ` (~${n} words)` : '';
             const introWords = wordCount ? Math.round(wordCount * 0.10) : 0;
-            const bodyWords = wordCount ? Math.round(wordCount * 0.80 / sections) : 0;
+            const bodyWords = wordCount ? Math.round(wordCount * (withCounter ? 0.70 : 0.80) / sections) : 0;
+            const counterWords = wordCount ? Math.round(wordCount * 0.10) : 0;
             const conclWords = wordCount ? Math.round(wordCount * 0.10) : 0;
+
+            // Body prompts follow the essay type: a narrative outline asks
+            // for scenes, a compare-and-contrast outline for a point of
+            // comparison, and so on.
+            const bodyPrompts = {
+                'Argumentative': ['Main Point', 'Supporting Evidence', 'Analysis'],
+                'Narrative': ['Scene or Event', 'Details That Matter', 'What It Shows'],
+                'Expository': ['Key Idea', 'Facts and Examples', 'Explanation'],
+                'Persuasive': ['Claim', 'Reasons and Evidence', 'Why It Matters'],
+                'Compare and Contrast': ['Point of Comparison', 'First Subject', 'Second Subject']
+            };
+            const prompts = bodyPrompts[essayType] || bodyPrompts['Argumentative'];
+
+            // Hook helper: a chosen hook style turns the plain hook line
+            // into a tailored opening suggestion for this topic.
+            const hookPrompts = {
+                'Question': `open with a question your reader wants answered, e.g. "Why does ${topic} matter?"`,
+                'Surprising Fact': `open with a surprising fact or number about ${topic}`,
+                'Quotation': `open with a short quotation about ${topic} \u2014 check the exact wording before you use it`,
+                'Anecdote': `open with a short true story or scene about ${topic}`,
+                'Bold Statement': `open with a bold claim about ${topic} that your thesis will defend`
+            };
+            const hookStyle = hookSelect.value;
+            const hookLine = hookStyle ? `   A. Hook \u2014 ${hookPrompts[hookStyle]}\n` : '   A. Hook\n';
 
             let outline = `Essay Topic: ${topic}\nEssay Type: ${essayType}\n`;
             if (wordCount) outline += `Word Count: ${wordCount} words\n`;
             outline += '\n';
             outline += `I. Introduction${budget(introWords)}\n`;
-            outline += '   A. Hook\n';
+            outline += hookLine;
             outline += '   B. Background Information\n';
             outline += thesis ? `   C. Thesis Statement: ${thesis}\n\n` : '   C. Thesis Statement: [write your one-sentence claim here]\n\n';
 
             const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
             for (let i = 1; i <= sections; i++) {
                 outline += `${roman[i]}. Body Section ${i}${budget(bodyWords)}\n`;
-                outline += `   A. Main Point\n`;
-                outline += `   B. Supporting Evidence\n`;
-                outline += `   C. Analysis\n\n`;
+                outline += `   A. ${prompts[0]}\n`;
+                outline += `   B. ${prompts[1]}\n`;
+                outline += `   C. ${prompts[2]}\n\n`;
             }
 
             if (withCounter) {
-                outline += `${roman[sections + 1]}. Counterargument and Rebuttal\n`;
+                outline += `${roman[sections + 1]}. Counterargument and Rebuttal${budget(counterWords)}\n`;
                 outline += '   A. Counterargument\n';
                 outline += '   B. Rebuttal\n\n';
             }
@@ -1028,6 +1087,25 @@ gtag('config', 'G-0JHCW4E0ET');
             const text = outlineText.textContent;
             navigator.clipboard.writeText(text).then(() => {
                 alert('Outline copied to clipboard!');
+            });
+        }
+
+        // Function: copyMarkdownOutline -- same outline as Markdown
+        // headings and bullets, for pasting into Docs, Notion or an editor.
+        function copyMarkdownOutline() {
+            const text = outlineText.textContent;
+            if (!text.trim()) return;
+            const md = text.split('\n').map(line => {
+                let m;
+                if ((m = line.match(/^Essay Topic: (.*)$/))) return '# ' + m[1];
+                if ((m = line.match(/^Essay Type: (.*)$/))) return '_Essay type: ' + m[1] + '_';
+                if ((m = line.match(/^Word Count: (.*)$/))) return '_Word count: ' + m[1] + '_';
+                if ((m = line.match(/^([IVX]+)\. (.*)$/))) return '## ' + m[1] + '. ' + m[2];
+                if ((m = line.match(/^   ([A-C])\. (.*)$/))) return '- **' + m[1] + '.** ' + m[2];
+                return line;
+            }).join('\n');
+            navigator.clipboard.writeText(md).then(() => {
+                alert('Outline copied as Markdown!');
             });
         }
 
@@ -1050,7 +1128,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Essay Outline Generator Overview">
-        <p class="sp-summary-text">FreeonTools' essay outline maker takes your topic, an essay type and a number of body sections — plus an optional thesis and word count — and builds a plain-text outline you can copy or download. FreeonTools' essay outline maker plans the essay; you still write it.</p>
+        <p class="sp-summary-text">FreeonTools' essay outline maker takes your topic, an essay type and a number of body sections — plus an optional thesis, hook style and word count — and builds a plain-text outline you can copy, copy as Markdown, or download. FreeonTools' essay outline maker plans the essay; you still write it.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1062,11 +1140,11 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-features-grid" aria-label="Essay Outline Generator Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> A Full Skeleton in Seconds</h3>
-            <p>FreeonTools' essay outline maker builds the same clear shape every time: an introduction with a hook, background and thesis; body sections with a main point, supporting evidence and analysis; and a conclusion that restates the thesis. Pick 1 to 5 body sections.</p>
+            <p>FreeonTools' essay outline maker builds the same clear shape every time: an introduction with a hook, background and thesis; body sections with prompts matched to your essay type; and a conclusion that restates the thesis. Pick 1 to 5 body sections.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-check-double"></i> Four Essay Types, One Structure</h3>
-            <p>FreeonTools' essay outline maker offers Argumentative, Narrative, Expository and Persuasive — pick the one your assignment asks for. The type only labels your outline: the structure stays the same for all four, so tick "Add a counterargument section" for an argumentative essay and FreeonTools' essay outline maker adds the counterargument and rebuttal for you.</p>
+            <h3><i class="fas fa-check-double"></i> Five Essay Types, One Structure</h3>
+            <p>FreeonTools' essay outline maker offers Argumentative, Narrative, Expository, Persuasive and Compare and Contrast — pick the one your assignment asks for. The type shapes the prompts inside each body section while the overall structure stays the same for all five, so tick "Add a counterargument section" for an argumentative essay and FreeonTools' essay outline maker adds the counterargument and rebuttal for you.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> From 5 Paragraphs to Longer Papers</h3>
@@ -1074,7 +1152,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Copy It or Download It</h3>
-            <p>FreeonTools' essay outline maker shows your outline as plain text with Copy to Clipboard and Download Outline buttons, so the outline drops straight into Google Docs, Word or any editor as a .txt file. Edit it there, then check the length with <a href="https://www.freeontools.com/word-counter">FreeonTools' word counter</a>.</p>
+            <p>FreeonTools' essay outline maker shows your outline as plain text with Copy to Clipboard, Copy as Markdown and Download Outline buttons, so the outline drops straight into Google Docs, Word or any editor as a .txt file — or as Markdown for Notion and other editors. Edit it there, then check the length with <a href="https://www.freeontools.com/word-counter">FreeonTools' word counter</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> How to Write an Essay Outline That Works</h3>
@@ -1092,10 +1170,10 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Essay Outline Generator</h2>
             <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Type your essay topic in the topic box.</span></li>
-                <li><span class="sp-step-num">2</span><span>Pick an essay type: Argumentative, Narrative, Expository or Persuasive.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick an essay type: Argumentative, Narrative, Expository, Persuasive or Compare and Contrast.</span></li>
                 <li><span class="sp-step-num">3</span><span>Choose body sections, from 1 to 5.</span></li>
-                <li><span class="sp-step-num">4</span><span>Add your thesis and word count if you have them, and tick the counterargument box for an argumentative essay.</span></li>
-                <li><span class="sp-step-num">5</span><span>Click Generate Outline, then copy or download it.</span></li>
+                <li><span class="sp-step-num">4</span><span>Add your thesis, word count and a hook style if you have them, and tick the counterargument box for an argumentative essay.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Generate Outline, then copy it, copy it as Markdown, or download it.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1166,7 +1244,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>5 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>6 selectable options</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1234,7 +1312,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Essay Outline Generator</h2>
-            <p>Customize Essay Outline Generator using built-in options such as Select Essay Type, Argumentative, Narrative, Expository to match your exact task without switching tools.</p>
+            <p>Customize Essay Outline Generator using built-in options such as Select Essay Type, Argumentative, Narrative, Expository and Compare and Contrast to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1288,7 +1366,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I choose what kind of essay I’m writing?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. FreeonTools' essay outline maker offers four types — Argumentative, Narrative, Expository and Persuasive. The type only labels your outline.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools' essay outline maker offers five types — Argumentative, Narrative, Expository, Persuasive and Compare and Contrast. The type shapes the prompts inside each body section — a narrative outline asks for scenes, a compare-and-contrast outline asks for a point of comparison — while the overall shape stays the same.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1309,7 +1387,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can I edit the outline after it’s generated?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. FreeonTools' essay outline maker lets you copy the outline or download it as a text file, then edit it anywhere — add evidence, reorder points and rewrite the thesis — and tighten the wording with <a href="https://www.freeontools.com/paraphrase-tool-simple">FreeonTools' paraphrase tool</a>.</div>
+            <div class="sp-faq-ans">Yes. FreeonTools' essay outline maker lets you copy the outline, copy it as Markdown, or download it as a text file, then edit it anywhere — add evidence, reorder points and rewrite the thesis — and tighten the wording with <a href="https://www.freeontools.com/paraphrase-tool-simple">FreeonTools' paraphrase tool</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1337,7 +1415,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How does the word budget work?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Type a word count between 250 and 5,000 and FreeonTools' essay outline maker splits it across the sections: about 10% to the introduction, 80% shared across the body sections, and 10% to the conclusion. A 1,000-word essay with 3 body sections gives about 100 words for the introduction, 267 per body section and 100 for the conclusion. Leave the word count blank for an outline with no budgets.</div>
+            <div class="sp-faq-ans">Type a word count between 250 and 5,000 and FreeonTools' essay outline maker splits it across the sections: about 10% to the introduction, 80% shared across the body sections, and 10% to the conclusion. A 1,000-word essay with 3 body sections gives about 100 words for the introduction, 267 per body section and 100 for the conclusion. Tick the counterargument box and the split becomes about 10% introduction, 70% shared across the body sections, 10% counterargument and 10% conclusion. Leave the word count blank for an outline with no budgets.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">

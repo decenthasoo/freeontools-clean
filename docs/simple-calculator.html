@@ -80,7 +80,7 @@
       "name": "What can FreeonTools’ calculator do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The four operations, brackets, percent, square root and memory keys, plus a history of your last 20 sums, saved in this browser — enough for school, work and everyday sums. No scientific functions, no unit conversion."
+        "text": "The four operations, brackets, percent, square root, square (x²), pi (π), sign toggle (±) and memory keys, plus Ans to reuse the last answer, a live answer preview as you type, and a history of your last 20 sums, saved in this browser — enough for school, work and everyday sums. No scientific functions, no unit conversion."
       }
     },
     {
@@ -96,7 +96,7 @@
       "name": "How does the % key work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It divides the display by 100, so 50% becomes 0.5. It does not add a percentage the way a phone calculator does — for 15% of 240 (= 36), use the Percentage Calculator."
+        "text": "It depends on what comes before it. Type 200 + 10% and the display becomes 200 + 20 — 10% of 200 — so press = for 220. The same works with − for a discount. On its own, or after × or ÷, % divides by 100, so 240 × 15 % is 36 and 50% on its own is 0.5."
       }
     },
     {
@@ -128,7 +128,7 @@
       "name": "What keyboard shortcuts work on the calculator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Type digits and + − * / ( ) . on your keyboard, press Enter or = for the answer, Backspace to delete the last character, % for percent and Escape to clear. The keys match the buttons on the keypad, so a sum typed on the keyboard works out the same way as one tapped in."
+        "text": "Type digits and + − * / ( ) . on your keyboard, press Enter or = for the answer, Backspace to delete the last character, % for percent and Escape to clear. Press ↑ and ↓ to walk through your History, and A to insert the last answer. The keys match the buttons on the keypad, so a sum typed on the keyboard works out the same way as one tapped in."
       }
     },
     {
@@ -144,7 +144,7 @@
       "name": "How do I work out a percentage of a number?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The % key divides the display by 100, so it turns 15 into 0.15 rather than working out 15% of a number. For 15% of 240, type 240 × 15 % — the answer is 36. For a percentage with the working shown, use FreeonTools’ Percentage Calculator."
+        "text": "Type 200 + 10% and the display becomes 200 + 20 — press = for 220. Type 240 × 15 % for 15% of 240 — the answer is 36. On its own, % still divides by 100, so 15% alone is 0.15. For a percentage with the working shown, use FreeonTools’ Percentage Calculator."
       }
     }
   ]
@@ -289,11 +289,22 @@ margin-top: 20px;
             counter-reset: list-counter;
         }
 
+        .expr-line {
+            min-height: 1.2rem;
+            font-size: 0.95rem;
+            color: #888;
+            text-align: right;
+            padding: 0 4px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
         .display {
             background-color: #f9f9f9;
             border-radius: 10px;
             padding: 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.25rem;
             font-size: 2rem;
             text-align: right;
             color: #333;
@@ -302,6 +313,55 @@ margin-top: 20px;
             overflow: hidden;
             white-space: nowrap;
             text-overflow: ellipsis;
+        }
+
+        .live-preview {
+            min-height: 1.4rem;
+            font-size: 1.05rem;
+            color: #888;
+            text-align: right;
+            padding: 0 4px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .calc-utils {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .mem-indicator {
+            margin-right: auto;
+            font-size: 0.9rem;
+            color: #ea580c;
+            font-weight: 600;
+        }
+
+        /* Batch E2 note: the shared clean-template.css forces every tool
+           button orange (!important), so digit/function/memory keys stay
+           orange like the rest of the site — only layout is set here. */
+        .calc-util-btn {
+            width: auto;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            border-radius: 8px;
+        }
+
+        .memory-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .memory-row button {
+            padding: 0.6rem 0.25rem;
+            font-size: 0.95rem;
         }
 
         .buttons {
@@ -703,7 +763,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -817,88 +876,51 @@ gtag('config', 'G-0JHCW4E0ET');
    Simple Calculator
   </h1>
 <p>
-    FreeonTools’ simple calculator is a basic calculator online: it adds, subtracts, multiplies and divides in your browser — tap the keys or type on your keyboard, press =, and the answer appears.
+    FreeonTools’ simple calculator is a basic calculator online: it adds, subtracts, multiplies and divides in your browser — tap the keys or type on your keyboard, press =, and the answer appears, with a live preview as you type, memory keys, and Ans to reuse the last answer.
    </p>
 <div class="calculator-container container">
+<div class="expr-line" id="expr-line" aria-hidden="true"></div>
 <div class="display" id="display">
     0
    </div>
+<div class="live-preview" id="live-preview" aria-live="polite"></div>
+<div class="calc-utils">
+<span class="mem-indicator" id="mem-indicator"></span>
+<button type="button" class="calc-util-btn" id="copy-result-btn" onclick="copyResult()">Copy result</button>
+<button type="button" class="calc-util-btn" onclick="roundToTwo()" title="Round the display to 2 decimals">R2</button>
+</div>
+<div class="memory-row">
+<button type="button" onclick="memoryClear()">MC</button>
+<button type="button" onclick="memoryRecall()">MR</button>
+<button type="button" onclick="memoryAdd()">M+</button>
+<button type="button" onclick="memorySubtract()">M&minus;</button>
+<button type="button" onclick="insertAns()">Ans</button>
+</div>
 <div class="buttons">
-<button class="clear" onclick="clearDisplay()">
-     C
-    </button>
-<button onclick="appendToDisplay('(')">
-     (
-    </button>
-<button onclick="appendToDisplay(')')">
-     )
-    </button>
-<button class="operator" onclick="appendToDisplay('/')">
-     /
-    </button>
-<button onclick="appendToDisplay('7')">
-     7
-    </button>
-<button onclick="appendToDisplay('8')">
-     8
-    </button>
-<button onclick="appendToDisplay('9')">
-     9
-    </button>
-<button class="operator" onclick="appendToDisplay('*')">
-     ×
-    </button>
-<button onclick="appendToDisplay('4')">
-     4
-    </button>
-<button onclick="appendToDisplay('5')">
-     5
-    </button>
-<button onclick="appendToDisplay('6')">
-     6
-    </button>
-<button class="operator" onclick="appendToDisplay('-')">
-     -
-    </button>
-<button onclick="appendToDisplay('1')">
-     1
-    </button>
-<button onclick="appendToDisplay('2')">
-     2
-    </button>
-<button onclick="appendToDisplay('3')">
-     3
-    </button>
-<button class="operator" onclick="appendToDisplay('+')">
-     +
-    </button>
-<button onclick="appendToDisplay('0')">
-     0
-    </button>
-<button onclick="appendToDisplay('.')">
-     .
-    </button>
-<button onclick="calculatePercentage()">
-     %
-    </button>
-<button class="equals" onclick="calculate()">
-     =
-    </button>
-<button onclick="memoryAdd()">
-     M+
-    </button>
-<button onclick="memorySubtract()">
-     M-
-    </button>
-<button onclick="memoryRecall()">
-     MR
-    </button>
-<button onclick="memoryClear()">
-     MC
-    </button>
-<button onclick="squareRoot()">
-     √
-    </button>
+<button class="clear" onclick="clearDisplay()">C</button>
+<button class="fn" onclick="clearEntry()">CE</button>
+<button class="fn" onclick="backspace()" aria-label="Backspace">&#9003;</button>
+<button class="operator" onclick="appendToDisplay('÷')">÷</button>
+<button class="digit" onclick="appendToDisplay('7')">7</button>
+<button class="digit" onclick="appendToDisplay('8')">8</button>
+<button class="digit" onclick="appendToDisplay('9')">9</button>
+<button class="operator" onclick="appendToDisplay('×')">×</button>
+<button class="digit" onclick="appendToDisplay('4')">4</button>
+<button class="digit" onclick="appendToDisplay('5')">5</button>
+<button class="digit" onclick="appendToDisplay('6')">6</button>
+<button class="operator" onclick="appendToDisplay('-')">−</button>
+<button class="digit" onclick="appendToDisplay('1')">1</button>
+<button class="digit" onclick="appendToDisplay('2')">2</button>
+<button class="digit" onclick="appendToDisplay('3')">3</button>
+<button class="operator" onclick="appendToDisplay('+')">+</button>
+<button class="fn" onclick="toggleSign()">&plusmn;</button>
+<button class="digit" onclick="appendToDisplay('0')">0</button>
+<button class="digit" onclick="appendToDisplay('.')">.</button>
+<button class="equals" onclick="calculate()">=</button>
+<button class="fn" onclick="square()">x&sup2;</button>
+<button class="fn" onclick="squareRoot()">&radic;</button>
+<button class="fn" onclick="appendToDisplay('π')">&pi;</button>
+<button class="fn" onclick="calculatePercentage()">%</button>
 </div>
 <div id="calcHistory" style="display:none;">
 <h3>History</h3>
@@ -911,20 +933,132 @@ gtag('config', 'G-0JHCW4E0ET');
 <script>
         // DOM element manipulation
    let display = document.getElementById('display');
+        let exprLine = document.getElementById('expr-line');
+        let previewEl = document.getElementById('live-preview');
+        let memIndicator = document.getElementById('mem-indicator');
         let memory = 0;
+        let lastAnswer = null;   // value for the Ans key
+        let lastBinary = null;   // {op, operand} so = repeats the last step
+        let justCalculated = false;
+
+        // Evaluate what is on the display. × ÷ π and Ans are translated
+        // to JavaScript first; anything invalid throws and is caught.
+        function evalExpr(s) {
+            let js = s.replace(/×/g, '*').replace(/÷/g, '/').replace(/π/g, '(3.141592653589793)');
+            js = js.replace(/Ans/g, lastAnswer === null ? '(0)' : '(' + lastAnswer + ')');
+            return eval(js);
+        }
+
+        // Tame float noise: 0.1 + 0.2 shows as 0.3, not 0.30000000000000004.
+        function fmt(n) {
+            if (!isFinite(n)) return 'Error';
+            return String(parseFloat(n.toPrecision(12)));
+        }
+
+        function applyOp(a, op, b) {
+            if (op === '+' ) return a + b;
+            if (op === '-') return a - b;
+            if (op === '*' || op === '×') return a * b;
+            if (op === '/' || op === '÷') return b === 0 ? NaN : a / b;
+            return NaN;
+        }
+
+        // Live preview: the answer so far, under the display, as you type.
+        function updatePreview() {
+            const t = display.innerText.trim();
+            if (justCalculated || !/[+\-×÷*/]/.test(t.slice(1))) { previewEl.textContent = ''; return; }
+            try {
+                const r = evalExpr(t);
+                previewEl.textContent = isFinite(r) ? '= ' + fmt(r) : '';
+            } catch (e) { previewEl.textContent = ''; }
+        }
+
+        function updateMemIndicator() {
+            memIndicator.textContent = memory !== 0 ? 'M: ' + fmt(memory) : '';
+        }
+
+        const OPS = ['+', '-', '×', '÷', '*', '/'];
 
         // Function: appendToDisplay
         function appendToDisplay(value) {
-            if (display.innerText === '0' || display.innerText === 'Error') {
-                display.innerText = value;
+            if (display.innerText === 'Error') { display.innerText = '0'; justCalculated = false; }
+            if (justCalculated) {
+                if (OPS.includes(value)) { display.innerText += value; }
+                else { display.innerText = value; exprLine.textContent = ''; }
+                justCalculated = false;
+            } else if (display.innerText === '0') {
+                if (value === '.') { display.innerText = '0.'; }
+                else if (OPS.includes(value)) { display.innerText = '0' + value; }
+                else { display.innerText = value; }
             } else {
                 display.innerText += value;
             }
+            updatePreview();
         }
 
         // Function: clearDisplay
         function clearDisplay() {
             display.innerText = '0';
+            exprLine.textContent = '';
+            previewEl.textContent = '';
+            justCalculated = false;
+        }
+
+        // CE: clear the entry being typed, keep what came before it.
+        function clearEntry() {
+            const t = display.innerText;
+            if (t === 'Error') { clearDisplay(); return; }
+            let idx = -1;
+            for (const op of ['+', '-', '×', '÷', '*', '/']) {
+                idx = Math.max(idx, t.lastIndexOf(op));
+            }
+            if (idx <= 0) { clearDisplay(); return; }
+            display.innerText = t.slice(0, idx);
+            justCalculated = false;
+            updatePreview();
+        }
+
+        // Backspace: delete the last character typed.
+        function backspace() {
+            const t = display.innerText;
+            if (t === 'Error' || t.length <= 1) { clearDisplay(); return; }
+            display.innerText = t.slice(0, -1);
+            justCalculated = false;
+            updatePreview();
+        }
+
+        // ± : flip the sign of the last number on the display.
+        function toggleSign() {
+            const t = display.innerText;
+            if (t === 'Error' || t === '0') return;
+            const m = t.match(/^(.*?)(-?\d+\.?\d*)$/);
+            if (!m) return;
+            display.innerText = m[1] + fmt(-parseFloat(m[2]));
+            justCalculated = false;
+            updatePreview();
+        }
+
+        // Ans: insert the last = answer into the sum being typed.
+        function insertAns() {
+            appendToDisplay('Ans');
+        }
+
+        // Copy the display (usually the answer) to the clipboard.
+        function copyResult() {
+            const btn = document.getElementById('copy-result-btn');
+            navigator.clipboard.writeText(display.innerText).then(() => {
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = 'Copy result'; }, 1500);
+            }).catch(() => {});
+        }
+
+        // R2: round the display to 2 decimals (money sums).
+        function roundToTwo() {
+            const v = parseFloat(display.innerText);
+            if (display.innerText === 'Error' || !isFinite(v)) return;
+            display.innerText = fmt(Math.round(v * 100) / 100);
+            justCalculated = true;
+            updatePreview();
         }
 
         // Calculation history: last 20 sums, saved in this browser
@@ -942,7 +1076,13 @@ gtag('config', 'G-0JHCW4E0ET');
                 li.className = 'calc-history-item';
                 li.textContent = item.text + ' = ' + item.result;
                 li.title = 'Tap to load this sum back onto the display';
-                li.addEventListener('click', () => { display.innerText = item.expr; });
+                li.addEventListener('click', () => {
+                    display.innerText = item.expr;
+                    exprLine.textContent = '';
+                    justCalculated = false;
+                    histNav = -1;
+                    updatePreview();
+                });
                 list.appendChild(li);
             });
             panel.style.display = calcHistory.length ? 'block' : 'none';
@@ -959,6 +1099,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
         function clearCalcHistory() {
             calcHistory = [];
+            histNav = -1;
             try { localStorage.removeItem('simpleCalcHistory'); } catch (e) {}
             renderCalcHistory();
         }
@@ -967,24 +1108,79 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // Function: calculate
         function calculate() {
-            try {
-                let result = eval(display.innerText.replace('×', '*'));
-                if (isFinite(result)) {
-                    saveCalcHistory(display.innerText, result);
-                    display.innerText = result;
-                } else {
-                    display.innerText = 'Error';
+            const expr = display.innerText.trim();
+            // Repeating = : the display holds a plain answer and a last step
+            // exists, so run that step again (5 + 3 = = gives 11, then 14).
+            if (justCalculated && lastBinary) {
+                const cur = parseFloat(expr);
+                if (isFinite(cur)) {
+                    const r = applyOp(cur, lastBinary.op, lastBinary.operand);
+                    if (!isFinite(r)) { display.innerText = 'Error'; previewEl.textContent = ''; return; }
+                    const step = expr + ' ' + lastBinary.op + ' ' + fmt(lastBinary.operand);
+                    saveCalcHistory(step.replace(/ /g, ''), fmt(r));
+                    exprLine.textContent = step + ' =';
+                    display.innerText = fmt(r);
+                    lastAnswer = r;
+                    previewEl.textContent = '';
+                    return;
                 }
+            }
+            try {
+                const result = evalExpr(expr);
+                if (!isFinite(result)) { display.innerText = 'Error'; previewEl.textContent = ''; return; }
+                // Remember the last binary step for repeating =.
+                const m = expr.match(/^(.*)([+\-×÷*/])\s*(-?[\d.]+)\s*$/);
+                lastBinary = (m && m[1].length) ? { op: m[2], operand: parseFloat(m[3]) } : null;
+                saveCalcHistory(expr, fmt(result));
+                lastAnswer = result;
+                exprLine.textContent = expr + ' =';
+                display.innerText = fmt(result);
+                previewEl.textContent = '';
+                justCalculated = true;
             } catch (e) {
                 display.innerText = 'Error';
+                previewEl.textContent = '';
             }
         }
 
         // Function: calculatePercentage
+        // 200 + 10% becomes 200 + 20 (10% of 200), so = gives 220; the same
+        // works with - for a discount. On its own, or after × or ÷, % still
+        // divides by 100, so 240 × 15 % is 36 and 50% on its own is 0.5.
         function calculatePercentage() {
+            const expr = display.innerText.trim();
+            const m = expr.match(/^(.*?)([+\-])\s*([\d.]+)\s*$/);
+            if (m) {
+                try {
+                    const base = evalExpr(m[1]);
+                    if (isFinite(base)) {
+                        display.innerText = m[1] + m[2] + fmt(base * parseFloat(m[3]) / 100);
+                        justCalculated = false;
+                        updatePreview();
+                        return;
+                    }
+                } catch (e) {}
+            }
             try {
-                let result = eval(display.innerText.replace('×', '*')) / 100;
-                display.innerText = result;
+                const result = evalExpr(expr) / 100;
+                display.innerText = isFinite(result) ? fmt(result) : 'Error';
+            } catch (e) {
+                display.innerText = 'Error';
+            }
+            justCalculated = false;
+            updatePreview();
+        }
+
+        // x²: square the display.
+        function square() {
+            try {
+                const result = evalExpr(display.innerText) ** 2;
+                if (!isFinite(result)) { display.innerText = 'Error'; return; }
+                exprLine.textContent = '(' + display.innerText + ')² =';
+                display.innerText = fmt(result);
+                lastAnswer = result;
+                justCalculated = true;
+                previewEl.textContent = '';
             } catch (e) {
                 display.innerText = 'Error';
             }
@@ -993,12 +1189,13 @@ gtag('config', 'G-0JHCW4E0ET');
         // Function: squareRoot
         function squareRoot() {
             try {
-                let result = Math.sqrt(eval(display.innerText.replace('×', '*')));
-                if (isFinite(result)) {
-                    display.innerText = result;
-                } else {
-                    display.innerText = 'Error';
-                }
+                const result = Math.sqrt(evalExpr(display.innerText));
+                if (!isFinite(result)) { display.innerText = 'Error'; return; }
+                exprLine.textContent = '√(' + display.innerText + ') =';
+                display.innerText = fmt(result);
+                lastAnswer = result;
+                justCalculated = true;
+                previewEl.textContent = '';
             } catch (e) {
                 display.innerText = 'Error';
             }
@@ -1007,27 +1204,52 @@ gtag('config', 'G-0JHCW4E0ET');
         // Function: memoryAdd
         function memoryAdd() {
             memory += parseFloat(display.innerText) || 0;
+            updateMemIndicator();
         }
 
         // Function: memorySubtract
         function memorySubtract() {
             memory -= parseFloat(display.innerText) || 0;
+            updateMemIndicator();
         }
 
         // Function: memoryRecall
         function memoryRecall() {
-            display.innerText = memory;
+            display.innerText = fmt(memory);
+            justCalculated = true;
+            updatePreview();
         }
 
         // Function: memoryClear
         function memoryClear() {
             memory = 0;
+            updateMemIndicator();
         }
 
-        // Keyboard Support
-        // Event listener for user interactions
+        // Keyboard Support — ↑ / ↓ walk through History, A inserts Ans.
+        let histNav = -1;   // -1 = the sum being typed; 0 = newest history entry
+        let draftExpr = '';
         document.addEventListener('keydown', (event) => {
             const key = event.key;
+            if (key === 'ArrowUp' || key === 'ArrowDown') {
+                if (!calcHistory.length) return;
+                event.preventDefault();
+                if (key === 'ArrowUp') {
+                    if (histNav === -1) draftExpr = display.innerText;
+                    histNav = Math.min(histNav + 1, calcHistory.length - 1);
+                    display.innerText = calcHistory[histNav].expr;
+                } else if (histNav > 0) {
+                    histNav--;
+                    display.innerText = calcHistory[histNav].expr;
+                } else if (histNav === 0) {
+                    histNav = -1;
+                    display.innerText = draftExpr;
+                } else return;
+                exprLine.textContent = '';
+                justCalculated = false;
+                updatePreview();
+                return;
+            }
             if (/[0-9]/.test(key)) {
                 appendToDisplay(key);
             } else if (key === '+') {
@@ -1035,12 +1257,12 @@ gtag('config', 'G-0JHCW4E0ET');
             } else if (key === '-') {
                 appendToDisplay('-');
             } else if (key === '*') {
-                appendToDisplay('*');
+                appendToDisplay('×');
             } else if (key === '/') {
-                appendToDisplay('/');
+                appendToDisplay('÷');
             } else if (key === '.') {
                 appendToDisplay('.');
-            } else if (key === 'Enter') {
+            } else if (key === 'Enter' || key === '=') {
                 calculate();
             } else if (key === 'Escape') {
                 clearDisplay();
@@ -1048,14 +1270,11 @@ gtag('config', 'G-0JHCW4E0ET');
                 appendToDisplay(key);
             } else if (key === '%') {
                 calculatePercentage();
+            } else if (key === 'a' || key === 'A') {
+                insertAns();
             } else if (key === 'Backspace') {
                 event.preventDefault();
-                const current = display.innerText;
-                if (current === 'Error' || current.length <= 1) {
-                    display.innerText = '0';
-                } else {
-                    display.innerText = current.slice(0, -1);
-                }
+                backspace();
             }
         });
   </script>
@@ -1082,7 +1301,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Brackets, percent and square root</h3>
-            <p>Brackets group a sum, % divides the display by 100 — 50% is 0.5 — and √ takes the square root, so √16 is 4. No trigonometry, logarithms or powers; for a share of a number, use the <a href="https://www.freeontools.com/percentage-calculator">Percentage Calculator</a>.</p>
+            <p>Brackets group a sum, % takes a percentage of the number before it after + or − — 200 + 10% is 220 — and divides by 100 anywhere else, so 50% is 0.5. √ takes the square root, so √16 is 4, and x² squares a number. No trigonometry or logarithms; for a share of a number with the working shown, use the <a href="https://www.freeontools.com/percentage-calculator">Percentage Calculator</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Order of operations, done right</h3>
@@ -1094,7 +1313,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Keyboard and phone friendly</h3>
-            <p>On a computer, type digits and + − * / and press Enter or = to work the sum out. On a phone the same keypad works by touch, in any browser, nothing to install. A household budget is a job for the <a href="https://www.freeontools.com/budget-planner-simple">Budget Planner</a>.</p>
+            <p>On a computer, type digits and + − * / and press Enter or = to work the sum out; ↑ and ↓ walk through History, and A inserts the last answer (Ans). On a phone the same keypad works by touch, in any browser, nothing to install. A household budget is a job for the <a href="https://www.freeontools.com/budget-planner-simple">Budget Planner</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> Errors mean something</h3>
@@ -1108,9 +1327,9 @@ gtag('config', 'G-0JHCW4E0ET');
             <h2>How to Use Simple Calculator</h2>
                         <ol class="sp-steps-list">
                 <li><span class="sp-step-num">1</span><span>Tap the number keys, or type, to enter your first number.</span></li>
-                <li><span class="sp-step-num">2</span><span>Tap +, −, × or ÷, then the second number. Use brackets to group a sum.</span></li>
+                <li><span class="sp-step-num">2</span><span>Tap +, −, × or ÷, then the second number. Use brackets to group a sum, ± to flip a sign, x² to square, π for pi, and Ans to reuse the last answer.</span></li>
                 <li><span class="sp-step-num">3</span><span>Press = or Enter and read the answer on the display.</span></li>
-                <li><span class="sp-step-num">4</span><span>Tap C to clear, or M+ and MR for a running total. Every sum is kept in the History list below the keypad.</span></li>
+                <li><span class="sp-step-num">4</span><span>Tap C to clear, CE to clear the last entry, or M+ and MR for a running total. Every sum is kept in the History list below the keypad — tap one to load it back, or press ↑ and ↓ to walk through it.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1182,6 +1401,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Calculation history</td><td>Last 20 sums, saved in this browser</td></tr>
+                    <tr><td>Extras</td><td>Ans, x&sup2;, &pi;, &plusmn;, R2, live answer preview, Copy result</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
             </table>
@@ -1325,7 +1545,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-howto-card" aria-label="Simple Calculator Keyboard Shortcuts">
         <div class="sp-howto-left">
             <h2>Type It Instead of Tapping</h2>
-            <p>Every key on the keypad has a keyboard match, so on a computer you can type a sum without touching the mouse: digits and operators straight from the keyboard, Enter or = for the answer, Backspace to fix a mistyped digit, and Escape to start again. The keys work exactly like the buttons, including brackets and the % key.</p>
+            <p>Every key on the keypad has a keyboard match, so on a computer you can type a sum without touching the mouse: digits and operators straight from the keyboard, Enter or = for the answer, Backspace to fix a mistyped digit, and Escape to start again. The keys work exactly like the buttons, including brackets and the % key — and ↑ and ↓ walk through History while A inserts the last answer.</p>
             <p>Shortcuts are the fastest way to use FreeonTools&apos; simple calculator for a run of sums — a column of figures, a set of prices, a homework page. Type the sum, press Enter, read the answer, and the sum is already in the History list if you need it again.</p>
         </div>
         <div class="sp-howto-right">
@@ -1340,7 +1560,9 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>( )</td><td>Group a sum with brackets</td></tr>
                     <tr><td>Enter or =</td><td>Work the sum out</td></tr>
                     <tr><td>Backspace</td><td>Delete the last character</td></tr>
-                    <tr><td>%</td><td>Divide the display by 100</td></tr>
+                    <tr><td>%</td><td>Percentage of the number before it after + or &minus;; divide by 100 anywhere else</td></tr>
+                    <tr><td>&uarr; / &darr;</td><td>Walk through History (newest first)</td></tr>
+                    <tr><td>A</td><td>Insert the last answer (Ans)</td></tr>
                     <tr><td>Escape</td><td>Clear the display</td></tr>
                 </tbody>
             </table>
@@ -1355,7 +1577,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What can FreeonTools’ calculator do?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The four operations, brackets, percent, square root and memory keys, plus a history of your last 20 sums, saved in this browser — enough for school, work and everyday sums. No scientific functions, no unit conversion.</div>
+            <div class="sp-faq-ans">The four operations, brackets, percent, square root, square (x²), pi (π), sign toggle (±) and memory keys, plus Ans to reuse the last answer, a live answer preview as you type, and a history of your last 20 sums, saved in this browser — enough for school, work and everyday sums. No scientific functions, no unit conversion.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1369,7 +1591,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How does the % key work?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It divides the display by 100, so 50% becomes 0.5. It does not add a percentage the way a phone calculator does — for 15% of 240 (= 36), use the Percentage Calculator.</div>
+            <div class="sp-faq-ans">It depends on what comes before it. Type 200 + 10% and the display becomes 200 + 20 — 10% of 200 — so press = for 220. The same works with − for a discount. On its own, or after × or ÷, % divides by 100, so 240 × 15 % is 36 and 50% on its own is 0.5.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1397,7 +1619,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What keyboard shortcuts work on the calculator?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Type digits and + − * / ( ) . on your keyboard, press Enter or = for the answer, Backspace to delete the last character, % for percent and Escape to clear. The keys match the buttons on the keypad, so a sum typed on the keyboard works out the same way as one tapped in.</div>
+            <div class="sp-faq-ans">Type digits and + − * / ( ) . on your keyboard, press Enter or = for the answer, Backspace to delete the last character, % for percent and Escape to clear. Press ↑ and ↓ to walk through your History, and A to insert the last answer. The keys match the buttons on the keypad, so a sum typed on the keyboard works out the same way as one tapped in.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1411,7 +1633,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How do I work out a percentage of a number?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">The % key divides the display by 100, so it turns 15 into 0.15 rather than working out 15% of a number. For 15% of 240, type 240 × 15 % — the answer is 36. For a percentage with the working shown, use FreeonTools’ Percentage Calculator.</div>
+            <div class="sp-faq-ans">Type 200 + 10% and the display becomes 200 + 20 — press = for 220. Type 240 × 15 % for 15% of 240 — the answer is 36. On its own, % still divides by 100, so 15% alone is 0.15. For a percentage with the working shown, use FreeonTools’ Percentage Calculator.</div>
         </div>
     </section>
 

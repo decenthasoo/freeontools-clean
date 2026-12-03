@@ -556,6 +556,32 @@ main .content-container.content-container p { font-size: 16px !important; line-h
 main .content-container.content-container ul li, main .content-container.content-container ol li { font-size: 16px !important; line-height: 28px !important; color: #333333 !important; }
 main .content-container.content-container > ol:last-of-type { max-width: 792px !important; margin-left: auto !important; margin-right: auto !important; }
 main .content-container.content-container > ol:last-of-type > li { border-bottom: 1px solid #e8e8e8 !important; padding-bottom: 24px !important; margin-bottom: 33px !important; }
+
+/* Batch B, 3 Dec 2026: example-citations reference section, 14px ref gaps */
+body.sp-clean-page .sp-page-shell .sp-ref-sec h2 {
+    margin-bottom: 14px !important;
+}
+body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-intro {
+    text-align: left !important;
+    max-width: none !important;
+    margin: 0 0 20px 0 !important;
+}
+body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-table {
+    margin-bottom: 0;
+}
+/* Batch B, 3 Dec 2026: on phones the DOI row stacks — the shared
+   max-width:768px rule makes every button width:100%, which squeezed
+   the DOI input to a sliver and stretched the button across the row. */
+@media (max-width: 768px) {
+    .doi-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .doi-row button {
+        width: auto;
+        align-self: center;
+    }
+}
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -791,7 +817,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -1335,12 +1360,12 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Citation Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Pick APA, MLA or Chicago in the style dropdown above.</span></li>
-                <li><span class="sp-step-num">2</span><span>Enter the author as Last, First, then title, year and publisher.</span></li>
-                <li><span class="sp-step-num">3</span><span>Click Generate Citation and read the formatted reference.</span></li>
-                <li><span class="sp-step-num">4</span><span>Click Copy Citation to copy it, or Clear Form to start again.</span></li>
-                <li><span class="sp-step-num">5</span><span>To skip typing, paste a DOI in the box above the form and click Look up DOI.</span></li>
-                <li><span class="sp-step-num">6</span><span>Click Add to Bibliography after each citation, then Copy Bibliography when the list is done.</span></li>
+                <li><span class="sp-step-num">1</span><span>To skip typing, paste a DOI in the box above the form and click Look up DOI — the Citation Generator fills the author, title, year and publisher from Crossref.</span></li>
+                <li><span class="sp-step-num">2</span><span>Pick APA, MLA or Chicago in the style dropdown, or type the details by hand.</span></li>
+                <li><span class="sp-step-num">3</span><span>Enter the author as Last, First, then title, year and publisher.</span></li>
+                <li><span class="sp-step-num">4</span><span>Click Generate Citation and read the formatted reference and its in-text citation.</span></li>
+                <li><span class="sp-step-num">5</span><span>Click Add to Bibliography after each citation, then repeat for the next source.</span></li>
+                <li><span class="sp-step-num">6</span><span>Click Copy Citation to copy one reference, or Copy Bibliography when the list is done — or Clear Form to start again.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1525,6 +1550,25 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Example Citations Reference -->
+    <section class="sp-faq-section sp-ref-sec" aria-label="Example Citations in APA, MLA and Chicago Style">
+        <h2>Example Citations — One Book, Three Styles</h2>
+        <p class="sp-ref-intro">The same book — Pride and Prejudice by Jane Austen, published in London by T. Egerton in 1813 — formatted three ways by the Citation Generator. Pick the style you need and copy the matching line from the tool above.</p>
+        <div style="overflow-x:auto">
+        <table class="sp-ref-table" aria-label="Example citations for Pride and Prejudice in APA, MLA and Chicago style">
+            <thead>
+                <tr><th>Style</th><th>Reference (bibliography entry)</th><th>In-text citation</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>APA 7th</td><td>Austen, J. (1813). <i>Pride and prejudice</i>. T. Egerton.</td><td>(Austen, 1813)</td></tr>
+                <tr><td>MLA 9th</td><td>Austen, Jane. <i>Pride and Prejudice</i>. T. Egerton, 1813.</td><td>(Austen)</td></tr>
+                <tr><td>Chicago 18th</td><td>Austen, Jane. <i>Pride and Prejudice</i>. London: T. Egerton, 1813.</td><td>Footnote — no in-text form</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="sp-ref-intro">Chicago bibliography style uses footnotes, so the Citation Generator gives no in-text form for Chicago — add the entry to your bibliography and cite it with a footnote.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
     <section class="sp-faq-section" aria-label="Citation Generator FAQs">
         <h2>Citation Generator FAQs</h2>
@@ -1594,7 +1638,7 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the APA 7th, MLA 9th and Chicago 18th edition rules for a book by one author, as published in each style guide; the DOI lookup reads Crossref’s public database, and the worked example uses Pride and Prejudice (Jane Austen, 1813).</p>
+    <p class="wc-note">Sources: the APA 7th, MLA 9th and Chicago 18th edition rules for a book by one author, as published in each style guide; the DOI lookup reads Crossref’s public database; the example citations table shows the same book in all three styles, exactly as the tool on this page formats it; the worked example uses Pride and Prejudice (Jane Austen, 1813).</p>
     <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->

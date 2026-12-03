@@ -11,16 +11,16 @@
 <link as="font" crossorigin="" href="/css/webfonts/fa-solid-900.woff2" rel="preload" type="font/woff2"/>
 <link href="/css/style.css" rel="stylesheet"/>
 
-<meta content="Free math equation solver — solve linear and quadratic equations for x with steps, a substitution check and history. No signup, runs in your browser." name="description"/>
-<meta content="math equation solver, math equation solver online free, math equation solver step by step" name="keywords"/>
+<meta content="Free math equation solver — solve linear, quadratic and simultaneous equations with steps, a substitution check and history. No signup, runs in your browser." name="description"/>
+<meta content="math equation solver, simultaneous equation solver, math equation solver step by step" name="keywords"/>
 <meta content="index, follow" name="robots"/>
 <meta content="Math Equation Solver — Free Online Tool | FreeonTools" property="og:title"/>
-<meta content="Free math equation solver — solve linear and quadratic equations for x with steps, a substitution check and history. No signup, runs in your browser." property="og:description">
+<meta content="Free math equation solver — solve linear, quadratic and simultaneous equations with steps, a substitution check and history. No signup, runs in your browser." property="og:description">
 <meta content="https://www.freeontools.com/images/logo.png" property="og:image">
 <meta content="https://www.freeontools.com/math-equation-solver-simple" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="Math Equation Solver — Free Online Tool | FreeonTools" name="twitter:title"/>
-<meta content="Free math equation solver — solve linear and quadratic equations for x with steps, a substitution check and history. No signup, runs in your browser." name="twitter:description"/>
+<meta content="Free math equation solver — solve linear, quadratic and simultaneous equations with steps, a substitution check and history. No signup, runs in your browser." name="twitter:description"/>
 <meta content="https://www.freeontools.com/images/logo.png" name="twitter:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <script type="application/ld+json">
@@ -43,12 +43,12 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Math Equation Solver (Simple)",
+  "name": "Math Equation Solver",
   "operatingSystem": "Web Browser",
   "applicationCategory": "WebApplication",
   "url": "https://www.freeontools.com/math-equation-solver-simple",
   "image": "https://www.freeontools.com/images/math-equation-solver-simple.png",
-  "description": "Math Equation Solver (Simple) - A quick and free way to solve math equations online. No login, no ads, no catch—just fast solutions.",
+  "description": "Math Equation Solver - A quick and free way to solve math equations online. No login, no ads, no catch—just fast solutions.",
   "offers": {
     "@type": "Offer",
     "url": "https://www.freeontools.com/math-equation-solver-simple",
@@ -73,7 +73,7 @@
       "name": "What kind of equations can FreeonTools' solver solve?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Linear equations and quadratics in one variable, x. FreeonTools' solver handles 2x - 3 = 7, which gives x = 5.00, and x^2 + 5x + 6 = 0, which gives x = -2.00 and x = -3.00."
+        "text": "Linear equations, quadratics and simultaneous equations. FreeonTools' solver handles 2x - 3 = 7, which gives x = 5.00, x^2 + 5x + 6 = 0, which gives x = -2.00 and x = -3.00, and the pair x + y = 5 with 2x - y = 1, which gives x = 2.00 and y = 3.00. Fractions like 1/2x work too."
       }
     },
     {
@@ -89,7 +89,7 @@
       "name": "Can FreeonTools' solver handle more than one variable?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. FreeonTools' solver works with x only, so a system of equations or an equation in x and y is outside what FreeonTools' solver can do."
+        "text": "Yes — for systems of two equations. Pick Simultaneous in the Equation type menu, type one equation in each box, for example x + y = 5 and 2x - y = 1, and FreeonTools' solver gives x = 2.00 and y = 3.00. A third variable, or an equation in x and y on its own, is outside what FreeonTools' solver can do."
       }
     },
     {
@@ -113,7 +113,7 @@
       "name": "Does the solver check its own answer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Under every answer FreeonTools’ solver shows a Check line: it puts the answer back into both sides of the equation and shows the two values. For 2x + 5 = 15 with x = 5.00, the check reads 2(5.00) + 5 = 15.00 and 15 = 15.00 ✓. Matching values mean the answer is right."
+        "text": "Yes. Under every answer FreeonTools’ solver shows a Check line: it puts the answer back into both sides of the equation and shows the two values. For 2x + 5 = 15 with x = 5.00, the check reads 2(5.00) + 5 = 15.00 and 15 = 15.00 ✓. Matching values mean the answer is right. For a simultaneous pair, the check runs the answers through both equations."
       }
     },
     {
@@ -121,7 +121,7 @@
       "name": "Can I type fractions or division, like x/2 = 5?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — use / to divide by a number, so x/2 = 5 gives x = 10.00. Division by x is not supported: 6/x = 3 gives an error, so clear the fraction first. Brackets are not supported either; type the equation as a plain sum of terms."
+        "text": "Yes — use / to divide by a number, so x/2 = 5 gives x = 10.00, and write a fraction in front of x, so 1/2x + 1/3 = 5/6 gives x = 1.00. Division by x is not supported: 6/x = 3 gives an error, so clear the fraction first. Brackets are not supported either; type the equation as a plain sum of terms."
       }
     },
     {
@@ -528,6 +528,16 @@
         }
 
 
+        /* Batch-2 3 Dec 2026: equation-type select + example chips */
+        #eqType { width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #ddd; border-radius: 8px; background: #fff; }
+        #eqType:focus { border-color: #f28c38; outline: none; box-shadow: 0 0 8px rgba(242, 140, 56, 0.3); }
+        .eq-chips { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
+        /* Colour follows the template (orange) — clean-template forces all tool buttons orange. */
+        body.sp-clean-page .sp-tool-body .container .eq-chips button { width: auto !important; padding: 8px 14px !important; font-size: 0.95rem !important; }
+        @media (max-width: 768px) {
+            .eq-chips { gap: 16px; }
+        }
+
         .wc-note {
             text-align: left !important;
             max-width: none !important;
@@ -762,7 +772,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <a href="https://www.freeontools.com/flashcard-maker"><i class="fas fa-address-card"></i>Flashcard Maker</a>
                     <a href="https://www.freeontools.com/grade-calculator"><i class="fas fa-calculator"></i>Grade Calculator</a>
                     <a href="https://www.freeontools.com/gpa-calculator"><i class="fas fa-calculator"></i>GPA Calculator</a>
-                    <a href="https://www.freeontools.com/math-equation-solver-simple"><i class="fas fa-square-root-alt"></i>Math Equation Solver Simple</a>
+                    <a href="https://www.freeontools.com/math-equation-solver-simple"><i class="fas fa-square-root-alt"></i>Math Equation Solver</a>
                     <a href="https://www.freeontools.com/spelling-checker-simple"><i class="fas fa-spell-check"></i>Spelling Checker Simple</a>
                     <a href="https://www.freeontools.com/citation-generator"><i class="fas fa-quote-right"></i>Citation Generator</a>
                     <a href="https://www.freeontools.com/vocabulary-quiz-generator"><i class="fas fa-book-open"></i>Vocabulary Quiz Generator</a>
@@ -770,7 +780,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -874,20 +883,38 @@ gtag('config', 'G-0JHCW4E0ET');
         <span>&rsaquo;</span>
         <a href="https://www.freeontools.com/education-tools">Education Tools</a>
         <span>&rsaquo;</span>
-        <span>Math Equation Solver (Simple)</span>
+        <span>Math Equation Solver</span>
     </nav>
 <div class="sp-page-shell">
     
     <div class="sp-tool-body">
 
 <header>
-<h1>Math Equation Solver (Simple)</h1>
-<p class="intro">Type an equation, press Solve, and FreeonTools' equation solver shows the answer with every step.</p>
+<h1>Math Equation Solver</h1>
+<p class="intro">Type an equation — linear, quadratic or a simultaneous pair — press Solve, and FreeonTools' equation solver shows the answer with every step.</p>
 </header>
 <div class="container">
 <div class="input-group">
+<label for="eqType">Equation type</label>
+<select id="eqType" onchange="changeEqType()">
+<option value="auto" selected>Auto-detect — linear, quadratic or simultaneous</option>
+<option value="linear">Linear — one variable, x</option>
+<option value="quadratic">Quadratic — x squared</option>
+<option value="simultaneous">Simultaneous — two equations, x and y</option>
+</select>
+</div>
+<div class="input-group">
 <label for="equation">Enter Equation</label>
 <input aria-describedby="error" autocomplete="off" id="equation" placeholder="e.g., 2x + 5 = 15 or x^2 + 5x + 6 = 10" type="text"/>
+</div>
+<div class="input-group" id="eq2Wrap" style="display:none;">
+<label for="equation2">Second Equation</label>
+<input aria-describedby="error" autocomplete="off" id="equation2" placeholder="e.g., 2x - y = 1" type="text"/>
+</div>
+<div class="eq-chips">
+<button type="button" onclick="loadExample('2x + 5 = 15')">2x + 5 = 15</button>
+<button type="button" onclick="loadExample('x^2 + 5x + 6 = 0')">x^2 + 5x + 6 = 0</button>
+<button type="button" onclick="loadExampleSimul()">x + y = 5, 2x - y = 1</button>
 </div>
 <div class="toggle-group">
 <button aria-pressed="false" onclick="toggleSteps()">Show Steps</button>
@@ -906,6 +933,7 @@ gtag('config', 'G-0JHCW4E0ET');
         let showSteps = false;
         let showHistory = false;
         const equationInput = document.getElementById('equation');
+        const equation2Input = document.getElementById('equation2');
         const history = JSON.parse(localStorage.getItem('mathHistory')) || [];
 
         updateHistory();
@@ -913,10 +941,47 @@ gtag('config', 'G-0JHCW4E0ET');
         equationInput.addEventListener('input', () => {
             validateEquation(equationInput.value);
         });
+        equation2Input.addEventListener('input', () => {
+            validateEquation(equationInput.value);
+        });
+
+        function currentType() {
+            const sel = document.getElementById('eqType');
+            return sel ? sel.value : 'auto';
+        }
+
+        function changeEqType() {
+            document.getElementById('eq2Wrap').style.display = currentType() === 'simultaneous' ? 'block' : 'none';
+            document.getElementById('error').style.display = 'none';
+            validateEquation(equationInput.value);
+        }
+
+        function loadExample(eq) {
+            document.getElementById('eqType').value = 'auto';
+            changeEqType();
+            equationInput.value = eq;
+            validateEquation(eq);
+            equationInput.focus();
+        }
+
+        function loadExampleSimul() {
+            document.getElementById('eqType').value = 'simultaneous';
+            changeEqType();
+            equationInput.value = 'x + y = 5';
+            equation2Input.value = '2x - y = 1';
+            validateEquation(equationInput.value);
+            equationInput.focus();
+        }
 
         function validateEquation(equation) {
             try {
-                parseEquation(equation);
+                if (currentType() === 'simultaneous') {
+                    parseSimultaneousPair(equation, equation2Input.value);
+                } else {
+                    parseEquation(equation);
+                    if (equation.includes('y')) throw new Error('y needs Simultaneous mode.');
+                    if (/\^(?!2(?![0-9]))/.test(equation)) throw new Error('Powers higher than 2 are not supported.');
+                }
                 equationInput.classList.remove('invalid');
                 equationInput.classList.add('valid');
                 document.getElementById('error').style.display = 'none';
@@ -952,14 +1017,23 @@ gtag('config', 'G-0JHCW4E0ET');
             const historyDiv = document.getElementById('history');
             historyDiv.innerHTML = history.length ? history.map((item, index) => `
                 <div class="history-item" onclick="loadEquation(${index})" role="button" tabindex="0">
-                    ${item.equation} = ${item.result}
+                    ${item.equation} \u2192 ${item.result}
                 </div>
             `).join('') : 'No history available.';
             historyDiv.style.display = showHistory ? 'block' : 'none';
         }
 
         function loadEquation(index) {
-            equationInput.value = history[index].equation;
+            const item = history[index];
+            if (!item) return;
+            if (item.type === 'simultaneous') {
+                document.getElementById('eqType').value = 'simultaneous';
+                changeEqType();
+                equationInput.value = item.equation.split(';')[0].trim();
+                equation2Input.value = item.equation2 || '';
+            } else {
+                equationInput.value = item.equation;
+            }
             validateEquation(equationInput.value);
         }
 
@@ -983,19 +1057,57 @@ gtag('config', 'G-0JHCW4E0ET');
                 return;
             }
 
-            if (!equation.includes('x') || /[^0-9x^+\-.= *\/]/.test(equation) || /\^(?!2(?![0-9]))/.test(equation)) {
+            const typeSel = currentType();
+
+            // Simultaneous pair: two linear equations in x and y.
+            if (typeSel === 'simultaneous') {
+                const eq2 = equation2Input.value.trim();
+                if (!eq2) { showError('Enter a second equation, like 2x - y = 1'); return; }
+                if (/[^0-9xy^+\-.= *\/]/.test(equation) || /[^0-9xy^+\-.= *\/]/.test(eq2) || equation.includes('^') || eq2.includes('^')) {
+                    showError('Type two linear equations in x and y, like x + y = 5 and 2x - y = 1');
+                    return;
+                }
+                if (!/[xy]/.test(equation) || !/[xy]/.test(eq2)) {
+                    showError('Type two linear equations in x and y, like x + y = 5 and 2x - y = 1');
+                    return;
+                }
+                try {
+                    const out = solveSimultaneous(equation, eq2);
+                    const display = out.result.join(', ');
+                    showResult('Solution: ' + display);
+                    if (showSteps) showStepsResult(out.steps);
+                    showCheck(equation, 'simultaneous', out.result, { eq2: eq2, x: out.x, y: out.y });
+                    history.push({ equation: equation + '; ' + eq2, equation2: eq2, type: 'simultaneous', result: display });
+                    localStorage.setItem('mathHistory', JSON.stringify(history));
+                    updateHistory();
+                } catch (err) {
+                    showError(err.message || 'Invalid equations. Use formats like "x + y = 5" and "2x - y = 1".');
+                }
+                return;
+            }
+
+            if (!equation.includes('x') || /[^0-9xy^+\-.= *\/]/.test(equation) || /\^(?!2(?![0-9]))/.test(equation)) {
                 showError('Enter an equation with x, like 2x + 5 = 15');
+                return;
+            }
+            if (equation.includes('y')) {
+                showError('This equation has y — pick Simultaneous and type the second equation too.');
+                return;
+            }
+            if (typeSel === 'linear' && equation.includes('^2')) {
+                showError('That is a quadratic equation — choose Quadratic or Auto-detect.');
                 return;
             }
 
             try {
-                const { type, result, steps } = solve(equation);
-                showResult(type === 'quadratic' ? `Solutions: x = ${result.join(', ')}` : `Solution: x = ${result}`);
+                const { type, result, steps } = solve(equation, typeSel);
+                const display = type === 'quadratic' ? 'Solutions: x = ' + result.join(', ') : 'Solution: x = ' + result.join(', ');
+                showResult(display);
                 if (showSteps) {
                     showStepsResult(steps);
                 }
                 showCheck(equation, type, result);
-                history.push({ equation, result: result.join(', ') });
+                history.push({ equation, equation2: '', type, result: result.join(', ') });
                 localStorage.setItem('mathHistory', JSON.stringify(history));
                 updateHistory();
             } catch (err) {
@@ -1014,15 +1126,122 @@ gtag('config', 'G-0JHCW4E0ET');
             return sides;
         }
 
-        function solve(equation) {
+        function solve(equation, typeSel) {
             const sides = parseEquation(equation);
             let steps = [];
 
-            if (equation.includes('^2')) {
+            if (typeSel === 'quadratic' || equation.includes('^2')) {
                 return solveQuadratic(sides, steps);
             } else {
                 return solveLinear(sides, steps);
             }
+        }
+
+        // Parse one side of a linear equation in x and y: returns { x, y, c }.
+        // Handles decimals, division by a number (x/2) and fraction coefficients (1/2x, 1/2y).
+        function parseLinear2(expr) {
+            expr = expr.replace(/\s+/g, '');
+            let x = 0, y = 0, c = 0;
+
+            const terms = expr.split(/(?=[-+])/);
+            for (let term of terms) {
+                term = term.trim();
+                if (!term) continue;
+
+                // Fraction coefficient or fraction constant: "1/2x", "3/4y", "1/2".
+                const frac = term.match(/^([+-]?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(x|y)?$/);
+                if (frac) {
+                    const val = (frac[1] === '-' ? -1 : 1) * parseFloat(frac[2]) / parseFloat(frac[3]);
+                    if (frac[4] === 'x') x += val;
+                    else if (frac[4] === 'y') y += val;
+                    else c += val;
+                    continue;
+                }
+
+                // Division: "x/2" or "6/2" divides the term by a plain number.
+                let div = 1;
+                if (term.includes('/')) {
+                    const parts = term.split('/');
+                    if (parts.length !== 2) throw new Error('Use one division per term, like x/2.');
+                    const den = parseFloat(parts[1]);
+                    if (isNaN(den) || parts[1].includes('x') || parts[1].includes('y')) throw new Error('Division by x or y is not supported — divide by a number, like x/2.');
+                    if (den === 0) throw new Error('Cannot divide by zero.');
+                    div = den;
+                    term = parts[0];
+                }
+
+                if (term === 'x' || term === '+x') {
+                    x += 1 / div;
+                } else if (term === '-x') {
+                    x -= 1 / div;
+                } else if (term === 'y' || term === '+y') {
+                    y += 1 / div;
+                } else if (term === '-y') {
+                    y -= 1 / div;
+                } else if (term.includes('x')) {
+                    const coeff = parseFloat(term.replace('x', '')) || 1;
+                    x += coeff / div;
+                } else if (term.includes('y')) {
+                    const coeff = parseFloat(term.replace('y', '')) || 1;
+                    y += coeff / div;
+                } else {
+                    const num = parseFloat(term);
+                    if (!isNaN(num)) c += num / div;
+                }
+            }
+
+            return { x: x, y: y, c: c };
+        }
+
+        function fmtNum(n) {
+            if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+            return n.toFixed(2);
+        }
+
+        function linForm(a, b, c) {
+            // "ax + by = c" with 1x written as x and zero terms dropped.
+            const parts = [];
+            if (a !== 0) parts.push(a === 1 ? 'x' : (a === -1 ? '-x' : fmtNum(a) + 'x'));
+            if (b !== 0) parts.push(b === 1 ? 'y' : (b === -1 ? '-y' : fmtNum(b) + 'y'));
+            let left = parts.join(' + ').replace(/\+ -/g, '- ');
+            if (!left) left = '0';
+            return left + ' = ' + fmtNum(c);
+        }
+
+        function parseSimultaneousPair(eq1, eq2) {
+            const s1 = parseEquation(eq1);
+            const s2 = parseEquation(eq2);
+            const L1 = parseLinear2(s1[0]), R1 = parseLinear2(s1[1]);
+            const L2 = parseLinear2(s2[0]), R2 = parseLinear2(s2[1]);
+            return {
+                a1: L1.x - R1.x, b1: L1.y - R1.y, c1: R1.c - L1.c,
+                a2: L2.x - R2.x, b2: L2.y - R2.y, c2: R2.c - L2.c
+            };
+        }
+
+        function solveSimultaneous(eq1, eq2) {
+            const { a1, b1, c1, a2, b2, c2 } = parseSimultaneousPair(eq1, eq2);
+            let steps = [];
+            steps.push(`Original equations: ${eq1} and ${eq2}`);
+            steps.push(`Rewrite in the form ax + by = c: ${linForm(a1, b1, c1)} and ${linForm(a2, b2, c2)}`);
+            const D = a1 * b2 - a2 * b1;
+            steps.push(`Determinant D = (${fmtNum(a1)} * ${fmtNum(b2)}) - (${fmtNum(a2)} * ${fmtNum(b1)}) = ${fmtNum(D)}`);
+            if (Math.abs(D) < 1e-9) {
+                const sameLine = Math.abs(a1 * c2 - a2 * c1) < 1e-9 && Math.abs(b1 * c2 - b2 * c1) < 1e-9;
+                if (sameLine) {
+                    steps.push('Result: Infinite solutions (the two equations are the same line).');
+                    return { type: 'simultaneous', result: ['Infinite solutions'], steps, x: NaN, y: NaN };
+                }
+                steps.push('Result: No solution (the two lines are parallel).');
+                return { type: 'simultaneous', result: ['No solution'], steps, x: NaN, y: NaN };
+            }
+            const Dx = c1 * b2 - c2 * b1;
+            const Dy = a1 * c2 - a2 * c1;
+            const x = Dx / D;
+            const y = Dy / D;
+            steps.push(`Solve for x: x = Dx / D = (${fmtNum(c1)} * ${fmtNum(b2)} - ${fmtNum(c2)} * ${fmtNum(b1)}) / ${fmtNum(D)} = ${x.toFixed(2)}`);
+            steps.push(`Solve for y: y = Dy / D = (${fmtNum(a1)} * ${fmtNum(c2)} - ${fmtNum(a2)} * ${fmtNum(c1)}) / ${fmtNum(D)} = ${y.toFixed(2)}`);
+            return { type: 'simultaneous', result: ['x = ' + x.toFixed(2), 'y = ' + y.toFixed(2)], steps, x: x, y: y };
         }
 
         function solveLinear(sides, steps) {
@@ -1061,6 +1280,11 @@ gtag('config', 'G-0JHCW4E0ET');
             const b = left.b - (right.b || 0);
             const c = left.c - (right.c || 0);
 
+            if (a === 0) {
+                steps.push('No x^2 term — solving as a linear equation.');
+                return solveLinear(sides, steps);
+            }
+
             steps.push(`Simplify: ${a}x^2 ${b < 0 ? '- ' + Math.abs(b) : '+ ' + b}x ${c < 0 ? '- ' + Math.abs(c) : '+ ' + c} = 0`);
 
             const discriminant = b * b - 4 * a * c;
@@ -1090,6 +1314,15 @@ gtag('config', 'G-0JHCW4E0ET');
             for (let term of terms) {
                 term = term.trim();
                 if (!term) continue;
+
+                // Fraction coefficient or fraction constant: "1/2x", "1/2".
+                const frac = term.match(/^([+-]?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(x)?$/);
+                if (frac) {
+                    const val = (frac[1] === '-' ? -1 : 1) * parseFloat(frac[2]) / parseFloat(frac[3]);
+                    if (frac[4] === 'x') xCoeff += val;
+                    else constant += val;
+                    continue;
+                }
 
                 // Division: "x/2" or "6/2" divides the term by a plain number.
                 let div = 1;
@@ -1128,6 +1361,16 @@ gtag('config', 'G-0JHCW4E0ET');
                 term = term.trim();
                 if (!term) continue;
 
+                // Fraction coefficient: "1/2x^2", "1/2x", "1/2".
+                const frac = term.match(/^([+-]?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(x\^2|x)?$/);
+                if (frac) {
+                    const val = (frac[1] === '-' ? -1 : 1) * parseFloat(frac[2]) / parseFloat(frac[3]);
+                    if (frac[4] === 'x^2') a += val;
+                    else if (frac[4] === 'x') b += val;
+                    else c += val;
+                    continue;
+                }
+
                 // Division: "x^2/2" or "6/2" divides the term by a plain number.
                 let div = 1;
                 if (term.includes('/')) {
@@ -1165,9 +1408,33 @@ gtag('config', 'G-0JHCW4E0ET');
             return p.xCoeff * xVal + p.constant;
         }
 
-        function showCheck(equation, type, result) {
+        function sideValue2(expr, xVal, yVal) {
+            const p = parseLinear2(expr);
+            return p.x * xVal + p.y * yVal + p.c;
+        }
+
+        function showCheck(equation, type, result, simul) {
             const checkDiv = document.getElementById('check');
             if (!checkDiv) return;
+            if (type === 'simultaneous' && simul && !isNaN(simul.x) && !isNaN(simul.y)) {
+                const lines = [equation, simul.eq2].map((eq) => {
+                    const sides = parseEquation(eq);
+                    let leftVal, rightVal;
+                    try {
+                        leftVal = sideValue2(sides[0], simul.x, simul.y);
+                        rightVal = sideValue2(sides[1], simul.x, simul.y);
+                    } catch (e) { return ''; }
+                    const leftText = sides[0].replace(/x/g, '(' + simul.x.toFixed(2) + ')').replace(/y/g, '(' + simul.y.toFixed(2) + ')');
+                    const rightText = sides[1].replace(/x/g, '(' + simul.x.toFixed(2) + ')').replace(/y/g, '(' + simul.y.toFixed(2) + ')');
+                    const ok = Math.abs(leftVal - rightVal) < 0.02;
+                    return '<p class="check-line">Check: ' + leftText + ' = ' + leftVal.toFixed(2) +
+                        ' and ' + rightText + ' = ' + rightVal.toFixed(2) + ' ' + (ok ? '✓' : '✗') + '</p>';
+                }).filter(Boolean);
+                if (!lines.length) { checkDiv.style.display = 'none'; checkDiv.innerHTML = ''; return; }
+                checkDiv.innerHTML = lines.join('');
+                checkDiv.style.display = 'block';
+                return;
+            }
             const numeric = result.filter(r => !isNaN(parseFloat(r))).map(r => parseFloat(r));
             if (!numeric.length) { checkDiv.style.display = 'none'; checkDiv.innerHTML = ''; return; }
             const sides = parseEquation(equation);
@@ -1213,8 +1480,8 @@ gtag('config', 'G-0JHCW4E0ET');
     </div>
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
-    <section class="sp-summary-strip" aria-label="Math Equation Solver (Simple) Overview">
-        <p class="sp-summary-text">FreeonTools' math equation solver solves linear and quadratic equations in one variable and shows its working: type 2x + 5 = 15 for the answer x = 5.00, with each step listed when Show Steps is on. Type x^2 + 5x + 6 = 0 for x = -2.00, -3.00, worked out with the quadratic formula. Check a result against the <a href="https://www.freeontools.com/simple-calculator">simple calculator</a>, or work out the marks with the <a href="https://www.freeontools.com/grade-calculator">grade calculator</a>.</p>
+    <section class="sp-summary-strip" aria-label="Math Equation Solver Overview">
+        <p class="sp-summary-text">FreeonTools' math equation solver solves linear, quadratic and simultaneous equations and shows its working: type 2x + 5 = 15 for the answer x = 5.00, with each step listed when Show Steps is on. Type x^2 + 5x + 6 = 0 for x = -2.00, -3.00, worked out with the quadratic formula, or solve x + y = 5 and 2x - y = 1 together for x = 2.00, y = 3.00. Fractions like 1/2x work too. Check a result against the <a href="https://www.freeontools.com/simple-calculator">simple calculator</a>, or work out the marks with the <a href="https://www.freeontools.com/grade-calculator">grade calculator</a>.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1223,7 +1490,7 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- 6-Block Feature Grid -->
-    <section class="sp-features-grid" aria-label="Math Equation Solver (Simple) Features">
+    <section class="sp-features-grid" aria-label="Math Equation Solver Features">
         <div class="sp-feature-item">
             <h3><i class="fas fa-bolt"></i> Linear equations, solved step by step</h3>
             <p>FreeonTools' solver takes an equation such as 2x + 5 = 15, moves the numbers to one side and divides: x = 10 / 2 = 5.00. Turn Show Steps on and each move is listed.</p>
@@ -1233,8 +1500,8 @@ gtag('config', 'G-0JHCW4E0ET');
             <p>FreeonTools' solver handles quadratics such as x^2 + 5x + 6 = 0. FreeonTools' solver works out the discriminant, b^2 - 4ac = 1, then uses the quadratic formula to give x = -2.00 and x = -3.00.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-sliders-h"></i> Solve for x, nothing else</h3>
-            <p>FreeonTools' solver works with one variable, x, and one equals sign. FreeonTools' solver does not solve systems of equations, inequalities or calculus, and gives real roots only when the discriminant is not negative.</p>
+            <h3><i class="fas fa-sliders-h"></i> Simultaneous equations in x and y</h3>
+            <p>Pick Simultaneous in the Equation type menu and FreeonTools' solver takes two equations, for example x + y = 5 and 2x - y = 1, and solves them together for x = 2.00 and y = 3.00, showing each elimination step. FreeonTools' solver does not solve inequalities or calculus, and gives real roots only when the discriminant is not negative.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Check answers by substitution</h3>
@@ -1251,20 +1518,21 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- How-To + Quick Reference Split Card -->
-    <section class="sp-howto-card" aria-label="How to Use Math Equation Solver (Simple)">
+    <section class="sp-howto-card" aria-label="How to Use Math Equation Solver">
         <div class="sp-howto-left">
-            <h2>How to Use Math Equation Solver (Simple)</h2>
+            <h2>How to Use Math Equation Solver</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type an equation in x, for example 2x + 5 = 15 or x^2 + 5x + 6 = 0.</span></li>
-                <li><span class="sp-step-num">2</span><span>Press Show Steps first if you want to see the working, not just the answer.</span></li>
-                <li><span class="sp-step-num">3</span><span>Press Solve Equation and FreeonTools' solver shows the answer on the page.</span></li>
-                <li><span class="sp-step-num">4</span><span>Read the Check line under the answer — it puts x back into both sides to prove the answer.</span></li>
-                <li><span class="sp-step-num">5</span><span>Press Show History to find an earlier equation, or Clear History to empty the list.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick the equation type — Auto-detect, Linear, Quadratic or Simultaneous — or tap an example chip to fill one in.</span></li>
+                <li><span class="sp-step-num">2</span><span>Type an equation in x, for example 2x + 5 = 15 or x^2 + 5x + 6 = 0. For a simultaneous pair, type the second equation in the second box.</span></li>
+                <li><span class="sp-step-num">3</span><span>Press Show Steps first if you want to see the working, not just the answer.</span></li>
+                <li><span class="sp-step-num">4</span><span>Press Solve Equation and FreeonTools' solver shows the answer on the page.</span></li>
+                <li><span class="sp-step-num">5</span><span>Read the Check line under the answer — it puts x back into both sides to prove the answer, or runs both equations for a simultaneous pair.</span></li>
+                <li><span class="sp-step-num">6</span><span>Press Show History to find an earlier equation, or Clear History to empty the list.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
             <div class="sp-showcase-frame" style="margin-bottom: 16px;">
-                <svg class="sp-showcase-svg" viewBox="0 0 460 272" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Math Equation Solver (Simple) Live Workspace Preview">
+                <svg class="sp-showcase-svg" viewBox="0 0 460 272" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Math Equation Solver Live Workspace Preview">
                     <defs>
                         <filter id="sh_mathequationsolv" x="-8%" y="-8%" width="116%" height="120%">
                             <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
@@ -1283,7 +1551,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <!-- Top App Bar -->
                     <rect x="52" y="12" width="394" height="36" fill="#ffffff"/>
                     <line x1="52" y1="48" x2="446" y2="48" stroke="#f1f5f9"/>
-                    <text x="66" y="34" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Math Equation Solver (Sim…</text>
+                    <text x="66" y="34" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Math Equation Solver</text>
                     <rect x="338" y="21" width="96" height="19" rx="4" fill="#f28c38"/>
                     <text x="386" y="33.5" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="600">Show Steps</text>
                     <!-- Main Tool Controls Area -->
@@ -1321,16 +1589,18 @@ gtag('config', 'G-0JHCW4E0ET');
                 </svg>
             </div>
             <h3>Quick Tool Reference</h3>
-            <table class="sp-ref-table" aria-label="Math Equation Solver (Simple) Quick Reference">
+            <table class="sp-ref-table" aria-label="Math Equation Solver Quick Reference">
                 <thead>
                     <tr><th>Detail</th><th>Specification</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Tool</td><td>Math Equation Solver (Simple)</td></tr>
+                    <tr><td>Tool</td><td>Math Equation Solver</td></tr>
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Answer check</td><td>Substituted back into both sides</td></tr>
+                    <tr><td>Equation types</td><td>Linear, quadratic, simultaneous (x and y)</td></tr>
+                    <tr><td>Coefficients</td><td>Decimals and fractions like 1/2x</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
             </table>
@@ -1339,9 +1609,9 @@ gtag('config', 'G-0JHCW4E0ET');
 
 
     <!-- Illustrated Section 1: Tool-Specific Workflow & Real Options -->
-    <section class="sp-showcase" aria-label="Math Equation Solver (Simple) Workflow">
+    <section class="sp-showcase" aria-label="Math Equation Solver Workflow">
         <div class="sp-showcase-plain sp-showcase-visual">
-            <svg class="sp-showcase-svg" viewBox="0 0 440 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Math Equation Solver (Simple) Options and Workflow Illustration">
+            <svg class="sp-showcase-svg" viewBox="0 0 440 278" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Math Equation Solver Options and Workflow Illustration">
                 <path d="M88 48 C158 18, 308 26, 354 92 C394 148, 338 240, 228 250 C128 260, 64 210, 60 142 C58 92, 58 62, 88 48 Z" fill="#fff7ed"/>
                 <!-- Card 1: Real Tool Inputs / Options -->
                 <rect x="42" y="32" width="118" height="122" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -1398,21 +1668,21 @@ gtag('config', 'G-0JHCW4E0ET');
             </svg>
         </div>
         <div class="sp-showcase-copy">
-            <h2>Built for Fast Results with Math Equation Solver (Simple)</h2>
+            <h2>Built for Fast Results with Math Equation Solver</h2>
             <p>Fill in straightforward fields including Enter Equation and trigger Show Steps to get immediate, structured output.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
 
     <!-- Illustrated Section 2: Privacy & Browser-Based Execution -->
-    <section class="sp-showcase sp-mobile-flip" aria-label="Math Equation Solver (Simple) Browser Privacy">
+    <section class="sp-showcase sp-mobile-flip" aria-label="Math Equation Solver Browser Privacy">
         <div class="sp-showcase-copy">
             <h2>Private, Instant &amp; 100% Browser-Based</h2>
-            <p>All calculations and processing in Math Equation Solver (Simple) run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
+            <p>All calculations and processing in Math Equation Solver run locally inside your browser using JavaScript. Nothing you enter is uploaded to an external server.</p>
             <p>Use it confidently for personal, academic, or work projects with zero waiting, no registration, and full control over your data.</p>
         </div>
         <div class="sp-showcase-plain sp-showcase-visual">
-            <svg class="sp-showcase-svg" viewBox="0 0 430 266" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Math Equation Solver (Simple) Browser Privacy Illustration">
+            <svg class="sp-showcase-svg" viewBox="0 0 430 266" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Math Equation Solver Browser Privacy Illustration">
                 <rect x="108" y="32" width="184" height="206" rx="10" transform="rotate(-11 108 32)" fill="#ffedd5"/>
                 <rect x="176" y="52" width="184" height="192" rx="10" transform="rotate(9 176 52)" fill="#e0e7ff"/>
                 <rect x="132" y="22" width="212" height="222" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
@@ -1450,8 +1720,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-howto-card" aria-label="How to Type an Equation">
         <div class="sp-howto-left">
             <h2>How to Type an Equation</h2>
-            <p>FreeonTools&apos; math equation solver reads an equation the way you would write it on paper, with a few plain rules. Use x for the unknown, ^2 for a square, / for division and * for multiplication — or leave the * out, since 2x means the same as 2*x. One equals sign only, and no brackets: the solver works with the terms as written, so keep each side a plain sum of terms.</p>
-            <p>The table on the right is the whole syntax. If the solver says the format is invalid, check the table first: a second equals sign, a letter other than x, or a division by x are the usual causes. Fractions with x underneath, such as 6/x = 3, are not supported — clear the fraction yourself first, or use FreeonTools&apos; simple calculator for the arithmetic.</p>
+            <p>FreeonTools&apos; math equation solver reads an equation the way you would write it on paper, with a few plain rules. Use x for the unknown — and y as well for a simultaneous pair — ^2 for a square, / for division and * for multiplication — or leave the * out, since 2x means the same as 2*x. A fraction in front of x works too: 1/2x means half of x. One equals sign only, and no brackets: the solver works with the terms as written, so keep each side a plain sum of terms.</p>
+            <p>The table on the right is the whole syntax. If the solver says the format is invalid, check the table first: a second equals sign, a letter other than x or y, or a division by x are the usual causes. Fractions with x underneath, such as 6/x = 3, are not supported — clear the fraction yourself first, or use FreeonTools&apos; simple calculator for the arithmetic.</p>
         </div>
         <div class="sp-howto-right">
             <h3>Equation Syntax Reference</h3>
@@ -1464,6 +1734,8 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Divide by a number</td><td>/</td><td>x/2 = 5</td></tr>
                     <tr><td>Multiply</td><td>2x or 2*x</td><td>2x + 5 = 15</td></tr>
                     <tr><td>Decimals</td><td>0.5</td><td>0.5x = 3</td></tr>
+                    <tr><td>Fraction in front of x</td><td>1/2x</td><td>1/2x + 1/3 = 5/6</td></tr>
+                    <tr><td>Second unknown (systems)</td><td>y</td><td>x + y = 5</td></tr>
                     <tr><td>Negative numbers</td><td>-</td><td>3x - 7 = 8</td></tr>
                     <tr><td>Equals sign</td><td>= (one only)</td><td>2x + 5 = 15</td></tr>
                 </tbody>
@@ -1475,7 +1747,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-howto-card" aria-label="Worked Equation Examples">
         <div class="sp-howto-left">
             <h2>Worked Examples</h2>
-            <p>Five equations FreeonTools&apos; math equation solver handles, with the answers it gives. The linear ones are solved by moving the numbers to one side and dividing; the quadratics go through the discriminant, b^2 - 4ac, and the quadratic formula. Each answer comes with its own Check line on the page, so you can see the substitution that proves it.</p>
+            <p>Seven equations FreeonTools&apos; math equation solver handles, with the answers it gives. The linear ones are solved by moving the numbers to one side and dividing; the quadratics go through the discriminant, b^2 - 4ac, and the quadratic formula; the simultaneous pair is solved by elimination. Each answer comes with its own Check line on the page, so you can see the substitution that proves it.</p>
             <p>Try them yourself before your own equation: type one in, press Solve Equation, and compare the steps with the table. The discriminant tells you what to expect from a quadratic before the formula runs — positive means two real roots, zero means one repeated root, and negative means no real roots at all.</p>
         </div>
         <div class="sp-howto-right">
@@ -1490,20 +1762,22 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>3x - 7 = 8</td><td>x = 5.00</td><td>Add 7, divide by 3</td></tr>
                     <tr><td>x^2 + 5x + 6 = 0</td><td>x = -2.00, -3.00</td><td>Discriminant 1</td></tr>
                     <tr><td>x^2 = 9</td><td>x = 3.00, -3.00</td><td>Discriminant 36</td></tr>
+                    <tr><td>1/2x + 1/3 = 5/6</td><td>x = 1.00</td><td>Half of x is 1/2</td></tr>
+                    <tr><td>x + y = 5, 2x - y = 1</td><td>x = 2.00, y = 3.00</td><td>Add the equations: 3x = 6</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
 
     <!-- Collapsible FAQ Accordion -->
-    <section class="sp-faq-section" aria-label="Math Equation Solver (Simple) FAQs">
-        <h2>Math Equation Solver (Simple) FAQs</h2>
+    <section class="sp-faq-section" aria-label="Math Equation Solver FAQs">
+        <h2>Math Equation Solver FAQs</h2>
         <div class="sp-faq-item open">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>What kind of equations can FreeonTools' solver solve?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Linear equations and quadratics in one variable, x. FreeonTools' solver handles 2x - 3 = 7, which gives x = 5.00, and x^2 + 5x + 6 = 0, which gives x = -2.00 and x = -3.00.</div>
+            <div class="sp-faq-ans">Linear equations, quadratics and simultaneous equations. FreeonTools' solver handles 2x - 3 = 7, which gives x = 5.00, x^2 + 5x + 6 = 0, which gives x = -2.00 and x = -3.00, and the pair x + y = 5 with 2x - y = 1, which gives x = 2.00 and y = 3.00. Fractions like 1/2x work too.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1517,7 +1791,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Can FreeonTools' solver handle more than one variable?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No. FreeonTools' solver works with x only, so a system of equations or an equation in x and y is outside what FreeonTools' solver can do.</div>
+            <div class="sp-faq-ans">Yes — for systems of two equations. Pick Simultaneous in the Equation type menu, type one equation in each box, for example x + y = 5 and 2x - y = 1, and FreeonTools' solver gives x = 2.00 and y = 3.00. A third variable, or an equation in x and y on its own, is outside what FreeonTools' solver can do.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1538,14 +1812,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Does the solver check its own answer?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes. Under every answer FreeonTools’ solver shows a Check line: it puts the answer back into both sides of the equation and shows the two values. For 2x + 5 = 15 with x = 5.00, the check reads 2(5.00) + 5 = 15.00 and 15 = 15.00 ✓. Matching values mean the answer is right.</div>
+            <div class="sp-faq-ans">Yes. Under every answer FreeonTools’ solver shows a Check line: it puts the answer back into both sides of the equation and shows the two values. For 2x + 5 = 15 with x = 5.00, the check reads 2(5.00) + 5 = 15.00 and 15 = 15.00 ✓. Matching values mean the answer is right. For a simultaneous pair, the check runs the answers through both equations.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I type fractions or division, like x/2 = 5?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Yes — use / to divide by a number, so x/2 = 5 gives x = 10.00. Division by x is not supported: 6/x = 3 gives an error, so clear the fraction first. Brackets are not supported either; type the equation as a plain sum of terms.</div>
+            <div class="sp-faq-ans">Yes — use / to divide by a number, so x/2 = 5 gives x = 10.00, and write a fraction in front of x, so 1/2x + 1/3 = 5/6 gives x = 1.00. Division by x is not supported: 6/x = 3 gives an error, so clear the fraction first. Brackets are not supported either; type the equation as a plain sum of terms.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1565,7 +1839,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the substitution check, syntax guide and worked examples follow the leading math equation solvers compared for this page — EffortlessMath, Otoolia and MathSolverr — which all show the answer checked by substitution, explain how to type an equation, and list worked examples; the examples in the tables above were solved and checked on FreeonTools’ own solver.</p>
+    <p class="wc-note">Sources: the substitution check, syntax guide, simultaneous mode, fraction coefficients and worked examples follow the leading math equation solvers compared for this page — EffortlessMath, Otoolia and MathSolverr — which all show the answer checked by substitution, explain how to type an equation, and list worked examples; the examples in the tables above were solved and checked on FreeonTools’ own solver.</p>
     <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

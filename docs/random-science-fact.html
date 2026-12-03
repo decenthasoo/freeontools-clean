@@ -79,7 +79,7 @@
       "name": "How many science facts can I get?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FreeonTools' science fact generator holds 571 facts, and you can click New Fact as often as you like. Each draw is random, so the same fact can come up twice."
+        "text": "FreeonTools' science fact generator holds 584 facts, and you can click New Fact as often as you like. Each draw is random, so the same fact can come up twice."
       }
     },
     {
@@ -87,7 +87,7 @@
       "name": "Are the facts accurate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mostly, but not every one. FreeonTools' science fact generator draws from a fixed bank of 571 facts, and most check out — the Moon really is drifting away at about 3.8 cm a year. The bank was checked and corrected, but a few figures are still estimates, so check before you quote."
+        "text": "Mostly, but not every one. FreeonTools' science fact generator draws from a fixed bank of 584 facts, and most check out — the Moon really is drifting away at about 3.8 cm a year. The bank was checked and corrected, but a few figures are still estimates, so check before you quote."
       }
     },
     {
@@ -95,7 +95,7 @@
       "name": "Can I choose a science topic?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No — FreeonTools' science fact generator is random on purpose, so space, animals, the human body and Earth all mix together. If you want history instead, try FreeonTools' random history fact generator."
+        "text": "Yes — pick a topic below the buttons (Space, Animals, Human Body, Earth or General Science) and every New Fact draw comes from it, or leave All Topics to mix all 584 facts together. If you want history instead, try FreeonTools' random history fact generator."
       }
     },
     {
@@ -127,7 +127,7 @@
       "name": "What topics do the science facts cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Four topics: space, animals, the human body and Earth. FreeonTools' science fact generator mixes them together on purpose, so one click can show a space fact and the next an animal fact."
+        "text": "Five topics: space, animals, the human body, Earth and general science. FreeonTools' science fact generator mixes them together on purpose, so one click can show a space fact and the next an animal fact — or pick one topic below the buttons and every draw comes from it."
       }
     },
     {
@@ -143,7 +143,7 @@
       "name": "How is the next fact picked?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At random from the bank of 571 facts. Every fact has the same chance on every click, so the same fact can come up twice in a row — that is normal for a random draw, not a fault."
+        "text": "At random from the bank of 584 facts, or from the topic you picked below the buttons. Every fact in the chosen set has the same chance on every click, so the same fact can come up twice in a row — that is normal for a random draw, not a fault."
       }
     }
   ]
@@ -432,6 +432,19 @@
         /* New Fact / Copy Fact button row: one centred row, 12px gap. */
         .rsf-btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
         .rsf-btn-row button { margin: 0; }
+        /* Highlighted fact card (batch-2): the fact stands out as a clear
+           panel — white card, orange left rule, soft shadow — not plain text. */
+        .rsf-fact-card { background: #ffffff; border: 1px solid #ffe3cc; border-left: 5px solid #f28c38; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 16px rgba(242, 140, 56, 0.12); text-align: left; margin-bottom: 4px; }
+        .rsf-fact-card .rsf-fact-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f28c38; margin: 0 0 8px; }
+        .container .rsf-fact-card #fact { font-size: 1.2rem !important; line-height: 1.65; color: #1a1a1a; margin: 0; min-height: 0; }
+        .rsf-fact-topic { display: inline-block; margin-top: 12px; font-size: 0.8rem; font-weight: 600; color: #c2410c; background: #fff1e6; border: 1px solid #ffd9b3; padding: 3px 10px; border-radius: 999px; }
+        /* Topic filter pills (batch-2): centred row, orange active pill. */
+        .rsf-topics-label { text-align: center; font-size: 0.9rem; font-weight: 600; color: #555; margin: 18px 0 8px; }
+        .rsf-topics { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        #rsfTopics .rsf-topic { font-family: Inter, Arial, sans-serif; background: #fff !important; color: #333 !important; border: 1px solid #e5e5e5; border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin: 0; box-shadow: none; }
+        #rsfTopics .rsf-topic:hover { background: #fff7ed !important; border-color: #f28c38; color: #c2410c !important; transform: none; box-shadow: none; }
+        #rsfTopics .rsf-topic.active { background: #f28c38 !important; border-color: #f28c38; color: #fff !important; }
+        .rsf-seen { text-align: center; font-size: 0.9rem; color: #666; margin: 12px 0 0; }
         /* Added topic table: paragraph alignment, heading gaps and link colour
            (shared CSS forces info-section h2 margin to 0 and does not colour
            .sp-info-section links). Table scrolls on narrow phones. */
@@ -440,6 +453,7 @@
         .sp-info-section h2 + p { margin-top: 14px !important; }
         .sp-info-section p + p { margin-top: 14px !important; }
         .sp-info-section p + table, .sp-info-section p + .sp-table-scroll { margin-top: 20px !important; }
+        .sp-info-section .sp-table-scroll + p { margin-top: 20px !important; }
         .sp-info-section a { color: #f28c38; }
         .sp-info-section a:hover { color: #f28c38; text-decoration: underline; }
         .sp-table-scroll { overflow-x: auto; }
@@ -679,7 +693,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -800,9 +813,13 @@ gtag('config', 'G-0JHCW4E0ET');
 </header>
 <!-- Main content container -->
 <div class="container">
+<div class="rsf-fact-card">
+<p class="rsf-fact-label">Random science fact</p>
 <p id="fact">
     Click the button to discover a science fact!
    </p>
+<span class="rsf-fact-topic" id="factTopic">All topics</span>
+</div>
 <div class="rsf-btn-row">
 <button onclick="getRandomFact()">
     New Fact
@@ -811,6 +828,16 @@ gtag('config', 'G-0JHCW4E0ET');
     Copy Fact
    </button>
 </div>
+<p class="rsf-topics-label">Browse by topic:</p>
+<div class="rsf-topics" id="rsfTopics" role="group" aria-label="Filter facts by topic">
+<button type="button" class="rsf-topic active" data-topic="All" onclick="setTopic('All', this)">All Topics</button>
+<button type="button" class="rsf-topic" data-topic="Space" onclick="setTopic('Space', this)">Space</button>
+<button type="button" class="rsf-topic" data-topic="Animals" onclick="setTopic('Animals', this)">Animals</button>
+<button type="button" class="rsf-topic" data-topic="Human body" onclick="setTopic('Human body', this)">Human Body</button>
+<button type="button" class="rsf-topic" data-topic="Earth" onclick="setTopic('Earth', this)">Earth</button>
+<button type="button" class="rsf-topic" data-topic="General science" onclick="setTopic('General science', this)">General Science</button>
+</div>
+<p class="rsf-seen" id="factsSeen">Facts seen: 0 of 584</p>
 </div>
 <!-- Informational content container -->
 
@@ -1387,19 +1414,79 @@ gtag('config', 'G-0JHCW4E0ET');
   "The Earth spins at about 1,670 kilometers per hour at the equator.",
   "The adult human brain weighs about 3 pounds.",
   "Teaching at Oxford University began in 1096 — before the Aztec Empire existed.",
+        // Recent-science facts, added 3 Dec 2026 — each checked against news
+        // reports (Nobel Foundation, NASA, EHT Collaboration) in December 2026.
+        "Francis Halzen won the 2026 Nobel Prize in Physics for the IceCube Neutrino Observatory, a cubic kilometre of Antarctic ice that catches high-energy neutrinos from deep space.",
+        "NASA's Artemis II launched on 1 April 2026, the first crewed flight around the Moon since Apollo 17 in 1972.",
+        "Artemis II's crew flew 252,756 miles from Earth in 2026, farther than any humans have ever travelled, beating the record set by Apollo 13.",
+        "On Artemis II in 2026, Christina Koch became the first woman and Victor Glover the first person of colour to travel beyond Earth orbit.",
+        "The James Webb Space Telescope's first full-colour images were released on 12 July 2022, including a deep-field view of the galaxy cluster SMACS 0723 as it looked 4.6 billion years ago.",
+        "NASA's DART spacecraft slammed into the asteroid Dimorphos on 26 September 2022 and shortened its orbit by 32 minutes, the first time humans changed the motion of a celestial body.",
+        "NASA's Parker Solar Probe flew just 3.8 million miles from the Sun's surface on 24 December 2024, at 430,000 miles per hour, the fastest any human-made object has ever moved.",
+        "The first image of a black hole was released on 10 April 2019: the supermassive black hole at the centre of galaxy M87, 55 million light-years away and 6.5 billion times the mass of the Sun.",
+        "The first image of the black hole at the centre of our own Milky Way, Sagittarius A*, was released on 12 May 2022. It is four million times the mass of the Sun.",
+        "Voyager 1 reached one light-day from Earth on 18 November 2026, about 16 billion miles away, the farthest any human-made object has ever travelled.",
+        "Karl Deisseroth, Peter Hegemann and Georg Nagel won the 2026 Nobel Prize in Medicine for optogenetics, using light to switch nerve cells on and off.",
+        "Casgevy, approved in late 2023, was the first CRISPR gene-editing therapy ever approved, treating sickle cell disease by editing a patient's own stem cells.",
+        "Henri B. Kagan and Kenso Soai won the 2026 Nobel Prize in Chemistry for their work on asymmetric organic synthesis.",
         ];
 
-        // Function: getRandomFact
+        // Topic filter (batch-2): each fact is classed by keyword into one of
+        // five topics. Earth-first exceptions keep the page's own table
+        // examples right: "The Earth's core ..." is Earth, not Space.
+        function topicOf(fact) {
+            const t = fact.toLowerCase();
+            if (/earth['’]?s (core|atmosphere)|core of earth/.test(t) || /the earth spins/.test(t)) return 'Earth';
+            if (/\b(dog|dogs|cat|cats|octopus|octopuses|whale|whales|elephant|elephants|bee|bees|ant|ants|bird|birds|fish|shark|sharks|snake|snakes|frog|frogs|bear|bears|wolf|wolves|lion|lions|tiger|tigers|horse|horses|pig|pigs|cow|cows|monkey|monkeys|dolphin|dolphins|penguin|penguins|owl|owls|bat|bats|butterfly|butterflies|snail|spider|spiders|insect|insects|termite|cockroach|cockroaches|turtle|turtles|chameleon|chameleons|animal|species|sloth|sloths|jellyfish|jellyfishes|crow|crows|seahorse|seahorses|starfish|flamingo|flamingos|worm|worms|shrimp|firefly|fireflies|mouse|mice|rat|rats|panda|pandas|porcupine|porcupines|eel|eels|coral|wombat|wombats|pigeon|pigeons|orca|orcas|beetle|beetles|anglerfish|axolotl|axolotls|crocodile|crocodiles|koala|koalas|fox|foxes|deer|goat|goats|sheep|chicken|chickens|duck|ducks|rabbit|rabbits|squirrel|squirrels|kangaroo|kangaroos|giraffe|giraffes|zebra|zebras|leopard|leopards|cheetah|cheetahs|otter|otters|beaver|beavers|raccoon|raccoons|parrot|parrots|peacock|peacocks|swan|swans|goose|geese|vulture|vultures|falcon|falcons|hawk|hawks|raven|ravens|salmon|tuna|squid|crab|crabs|lobster|lobsters|clam|clams|oyster|oysters|seal|seals|walrus|walruses)\b/.test(t)) return 'Animals';
+            if (/\b(brain|heart|heartbeat|blood|bone|bones|muscle|muscles|skin|stomach|lung|lungs|liver|ear|ears|tongue|saliva|eye|eyes|eyelid|eyelids|hair|hairs|tooth|teeth|dna|cell|cells|nerve|nerves|sleep|yawn|yawning|sneeze|gene|genes|stem cell|goosebump|goosebumps|hear|human body|taste bud|taste buds|fingernail|fingernails|intestine|intestines|eyelash|eyelashes|microbiome|smell|smells|body temperature|bacteria)\b/.test(t)) return 'Human body';
+            if (/\b(sun|moon|moons|mars|planet|planets|star|stars|galaxy|galaxies|space|orbit|orbits|nasa|astronaut|solar|venus|jupiter|saturn|mercury|neptune|uranus|comet|comets|asteroid|asteroids|telescope|telescopes|black hole|universe|neutrino|artemis|voyager|webb|lunar|probe|eclipse|eclipses|light-year|light-years|light-day)\b/.test(t)) return 'Space';
+            if (/\b(earth|ocean|oceans|sea|seas|volcano|volcanoes|volcanic|earthquake|earthquakes|rain|rainwater|raindrop|raindrops|snow|snowflake|snowflakes|lightning|water|mountain|mountains|desert|deserts|forest|forests|tree|trees|plant|plants|river|rivers|climate|atmosphere|gold|diamond|core|honey|cloud|clouds|lake|lakes|rainbow|rainbows|moonbow|moonbows|tornado|tornadoes|air|sunlight|soil|bamboo|banana|bananas|pineapple|pineapples|peanut|peanuts|fossil|fungus|fungi|fungal|mushroom|mushrooms|sunflower|sunflowers|slime mold|slime molds)\b/.test(t)) return 'Earth';
+            return 'General science';
+        }
+        const TOPICS = ['All', 'Space', 'Animals', 'Human body', 'Earth', 'General science'];
+        const topicIndex = { 'All': facts.map((f, i) => i) };
+        TOPICS.slice(1).forEach(topic => { topicIndex[topic] = []; });
+        facts.forEach((fact, i) => { topicIndex[topicOf(fact)].push(i); });
+        let activeTopic = 'All';
+        let seenFacts = new Set();
+        function updateSeen() {
+            const total = topicIndex[activeTopic].length;
+            const label = activeTopic === 'All' ? '' : ' in ' + activeTopic;
+            document.getElementById('factsSeen').textContent = 'Facts seen: ' + seenFacts.size + ' of ' + total + label;
+        }
+        function setTopic(topic, btn) {
+            activeTopic = topic;
+            seenFacts = new Set();
+            document.querySelectorAll('#rsfTopics .rsf-topic').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            updateSeen();
+        }
+        function showFact(index) {
+            const factElement = document.getElementById('fact');
+            factElement.textContent = facts[index];
+            document.getElementById('factTopic').textContent = 'Topic: ' + topicOf(facts[index]);
+            seenFacts.add(index);
+            updateSeen();
+        }
+
+        // Function: getRandomFact — draws from the active topic only.
         function getRandomFact() {
         // DOM element manipulation
             const factElement = document.getElementById('fact');
             factElement.style.opacity = 0;
             setTimeout(() => {
-                const randomIndex = Math.floor(Math.random() * facts.length);
-                factElement.textContent = facts[randomIndex];
+                const pool = topicIndex[activeTopic];
+                const randomIndex = pool[Math.floor(Math.random() * pool.length)];
+                showFact(randomIndex);
                 factElement.style.opacity = 1;
             }, 500);
         }
+        // Fill each topic pill with its live fact count.
+        document.querySelectorAll('#rsfTopics .rsf-topic').forEach(b => {
+            const topic = b.getAttribute('data-topic');
+            b.textContent = (topic === 'All' ? 'All Topics' : topic) + ' (' + topicIndex[topic].length + ')';
+        });
+        updateSeen();
 
         // Function: copyFact — copies the fact currently shown, so the
         // "Copy a fact you like into your notes" how-to step has a button.
@@ -1437,7 +1524,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Intro + 3 Green-Checkmark Trust Strip -->
     <section class="sp-summary-strip" aria-label="Random Science Fact Overview">
-        <p class="sp-summary-text">FreeonTools' science fact generator draws one fact at random from a bank of 571 science facts, so every click teaches you something new. No sign-up, no searching, just click and learn.</p>
+        <p class="sp-summary-text">FreeonTools' science fact generator draws one fact at random from a bank of 584 science facts, so every click teaches you something new. No sign-up, no searching, just click and learn.</p>
         <ul class="sp-trust-list">
             <li><i class="fas fa-check-circle"></i> Instant results directly in your browser</li>
             <li><i class="fas fa-check-circle"></i> 100% browser-based &mdash; your data stays on your device</li>
@@ -1448,8 +1535,8 @@ gtag('config', 'G-0JHCW4E0ET');
     <!-- 6-Block Feature Grid -->
     <section class="sp-features-grid" aria-label="Random Science Fact Features">
         <div class="sp-feature-item">
-            <h3><i class="fas fa-bolt"></i> 571 Facts, One Click</h3>
-            <p>FreeonTools' science fact generator holds 571 facts about space, animals, the human body and Earth, and every click pulls a different random science fact — light from the Sun takes about 8 minutes and 20 seconds to reach Earth.</p>
+            <h3><i class="fas fa-bolt"></i> 584 Facts, One Click</h3>
+            <p>FreeonTools' science fact generator holds 584 facts about space, animals, the human body and Earth, and every click pulls a different random science fact — light from the Sun takes about 8 minutes and 20 seconds to reach Earth.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Facts for School and Quizzes</h3>
@@ -1457,7 +1544,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Check Before You Quote</h3>
-            <p>FreeonTools' science fact generator is built for fun and curiosity, not as a textbook. Most of its 571 facts check out — sound travels about four times faster in water than in air — but check before you quote.</p>
+            <p>FreeonTools' science fact generator is built for fun and curiosity, not as a textbook. Most of its 584 facts check out — sound travels about four times faster in water than in air — but check before you quote.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> Fun Science Facts for Kids</h3>
@@ -1478,7 +1565,7 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Random Science Fact</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Click the New Fact button in the workspace above.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a topic below the buttons, or leave All Topics, then click the New Fact button in the workspace above.</span></li>
                 <li><span class="sp-step-num">2</span><span>Read the fact on the page.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click New Fact again for another random fact.</span></li>
                 <li><span class="sp-step-num">4</span><span>Copy a fact you like into your notes or quiz.</span></li>
@@ -1667,10 +1754,12 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Science facts by topic: the leading fact collections group their facts
-         by topic, while this page mixed all 571 together with no topic view. -->
+         by topic, while this page mixed all 584 together — the topic filter
+         below the buttons now lets you pick one topic, and the fact card
+         shows the topic of every fact it displays. -->
     <section class="sp-info-section" aria-label="Science Facts by Topic">
         <h2>Science Facts by Topic</h2>
-        <p>FreeonTools' random science fact generator mixes four kinds of fact in one bank of 571, so a click can land on space, animals, the human body or Earth. The table below shows one example fact from each topic in the bank — fun science facts for kids, science facts for students, and did you know science fact starters all come from the same four topics.</p>
+        <p>FreeonTools' random science fact generator mixes five topics in one bank of 584, so a click can land on space, animals, the human body, Earth or general science — or pick one topic below the buttons and every draw comes from it. The table below shows one example fact from each of the four main topics in the bank — fun science facts for kids, science facts for students, and did you know science fact starters all come from the same topics.</p>
         <div class="sp-table-scroll">
         <table class="sp-ref-table" aria-label="Example science facts by topic">
             <thead>
@@ -1684,7 +1773,7 @@ gtag('config', 'G-0JHCW4E0ET');
             </tbody>
         </table>
         </div>
-        <p>Every fact in the table above is already in FreeonTools' random science fact generator — click New Fact and any of the 571 facts can come up next.</p>
+        <p>Every fact in the table above is already in FreeonTools' random science fact generator — click New Fact and any of the 584 facts can come up next.</p>
     </section>
 
     <!-- Collapsible FAQ Accordion -->
@@ -1695,21 +1784,21 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How many science facts can I get?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools' science fact generator holds 571 facts, and you can click New Fact as often as you like. Each draw is random, so the same fact can come up twice.</div>
+            <div class="sp-faq-ans">FreeonTools' science fact generator holds 584 facts, and you can click New Fact as often as you like. Each draw is random, so the same fact can come up twice.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Are the facts accurate?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Mostly, but not every one. FreeonTools' science fact generator draws from a fixed bank of 571 facts, and most check out — the Moon really is drifting away at about 3.8 cm a year. The bank was checked and corrected, but a few figures are still estimates, so check before you quote.</div>
+            <div class="sp-faq-ans">Mostly, but not every one. FreeonTools' science fact generator draws from a fixed bank of 584 facts, and most check out — the Moon really is drifting away at about 3.8 cm a year. The bank was checked and corrected, but a few figures are still estimates, so check before you quote.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>Can I choose a science topic?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">No — FreeonTools' science fact generator is random on purpose, so space, animals, the human body and Earth all mix together. If you want history instead, try <a href="https://www.freeontools.com/random-history-fact">FreeonTools' random history fact generator</a>.</div>
+            <div class="sp-faq-ans">Yes — pick a topic below the buttons (Space, Animals, Human Body, Earth or General Science) and every New Fact draw comes from it, or leave All Topics to mix all 584 facts together. If you want history instead, try <a href="https://www.freeontools.com/random-history-fact">FreeonTools' random history fact generator</a>.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1737,7 +1826,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>What topics do the science facts cover?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Four topics: space, animals, the human body and Earth. FreeonTools' science fact generator mixes them together on purpose, so one click can show a space fact and the next an animal fact.</div>
+            <div class="sp-faq-ans">Five topics: space, animals, the human body, Earth and general science. FreeonTools' science fact generator mixes them together on purpose, so one click can show a space fact and the next an animal fact — or pick one topic below the buttons and every draw comes from it.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1751,12 +1840,12 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How is the next fact picked?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">At random from the bank of 571 facts. Every fact has the same chance on every click, so the same fact can come up twice in a row — that is normal for a random draw, not a fault.</div>
+            <div class="sp-faq-ans">At random from the bank of 584 facts, or from the topic you picked below the buttons. Every fact in the chosen set has the same chance on every click, so the same fact can come up twice in a row — that is normal for a random draw, not a fault.</div>
         </div>
     </section>
 
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the 571-fact bank, the four topic groups and the example facts follow the leading science-fact collections compared for this page (BBC Science Focus, ThoughtCo). Last Updated: 3 December 2026</p>
+    <p class="wc-note">Sources: the 584-fact bank, the five topic groups and the example facts follow the leading science-fact collections compared for this page (BBC Science Focus, ThoughtCo); the 13 recent-science facts added in December 2026 (2026 Nobel Prizes, Artemis II, the James Webb Telescope, DART, Parker Solar Probe, black-hole images, Voyager 1) were each checked against news reports. Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

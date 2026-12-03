@@ -214,8 +214,9 @@
     #prompt {
       font-size: 1.25rem;
       background: #f9f9f9;
-      padding: 1rem;
+      padding: 1rem 1.25rem;
       border-radius: 5px;
+      border-left: 4px solid #f28c38;
       min-height: 100px;
       display: flex;
       align-items: center;
@@ -224,6 +225,15 @@
       margin-bottom: 1rem;
       animation: fadeIn 0.5s ease-out;
     }
+
+    /* Batch E2, 3 Dec 2026: length picker + recent-prompts history */
+    .controls select { max-width: 220px; }
+    #recent-prompts { display: none; margin-top: 2rem; }
+    #recent-prompts h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+    #recent-list { list-style: none; max-height: 200px; overflow-y: auto; padding-right: 1rem; }
+    #recent-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0.5rem; background: #f0f0f0; margin-bottom: 0.5rem; border-radius: 5px; }
+    #recent-list button { padding: 0.5rem 0.75rem; font-size: 0.9rem; flex-shrink: 0; }
+    #clear-history { display: block; margin: 14px auto 0; width: auto; padding: 10px 24px; }
 
     .prompt-actions {
       display: flex;
@@ -448,7 +458,7 @@ gtag('config', 'G-0JHCW4E0ET');
       "name": "Will I get the same prompt twice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It can happen. Each press of New Prompt is a fresh random draw from the prompts in that genre, so a repeat is possible — just uncommon with 485 to choose from. Save a prompt you like so a good one is never lost to a second draw."
+        "text": "Almost never from your recent draws. FreeonTools’ Random Writing Prompt skips the last 10 prompts you drew, so a repeat cannot come from your recent history; beyond that a repeat is possible, just uncommon with 485 to choose from. Your last ten draws stay in Recent prompts below the buttons, and saving a prompt keeps a good one safe."
       }
     }
   ]
@@ -680,7 +690,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -796,13 +805,13 @@ gtag('config', 'G-0JHCW4E0ET');
     Random Writing Prompt Generator
    </h1>
 <p class="intro">
-    FreeonTools' Random Writing Prompt hands you a story starter in one click — pick a genre, save the ones you love, copy the one you want to write.
+    FreeonTools' Random Writing Prompt hands you a story starter in one click — pick a genre and a length, save the ones you love, copy the one you want to write.
    </p>
 </header>
 <!-- Main content container -->
 <div class="container">
 <div class="controls">
-<select id="genre">
+<select id="genre" aria-label="Genre">
 <option value="all">
       All Genres
      </option>
@@ -817,6 +826,20 @@ gtag('config', 'G-0JHCW4E0ET');
      </option>
 <option value="romance">
       Romance
+     </option>
+</select>
+<select id="prompt-length" aria-label="Prompt length">
+<option value="any">
+      Any Length
+     </option>
+<option value="short">
+      Short (up to 7 words)
+     </option>
+<option value="medium">
+      Medium (8–9 words)
+     </option>
+<option value="long">
+      Long (10+ words)
      </option>
 </select>
 <button id="generate">
@@ -840,6 +863,14 @@ gtag('config', 'G-0JHCW4E0ET');
     </h2>
 <ul id="saved-list">
 </ul>
+</div>
+<div id="recent-prompts">
+<h2>
+     Recent Prompts
+    </h2>
+<ul id="recent-list">
+</ul>
+<button type="button" id="clear-history">Clear History</button>
 </div>
 </div>
 <!-- Informational content container -->
@@ -1345,6 +1376,9 @@ gtag('config', 'G-0JHCW4E0ET');
 
         // DOM element manipulation
     const genreSelect = document.getElementById('genre');
+    const lengthSelect = document.getElementById('prompt-length');
+    const recentList = document.getElementById('recent-list');
+    const clearHistoryBtn = document.getElementById('clear-history');
         // DOM element manipulation
     const generateBtn = document.getElementById('generate');
         // DOM element manipulation
@@ -1357,18 +1391,68 @@ gtag('config', 'G-0JHCW4E0ET');
     const savedList = document.getElementById('saved-list');
 
     let savedPrompts = JSON.parse(localStorage.getItem('savedPrompts')) || [];
+    // Recent draws: the last 10 prompts shown, newest first. The generator
+    // skips these on the next draw, so a repeat never comes from your
+    // recent history. Lengths are word counts: Short up to 7 words,
+    // Medium 8–9, Long 10 or more (188 / 249 / 48 prompts).
+    let promptHistory = [];
+    try { promptHistory = JSON.parse(localStorage.getItem('promptHistory')) || []; } catch (e) { promptHistory = []; }
+    if (!Array.isArray(promptHistory)) promptHistory = [];
+
+    function lengthOk(text) {
+      const words = text.trim().split(/\s+/).length;
+      const len = lengthSelect.value;
+      if (len === 'short') return words <= 7;
+      if (len === 'medium') return words >= 8 && words <= 9;
+      if (len === 'long') return words >= 10;
+      return true;
+    }
+
+    function renderPromptHistory() {
+      document.getElementById('recent-prompts').style.display = promptHistory.length ? 'block' : 'none';
+      recentList.innerHTML = '';
+      promptHistory.forEach((prompt) => {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = prompt;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Copy';
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(prompt);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+        });
+        li.appendChild(span);
+        li.appendChild(btn);
+        recentList.appendChild(li);
+      });
+    }
+
+    function clearPromptHistory() {
+      promptHistory = [];
+      try { localStorage.removeItem('promptHistory'); } catch (e) {}
+      renderPromptHistory();
+    }
 
         // Function: generatePrompt
     function generatePrompt() {
       const genre = genreSelect.value;
-      const availablePrompts = genre === 'all'
+      let availablePrompts = genre === 'all'
         ? [...prompts.all, ...prompts.fantasy, ...prompts.scifi, ...prompts.mystery, ...prompts.romance]
         : prompts[genre];
-      const randomPrompt = availablePrompts[Math.floor(Math.random() * availablePrompts.length)];
+      const byLength = availablePrompts.filter(lengthOk);
+      if (byLength.length) availablePrompts = byLength;
+      const fresh = availablePrompts.filter((p) => !promptHistory.includes(p));
+      const drawFrom = fresh.length ? fresh : availablePrompts;
+      const randomPrompt = drawFrom[Math.floor(Math.random() * drawFrom.length)];
       promptEl.textContent = randomPrompt;
       promptEl.style.animation = 'none';
       promptEl.offsetHeight; // Trigger reflow
       promptEl.style.animation = 'fadeIn 0.5s ease-out';
+      promptHistory = [randomPrompt, ...promptHistory.filter((p) => p !== randomPrompt)].slice(0, 10);
+      try { localStorage.setItem('promptHistory', JSON.stringify(promptHistory)); } catch (e) {}
+      renderPromptHistory();
     }
 
         // Function: copyPrompt
@@ -1433,8 +1517,11 @@ gtag('config', 'G-0JHCW4E0ET');
       if (e.key === 'Enter' || e.key === ' ') savePrompt();
     });
 
+    clearHistoryBtn.addEventListener('click', clearPromptHistory);
+
     // Initial render of saved prompts
     renderSavedPrompts();
+    renderPromptHistory();
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -1459,7 +1546,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Five genres to steer by</h3>
-            <p>Pick All Genres for a surprise, or narrow FreeonTools' Random Writing Prompt to Fantasy, Sci-Fi, Mystery or Romance. The fantasy writing prompts alone number 97.</p>
+            <p>Pick All Genres for a surprise, or narrow FreeonTools' Random Writing Prompt to Fantasy, Sci-Fi, Mystery or Romance. Pick a length too — Short, Medium or Long — to match the prompt to the time you have. The fantasy writing prompts alone number 97.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Practice that builds a habit</h3>
@@ -1484,10 +1571,10 @@ gtag('config', 'G-0JHCW4E0ET');
         <div class="sp-howto-left">
             <h2>How to Use Random Writing Prompt Generator</h2>
             <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Pick a genre – All Genres, Fantasy, Sci-Fi, Mystery or Romance.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a genre – All Genres, Fantasy, Sci-Fi, Mystery or Romance – and a length: Short, Medium or Long.</span></li>
                 <li><span class="sp-step-num">2</span><span>Press New Prompt – FreeonTools' Random Writing Prompt draws one prompt from that genre.</span></li>
                 <li><span class="sp-step-num">3</span><span>Read it twice – a prompt like “In a world where dreams are taxed, one person dreams for free” hides its story in the second reading.</span></li>
-                <li><span class="sp-step-num">4</span><span>Copy or save it – Copy Prompt takes it to your document, Save Prompt keeps it on the page.</span></li>
+                <li><span class="sp-step-num">4</span><span>Copy or save it – Copy Prompt takes it to your document, Save Prompt keeps it on the page, and your last ten draws stay in Recent prompts below.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1558,7 +1645,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>5 selectable options</td></tr>
+                    <tr><td>Built-In Options</td><td>5 genres &times; 3 lengths</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1788,7 +1875,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>Will I get the same prompt twice?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">It can happen. Each press of New Prompt is a fresh random draw from the prompts in that genre, so a repeat is possible — just uncommon with 485 to choose from. Save a prompt you like so a good one is never lost to a second draw.</div>
+            <div class="sp-faq-ans">Almost never from your recent draws. FreeonTools’ Random Writing Prompt skips the last 10 prompts you drew, so a repeat cannot come from your recent history; beyond that a repeat is possible, just uncommon with 485 to choose from. Your last ten draws stay in Recent prompts below the buttons, and saving a prompt keeps a good one safe.</div>
         </div>
     </section>
 

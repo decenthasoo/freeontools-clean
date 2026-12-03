@@ -104,7 +104,7 @@
       "name": "How will I know a session is over?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "FreeonTools’ Study Timer plays a short chime when a block ends and switches to the next block. There is no pop-up or browser notification — keep the tab open and the sound on."
+        "text": "FreeonTools’ Study Timer plays a short chime when a block ends and switches to the next block. There is no pop-up or browser notification — keep the tab open and the sound on; use the Sound button above the settings to switch the chime off."
       }
     },
     {
@@ -311,21 +311,26 @@
         }
 
         .settings {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
         }
 
-        .settings label {
+        .settings .setting label {
+            display: block;
             font-size: 0.9rem;
             color: #555;
+            margin-bottom: 6px;
+            text-align: left;
         }
 
-        .settings input {
-            padding: 8px;
+        .settings .setting input {
+            width: 100%;
+            padding: 10px 12px;
             border: 1px solid #ddd;
-            border-radius: 5px;
+            border-radius: 8px;
             font-size: 1rem;
+            text-align: center;
         }
 
         .session-counter {
@@ -445,6 +450,14 @@
                 width: 100%;
             }
 
+            .controls button, .presets button, .timer-utils button {
+                width: auto;
+            }
+
+            .settings {
+                grid-template-columns: 1fr;
+            }
+
             .settings input {
                 font-size: 0.9rem;
             }
@@ -494,6 +507,18 @@
             padding-left: 0 !important;
             padding-right: 0 !important;
         }
+        /* Batch E2, 3 Dec 2026: focus label, session dots, sound + focus view */
+        .focus-label-row { margin-bottom: 12px; }
+        .focus-label-row label { display: block; font-size: 0.9rem; color: #555; margin-bottom: 6px; text-align: left; }
+        .focus-label-row input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; text-align: center; }
+        .cycle-dots { display: flex; justify-content: center; gap: 8px; margin: 0 0 12px; }
+        .cycle-dots .dot { width: 12px; height: 12px; border-radius: 50%; background: #e5e7eb; border: 1px solid #d1d5db; }
+        .cycle-dots .dot.done { background: #f28c38; border-color: #f28c38; }
+        .timer-utils { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
+        .timer-utils button { width: auto; padding: 8px 16px; font-size: 0.9rem; }
+        .container:fullscreen { max-width: 900px; overflow-y: auto; border-radius: 0; }
+        .container:fullscreen .timer-display { font-size: 4rem; }
+        .container:fullscreen .settings, .container:fullscreen .presets, .container:fullscreen .focus-label-row { display: none; }
     </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -727,7 +752,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -841,8 +865,13 @@ gtag('config', 'G-0JHCW4E0ET');
 <h1>Study Timer</h1>
 <p>FreeonTools’ study timer website runs a 25-minute focus block and a 5-minute break, so study sessions have a clear start and a clear end.</p>
 </header>
-<div class="container">
+<div class="container" id="timer-card">
+<div class="focus-label-row">
+<label for="focus-label">What are you focusing on?</label>
+<input id="focus-label" type="text" maxlength="60" placeholder="e.g. Maths revision — optional" autocomplete="off"/>
+</div>
 <div class="phase-label" id="phase-label">Focus · Session 1 of 4</div>
+<div class="cycle-dots" id="cycle-dots" aria-label="Sessions finished in this round of four"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
 <div class="timer-display">25:00</div>
 <div class="progress-bar">
 <div class="progress"></div>
@@ -857,12 +886,16 @@ gtag('config', 'G-0JHCW4E0ET');
 <button type="button" onclick="setPreset(50, 10)">50 / 10</button>
 <button type="button" onclick="setPreset(90, 20)">90 / 20</button>
 </div>
-<div class="settings">
-<label>Study Time (minutes): <input id="study-time" min="1" type="number" value="25"/></label>
-<label>Break Time (minutes): <input id="break-time" min="1" type="number" value="5"/></label>
-<label>Long Break (minutes): <input id="long-break-time" min="1" type="number" value="15"/></label>
+<div class="timer-utils">
+<button type="button" id="sound-toggle" onclick="toggleSound()">Sound: On</button>
+<button type="button" id="focus-view-btn" onclick="toggleFocusView()">Focus view</button>
 </div>
-<div class="session-counter">Sessions Completed: 0</div>
+<div class="settings">
+<div class="setting"><label for="study-time">Study Time (minutes)</label><input id="study-time" min="1" type="number" value="25"/></div>
+<div class="setting"><label for="break-time">Break Time (minutes)</label><input id="break-time" min="1" type="number" value="5"/></div>
+<div class="setting"><label for="long-break-time">Long Break (minutes)</label><input id="long-break-time" min="1" type="number" value="15"/></div>
+</div>
+<div class="session-counter">Focus blocks finished today: 0</div>
 </div>
 
 <script>
@@ -875,8 +908,13 @@ gtag('config', 'G-0JHCW4E0ET');
         let isLongBreak = false;
         let interval;
         let sessions = 0;
+        // Sound on/off (saved) and the focus label for this session.
+        let soundOn = true;
+        try { soundOn = localStorage.getItem('studyTimerSound') !== 'off'; } catch (e) {}
+        let focusLabel = '';
         // Self-contained chime: a short Web Audio beep, no external file.
         function playChime() {
+            if (!soundOn) return;
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 if (!AudioCtx) return;
@@ -904,20 +942,41 @@ gtag('config', 'G-0JHCW4E0ET');
         const breakInput = document.getElementById('break-time');
         const longBreakInput = document.getElementById('long-break-time');
 
+        const todayKey = new Date().toISOString().slice(0, 10);
         if (localStorage.getItem('studyTime')) {
             studyTime = parseInt(localStorage.getItem('studyTime')) * 60;
             breakTime = parseInt(localStorage.getItem('break-time')) * 60;
             if (localStorage.getItem('long-break-time')) {
                 longBreakTime = parseInt(localStorage.getItem('long-break-time')) * 60;
             }
-            sessions = parseInt(localStorage.getItem('sessions')) || 0;
             studyInput.value = studyTime / 60;
             breakInput.value = breakTime / 60;
             longBreakInput.value = longBreakTime / 60;
-            sessionCounter.textContent = `Sessions Completed: ${sessions}`;
             time = studyTime;
             updateDisplay();
         }
+        // Today's focus blocks: the count resets at midnight, so each day
+        // starts fresh. The old cumulative 'sessions' key is left alone.
+        if (localStorage.getItem('studySessionsDate') === todayKey) {
+            sessions = parseInt(localStorage.getItem('studySessionsToday')) || 0;
+        } else {
+            sessions = 0;
+            try {
+                localStorage.setItem('studySessionsDate', todayKey);
+                localStorage.setItem('studySessionsToday', '0');
+            } catch (e) {}
+        }
+        sessionCounter.textContent = `Focus blocks finished today: ${sessions}`;
+        const focusInput = document.getElementById('focus-label');
+        const soundBtn = document.getElementById('sound-toggle');
+        try { focusLabel = localStorage.getItem('studyFocusLabel') || ''; } catch (e) {}
+        focusInput.value = focusLabel;
+        soundBtn.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+        focusInput.addEventListener('input', () => {
+            focusLabel = focusInput.value.trim();
+            try { localStorage.setItem('studyFocusLabel', focusLabel); } catch (e) {}
+            updatePhase();
+        });
         updatePhase();
 
         studyInput.addEventListener('change', () => {
@@ -991,8 +1050,8 @@ gtag('config', 'G-0JHCW4E0ET');
                             isLongBreak = (sessions % 4 === 0);
                             isStudy = false;
                             time = isLongBreak ? longBreakTime : breakTime;
-                            sessionCounter.textContent = `Sessions Completed: ${sessions}`;
-                            localStorage.setItem('sessions', sessions);
+                            sessionCounter.textContent = `Focus blocks finished today: ${sessions}`;
+                            try { localStorage.setItem('studySessionsToday', String(sessions)); } catch (e) {}
                         } else {
                             isStudy = true;
                             isLongBreak = false;
@@ -1035,15 +1094,39 @@ gtag('config', 'G-0JHCW4E0ET');
 
         function updatePhase() {
             const label = document.getElementById('phase-label');
+            const task = focusLabel ? ' · ' + focusLabel : '';
             if (isStudy) {
                 const n = (sessions % 4) + 1;
-                label.textContent = 'Focus · Session ' + n + ' of 4';
+                label.textContent = 'Focus · Session ' + n + ' of 4' + task;
             } else if (isLongBreak) {
                 label.textContent = 'Long Break — take a real break';
             } else {
                 label.textContent = 'Short Break — stretch, then back to it';
             }
+            const dots = document.querySelectorAll('#cycle-dots .dot');
+            const done = sessions % 4;
+            dots.forEach((d, i) => d.classList.toggle('done', i < done));
         }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('sound-toggle').textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+            try { localStorage.setItem('studyTimerSound', soundOn ? 'on' : 'off'); } catch (e) {}
+        }
+
+        function toggleFocusView() {
+            const card = document.getElementById('timer-card');
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            } else if (card.requestFullscreen) {
+                card.requestFullscreen().catch(() => {});
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('focus-view-btn');
+            if (btn) btn.textContent = document.fullscreenElement ? 'Exit focus view' : 'Focus view';
+        });
 
         function updateProgress() {
             const total = isStudy ? studyTime : breakTime;
@@ -1077,7 +1160,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Counts your finished sessions</h3>
-            <p>FreeonTools’ Study Timer keeps a Sessions Completed count that rises by one per finished focus block — four 25-minute blocks mean 100 minutes of study. After the fourth block, FreeonTools’ Study Timer takes the 15-minute long break before the next round. Test yourself with FreeonTools’ <a href="https://www.freeontools.com/flashcard-maker">Flashcard Maker</a>.</p>
+            <p>FreeonTools’ Study Timer counts the focus blocks you finish today — the four dots under the phase label fill in as you complete each block of a round, and the count resets at midnight, so every day starts fresh. Four 25-minute blocks mean 100 minutes of study. After the fourth block, FreeonTools’ Study Timer takes the 15-minute long break before the next round. Test yourself with FreeonTools’ <a href="https://www.freeontools.com/flashcard-maker">Flashcard Maker</a>.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-shield-alt"></i> A focus timer for work too</h3>
@@ -1085,7 +1168,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> Pause and reset without losing your place</h3>
-            <p>FreeonTools’ Study Timer has Pause for an interruption and Reset for a fresh study block. Note that Reset does not clear the Sessions Completed count.</p>
+            <p>FreeonTools’ Study Timer has Pause for an interruption and Reset for a fresh study block. Note that Reset does not clear today’s count. Type what you are working on in the focus box, switch the chime off with the Sound button, or open Focus view for a full-screen timer with nothing else on it.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-layer-group"></i> No account, no noise</h3>
@@ -1101,7 +1184,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <li><span class="sp-step-num">1</span><span>Set the study and break lengths in FreeonTools’ Study Timer above — 25 and 5 minutes to start.</span></li>
                 <li><span class="sp-step-num">2</span><span>Press Start and work on one task until FreeonTools’ Study Timer rings and switches to a break — after the fourth focus block the break is the 15-minute long break.</span></li>
                 <li><span class="sp-step-num">3</span><span>Press Pause to stop the countdown, or Reset to return FreeonTools’ Study Timer to a fresh study block.</span></li>
-                <li><span class="sp-step-num">4</span><span>Watch Sessions Completed rise by one after each finished focus block.</span></li>
+                <li><span class="sp-step-num">4</span><span>Watch the four dots fill in and the “Focus blocks finished today” count rise by one after each finished focus block.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1172,6 +1255,7 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Education Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Study cycle</td><td>25 focus · 5 break · 15 long break after every 4 focus blocks</td></tr>
+                    <tr><td>Extras</td><td>Focus label, sound on/off, full-screen focus view, session dots</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
                     <tr><td>Installation</td><td>None (runs in web browser)</td></tr>
                 </tbody>
@@ -1323,7 +1407,7 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How will I know a session is over?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">FreeonTools’ Study Timer plays a short chime when a block ends and switches to the next block. There is no pop-up or browser notification — keep the tab open and the sound on.</div>
+            <div class="sp-faq-ans">FreeonTools’ Study Timer plays a short chime when a block ends and switches to the next block. There is no pop-up or browser notification — keep the tab open and the sound on; use the Sound button above the settings to switch the chime off.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1357,7 +1441,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Neat 4-Column Vertical Tool Directory -->
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the 25 / 5 / 15 long-break cycle, the 25 / 5, 50 / 10 and 90 / 20 presets, the tab-title countdown, and the Space shortcut follow the leading free online study timers compared for this page (StudyClock, Tapsle, fibub, and SpinnPick); the Pomodoro Technique dates to Francesco Cirillo in the late 1980s, as already described on this page.</p>
+    <p class="wc-note">Sources: the 25 / 5 / 15 long-break cycle, the 25 / 5, 50 / 10 and 90 / 20 presets, the tab-title countdown, and the Space shortcut follow the leading free online study timers compared for this page (StudyClock, Tapsle, fibub, and SpinnPick); the Pomodoro Technique dates to Francesco Cirillo in the late 1980s, as already described on this page. The focus label, today's session count, sound toggle and focus view are new on this page.</p>
     <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <section class="sp-matrix-section" aria-label="Explore More FreeonTools">

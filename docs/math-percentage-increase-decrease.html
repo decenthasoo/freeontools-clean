@@ -119,7 +119,7 @@
       "name": "How do I find the new value after a percentage increase?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Multiply the original by 1 plus the percent as a decimal: 200 increased by 20% is 200 × 1.20 = 240. FreeonTools’ percentage increase calculator has a box for it under the main result — enter the starting value and the percent, and it shows the new value and the amount added."
+        "text": "Multiply the original by 1 plus the percent as a decimal: 200 increased by 20% is 200 × 1.20 = 240. FreeonTools’ percentage increase calculator has a ‘Find the new value’ mode for it — switch modes at the top of the tool, enter the starting value and the percent, and it shows the new value and the amount added."
       }
     },
     {
@@ -127,7 +127,7 @@
       "name": "How do I find the original value before a percentage increase?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Divide the new value by 1 plus the percent as a decimal: 120 after a 20% rise was 120 ÷ 1.20 = 100. Use the second box under the result on FreeonTools’ percentage increase calculator."
+        "text": "Divide the new value by 1 plus the percent as a decimal: 120 after a 20% rise was 120 ÷ 1.20 = 100. Switch to the ‘Find the original value’ mode on FreeonTools’ percentage increase calculator and enter the value after the change and the percent."
       }
     },
     {
@@ -280,6 +280,56 @@
             margin-bottom: 6px;
         }
 
+        .pct-modes {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        /* ID selector + !important: the shared template forces every tool
+           button orange with a very high-specificity !important rule, so
+           the inactive mode pills need both to stay white. */
+        #pct-modes .pct-mode-btn {
+            width: auto !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 10px 18px;
+            background-color: #fff !important;
+            color: #333 !important;
+            border: 1px solid #ddd !important;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: none !important;
+        }
+        #pct-modes .pct-mode-btn:hover {
+            background-color: #fff7ed !important;
+            transform: none;
+        }
+        #pct-modes .pct-mode-btn.active {
+            background-color: #f28c38 !important;
+            color: #fff !important;
+            border-color: #f28c38 !important;
+        }
+        #pct-modes .pct-mode-btn.active:hover {
+            background-color: #e07b30 !important;
+        }
+        .pct-mode-panel[hidden] {
+            display: none;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec h2 {
+            margin-bottom: 14px !important;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-intro {
+            text-align: left !important;
+            max-width: none !important;
+            margin: 0 0 20px 0 !important;
+        }
+        body.sp-clean-page .sp-page-shell .sp-ref-sec .sp-ref-note {
+            text-align: left !important;
+            max-width: none !important;
+            margin: 20px 0 0 0 !important;
+        }
         #reset-btn {
             background: #555;
         }
@@ -691,7 +741,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <a href="https://www.freeontools.com/random-history-fact"><i class="fas fa-landmark"></i>Random History Fact</a>
                     <a href="https://www.freeontools.com/periodic-table-reference"><i class="fas fa-atom"></i>Periodic Table Reference</a>
                     <a href="https://www.freeontools.com/essay-outline-generator"><i class="fas fa-file-alt"></i>Essay Outline Generator</a>
-                    <a href="https://www.freeontools.com/math-fraction-simplifier"><i class="fas fa-divide"></i>Math Fraction Simplifier</a>
                     <a href="https://www.freeontools.com/random-science-fact"><i class="fas fa-flask"></i>Random Science Fact</a>
                     <a href="https://www.freeontools.com/word-scramble-generator"><i class="fas fa-random"></i>Word Scramble Generator</a>
                     <a href="https://www.freeontools.com/reading-time-estimator"><i class="fas fa-clock"></i>Reading Time Estimator</a>
@@ -813,6 +862,12 @@ gtag('config', 'G-0JHCW4E0ET');
 <main>
 <!-- Main content container -->
 <div class="container">
+<div class="pct-modes" id="pct-modes" role="group" aria-label="Calculator mode">
+<button type="button" class="pct-mode-btn active" data-mode="change">Find the % change</button>
+<button type="button" class="pct-mode-btn" data-mode="new">Find the new value</button>
+<button type="button" class="pct-mode-btn" data-mode="original">Find the original value</button>
+</div>
+<div class="pct-mode-panel" id="mode-change">
 <!-- User input form -->
 <form id="calc-form">
 <div class="input-group">
@@ -843,6 +898,8 @@ gtag('config', 'G-0JHCW4E0ET');
 <p id="formula-text">
 </p>
 </div>
+</div>
+<div class="pct-mode-panel" id="mode-new" hidden>
 <div class="pct-extra">
 <h2>Find the new value</h2>
 <p class="pct-hint">Original value up or down by a percent — for a price rise, a pay rise or a discount.</p>
@@ -868,6 +925,8 @@ gtag('config', 'G-0JHCW4E0ET');
 </p>
 </div>
 </div>
+</div>
+<div class="pct-mode-panel" id="mode-original" hidden>
 <div class="pct-extra">
 <h2>Find the original value</h2>
 <p class="pct-hint">A value after a percent change — work back to what it was before.</p>
@@ -891,6 +950,7 @@ gtag('config', 'G-0JHCW4E0ET');
 </p>
 <p id="rev-formula">
 </p>
+</div>
 </div>
 </div>
 </div>
@@ -999,7 +1059,28 @@ gtag('config', 'G-0JHCW4E0ET');
             document.getElementById('result').classList.add('hidden');
             document.getElementById('new-result').classList.add('hidden');
             document.getElementById('rev-result').classList.add('hidden');
+            setPctMode('change');
         }
+
+        // Mode switcher: one calculator visible at a time -- find the
+        // percent change, find the new value, or find the original value.
+        function setPctMode(mode) {
+            document.querySelectorAll('.pct-mode-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+            });
+            document.querySelectorAll('.pct-mode-panel').forEach(function (p) {
+                p.hidden = p.id !== 'mode-' + mode;
+            });
+        }
+        document.querySelectorAll('.pct-mode-btn').forEach(function (b) {
+            b.addEventListener('click', function () { setPctMode(b.getAttribute('data-mode')); });
+        });
+        // Enter in the extra boxes runs their Calculate button.
+        [['new-orig', 'new-btn'], ['new-pct', 'new-btn'], ['rev-new', 'rev-btn'], ['rev-pct', 'rev-btn']].forEach(function (pair) {
+            document.getElementById(pair[0]).addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); document.getElementById(pair[1]).click(); }
+            });
+        });
   </script>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
@@ -1024,15 +1105,15 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-check-double"></i> Increase and decrease in one place</h3>
-            <p>FreeonTools’ calculator covers both directions: 100 down to 80 is a 20% decrease, and 50 up to 120 is a 140% increase — there is no upper limit. The boxes below the result also work the other way round: a starting value plus a percent gives the new value, and a value after a change gives the original.</p>
+            <p>FreeonTools’ calculator covers both directions: 100 down to 80 is a 20% decrease, and 50 up to 120 is a 140% increase — there is no upper limit. Switch modes at the top of the tool to work the other way round: a starting value plus a percent gives the new value, and a value after a change gives the original.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-sliders-h"></i> Prices, pay rises and sales</h3>
             <p>Price comparisons, pay rises, sales growth and test scores all ask the same question: how far did it move from where it started? The <a href="https://www.freeontools.com/percentage-calculator">Percentage Calculator</a> next door works out what percent one number is of another.</p>
         </div>
         <div class="sp-feature-item">
-            <h3><i class="fas fa-shield-alt"></i> Two boxes, one answer</h3>
-            <p>Type the starting value into Initial Value and the new value into Final Value, then click Calculate. FreeonTools’ calculator accepts decimals and negatives, and rounds the answer to two decimal places.</p>
+            <h3><i class="fas fa-shield-alt"></i> Three modes, one answer</h3>
+            <p>Pick a mode at the top of the tool — find the percent change, find the new value, or find the original value — then type the two numbers in and click Calculate. FreeonTools’ calculator accepts decimals and negatives, and rounds the answer to two decimal places.</p>
         </div>
         <div class="sp-feature-item">
             <h3><i class="fas fa-mobile-alt"></i> The zero problem, stated plainly</h3>
@@ -1044,42 +1125,16 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
-    <!-- Percentage increase as a multiplier -->
-    <section class="sp-howto-card" aria-label="Percentage increase as a multiplier">
-        <div class="sp-howto-left">
-            <h2>Percentage increase as a multiplier</h2>
-            <p style="text-align:left">A percentage increase is the same as multiplying by 1 plus the percent as a decimal. A 25% rise multiplies by 1.25, a 100% rise doubles the value, and a 200% rise triples it. FreeonTools&rsquo; percentage increase calculator shows the percent; the multiplier is the same maths in one step.</p>
-            <p style="text-align:left">The same table works backwards: divide the new value by the multiplier to get back to the original. The &ldquo;Find the original value&rdquo; box above does exactly that.</p>
-        </div>
-        <div class="sp-howto-right">
-            <h3>Increase, multiplier and example</h3>
-            <div style="overflow-x:auto">
-            <table class="sp-ref-table" aria-label="Percentage increase multipliers">
-                <thead>
-                    <tr><th>Increase</th><th>Multiplier</th><th>50 becomes</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>10%</td><td>&times; 1.10</td><td>55</td></tr>
-                    <tr><td>20%</td><td>&times; 1.20</td><td>60</td></tr>
-                    <tr><td>25%</td><td>&times; 1.25</td><td>62.50</td></tr>
-                    <tr><td>50%</td><td>&times; 1.50</td><td>75</td></tr>
-                    <tr><td>100%</td><td>&times; 2.00</td><td>100</td></tr>
-                    <tr><td>200%</td><td>&times; 3.00</td><td>150</td></tr>
-                </tbody>
-            </table>
-            </div>
-        </div>
-    </section>
-
     <!-- How-To + Quick Reference Split Card -->
     <section class="sp-howto-card" aria-label="How to Use Math Percentage Increase/Decrease Calculator">
         <div class="sp-howto-left">
             <h2>How to Use Math Percentage Increase/Decrease Calculator</h2>
                         <ol class="sp-steps-list">
-                <li><span class="sp-step-num">1</span><span>Type the starting value — the figure before the change — into Initial Value.</span></li>
-                <li><span class="sp-step-num">2</span><span>Type the new value into Final Value.</span></li>
+                <li><span class="sp-step-num">1</span><span>Pick a mode at the top of the tool: Find the % change, Find the new value, or Find the original value.</span></li>
+                <li><span class="sp-step-num">2</span><span>For the % change, type the starting value into Initial Value and the new value into Final Value.</span></li>
                 <li><span class="sp-step-num">3</span><span>Click Calculate and read the result, for example ‘The percentage increase is 25%’.</span></li>
-                <li><span class="sp-step-num">4</span><span>Check the formula line underneath, or click Reset and try another pair of numbers.</span></li>
+                <li><span class="sp-step-num">4</span><span>For the other modes, enter the starting value and the percent, or the value after the change and the percent, then click the matching Calculate button.</span></li>
+                <li><span class="sp-step-num">5</span><span>Check the formula line underneath, or click Reset and try another pair of numbers.</span></li>
             </ol>
         </div>
         <div class="sp-howto-right">
@@ -1264,6 +1319,49 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 
+    <!-- Percentage increase as a multiplier -->
+    <section class="sp-faq-section sp-ref-sec" aria-label="Percentage increase as a multiplier">
+        <h2>Percentage increase as a multiplier</h2>
+        <p class="sp-ref-intro">A percentage increase is the same as multiplying by 1 plus the percent as a decimal. A 25% rise multiplies by 1.25, a 100% rise doubles the value, and a 200% rise triples it. FreeonTools&rsquo; percentage increase calculator shows the percent; the multiplier is the same maths in one step.</p>
+        <div style="overflow-x:auto">
+        <table class="sp-ref-table" aria-label="Percentage increase multipliers">
+            <thead>
+                <tr><th>Increase</th><th>Multiplier</th><th>50 becomes</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>10%</td><td>&times; 1.10</td><td>55</td></tr>
+                <tr><td>20%</td><td>&times; 1.20</td><td>60</td></tr>
+                <tr><td>25%</td><td>&times; 1.25</td><td>62.50</td></tr>
+                <tr><td>50%</td><td>&times; 1.50</td><td>75</td></tr>
+                <tr><td>100%</td><td>&times; 2.00</td><td>100</td></tr>
+                <tr><td>200%</td><td>&times; 3.00</td><td>150</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="sp-ref-note">The same table works backwards: divide the new value by the multiplier to get back to the original. The &ldquo;Find the original value&rdquo; mode above does exactly that.</p>
+    </section>
+
+    <!-- Percentage points vs percent change -->
+    <section class="sp-faq-section sp-ref-sec" aria-label="Percentage points vs percent change">
+        <h2>Percentage points vs percent change</h2>
+        <p class="sp-ref-intro">A rate moving from 20% to 25% is 5 percentage points &mdash; the plain subtraction &mdash; but a 25% percent change, because the change is measured against the starting 20%. Use percentage points when you compare two rates; use percent change when you ask how far a value moved from where it started.</p>
+        <div style="overflow-x:auto">
+        <table class="sp-ref-table" aria-label="Percentage points compared with percent change">
+            <thead>
+                <tr><th>From</th><th>To</th><th>Percentage points</th><th>Percent change</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>20%</td><td>25%</td><td>+5 points</td><td>+25%</td></tr>
+                <tr><td>50%</td><td>40%</td><td>&minus;10 points</td><td>&minus;20%</td></tr>
+                <tr><td>10%</td><td>30%</td><td>+20 points</td><td>+200%</td></tr>
+                <tr><td>80%</td><td>100%</td><td>+20 points</td><td>+25%</td></tr>
+                <tr><td>4%</td><td>6%</td><td>+2 points</td><td>+50%</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="sp-ref-note">The last row is the one that trips people up: a rate rising from 4% to 6% is only 2 percentage points, but a 50% rise in percentage terms &mdash; (6 &minus; 4) &divide; 4 &times; 100 = 50%. That example is also in the FAQs below.</p>
+    </section>
+
     <!-- Collapsible FAQ Accordion -->
         <section class="sp-faq-section" aria-label="Math Percentage Increase/Decrease Calculator FAQs">
         <h2>Math Percentage Increase/Decrease Calculator FAQs</h2>
@@ -1307,14 +1405,14 @@ gtag('config', 'G-0JHCW4E0ET');
                 <span>How do I find the new value after a percentage increase?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Multiply the original by 1 plus the percent as a decimal: 200 increased by 20% is 200 × 1.20 = 240. FreeonTools’ percentage increase calculator has a box for it under the main result — enter the starting value and the percent, and it shows the new value and the amount added.</div>
+            <div class="sp-faq-ans">Multiply the original by 1 plus the percent as a decimal: 200 increased by 20% is 200 × 1.20 = 240. FreeonTools’ percentage increase calculator has a ‘Find the new value’ mode for it — switch modes at the top of the tool, enter the starting value and the percent, and it shows the new value and the amount added.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
                 <span>How do I find the original value before a percentage increase?</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <div class="sp-faq-ans">Divide the new value by 1 plus the percent as a decimal: 120 after a 20% rise was 120 ÷ 1.20 = 100. Use the second box under the result on FreeonTools’ percentage increase calculator.</div>
+            <div class="sp-faq-ans">Divide the new value by 1 plus the percent as a decimal: 120 after a 20% rise was 120 ÷ 1.20 = 100. Switch to the ‘Find the original value’ mode on FreeonTools’ percentage increase calculator and enter the value after the change and the percent.</div>
         </div>
         <div class="sp-faq-item">
             <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
@@ -1333,7 +1431,7 @@ gtag('config', 'G-0JHCW4E0ET');
     </section>
 
     <!-- Sources & Last Updated -->
-    <p class="wc-note">Sources: the percentage increase formula and the multiplier table follow the standard definitions used by the leading percentage calculators compared for this page; the worked examples on this page (price $1,000 to $1,200, 80 to 100) are FreeonTools’ own.</p>
+    <p class="wc-note">Sources: the percentage increase formula and the multiplier table follow the standard definitions used by the leading percentage calculators compared for this page; the worked examples on this page (price $1,000 to $1,200, 80 to 100, and the percentage-points comparisons 20% to 25% and 4% to 6%) are FreeonTools’ own.</p>
     <p class="wc-note">Last Updated: 3 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->

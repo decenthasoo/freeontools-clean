@@ -486,7 +486,6 @@ const ALL_TOOLS = [
     ["/random-history-fact", "Random History Fact", "fas fa-landmark"],
     ["/periodic-table-reference", "Periodic Table Reference", "fas fa-atom"],
     ["/essay-outline-generator", "Essay Outline Generator", "fas fa-file-alt"],
-    ["/math-fraction-simplifier", "Math Fraction Simplifier", "fas fa-divide"],
     ["/random-science-fact", "Random Science Fact", "fas fa-flask"],
     ["/word-scramble-generator", "Word Scramble Generator", "fas fa-random"],
     ["/reading-time-estimator", "Reading Time Estimator", "fas fa-clock"],
