@@ -2,3 +2,52 @@ html,html:not([data-theme="dark"]),html[data-theme="dark"],html:not([data-theme=
 /* FIX 2026-11-30: desktop header wraps at 1280px. Cause: in the 1025-1280px band style.css sets .nav{flex-wrap:wrap}; the nav contents (links group 888px + Sign Up/Login 162px = 1050px) exceed the space left beside the 220px logo (988px at 1280px), so the auth buttons wrap to a second row. The header is forced to 57px tall, so the 76px two-row nav overflows centred: Popular Tools cut off ~10px at the top, buttons spill ~10px below. Tighten header spacing in the 1025-1345px band (saves 106px: header padding 24->16 = 16px, logo margin-right 24->12 = 12px, 6 nav links margin 12->6 each side = 72px, Popular Tools button margin-right 12->6 = 6px) so the nav fits on one row from 1236px up. No items hidden, no colour change, phone untouched. */
 @media(min-width:1025px) and (max-width:1345px){body.sp-clean-page .header-container .header{padding:0 16px !important}body.sp-clean-page .header-container .header .logo{margin:0 12px 0 0 !important}body.sp-clean-page .header-container .header .nav-text-link{margin:0 6px !important}body.sp-clean-page .header-container .header .dropdown .dropbtn{margin:0 6px 0 0 !important}}
 @media(min-width:561px){body.sp-clean-page .sp-matrix-stack .sp-matrix-group:first-child{min-height:272px !important}}
+
+/* 3 Dec 2026: Popular Tools dropdown — wider columns so long tool names
+   (e.g. YouTube Thumbnail Downloader) do not truncate. Scoped to the
+   Popular Tools dropdown only; the nav category menu is untouched. */
+
+
+/* 3 Dec 2026: Popular Tools dropdown — iLovePDF-style headings and spacing.
+   Grey uppercase headings with a clear gap below, a wider gap above each
+   heading after the first, and airy spacing between tools. */
+
+/* 3 Dec 2026: Popular Tools dropdown — iLovePDF exact spacing (measured from
+   ilovepdf.com). Panel 24px sides / 30px top-bottom; grey bold uppercase
+   headings, 18px below, 22px above each later heading; 14px links with
+   6px vertical padding; 8px icon-to-text gap; 6px between tools. */
+.dropdown .dropdown-content { padding: 30px 24px !important; position: fixed !important; left: 50% !important; transform: translateX(-50%) !important; top: 65px !important; width: 1290px !important; max-width: calc(100vw - 72px) !important; gap: 16px !important; }
+/* 8 equal columns, one per category; long names wrap to a second line instead of cutting off. */
+.dropdown .dropdown-content .tool-list { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; gap: 6px !important; }
+.dropdown .dropdown-content .tool-category-title {
+    color: #6b7280 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    line-height: 16px !important;
+    margin: 0 0 18px 0 !important;
+    padding: 0 0 0 6px !important;
+    white-space: nowrap !important;
+}
+.dropdown .dropdown-content .tool-list .tool-category-title:not(:first-child) {
+    margin-top: 22px !important;
+}
+.dropdown .dropdown-content .tool-list a {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    white-space: normal !important;
+    line-height: 1.35 !important;
+}
+.dropdown .dropdown-content .tool-list a i {
+    margin-right: 8px !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    font-size: 14px !important;
+    padding: 2px !important;
+}
