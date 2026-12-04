@@ -51,3 +51,22 @@ html,html:not([data-theme="dark"]),html[data-theme="dark"],html:not([data-theme=
     font-size: 14px !important;
     padding: 2px !important;
 }
+
+/* 4 Dec 2026: site header/nav landmarks (safe way). The <header> and <nav>
+   wrappers below were added around the existing header divs so Google can
+   tell navigation apart from page content. Nothing visible may change:
+   (1) the reset below neutralises every bare `header` rule written for the
+   page heroes (padding, background, margins, width, left/right, display,
+   animation, flex settings) — it wins by class specificity (0,1,1) plus
+   !important over the bare-element rules (0,0,1);
+   (2) the <nav> wrapper takes over the flex-item role the .nav div had as a
+   direct child of .header, so it gets the same flex treatment the old
+   .header>.nav rules gave it (flex-grow:1 on desktop; order:1, grow:0,
+   shrink:0, width:auto on phones <=834px, with the inner .nav keeping
+   justify-content:flex-start there). */
+header.site-header, nav.site-nav { padding: 0 !important; margin: 0 !important; background: transparent !important; border: 0 !important; text-align: left !important; width: auto !important; max-width: none !important; min-height: 0 !important; height: auto !important; position: static !important; display: block !important; left: auto !important; right: auto !important; box-shadow: none !important; animation: none !important; flex-direction: row !important; align-items: stretch !important; }
+.header-container .header > nav.site-nav { flex-grow: 1 !important; }
+@media (max-width: 834px) {
+  body.sp-clean-page .header-container .header > nav.site-nav { order: 1 !important; flex-grow: 0 !important; flex-shrink: 0 !important; width: auto !important; }
+  body.sp-clean-page .header-container .header > nav.site-nav > .nav { justify-content: flex-start !important; }
+}
