@@ -423,6 +423,86 @@ gtag('config', 'G-0JHCW4E0ET');
         "@type": "Answer",
         "text": "FreeonTools’ API Tester measures from sending the request until the whole body has arrived, which includes DNS, the connection, any preflight check and the download. Postman reports a similar total, but the two runs happen at different moments over different connections, so small differences are normal."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test a POST API with FreeonTools' API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick POST from the Method list, paste your API URL, put your JSON in the Request Body box, then click Send Request. FreeonTools' API Tester sends the request from your browser and shows the status code and JSON response."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I send headers with FreeonTools' API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Put your headers as JSON in the Headers box, for example {\"Content-Type\": \"application/json\"}. FreeonTools' API Tester sends them with the request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test an API that needs a token with FreeonTools' API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your token in the Bearer Token box and FreeonTools' API Tester adds an Authorization: Bearer header to the request. The token is only sent to the API URL you enter, not to FreeonTools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I send a PATCH request with FreeonTools' API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' API Tester offers GET, POST, PUT and DELETE. If your API needs PATCH or HEAD, use a desktop client like Postman for that call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between FreeonTools' API Tester and Postman?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FreeonTools' API Tester runs in your browser with no install or account, so it is best for a quick check. Postman is a desktop app with collections, environments and saved history for regular API work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test a GraphQL API with FreeonTools' API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick POST, paste the GraphQL endpoint URL, and put your query in the Request Body as JSON, for example {\"query\": \"{ user { name } }\"}. FreeonTools' API Tester shows the JSON response."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test a public API with FreeonTools' API Tester?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Try it to load a sample request, or paste any public API URL and click Send Request. FreeonTools' API Tester shows the status code, response time and JSON."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' API Tester save my requests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' API Tester does not save requests. Use Copy as cURL to keep a request as a command you can run again later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the status code in FreeonTools' API Tester mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The status code is the API's reply: 200 means the request worked, 404 means the URL was not found, and 500 means the server had an error. FreeonTools' API Tester shows the code with every response."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is FreeonTools' API Tester free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. FreeonTools' API Tester is free with no sign-up. Open the page, enter a URL and send the request."
+      }
     }
   ]
 }
@@ -1405,6 +1485,76 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">FreeonTools’ API Tester measures from sending the request until the whole body has arrived, which includes DNS, the connection, any preflight check and the download. Postman reports a similar total, but the two runs happen at different moments over different connections, so small differences are normal.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I test a POST API with FreeonTools' API Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pick POST from the Method list, paste your API URL, put your JSON in the Request Body box, then click Send Request. FreeonTools' API Tester sends the request from your browser and shows the status code and JSON response.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I send headers with FreeonTools' API Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Put your headers as JSON in the Headers box, for example {"Content-Type": "application/json"}. FreeonTools' API Tester sends them with the request.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I test an API that needs a token with FreeonTools' API Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Paste your token in the Bearer Token box and FreeonTools' API Tester adds an Authorization: Bearer header to the request. The token is only sent to the API URL you enter, not to FreeonTools.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I send a PATCH request with FreeonTools' API Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools' API Tester offers GET, POST, PUT and DELETE. If your API needs PATCH or HEAD, use a desktop client like Postman for that call.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is the difference between FreeonTools' API Tester and Postman?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">FreeonTools' API Tester runs in your browser with no install or account, so it is best for a quick check. Postman is a desktop app with collections, environments and saved history for regular API work.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I test a GraphQL API with FreeonTools' API Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick POST, paste the GraphQL endpoint URL, and put your query in the Request Body as JSON, for example {"query": "{ user { name } }"}. FreeonTools' API Tester shows the JSON response.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I test a public API with FreeonTools' API Tester?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Click Try it to load a sample request, or paste any public API URL and click Send Request. FreeonTools' API Tester shows the status code, response time and JSON.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools' API Tester save my requests?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools' API Tester does not save requests. Use Copy as cURL to keep a request as a command you can run again later.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What does the status code in FreeonTools' API Tester mean?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">The status code is the API's reply: 200 means the request worked, 404 means the URL was not found, and 500 means the server had an error. FreeonTools' API Tester shows the code with every response.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Is FreeonTools' API Tester free?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. FreeonTools' API Tester is free with no sign-up. Open the page, enter a URL and send the request.</div>
         </div>
     </section>
 

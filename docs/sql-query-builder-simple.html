@@ -146,6 +146,86 @@
         "@type": "Answer",
         "text": "Yes — FULL JOIN is in the JOIN type dropdown, and it returns all rows from both tables, with NULLs where either side has no match. One warning: MySQL does not support FULL JOIN, so a query using it will not run there — use a LEFT JOIN plus a UNION instead, or run it in PostgreSQL or SQL Server."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I build a SQL query with FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick a table and columns, add a WHERE condition if you need one, then click Generate Query. FreeonTools' SQL Query Builder writes the SQL and shows a plain-English summary of what it does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a SQL query builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A SQL query builder is a tool that writes a SQL query from dropdown picks instead of typed code. FreeonTools' SQL Query Builder turns your picks into copy-ready SQL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add a WHERE condition in FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add your conditions in the WHERE Conditions section and FreeonTools' SQL Query Builder includes them in the query."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I limit the number of rows in FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set the Limit in the Limit & Offset section and FreeonTools' SQL Query Builder adds LIMIT to the query."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sort my results with FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick the columns in Order By and choose Ascending or Descending. FreeonTools' SQL Query Builder adds the ORDER BY clause."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use HAVING in FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Group By & Having section lets you add a HAVING condition, so you can filter grouped results. FreeonTools' SQL Query Builder adds it to the query."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' SQL Query Builder run the query against my database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' SQL Query Builder only writes the SQL text. It never connects to a database, so run the query in your own database tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I build INSERT, UPDATE or DELETE queries with FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' SQL Query Builder builds SELECT queries only. It does not make INSERT, UPDATE or DELETE statements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy my query from FreeonTools' SQL Query Builder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Copy Query and FreeonTools' SQL Query Builder copies the SQL to your clipboard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does FreeonTools' SQL Query Builder need my database password?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. FreeonTools' SQL Query Builder never connects to a database, so it never asks for a password. It only writes the SQL text for you to run yourself."
+      }
     }
   ]
 }
@@ -1764,6 +1844,76 @@ gtag('config', 'G-0JHCW4E0ET');
                 <i class="fas fa-chevron-down"></i>
             </button>
             <div class="sp-faq-ans">Yes — FULL JOIN is in the JOIN type dropdown, and it returns all rows from both tables, with NULLs where either side has no match. One warning: MySQL does not support FULL JOIN, so a query using it will not run there — use a LEFT JOIN plus a UNION instead, or run it in PostgreSQL or SQL Server.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>How do I build a SQL query with FreeonTools' SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Pick a table and columns, add a WHERE condition if you need one, then click Generate Query. FreeonTools' SQL Query Builder writes the SQL and shows a plain-English summary of what it does.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>What is a SQL query builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">A SQL query builder is a tool that writes a SQL query from dropdown picks instead of typed code. FreeonTools' SQL Query Builder turns your picks into copy-ready SQL.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I add a WHERE condition in FreeonTools' SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Add your conditions in the WHERE Conditions section and FreeonTools' SQL Query Builder includes them in the query.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I limit the number of rows in FreeonTools' SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Set the Limit in the Limit &amp; Offset section and FreeonTools' SQL Query Builder adds LIMIT to the query.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I sort my results with FreeonTools' SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Pick the columns in Order By and choose Ascending or Descending. FreeonTools' SQL Query Builder adds the ORDER BY clause.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I use HAVING in FreeonTools' SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. The Group By &amp; Having section lets you add a HAVING condition, so you can filter grouped results. FreeonTools' SQL Query Builder adds it to the query.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools' SQL Query Builder run the query against my database?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools' SQL Query Builder only writes the SQL text. It never connects to a database, so run the query in your own database tool.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I build INSERT, UPDATE or DELETE queries with FreeonTools' SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools' SQL Query Builder builds SELECT queries only. It does not make INSERT, UPDATE or DELETE statements.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Can I copy my query from FreeonTools' SQL Query Builder?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">Yes. Click Copy Query and FreeonTools' SQL Query Builder copies the SQL to your clipboard.</div>
+        </div>
+        <div class="sp-faq-item">
+            <button type="button" class="sp-faq-btn" onclick="this.parentElement.classList.toggle('open')">
+                <span>Does FreeonTools' SQL Query Builder need my database password?</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="sp-faq-ans">No. FreeonTools' SQL Query Builder never connects to a database, so it never asks for a password. It only writes the SQL text for you to run yourself.</div>
         </div>
     </section>
 
