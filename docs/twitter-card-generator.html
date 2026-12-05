@@ -596,6 +596,17 @@
     box-sizing: border-box;
 margin-top: 0px !important;
 }
+
+        /* Pass 3 item 6: standard 20px gaps around the reference tables
+           (the page reset zeroes all margins, so the text touched the tables) */
+        .sp-faq-section[aria-label="The Four Card Types"] p,
+        .sp-faq-section[aria-label="What X Reads First"] p {
+            margin-bottom: 20px;
+        }
+
+        .sp-table-wrap {
+            margin-bottom: 20px;
+        }
 </style>
 </meta></meta><script async src="https://www.googletagmanager.com/gtag/js?id=G-0JHCW4E0ET"></script>
 <script>
@@ -1013,9 +1024,9 @@ gtag('config', 'G-0JHCW4E0ET');
 <img id="previewImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%23f8f8f8'/%3E%3C/svg%3E"/>
 </div>
 <div class="card-content">
-<h1 class="card-title" id="previewTitle">
+<div class="card-title" id="previewTitle">
         Your Card Title
-       </h1>
+       </div>
 <p class="card-description" id="previewDescription">
         Card description will appear here
        </p>
@@ -1378,7 +1389,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-faq-section" aria-label="The Four Card Types">
         <h2>The Four Card Types</h2>
         <p style="text-align:left">Picking the card type is most of the work &mdash; everything else is just filling in fields. FreeonTools&rsquo; Twitter Card Generator always builds the large-image card; there is no card-type picker, so change the twitter:card value by hand for any other type.</p>
-        <div style="overflow-x:auto">
+        <div class="sp-table-wrap" style="overflow-x:auto">
         <table class="sp-ref-table" aria-label="The Four Card Types">
             <thead>
                 <tr><th>Card type</th><th>What it shows</th><th>When to use it</th></tr>
@@ -1397,7 +1408,7 @@ gtag('config', 'G-0JHCW4E0ET');
     <section class="sp-faq-section" aria-label="What X Reads First">
         <h2>What X Reads First: Twitter Tags, Then Open Graph</h2>
         <p style="text-align:left">When X&rsquo;s crawler fetches your page, it reads the twitter: tags first and falls back to Open Graph when a tag is missing. That is why an Open Graph-only page still shows a link preview on X &mdash; and why adding twitter:card alone is not enough for different wording on X: without twitter:title, twitter:description and twitter:image, X uses your Open Graph tags for those fields.</p>
-        <div style="overflow-x:auto">
+        <div class="sp-table-wrap" style="overflow-x:auto">
         <table class="sp-ref-table" aria-label="What X Reads First">
             <thead>
                 <tr><th>Field</th><th>X reads first</th><th>Falls back to</th></tr>

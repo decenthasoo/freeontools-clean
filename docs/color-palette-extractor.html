@@ -1251,10 +1251,11 @@ gtag('config', 'G-0JHCW4E0ET');
 </div>
 <!-- Informational content container -->
 
-<script src="/js/vendor/color-thief.umd.js">
+<script defer src="/js/vendor/color-thief.umd.js">
 </script>
 <script>
-   const colorThief = new ColorThief();
+   let colorThief = null;
+   document.addEventListener('DOMContentLoaded', function () { colorThief = new ColorThief(); });
         // DOM element manipulation
         const previewImg = document.getElementById('preview');
         // DOM element manipulation

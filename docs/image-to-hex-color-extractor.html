@@ -1069,7 +1069,7 @@ gtag('config', 'G-0JHCW4E0ET');
 <div class="copied" id="copied">
    Hex Copied!
   </div>
-<script src="/js/vendor/color-thief.umd.js">
+<script defer src="/js/vendor/color-thief.umd.js">
 </script>
 <script>
         // DOM element manipulation
@@ -1084,7 +1084,8 @@ gtag('config', 'G-0JHCW4E0ET');
         const colorsDiv = document.getElementById('colors');
         // DOM element manipulation
         const copied = document.getElementById('copied');
-        const colorThief = new ColorThief();
+        let colorThief = null;
+        document.addEventListener('DOMContentLoaded', function () { colorThief = new ColorThief(); });
         const copyAllBtn = document.getElementById('copyAllBtn');
         const pickedColor = document.getElementById('pickedColor');
         const pickedSwatch = document.getElementById('pickedSwatch');
