@@ -34,13 +34,14 @@
    {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "freeontools Corporation",
+  "name": "FreeonTools",
   "url": "https://www.freeontools.com",
   "logo": "https://www.freeontools.com/images/logo.png",
   "sameAs": [
-    "https://www.facebook.com/freeontools",
-    "https://twitter.com/freeontools",
-    "https://www.instagram.com/freeontools"
+      "https://www.facebook.com/Freeontools/",
+      "https://www.instagram.com/freeontools/",
+      "https://www.youtube.com/@Freeontools",
+      "https://x.com/freeontools"
   ]
 }
   
@@ -801,6 +802,7 @@ gtag('config', 'G-0JHCW4E0ET');
         <span>&rsaquo;</span>
         <span>Simple EMI Calculator</span>
     </nav>
+<main class="site-main">
 <div class="sp-page-shell">
     
     <div class="sp-tool-body">
@@ -988,87 +990,13 @@ gtag('config', 'G-0JHCW4E0ET');
 <label for="interestRate">
        Interest Rate (% p.a.)
       </label>
-<select id="interestRate">
-<option value="5">
-        5%
-       </option>
-<option value="5.5">
-        5.5%
-       </option>
-<option value="6">
-        6%
-       </option>
-<option value="6.5">
-        6.5%
-       </option>
-<option selected="" value="7">
-        7%
-       </option>
-<option value="7.5">
-        7.5%
-       </option>
-<option value="8">
-        8%
-       </option>
-<option value="8.5">
-        8.5%
-       </option>
-<option value="9">
-        9%
-       </option>
-<option value="9.5">
-        9.5%
-       </option>
-<option value="10">
-        10%
-       </option>
-<option value="12">
-        12%
-       </option>
-<option value="15">
-        15%
-       </option>
-</select>
+<input id="interestRate" max="100" min="0" step="0.1" type="number" value="7"/>
 </div>
 <div class="input-group">
 <label for="loanTenure">
        Loan Tenure (Years)
       </label>
-<select id="loanTenure">
-<option value="1">
-        1 Year
-       </option>
-<option value="2">
-        2 Years
-       </option>
-<option value="3">
-        3 Years
-       </option>
-<option value="4">
-        4 Years
-       </option>
-<option selected="" value="5">
-        5 Years
-       </option>
-<option value="7">
-        7 Years
-       </option>
-<option value="10">
-        10 Years
-       </option>
-<option value="15">
-        15 Years
-       </option>
-<option value="20">
-        20 Years
-       </option>
-<option value="25">
-        25 Years
-       </option>
-<option value="30">
-        30 Years
-       </option>
-</select>
+<input id="loanTenure" max="30" min="0" step="any" type="number" value="5"/>
 </div>
 <div class="input-group">
 <label for="prepayment">
@@ -1256,13 +1184,30 @@ gtag('config', 'G-0JHCW4E0ET');
         // DOM element manipulation
         const principal = parseFloat(document.getElementById('loanAmount').value);
         // DOM element manipulation
-        const annualRate = parseFloat(document.getElementById('interestRate').value);
+        let annualRate = parseFloat(document.getElementById('interestRate').value);
         // DOM element manipulation
-        const tenure = parseFloat(document.getElementById('loanTenure').value);
+        let tenure = parseFloat(document.getElementById('loanTenure').value);
         // DOM element manipulation
         const prepayment = parseFloat(document.getElementById('prepayment').value) || 0;
         // DOM element manipulation
         const frequency = document.getElementById('paymentFrequency').value;
+
+        // Free numeric inputs: guard empty/invalid values instead of showing NaN.
+        if (isNaN(principal) || principal <= 0 || isNaN(annualRate) || isNaN(tenure) || tenure <= 0) {
+            document.getElementById('emiResult').textContent = 'Enter a valid loan amount, rate and tenure.';
+            document.getElementById('totalInterest').textContent = '\u2014';
+            document.getElementById('totalAmount').textContent = '\u2014';
+            document.getElementById('payoffDate').textContent = '\u2014';
+            document.getElementById('scheduleTable').innerHTML = '';
+            document.getElementById('yearlyScheduleTable').innerHTML = '';
+            document.getElementById('amortizationSchedule').style.display = 'none';
+            document.getElementById('yearlyScheduleContainer').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            return;
+        }
+        // Sensible limits: rate 0-100% p.a., tenure 1 month (1/12 year) to 30 years.
+        annualRate = Math.min(100, Math.max(0, annualRate));
+        tenure = Math.min(30, Math.max(1 / 12, tenure));
 
         let periodsPerYear;
         switch(frequency) {
@@ -1273,14 +1218,17 @@ gtag('config', 'G-0JHCW4E0ET');
         const totalPeriods = tenure * periodsPerYear;
         const rate = (annualRate / 100) / periodsPerYear;
 
-        const x = Math.pow(1 + rate, totalPeriods);
-        let emi = (principal * rate * x) / (x - 1);
-
         let remainingPrincipal = principal - prepayment;
         if (remainingPrincipal < 0) remainingPrincipal = 0;
 
-        emi = (remainingPrincipal * rate * Math.pow(1 + rate, totalPeriods)) / 
-              (Math.pow(1 + rate, totalPeriods) - 1);
+        // At 0% the EMI is just the principal split over the periods.
+        let emi;
+        if (rate === 0) {
+            emi = remainingPrincipal / totalPeriods;
+        } else {
+            const x = Math.pow(1 + rate, totalPeriods);
+            emi = (remainingPrincipal * rate * x) / (x - 1);
+        }
 
         const totalAmount = emi * totalPeriods;
         const totalInterest = totalAmount - remainingPrincipal;
@@ -1297,11 +1245,12 @@ gtag('config', 'G-0JHCW4E0ET');
 
         const today = new Date();
         const payoffDate = new Date(today);
-        payoffDate.setFullYear(today.getFullYear() + tenure);
+        payoffDate.setMonth(today.getMonth() + Math.round(tenure * 12));
         // DOM element manipulation
         document.getElementById('payoffDate').textContent = 
             payoffDate.toLocaleDateString();
 
+        document.getElementById('amortizationSchedule').style.display = 'block';
         generateAmortizationSchedule(remainingPrincipal, rate, emi, totalPeriods, country);
         generateYearlySchedule(remainingPrincipal, rate, emi, totalPeriods, periodsPerYear, country);
 
@@ -1371,8 +1320,11 @@ gtag('config', 'G-0JHCW4E0ET');
     document.querySelectorAll('input[type="number"]').forEach(input => {
         // Event listener for user interactions
         input.addEventListener('input', function() {
-            if (this.value < this.min) this.value = this.min;
-            if (this.max && this.value > this.max) this.value = this.max;
+            // Compare numerically: string comparison would wrongly clamp "7" above a max of "100".
+            const v = parseFloat(this.value);
+            if (isNaN(v)) return;
+            if (this.min !== '' && v < parseFloat(this.min)) this.value = this.min;
+            if (this.max !== '' && v > parseFloat(this.max)) this.value = this.max;
         });
     });
 
@@ -1500,7 +1452,6 @@ gtag('config', 'G-0JHCW4E0ET');
                     <tr><td>Category</td><td>Finance &amp; Calculation Tools</td></tr>
                     <tr><td>Processing</td><td>100% client-side (in browser)</td></tr>
                     <tr><td>Cost &amp; Access</td><td>Free &mdash; No signup required</td></tr>
-                    <tr><td>Built-In Options</td><td>77 selectable options</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1568,7 +1519,6 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
         <div class="sp-showcase-copy">
             <h2>Built for Fast Results with Simple EMI Calculator</h2>
-            <p>Customize Simple EMI Calculator using built-in options such as India, China, United States, Indonesia to match your exact task without switching tools.</p>
             <p>Everything stays visible in one uncluttered layout so you can test variations, review results, and reuse your output right away.</p>
         </div>
     </section>
@@ -1802,6 +1752,7 @@ gtag('config', 'G-0JHCW4E0ET');
 
     <!-- Sources & Last Updated -->
     <p class="wc-note">Sources: EMI figures use the standard reducing-balance EMI formula banks use. Rates in the tables are examples, not lender offers.</p>
+    <p class="wc-note">This calculator is for general information only and is not financial advice.</p>
     <p class="wc-note">Last Updated: 1 December 2026</p>
 
     <!-- Neat 4-Column Vertical Tool Directory -->
@@ -1901,6 +1852,7 @@ gtag('config', 'G-0JHCW4E0ET');
         </div>
     </section>
 </div>
+</main>
 <footer class="sp-footer">
     <div class="sp-footer-main">
         <div class="sp-footer-brand">
@@ -1985,6 +1937,5 @@ gtag('config', 'G-0JHCW4E0ET');
         });
     </script>
 <script defer="" src="/js/script.js"></script>
-<script defer="" src="/js/auth.js"></script>
 </body>
 </html>

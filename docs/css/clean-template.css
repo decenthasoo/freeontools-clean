@@ -70,3 +70,9 @@ header.site-header, nav.site-nav { padding: 0 !important; margin: 0 !important; 
   body.sp-clean-page .header-container .header > nav.site-nav { order: 1 !important; flex-grow: 0 !important; flex-shrink: 0 !important; width: auto !important; }
   body.sp-clean-page .header-container .header > nav.site-nav > .nav { justify-content: flex-start !important; }
 }
+
+/* Landmark: <main class="site-main"> wrapper (Dec 2026). Neutralises the bare `main`
+   rules in style.css (max-width 1260px / padding 0 20px / margin auto, incl. the
+   <=640px body.sp-clean-page>main padding rule) so the wrapper adds no layout of
+   its own. Specificity (0,2,2) beats body.sp-clean-page>main (0,1,2). */
+body.sp-clean-page>main.site-main{display:block !important;max-width:none !important;width:auto !important;margin:0 !important;padding:0 !important;flex-grow:0 !important;box-sizing:border-box !important;}

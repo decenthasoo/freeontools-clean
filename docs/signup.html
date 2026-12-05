@@ -28,11 +28,20 @@
             text-align: center;
         }
 
-        .auth-container .container h2 {
+        .auth-container .container h2, .auth-container .container h1 {
             color: #333;
             font-size: 28px;
             font-weight: 600;
             margin-bottom: 25px;
+        }
+        /* Landmark: pin the new <h1> to the old <h2>'s rendered values. */
+        .auth-container .container h1 {
+            font-size: 24px !important;
+            font-weight: 700 !important;
+            color: #33333b !important;
+            line-height: 1.6 !important;
+            margin-top: 0 !important;
+            margin-bottom: 20px !important;
         }
 
         .form-group {
@@ -220,7 +229,7 @@
                 margin: 40px auto;
                 padding: 25px 20px;
             }
-            .auth-container .container h2 {
+            .auth-container .container h2, .auth-container .container h1 {
                 font-size: 26px;
             }
         }
@@ -231,7 +240,7 @@
                 margin: 30px auto;
                 padding: 20px 15px;
             }
-            .auth-container .container h2 {
+            .auth-container .container h2, .auth-container .container h1 {
                 font-size: 24px;
             }
             .form-group input {
@@ -261,7 +270,7 @@
                 margin: 20px auto;
                 padding: 15px 12px;
             }
-            .auth-container .container h2 {
+            .auth-container .container h2, .auth-container .container h1 {
                 font-size: 22px;
                 margin-bottom: 20px;
             }
@@ -309,7 +318,7 @@
                 margin: 15px auto;
                 padding: 12px 10px;
             }
-            .auth-container .container h2 {
+            .auth-container .container h2, .auth-container .container h1 {
                 font-size: 20px;
                 margin-bottom: 15px;
             }
@@ -734,9 +743,10 @@ gtag('config', 'G-0JHCW4E0ET');
     </div>
 </div>
 </header>
+    <main class="site-main">
     <div class="auth-container">
         <div class="container">
-            <h2>Sign Up</h2>
+            <h1>Sign Up</h1>
             <form id="signup-form">
                 <div class="form-group">
                     <div class="input-wrapper">
@@ -774,6 +784,7 @@ gtag('config', 'G-0JHCW4E0ET');
             <p class="auth-link">Already have an account? <a href="/login">Login</a></p>
         </div>
     </div>
+    </main>
 <!-- Placeholder for dynamic content -->
  <!-- Footer -->
     <footer class="sp-footer">
@@ -860,6 +871,6 @@ gtag('config', 'G-0JHCW4E0ET');
         });
     </script>
 <script src="/js/auth.js" defer></script>   
-<script src="/js/script.js"></script>
+<script src="/js/script.js" defer></script>
 </body>
 </html>
