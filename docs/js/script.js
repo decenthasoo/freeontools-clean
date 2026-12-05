@@ -137,9 +137,11 @@ function initializeFooterScripts() {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    window.addEventListener("scroll", () => {
+    const updateScrollUpBtn = () => {
         scrollUpBtn.style.display = window.scrollY > 300 ? "flex" : "none";
-    });
+    };
+    window.addEventListener("scroll", updateScrollUpBtn);
+    updateScrollUpBtn();
 }
 
 function initializeHomepageDiscovery() {
@@ -245,7 +247,7 @@ function initializeHomepageDiscovery() {
     // tools under the search box; clicking one opens that tool directly.
     const suggestionsBox = document.getElementById("search-suggestions");
     const catLabels = {};
-    pills.forEach(p => { catLabels[p.getAttribute("data-filter")] = p.textContent.trim(); });
+    pills.forEach(p => { const d = p.querySelector(".pill-label-desktop"); catLabels[p.getAttribute("data-filter")] = d ? d.textContent.trim() : p.textContent.trim(); });
     const allTools = [];
     const seenUrls = new Set();
     document.querySelectorAll(".category[data-category] .tool-box").forEach(card => {
@@ -253,12 +255,12 @@ function initializeHomepageDiscovery() {
         if (!url || seenUrls.has(url)) return;
         seenUrls.add(url);
         const nameEl = card.querySelector("span");
-        const iconEl = card.querySelector("i");
+        const iconEl = card.querySelector("svg.svg-inline--fa, i");
         const catEl = card.closest(".category[data-category]");
         allTools.push({
             name: nameEl ? nameEl.textContent.trim() : card.textContent.trim(),
             url: url,
-            icon: iconEl ? iconEl.className : "fas fa-wrench",
+            icon: iconEl ? iconEl.outerHTML : "",
             cat: catEl ? (catLabels[catEl.getAttribute("data-category")] || "") : ""
         });
     });
@@ -293,7 +295,7 @@ function initializeHomepageDiscovery() {
         } else {
             suggestionsBox.innerHTML = currentSuggestions.map(t => `
                 <a href="${t.url}" class="search-suggestion" role="option">
-                    <i class="${t.icon}"></i>
+                    ${t.icon}
                     <span class="suggestion-name">${highlightName(t.name, q)}</span>
                     <span class="suggestion-cat">${esc(t.cat)}</span>
                 </a>`).join("");
@@ -550,7 +552,7 @@ function pickRelatedTools(cleanUrl, count) {
 
 function trackAndEnhanceToolPage() {
     const pathname = window.location.pathname.toLowerCase();
-    const excluded = ["/", "/index.html", "/about-us", "/contact-us", "/privacy-policy", "/terms-of-service", "/disclaimer", "/faq", "/blog", "/tutorials", "/documentation", "/help-center", "/contact-support", "/status", "/feedback", "/login", "/signup", "/forgot-password", "/reset-password", "/profile"];
+    const excluded = ["/", "/index.html", "/about-us", "/contact-us", "/privacy-policy", "/terms-of-service", "/disclaimer", "/faq", "/blog", "/tutorials", "/documentation", "/help-center", "/status", "/feedback", "/login", "/signup", "/forgot-password", "/reset-password", "/profile"];
     if (excluded.includes(pathname) || !/^\/[a-z0-9-]+(\.html)?$/i.test(pathname)) return;
 
     const cleanUrl = pathname.replace(/\.html$/, "");
